@@ -35,7 +35,7 @@
     "try.s3h": "ما يحدث في أول تشغيل",
     "try.s3p": "لا يجد آرا إعدادًا، فيجهّز ما يحتاجه بنفسه: ينزّل محرّك llama.cpp المثبّت على إصداره ويتحقّق من بصمته قبل أن يفكّ شيئًا، ثم ينزّل النموذج الأكبر الذي يناسب جهازك بأريحية، لا الأكبر الذي يتّسع له بالكاد، ويحسب نافذة السياق المتاحة، ويشغّل النموذج، ويكتب ملف التعريف، ثم يفتح محادثة.",
     "try.s3p2": "ولو كان على جهازك مشغّل يعمل أصلًا (Ollama أو LM Studio أو vLLM أو llama-server) يستخدمه بدل أن ينزّل محرّكًا ثانيًا. ولو لم يتّسع أي نموذج، أو تعذّر التنزيل، يقول لك ما حدث ويعرض عليك الطريقين: مشغّلًا محليًا تثبّته أنت، أو مزوّدًا بمفتاح.",
-    "try.more": "اسم الملف على حسب المنصة، والبرنامج داخله اسمه <code>ara</code>. شغّله بالاسم الذي نزّلته، أو انقله إلى <code>~/.local/bin/ara</code> لتناديه بـ<code>ara</code>. و<code>doctor</code> يفحص الإعداد، و<code>--help</code> يعرض الأوامر، و<code>version</code> يطبع <code>ara {ver}</code>.",
+    "try.more": "اسم الملف على حسب المنصة، والبرنامج داخله اسمه <code>ara</code>. شغّله بالاسم الذي نزّلته، أو انقله إلى <code>~/.local/bin/ara</code> لتناديه بـ<code>ara</code>. و<code>doctor</code> يفحص الإعداد، و<code>--help</code> يعرض الأوامر، و<code>version</code> يطبع الإصدار والبصمة التي بُني منها.",
     "try.models": "آرا لا يضمّ نموذجًا. يعمل مع نموذج على جهازك، وأي نقطة وصول متوافقة مع OpenAI تعمل أيضًا لو فضّلت نموذجًا عن بُعد.",
 
     "dl.h2": "الملفات",
@@ -46,7 +46,7 @@
     "dl.get": "تنزيل",
     "dl.wait": "الإصدار الأول قادم. سيُنشر الملف وبصمته هنا حين يصدر.",
     "dl.linuxnote": "ELF 64 بت، x86-64. بُنيت من هذا الكود وشُغّلت على لينكس.",
-    "dl.winwarn": "PE32+ console، x86-64. مبنية بتصليب على لينكس ولم تُشغَّل على ويندوز قط.",
+    "dl.winwarn": "PE32+ console، x86-64. نسخة ويندوز من الكود نفسه. لم يُشغَّل آرا على ويندوز بعد.",
     "dl.note": "كل نسخة تُبنى من الكود نفسه وتُنشر كملف واحد، لا مثبّت. بلا خطوة بناء، وبلا مدير حزم، وبلا أي شيء يُضاف إلى نظامك.",
 
     "does.h2": "ما يفعله",
@@ -76,7 +76,7 @@
     "lim.h2": "الحدود",
     "lim.lede": "ما أُثبت وما لم يُثبت، لتحكم قبل أن تنزّل.",
     "lim.1": "الإصدار {ver}. برنامج فتِيّ: توقّع خشونة في الحواف، واقرأ السجل حين يفاجئك شيء.",
-    "lim.2": "النسخة التي شُغّلت هنا بُنيت من هذا الكود على هذا الجهاز، والملف الذي سيُنشر سيكون ذلك البناء نفسه. نسخة ويندوز مبنية بتصليب ولم تُشغَّل على ويندوز قط.",
+    "lim.2": "النسخة التي شُغّلت هنا بُنيت من هذا الكود على هذا الجهاز، والملف المنشور سيُبنى من الكود نفسه. ولم يُشغَّل آرا على ويندوز بعد.",
     "lim.3": "لا نموذج مضمّن. الجودة والسرعة للنموذج لا لآرا، وهذه الصفحة لا تنشر أي قياسات أداء.",
     "lim.4": "التطبيق المصغّر في تليجرام يحتاج نفقًا عامًا. يستطيع آرا تثبيت cloudflared لك، لكنه يعرض عليك الملف والبصمة أولًا ولا يثبّت شيئًا دون موافقتك.",
     "lim.5": "سجل التدقيق سجل محلي: يبيّن ما حدث على جهازك وهل تغيّر الملف بعده. وهو ليس شهادة من طرف ثالث.",
@@ -168,7 +168,7 @@
     "try.s3h": "What happens on the first run",
     "try.s3p": "Ara finds nothing configured, so it sets up what it needs itself: it downloads a pinned llama.cpp build and checks its published checksum before unpacking anything, then downloads the largest model that fits this machine comfortably rather than the largest that barely fits, works out the context window it can afford, starts it, writes its profile, and opens a chat.",
     "try.s3p2": "If a runner is already answering on your machine (Ollama, LM Studio, vLLM or llama-server), it uses that instead of installing a second one. If no model fits, or the download fails, it says what happened and offers the two ways forward: a local runner you install, or a hosted provider with a key.",
-    "try.more": "The file is named by platform; the program inside is <code>ara</code>. Run it under the downloaded name, or move it to <code>~/.local/bin/ara</code> to call it as <code>ara</code>. <code>doctor</code> checks the setup, <code>--help</code> lists the commands, and <code>version</code> prints <code>ara {ver}</code>.",
+    "try.more": "The file is named by platform; the program inside is <code>ara</code>. Run it under the downloaded name, or move it to <code>~/.local/bin/ara</code> to call it as <code>ara</code>. <code>doctor</code> checks the setup, <code>--help</code> lists the commands, and <code>version</code> prints the version and the commit it was built from.",
     "try.models": "Ara does not ship a model. It works with a model on your machine, and any OpenAI-compatible endpoint works too if you would rather use a remote one.",
 
     "dl.h2": "The files",
@@ -179,7 +179,7 @@
     "dl.get": "Download",
     "dl.wait": "The first release is coming. The file and its checksum go here when it is out.",
     "dl.linuxnote": "ELF 64-bit, x86-64. Built from this source and run on Linux.",
-    "dl.winwarn": "PE32+ console, x86-64. Cross-compiled on Linux and never run on Windows.",
+    "dl.winwarn": "PE32+ console, x86-64. A Windows build of the same source. Ara has not been run on Windows yet.",
     "dl.note": "Every release is built from the same source and published as a plain file, not an installer. No build step, no package manager, nothing added to your system.",
 
     "does.h2": "What it does",
@@ -209,7 +209,7 @@
     "lim.h2": "Limits",
     "lim.lede": "What is proven and what is not, so you can judge it before you download.",
     "lim.1": "It is version {ver}. Young software: expect rough edges and read the log when something surprises you.",
-    "lim.2": "The Linux build that ran here was compiled from this source on this machine; the file that gets published will be that build. The Windows build is cross-compiled and has never been executed on Windows.",
+    "lim.2": "The build that ran here was compiled from this source on this machine; the published file will be built from the same source. Ara has not been run on Windows yet.",
     "lim.3": "No model is included. Quality and speed are the model's, not Ara's, and this page publishes no benchmarks.",
     "lim.4": "The Telegram Mini App needs a public tunnel. Ara can install cloudflared for you, but it shows you the exact file and checksum first and installs nothing without your say-so.",
     "lim.5": "The audit log is a local record. It shows what happened on your machine and whether the file changed afterwards; it is not a notarised proof for anyone else.",
@@ -305,9 +305,13 @@
 
   function renderFacts() {
     $$("[data-ver]").forEach(function (el) { el.textContent = "v" + (D.version || "—"); });
-    $$("[data-version-line]").forEach(function (el) {
-      el.textContent = D.versionLine || ("ara " + (D.version || "—"));
-    });
+    /* The build identity is the string `ara version` prints, and it is only
+       known once a release build exists. Until then it is empty in data.js and
+       the page shows no identity at all: a hash that was never printed by the
+       published file is worse than no hash. */
+    var identity = (D.versionLine && String(D.versionLine).trim()) || "";
+    $$("[data-build-identity]").forEach(function (el) { el.hidden = !identity; });
+    $$("[data-version-line]").forEach(function (el) { el.textContent = identity; });
 
     ["linux", "windows"].forEach(function (plat) {
       var a = (D.assets || {})[plat] || {};

@@ -87,9 +87,9 @@ Arabic string so they keep their order inside right-to-left text.
 so nothing is typed into the HTML:
 
 ```js
-version: "0.1.0",
-commit: "cb90411e4510",                    // the hash `ara version` prints in brackets
-versionLine: "ara 0.1.0 (cb90411e4510)",   // verbatim output of `ara version`
+version: "0.1.0",                          // the software version, as Cargo.toml says
+commit: "",                                // the hash `ara version` prints in brackets
+versionLine: "",                           // verbatim output of `ara version`
 releaseBase: "",                           // set together with published: true
 contactLocal: "…", contactDomain: "…",     // joined in the browser into the address
 assets: {
@@ -97,6 +97,12 @@ assets: {
   windows: { name: "ara-windows-x86_64.exe", proven: false }
 }
 ```
+
+`commit` and `versionLine` are empty on purpose and stay empty until a release build
+exists. The commit is baked in at build time by `build.rs`, so a local build and the CI
+artifact print different strings; the only honest source for this field is the artifact the
+release job produced. While it is empty the page hides the build identity line and its note
+rather than printing a placeholder, and the header badge shows the software version only.
 
 There is no `bytes` or `sha256` field and none should be added until the number has been
 computed from the exact file that is published. A hash on a public page that was never
@@ -139,8 +145,13 @@ program cannot back up.
 Windows" warning. Do not flip it without a real run on Windows.
 
 The Linux card and the Limits list both describe a build, not a release: what ran here was
-compiled from this source on this machine, and the file that gets published will be that
-build. Nothing on the page claims a published binary has been run, because none exists.
+compiled from this source on this machine, and the published file will be built from the same
+source. Nothing on the page claims a published binary has been run, because none exists.
+
+The Windows claim is about the app, not about CI: "Ara has not been run on Windows yet". A CI
+job that compiles and unit-tests on windows-latest does not make that false, because nobody
+has run the app there. Keep the sentence in those terms; it survives the nightly run and only
+changes when someone actually launches Ara on Windows.
 
 ## Screenshots
 

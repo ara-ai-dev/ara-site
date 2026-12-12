@@ -2,9 +2,11 @@
    Everything a release changes lives here and nowhere else: the page reads
    these values at load, so no version, size or hash is typed into the HTML.
 
-   The build names itself: `ara version` prints "ara 0.1.0 (cb90411e4510)",
-   version plus the commit it was built from. That string is `versionLine`
-   below, kept verbatim, and the short commit is shown next to it.
+   The build names itself: `ara version` prints the version plus the commit it
+   was built from. That exact string is `versionLine` below. It stays EMPTY
+   until a release build exists, and the card then shows no identity line at
+   all: the commit is baked in at build time, so the only honest source for this
+   field is the artifact the release job produced, never a local build.
 
    A value left empty is rendered honestly rather than invented. */
 
@@ -13,9 +15,11 @@ window.ARA = {
   // download buttons that go nowhere. Flip to true together with releaseBase.
   published: false,
 
-  version: "0.1.0",
-  commit: "cb90411e4510",                    // what `ara version` prints in brackets
-  versionLine: "ara 0.1.0 (cb90411e4510)",   // verbatim output of `ara version`
+  version: "0.1.0",     // the software version; Cargo.toml says the same
+  // Empty until the release job has produced the file. Fill both from that
+  // artifact's own `ara version` output and from nothing else.
+  commit: "",
+  versionLine: "",
 
   // Where the release files will live. Set together with published: true.
   releaseBase: "",

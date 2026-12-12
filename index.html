@@ -72,8 +72,8 @@
     <p class="note" data-i18n="try.wait">الإصدار الأول لم يصدر بعد. وهذه الخطوات التي سيتطلبها.</p>
 
     <h3 class="sub" data-i18n="dl.h2">الملفات</h3>
-    <p class="section-lede"><span data-i18n="dl.current">البناء الحالي</span> <code class="mono buildid" data-version-line>ara —</code></p>
-    <p class="hint" data-i18n="dl.buildnote">البناء يسمّي نفسه. <code>ara version</code> يطبع هذه السلسلة نفسها، فتقارن ما نزّلته بما يعمل.</p>
+    <p class="section-lede" data-build-identity><span data-i18n="dl.current">البناء الحالي</span> <code class="mono buildid" data-version-line>ara —</code></p>
+    <p class="hint" data-build-identity data-i18n="dl.buildnote">البناء يسمّي نفسه. <code>ara version</code> يطبع هذه السلسلة نفسها، فتقارن ما نزّلته بما يعمل.</p>
 
     <div class="cards two">
       <article class="card dl-card">
@@ -93,7 +93,7 @@
         <p class="dl-wait" data-asset-wait="windows" data-i18n="dl.wait">الإصدار الأول قادم. سيُنشر الملف وبصمته هنا حين يصدر.</p>
         <div class="code small" data-code="win-verify"></div>
         <div class="code small" data-code="win-run"></div>
-        <p class="hint warn" data-i18n="dl.winwarn">PE32+ console، x86-64. مبنية بتصليب على لينكس ولم تُشغَّل على ويندوز قط.</p>
+        <p class="hint warn" data-i18n="dl.winwarn">PE32+ console، x86-64. نسخة ويندوز من الكود نفسه. لم يُشغَّل آرا على ويندوز بعد.</p>
       </article>
     </div>
 
@@ -115,7 +115,7 @@
       </li>
     </ol>
 
-    <p class="note" data-i18n="try.more">اسم الملف على حسب المنصة، والبرنامج داخله اسمه <code>ara</code>. شغّله بالاسم الذي نزّلته، أو انقله إلى <code>~/.local/bin/ara</code> لتناديه بـ<code>ara</code>. و<code>doctor</code> يفحص الإعداد، و<code>--help</code> يعرض الأوامر، و<code>version</code> يطبع <code>ara {ver}</code>.</p>
+    <p class="note" data-i18n="try.more">اسم الملف على حسب المنصة، والبرنامج داخله اسمه <code>ara</code>. شغّله بالاسم الذي نزّلته، أو انقله إلى <code>~/.local/bin/ara</code> لتناديه بـ<code>ara</code>. و<code>doctor</code> يفحص الإعداد، و<code>--help</code> يعرض الأوامر، و<code>version</code> يطبع الإصدار والبصمة التي بُني منها.</p>
 
     <p class="note" data-i18n="try.models">آرا لا يضمّ نموذجًا. يعمل مع نموذج على جهازك، وأي نقطة وصول متوافقة مع OpenAI تعمل أيضًا لو فضّلت نموذجًا عن بُعد.</p>
   </section>
@@ -177,7 +177,7 @@
     <p class="section-lede" data-i18n="lim.lede">ما أُثبت وما لم يُثبت، لتحكم قبل أن تنزّل.</p>
     <ul class="limits">
       <li data-i18n="lim.1">الإصدار {ver}. برنامج فتِيّ: توقّع خشونة في الحواف، واقرأ السجل حين يفاجئك شيء.</li>
-      <li data-i18n="lim.2">النسخة التي شُغّلت هنا بُنيت من هذا الكود على هذا الجهاز، والملف الذي سيُنشر سيكون ذلك البناء نفسه. نسخة ويندوز مبنية بتصليب ولم تُشغَّل على ويندوز قط.</li>
+      <li data-i18n="lim.2">النسخة التي شُغّلت هنا بُنيت من هذا الكود على هذا الجهاز، والملف المنشور سيُبنى من الكود نفسه. ولم يُشغَّل آرا على ويندوز بعد.</li>
       <li data-i18n="lim.3">لا نموذج مضمّن. الجودة والسرعة للنموذج لا لآرا، وهذه الصفحة لا تنشر أي قياسات أداء.</li>
       <li data-i18n="lim.4">التطبيق المصغّر في تليجرام يحتاج نفقًا عامًا. يستطيع آرا تثبيت cloudflared لك، لكنه يعرض عليك الملف والبصمة أولًا ولا يثبّت شيئًا دون موافقتك.</li>
       <li data-i18n="lim.5">سجل التدقيق سجل محلي: يبيّن ما حدث على جهازك وهل تغيّر الملف بعده. وهو ليس شهادة من طرف ثالث.</li>

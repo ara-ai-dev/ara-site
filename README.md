@@ -112,7 +112,10 @@ so a link to it would 404 for every visitor, and plain text where a link belongs
 broken. When the repository is public, add the item back to the footer with the real URL.
 
 A value left empty is rendered honestly rather than invented: with `releaseBase` empty
-there is no download button at all. Each file card carries a line saying the first release
+there is no download control at all, not even a hidden one. The card carries an empty
+`<span data-asset-slot>` and the script puts a button in it only when `published` is true
+and a file name and base exist, so the served page never contains the word Download next to
+a line saying the file is coming. Each file card carries a line saying the first release
 is coming and that the file and its checksum go there when it is out, and the Try section
 says the same above its cards. A disabled button would still be a button that does nothing.
 
@@ -134,6 +137,10 @@ program cannot back up.
 
 `proven: false` on the Windows asset is what drives the "cross-compiled, not yet run on
 Windows" warning. Do not flip it without a real run on Windows.
+
+The Linux card and the Limits list both describe a build, not a release: what ran here was
+compiled from this source on this machine, and the file that gets published will be that
+build. Nothing on the page claims a published binary has been run, because none exists.
 
 ## Screenshots
 

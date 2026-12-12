@@ -79,17 +79,17 @@
       <article class="card dl-card">
         <h3 data-i18n="dl.linux">لينكس · x86_64</h3>
         <p class="file"><code class="mono" dir="ltr" data-asset-name="linux">ara-linux-x86_64</code></p>
-        <a class="btn primary small" data-asset-href="linux" href="#try" data-i18n="dl.get" hidden>تنزيل</a>
+        <span data-asset-slot="linux"></span>
         <p class="dl-wait" data-asset-wait="linux" data-i18n="dl.wait">الإصدار الأول قادم. سيُنشر الملف وبصمته هنا حين يصدر.</p>
         <div class="code small" data-code="linux-verify"></div>
         <div class="code small" data-code="linux-run"></div>
-        <p class="hint" data-i18n="dl.linuxnote">ELF 64 بت، x86-64. مبنية ومُشغَّلة على لينكس.</p>
+        <p class="hint" data-i18n="dl.linuxnote">ELF 64 بت، x86-64. بُنيت من هذا الكود وشُغّلت على لينكس.</p>
       </article>
 
       <article class="card dl-card">
         <h3 data-i18n="dl.windows">ويندوز · x86_64</h3>
         <p class="file"><code class="mono" dir="ltr" data-asset-name="windows">ara-windows-x86_64.exe</code></p>
-        <a class="btn primary small" data-asset-href="windows" href="#try" data-i18n="dl.get" hidden>تنزيل</a>
+        <span data-asset-slot="windows"></span>
         <p class="dl-wait" data-asset-wait="windows" data-i18n="dl.wait">الإصدار الأول قادم. سيُنشر الملف وبصمته هنا حين يصدر.</p>
         <div class="code small" data-code="win-verify"></div>
         <div class="code small" data-code="win-run"></div>
@@ -177,7 +177,7 @@
     <p class="section-lede" data-i18n="lim.lede">ما أُثبت وما لم يُثبت، لتحكم قبل أن تنزّل.</p>
     <ul class="limits">
       <li data-i18n="lim.1">الإصدار {ver}. برنامج فتِيّ: توقّع خشونة في الحواف، واقرأ السجل حين يفاجئك شيء.</li>
-      <li data-i18n="lim.2">نسخة لينكس هي التي شُغّلت هنا. نسخة ويندوز مبنية بتصليب ولم تُشغَّل على ويندوز قط.</li>
+      <li data-i18n="lim.2">النسخة التي شُغّلت هنا بُنيت من هذا الكود على هذا الجهاز، والملف الذي سيُنشر سيكون ذلك البناء نفسه. نسخة ويندوز مبنية بتصليب ولم تُشغَّل على ويندوز قط.</li>
       <li data-i18n="lim.3">لا نموذج مضمّن. الجودة والسرعة للنموذج لا لآرا، وهذه الصفحة لا تنشر أي قياسات أداء.</li>
       <li data-i18n="lim.4">التطبيق المصغّر في تليجرام يحتاج نفقًا عامًا. يستطيع آرا تثبيت cloudflared لك، لكنه يعرض عليك الملف والبصمة أولًا ولا يثبّت شيئًا دون موافقتك.</li>
       <li data-i18n="lim.5">سجل التدقيق سجل محلي: يبيّن ما حدث على جهازك وهل تغيّر الملف بعده. وهو ليس شهادة من طرف ثالث.</li>

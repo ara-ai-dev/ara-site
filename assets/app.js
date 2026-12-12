@@ -45,7 +45,7 @@
     "dl.windows": "ويندوز · x86_64",
     "dl.get": "تنزيل",
     "dl.wait": "الإصدار الأول قادم. سيُنشر الملف وبصمته هنا حين يصدر.",
-    "dl.linuxnote": "ELF 64 بت، x86-64. مبنية ومُشغَّلة على لينكس.",
+    "dl.linuxnote": "ELF 64 بت، x86-64. بُنيت من هذا الكود وشُغّلت على لينكس.",
     "dl.winwarn": "PE32+ console، x86-64. مبنية بتصليب على لينكس ولم تُشغَّل على ويندوز قط.",
     "dl.note": "كل نسخة تُبنى من الكود نفسه وتُنشر كملف واحد، لا مثبّت. بلا خطوة بناء، وبلا مدير حزم، وبلا أي شيء يُضاف إلى نظامك.",
 
@@ -76,7 +76,7 @@
     "lim.h2": "الحدود",
     "lim.lede": "ما أُثبت وما لم يُثبت، لتحكم قبل أن تنزّل.",
     "lim.1": "الإصدار {ver}. برنامج فتِيّ: توقّع خشونة في الحواف، واقرأ السجل حين يفاجئك شيء.",
-    "lim.2": "نسخة لينكس هي التي شُغّلت هنا. نسخة ويندوز مبنية بتصليب ولم تُشغَّل على ويندوز قط.",
+    "lim.2": "النسخة التي شُغّلت هنا بُنيت من هذا الكود على هذا الجهاز، والملف الذي سيُنشر سيكون ذلك البناء نفسه. نسخة ويندوز مبنية بتصليب ولم تُشغَّل على ويندوز قط.",
     "lim.3": "لا نموذج مضمّن. الجودة والسرعة للنموذج لا لآرا، وهذه الصفحة لا تنشر أي قياسات أداء.",
     "lim.4": "التطبيق المصغّر في تليجرام يحتاج نفقًا عامًا. يستطيع آرا تثبيت cloudflared لك، لكنه يعرض عليك الملف والبصمة أولًا ولا يثبّت شيئًا دون موافقتك.",
     "lim.5": "سجل التدقيق سجل محلي: يبيّن ما حدث على جهازك وهل تغيّر الملف بعده. وهو ليس شهادة من طرف ثالث.",
@@ -178,7 +178,7 @@
     "dl.windows": "Windows · x86_64",
     "dl.get": "Download",
     "dl.wait": "The first release is coming. The file and its checksum go here when it is out.",
-    "dl.linuxnote": "ELF 64-bit, x86-64. Built and run on Linux.",
+    "dl.linuxnote": "ELF 64-bit, x86-64. Built from this source and run on Linux.",
     "dl.winwarn": "PE32+ console, x86-64. Cross-compiled on Linux and never run on Windows.",
     "dl.note": "Every release is built from the same source and published as a plain file, not an installer. No build step, no package manager, nothing added to your system.",
 
@@ -209,7 +209,7 @@
     "lim.h2": "Limits",
     "lim.lede": "What is proven and what is not, so you can judge it before you download.",
     "lim.1": "It is version {ver}. Young software: expect rough edges and read the log when something surprises you.",
-    "lim.2": "The Linux build is the one that has been run here. The Windows build is cross-compiled and has never been executed on Windows.",
+    "lim.2": "The Linux build that ran here was compiled from this source on this machine; the file that gets published will be that build. The Windows build is cross-compiled and has never been executed on Windows.",
     "lim.3": "No model is included. Quality and speed are the model's, not Ara's, and this page publishes no benchmarks.",
     "lim.4": "The Telegram Mini App needs a public tunnel. Ara can install cloudflared for you, but it shows you the exact file and checksum first and installs nothing without your say-so.",
     "lim.5": "The audit log is a local record. It shows what happened on your machine and whether the file changed afterwards; it is not a notarised proof for anyone else.",
@@ -312,22 +312,21 @@
     ["linux", "windows"].forEach(function (plat) {
       var a = (D.assets || {})[plat] || {};
       $$('[data-asset-name="' + plat + '"]').forEach(function (el) { el.textContent = a.name || "—"; });
-      /* no button until there is a file behind it: a disabled Download is
-         still a button that does nothing, so the card carries the line instead */
+      /* No download control in the page at all until there is a file behind it:
+         a disabled button is still a button that does nothing, and a hidden one
+         still puts the word "Download" in the source next to "coming soon".
+         The slot stays empty and the card carries the line instead. */
       var live = D.published === true && !!D.releaseBase && !!a.name;
-      $$('[data-asset-href="' + plat + '"]').forEach(function (el) {
-        if (live) {
-          /* one trailing slash whatever the base was written with, so the link
-             cannot come out as "...v0.1.0ara-linux-x86_64" */
-          el.href = String(D.releaseBase).replace(/\/?$/, "/") + a.name;
-          el.hidden = false;
-          el.removeAttribute("aria-disabled");
-          el.removeAttribute("title");
-        } else {
-          el.hidden = true;
-          el.removeAttribute("href");
-          el.setAttribute("aria-disabled", "true");
-        }
+      $$('[data-asset-slot="' + plat + '"]').forEach(function (slot) {
+        slot.textContent = "";
+        if (!live) return;
+        var btn = document.createElement("a");
+        btn.className = "btn primary small";
+        /* one trailing slash whatever the base was written with, so the link
+           cannot come out as "...v0.1.0ara-linux-x86_64" */
+        btn.href = String(D.releaseBase).replace(/\/?$/, "/") + a.name;
+        btn.textContent = t("dl.get");
+        slot.appendChild(btn);
       });
       $$('[data-asset-wait="' + plat + '"]').forEach(function (el) { el.hidden = live; });
     });

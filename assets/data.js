@@ -1,0 +1,48 @@
+/* Release facts for the Ara site.
+   Everything a release changes lives here and nowhere else: the page reads
+   these values at load, so no version, size or hash is typed into the HTML.
+
+   The build names itself: `ara version` prints "ara 0.1.0 (cb90411e4510)",
+   version plus the commit it was built from. That string is `versionLine`
+   below, kept verbatim, and the short commit is shown next to it.
+
+   A value left empty is rendered honestly rather than invented. */
+
+window.ARA = {
+  // false while the release is not live: the page says so instead of showing
+  // download buttons that go nowhere. Flip to true together with releaseBase.
+  published: false,
+
+  version: "0.1.0",
+  commit: "cb90411e4510",                    // what `ara version` prints in brackets
+  versionLine: "ara 0.1.0 (cb90411e4510)",   // verbatim output of `ara version`
+
+  // Where the release files will live. Set together with published: true.
+  releaseBase: "",
+
+  // Contact. The address is held as two parts and joined in the browser, so the
+  // finished "name@domain" string never appears in the served HTML or in this
+  // file. The page shows the whole address and opens a mail draft from it.
+  contactLocal: "Zeroxjacks",
+  contactDomain: "gmail.com",
+
+  // The About page credit. One whole value, the two names separated by a middle
+  // dot, shown exactly as written here on both language pages. There is no account
+  // handle and no profile link; the credit is this line and nothing else.
+  authorName: "إبراهيم زين الصابرين · علاء محمود البدوي",
+
+  // Names only. A size or a hash goes here when it has been computed from the
+  // exact file that is published, never before.
+  assets: {
+    linux: {
+      name: "ara-linux-x86_64",
+      format: "ELF 64-bit x86-64",
+      proven: true         // built and run on this platform
+    },
+    windows: {
+      name: "ara-windows-x86_64.exe",
+      format: "PE32+ console x86-64",
+      proven: false        // cross-compiled; never executed on Windows
+    }
+  }
+};

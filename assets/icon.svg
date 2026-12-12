@@ -1,0 +1,6 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" role="img" aria-label="Ara">
+  <rect width="64" height="64" rx="14" fill="#0d1117"/>
+  <rect x="4" y="4" width="56" height="56" rx="11" fill="#56d4b0"/>
+  <text x="32" y="45" text-anchor="middle" font-family="system-ui, sans-serif"
+        font-size="36" font-weight="700" fill="#08201b">ع</text>
+</svg>

@@ -1,0 +1,88 @@
+<!doctype html>
+<html lang="en" dir="ltr"
+      data-title-en="About — Ara"
+      data-title-ar="عن آرا"
+      data-desc-en="Who makes Ara, its limits, and how to reach the person behind it."
+      data-desc-ar="من يصنع آرا، وحدوده، وكيف تصل إلى من يقف خلفه.">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>About — Ara</title>
+<meta name="description" content="Who makes Ara, its limits, and how to reach the person behind it.">
+<meta name="color-scheme" content="dark light">
+<meta name="theme-color" content="#0d1117" media="(prefers-color-scheme: dark)">
+<meta name="theme-color" content="#f5f7fa" media="(prefers-color-scheme: light)">
+<link rel="icon" href="assets/icon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="assets/styles.css">
+<script src="assets/data.js" defer></script>
+<script src="assets/app.js" defer></script>
+</head>
+<body>
+
+<header class="site-head">
+  <div class="wrap head-inner">
+    <a class="brand" href="index.html" aria-label="Ara — home">
+      <span class="brand-mark" aria-hidden="true">ع</span>
+      <span class="brand-name">Ara</span>
+      <span class="brand-ver" data-ver>v—</span>
+    </a>
+    <nav class="nav" aria-label="Sections" data-i18n-aria="nav.label">
+      <a href="index.html#try" data-i18n="nav.try">Try it</a>
+      <a href="index.html#download" data-i18n="nav.download">Download</a>
+      <a href="index.html#does" data-i18n="nav.does">What it does</a>
+      <a href="index.html#limits" data-i18n="nav.limits">Limits</a>
+      <a href="about.html" aria-current="page" data-i18n="nav.about">About</a>
+    </nav>
+    <div class="head-tools">
+      <button type="button" class="icon-btn" id="theme" aria-label="Theme: follow system" data-i18n-aria="theme.aria">
+        <span class="theme-glyph" aria-hidden="true"></span>
+      </button>
+      <div class="lang-switch" role="group" aria-label="Language" data-i18n-aria="lang.aria">
+        <button type="button" data-set-lang="en" aria-pressed="true">EN</button>
+        <button type="button" data-set-lang="ar" aria-pressed="false" lang="ar">ع</button>
+      </div>
+    </div>
+  </div>
+</header>
+
+<main id="top">
+
+  <section class="hero wrap">
+    <p class="kicker" data-i18n="about.kicker">About</p>
+    <h1 data-i18n="about.h1">About Ara</h1>
+    <p class="lede" data-i18n="about.lede">Ara is a command-line agent that runs on your machine, asks before it acts, and writes down what it did. It exists because a tool that touches your files should show you what it is about to do, and leave a record you can read afterwards. Nothing in the default path needs an account, an API key, or a server you do not control.</p>
+  </section>
+
+  <section id="made" class="wrap section">
+    <h2 data-i18n="about.made">Who made it</h2>
+    <p class="who">
+      <span class="who-name" data-author-name dir="auto">name</span>
+    </p>
+    <p class="note" data-i18n="about.lic">Licence: MIT OR Apache-2.0</p>
+  </section>
+
+  <section id="limits" class="wrap section">
+    <h2 data-i18n="about.limits">Limits</h2>
+    <p class="section-lede" data-i18n="about.limitsp">Ara downloads the runtime and the model itself, with no install and no administrator rights. The real limit is your machine: a large model on little memory will be slow, and the product tells you that before you start, not afterwards. The network is needed the first time to fetch the model; after that it runs without internet.</p>
+    <p class="note"><a href="index.html#limits" data-i18n="about.limitslink">The full list is on the main page</a></p>
+  </section>
+
+  <section id="contact" class="wrap section">
+    <h2 data-i18n="about.contact">Contact</h2>
+    <p class="note" data-i18n="about.contactp">Questions, bug reports, or a build that behaves badly:</p>
+    <p class="contact-line"><a data-contact-link data-i18n="foot.contact">Contact</a></p>
+  </section>
+
+</main>
+
+<footer class="site-foot">
+  <div class="wrap foot-inner">
+    <p class="foot-links"><strong>Ara</strong><span class="sep" aria-hidden="true">·</span><span data-i18n="foot.lic">MIT OR Apache-2.0</span><span class="sep" aria-hidden="true">·</span><a data-contact-link data-i18n="foot.contact">Contact</a></p>
+    <p class="fine" data-i18n="foot.fine">No analytics on this page. No cookies. It is a static file.</p>
+  </div>
+</footer>
+
+<div class="toast" id="toast" role="status" aria-live="polite" hidden data-i18n="copy.done">Copied</div>
+
+</body>
+</html>

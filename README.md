@@ -102,9 +102,10 @@ There is no `bytes` or `sha256` field and none should be added until the number 
 computed from the exact file that is published. A hash on a public page that was never
 computed from a real artefact is worse than no hash: someone will check it.
 
-The contact address is stored as two parts and joined in the browser, so the finished
-address is not a single string in the served HTML. The footer shows the whole address and
-opens a mail draft. `published` gates the download links.
+The contact address is stored as two parts in `data.js` and joined in the browser, and the
+same address is also written into the `href` of both contact links in the markup, so the
+footer and the About page are a one-tap `mailto:` with no script running. The visible text
+is the whole address. `published` gates the download links.
 
 There is no Source item in the footer. The repository is not readable without signing in,
 so a link to it would 404 for every visitor, and plain text where a link belongs looks

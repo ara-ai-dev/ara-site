@@ -111,10 +111,14 @@ so a link to it would 404 for every visitor, and plain text where a link belongs
 broken. When the repository is public, add the item back to the footer with the real URL.
 
 A value left empty is rendered honestly rather than invented: with `releaseBase` empty
-there is no download button at all. Each
-download card carries a line saying the first release is coming and that the file and its
-checksum go there when it is out, and the Try section says the same above its steps. A
-disabled button would still be a button that does nothing.
+there is no download button at all. Each file card carries a line saying the first release
+is coming and that the file and its checksum go there when it is out, and the Try section
+says the same above its cards. A disabled button would still be a button that does nothing.
+
+The files and the steps live in one section, `#try`, and the cards are the only place a
+file name or a command appears: verify, then run, per platform. The three numbered steps
+describe the path and point at those cards instead of repeating them. There is no separate
+Download section and no Download nav item.
 
 The download buttons stay disabled until `published` is `true`, whatever `releaseBase`
 holds, so a half-filled file cannot put a live button next to a missing file. Set

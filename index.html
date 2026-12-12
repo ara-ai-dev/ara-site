@@ -37,7 +37,6 @@
     </a>
     <nav class="nav" aria-label="الأقسام" data-i18n-aria="nav.label">
       <a href="#try" data-i18n="nav.try">جرّبه</a>
-      <a href="#download" data-i18n="nav.download">تنزيل</a>
       <a href="#does" data-i18n="nav.does">ما يفعله</a>
       <a href="#data" data-i18n="nav.data">بياناتك</a>
       <a href="#limits" data-i18n="nav.limits">الحدود</a>
@@ -72,34 +71,7 @@
     <p class="section-lede" data-i18n="try.lede">ثلاث خطوات على لينكس، ومن غير أي إعداد مسبق.</p>
     <p class="note" data-i18n="try.wait">الإصدار الأول لم يصدر بعد. وهذه الخطوات التي سيتطلبها.</p>
 
-    <ol class="steps">
-      <li>
-        <h3 data-i18n="try.s1h">نزّل الملف وتحقّق منه</h3>
-        <div class="code" data-code="linux-dl"></div>
-        <p class="hint" data-i18n="try.s1p">يجب أن تطابق البصمة المنشورة مع الإصدار. لو اختلفت، لا تشغّل الملف.</p>
-      </li>
-      <li>
-        <h3 data-i18n="try.s2h">اجعله قابلًا للتشغيل وابدأ</h3>
-        <div class="code" data-code="linux-run"></div>
-        <p class="hint" data-i18n="try.s2p">بلا أي أعلام. ولا يقرأ أي ملف إعدادات في أول تشغيل لأنه لا يوجد بعد.</p>
-      </li>
-      <li>
-        <h3 data-i18n="try.s3h">ما يحدث في أول تشغيل</h3>
-        <p data-i18n="try.s3p">يبحث آرا عن مشغّل نموذج محلي على المنافذ المعتادة: Ollama وLM Studio وvLLM وllama-server. يعرض النماذج المثبّتة، ويختار أصغرها ملاءمة لهذا الجهاز، ويحسب نافذة السياق المتاحة، ويكتب ملف التعريف، ثم يفتح محادثة.</p>
-      </li>
-    </ol>
-
-    <p class="note" data-i18n="try.more">اسم الملف على حسب المنصة، والبرنامج داخله اسمه <code>ara</code>. شغّله بالاسم الذي نزّلته، أو انقله إلى <code>~/.local/bin/ara</code> لتناديه بـ<code>ara</code>. و<code>doctor</code> يفحص الإعداد، و<code>--help</code> يعرض الأوامر، و<code>version</code> يطبع <code>ara {ver}</code>.</p>
-
-    <h3 class="sub" data-i18n="try.winh">على ويندوز</h3>
-    <div class="code" data-code="win-run"></div>
-    <p class="hint warn" data-i18n="try.winp">نسخة ويندوز مبنية من الكود نفسه، لكنها لم تُشغَّل على جهاز ويندوز حقيقي بعد. اعتبرها غير مُختبَرة هناك.</p>
-
-    <p class="note" data-i18n="try.models">آرا لا يضمّ نموذجًا. يعمل مع نموذج على جهازك، وأي نقطة وصول متوافقة مع OpenAI تعمل أيضًا لو فضّلت نموذجًا عن بُعد.</p>
-  </section>
-
-  <section id="download" class="wrap section">
-    <h2 data-i18n="dl.h2">تنزيل</h2>
+    <h3 class="sub" data-i18n="dl.h2">الملفات</h3>
     <p class="section-lede"><span data-i18n="dl.current">البناء الحالي</span> <code class="mono buildid" data-version-line>ara —</code></p>
     <p class="hint" data-i18n="dl.buildnote">البناء يسمّي نفسه. <code>ara version</code> يطبع هذه السلسلة نفسها، فتقارن ما نزّلته بما يعمل.</p>
 
@@ -107,23 +79,45 @@
       <article class="card dl-card">
         <h3 data-i18n="dl.linux">لينكس · x86_64</h3>
         <p class="file"><code class="mono" dir="ltr" data-asset-name="linux">ara-linux-x86_64</code></p>
-        <a class="btn primary small" data-asset-href="linux" href="#download" data-i18n="dl.get" hidden>تنزيل</a>
+        <a class="btn primary small" data-asset-href="linux" href="#try" data-i18n="dl.get" hidden>تنزيل</a>
         <p class="dl-wait" data-asset-wait="linux" data-i18n="dl.wait">الإصدار الأول قادم. سيُنشر الملف وبصمته هنا حين يصدر.</p>
         <div class="code small" data-code="linux-verify"></div>
+        <div class="code small" data-code="linux-run"></div>
         <p class="hint" data-i18n="dl.linuxnote">ELF 64 بت، x86-64. مبنية ومُشغَّلة على لينكس.</p>
       </article>
 
       <article class="card dl-card">
         <h3 data-i18n="dl.windows">ويندوز · x86_64</h3>
         <p class="file"><code class="mono" dir="ltr" data-asset-name="windows">ara-windows-x86_64.exe</code></p>
-        <a class="btn primary small" data-asset-href="windows" href="#download" data-i18n="dl.get" hidden>تنزيل</a>
+        <a class="btn primary small" data-asset-href="windows" href="#try" data-i18n="dl.get" hidden>تنزيل</a>
         <p class="dl-wait" data-asset-wait="windows" data-i18n="dl.wait">الإصدار الأول قادم. سيُنشر الملف وبصمته هنا حين يصدر.</p>
         <div class="code small" data-code="win-verify"></div>
+        <div class="code small" data-code="win-run"></div>
         <p class="hint warn" data-i18n="dl.winwarn">PE32+ console، x86-64. مبنية بتصليب على لينكس ولم تُشغَّل على ويندوز قط.</p>
       </article>
     </div>
 
     <p class="note" data-i18n="dl.note">كل نسخة تُبنى من الكود نفسه وتُنشر كملف واحد، لا مثبّت. بلا خطوة بناء، وبلا مدير حزم، وبلا أي شيء يُضاف إلى نظامك.</p>
+
+    <ol class="steps">
+      <li>
+        <h3 data-i18n="try.s1h">نزّل الملف وتحقّق منه</h3>
+        <p data-i18n="try.s1p">الملف وأمر التحقق منه في الكروت فوق. البصمة المنشورة هي المرجع: لو اختلفت، لا تشغّل الملف.</p>
+      </li>
+      <li>
+        <h3 data-i18n="try.s2h">اجعله قابلًا للتشغيل وابدأ</h3>
+        <p data-i18n="try.s2p">الأمران في كارت لينكس فوق: اجعله قابلًا للتشغيل ثم شغّله. بلا أي أعلام، ولا يقرأ أي ملف إعدادات في أول تشغيل لأنه لا يوجد بعد.</p>
+      </li>
+      <li>
+        <h3 data-i18n="try.s3h">ما يحدث في أول تشغيل</h3>
+        <p data-i18n="try.s3p">لا يجد آرا إعدادًا، فيجهّز ما يحتاجه بنفسه: ينزّل محرّك llama.cpp المثبّت على إصداره ويتحقّق من بصمته قبل أن يفكّ شيئًا، ثم ينزّل النموذج الأكبر الذي يناسب جهازك بأريحية، لا الأكبر الذي يتّسع له بالكاد، ويحسب نافذة السياق المتاحة، ويشغّل النموذج، ويكتب ملف التعريف، ثم يفتح محادثة.</p>
+        <p data-i18n="try.s3p2">ولو كان على جهازك مشغّل يعمل أصلًا (Ollama أو LM Studio أو vLLM أو llama-server) يستخدمه بدل أن ينزّل محرّكًا ثانيًا. ولو لم يتّسع أي نموذج، أو تعذّر التنزيل، يقول لك ما حدث ويعرض عليك الطريقين: مشغّلًا محليًا تثبّته أنت، أو مزوّدًا بمفتاح.</p>
+      </li>
+    </ol>
+
+    <p class="note" data-i18n="try.more">اسم الملف على حسب المنصة، والبرنامج داخله اسمه <code>ara</code>. شغّله بالاسم الذي نزّلته، أو انقله إلى <code>~/.local/bin/ara</code> لتناديه بـ<code>ara</code>. و<code>doctor</code> يفحص الإعداد، و<code>--help</code> يعرض الأوامر، و<code>version</code> يطبع <code>ara {ver}</code>.</p>
+
+    <p class="note" data-i18n="try.models">آرا لا يضمّ نموذجًا. يعمل مع نموذج على جهازك، وأي نقطة وصول متوافقة مع OpenAI تعمل أيضًا لو فضّلت نموذجًا عن بُعد.</p>
   </section>
 
   <section id="does" class="wrap section">

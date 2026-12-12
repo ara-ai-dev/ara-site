@@ -1,0 +1,151 @@
+<!doctype html>
+<html lang="ar" dir="rtl"
+      data-title-en="Limits and data — Ara"
+      data-title-ar="الحدود والبيانات — آرا"
+      data-desc-en="What Ara has proven and what it has not, where your data goes, and what the files are."
+      data-desc-ar="ما أثبته آرا وما لم يثبته، وإلى أين تذهب بياناتك، وما هي الملفات.">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>الحدود والبيانات — آرا</title>
+<meta name="description" content="ما أثبته آرا وما لم يثبته، وإلى أين تذهب بياناتك، وما هي الملفات.">
+<link rel="canonical" href="https://ara-ai-dev.github.io/ara-site/limits.html">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Ara">
+<meta property="og:title" content="الحدود والبيانات — آرا">
+<meta property="og:description" content="ما أثبته آرا وما لم يثبته، وإلى أين تذهب بياناتك، وما هي الملفات.">
+<meta property="og:url" content="https://ara-ai-dev.github.io/ara-site/limits.html">
+<meta property="og:locale" content="ar_AR">
+<meta property="og:locale:alternate" content="en_US">
+<meta name="twitter:card" content="summary">
+<meta name="color-scheme" content="dark light">
+<meta name="theme-color" content="#0d1117" media="(prefers-color-scheme: dark)">
+<meta name="theme-color" content="#f5f7fa" media="(prefers-color-scheme: light)">
+<link rel="icon" href="assets/icon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="assets/styles.css">
+<script>
+(function () {
+  var lang = null;
+  try { lang = localStorage.getItem("ara:lang"); } catch (e) {}
+  var q = null;
+  try { q = new URLSearchParams(location.search).get("lang"); } catch (e) {}
+  if (q !== "ar" && q !== "en") q = null;
+  if (q) lang = q;
+  if (lang !== "ar" && lang !== "en") {
+    var l = (navigator.languages && navigator.languages[0]) || navigator.language || "";
+    lang = l.toLowerCase().indexOf("ar") === 0 ? "ar" : "en";
+  }
+  var el = document.documentElement;
+  el.lang = lang;
+  el.dir = lang === "ar" ? "rtl" : "ltr";
+})();
+</script>
+</head>
+<body>
+
+<header class="site-head">
+  <div class="wrap head-inner">
+    <a class="brand" href="index.html" aria-label="آرا — الصفحة الرئيسية" data-i18n-aria="brand.aria">
+      <span class="brand-mark" aria-hidden="true">ع</span>
+      <span class="brand-name">Ara</span>
+      <span class="brand-ver" data-ver>v—</span>
+    </a>
+    <div class="head-tools">
+      <a class="nav-one" href="index.html" data-i18n="nav.home">الرئيسية</a>
+      <div class="lang-switch" role="group" aria-label="اللغة" data-i18n-aria="lang.aria">
+        <button type="button" data-set-lang="en" aria-pressed="false" lang="en">EN</button>
+        <button type="button" data-set-lang="ar" aria-pressed="true" lang="ar">ع</button>
+      </div>
+    </div>
+  </div>
+</header>
+
+<main id="top">
+
+  <section class="hero wrap">
+    <h1 data-i18n="lim.h1">الحدود والبيانات</h1>
+    <p class="lede" data-i18n="lim.lede">ما أُثبت وما لم يُثبت، وإلى أين تذهب بياناتك، وما هي الملفات.</p>
+  </section>
+
+  <section class="wrap section">
+    <h2 data-i18n="lim.h2">الحدود</h2>
+    <ul class="limits">
+      <li data-i18n="lim.1">الإصدار {ver}. برنامج فتِيّ: توقّع خشونة في الحواف، واقرأ السجل حين يفاجئك شيء.</li>
+      <li data-i18n="lim.2">النسخة التي شُغّلت هنا بُنيت من هذا الكود على هذا الجهاز، والملف المنشور سيُبنى من الكود نفسه. ولم يُشغَّل آرا على ويندوز بعد.</li>
+      <li data-i18n="lim.3">لا نموذج مضمّن. الجودة والسرعة للنموذج لا لآرا، وهذه الصفحة لا تنشر أي قياسات أداء.</li>
+      <li data-i18n="lim.4">التطبيق المصغّر في تليجرام يحتاج نفقًا عامًا. يستطيع آرا تثبيت cloudflared لك، لكنه يعرض عليك الملف والبصمة أولًا ولا يثبّت شيئًا دون موافقتك.</li>
+      <li data-i18n="lim.5">سجل التدقيق سجل محلي: يبيّن ما حدث على جهازك وهل تغيّر الملف بعده. وهو ليس شهادة من طرف ثالث.</li>
+      <li data-i18n="lim.6">الأذونات سياسة آرا نفسها، وكل قرار يتخذه يُكتب في السجل الذي تقرأه.</li>
+    </ul>
+  </section>
+
+  <section class="wrap section">
+    <h2 data-i18n="data.h2">إلى أين تذهب بياناتك</h2>
+    <div class="cards two">
+      <article class="card">
+        <h3 data-i18n="data.localh">البناء الذي يمكنك تنزيله اليوم</h3>
+        <p data-i18n="data.localp">المسار الافتراضي محلي بالكامل. النموذج يعمل على جهازك، وسجل التدقيق يُكتب على قرصك، ولا يخرج شيء إلى أي خادم. الشبكة تُستخدم مرة واحدة لجلب النموذج وبيئة التشغيل، وبعدها يعمل بلا إنترنت.</p>
+      </article>
+      <article class="card">
+        <p class="tag" data-i18n="data.cloudtag">ليس في هذا البناء</p>
+        <h3 data-i18n="data.cloudh">وضع سحابي اختياري</h3>
+        <p data-i18n="data.cloudp">قيد العمل، وليس في هذا البناء. حين يصدر، لن يحمل العميل سوى توكن آرا، وتبقى مفاتيح المزوّدين على الخادم. لا شيء منه يعمل اليوم، وهذه الصفحة لن تدّعي غير ذلك.</p>
+      </article>
+    </div>
+    <p class="note" data-i18n="data.pagep">وهذه الصفحة نفسها: بلا تحليلات، وبلا كوكيز، وبلا أي طلب إلى طرف ثالث.</p>
+  </section>
+
+  <section class="wrap section">
+    <h2 data-i18n="dl.h2">الملفات</h2>
+    <div class="cards two">
+      <article class="card dl-card">
+        <h3 data-i18n="dl.linux">لينكس · x86_64</h3>
+        <p class="file"><code class="mono" dir="ltr" data-asset-name="linux">ara-linux-x86_64</code></p>
+        <span data-asset-slot="linux"></span>
+        <p class="dl-wait" data-asset-wait="linux" data-i18n="dl.wait">الإصدار الأول قادم. سيُنشر الملف وبصمته هنا حين يصدر.</p>
+        <div class="code small" data-code="linux-verify"></div>
+        <div class="code small" data-code="linux-run"></div>
+        <p class="hint" data-i18n="dl.linuxnote">ELF 64 بت، x86-64. بُنيت من هذا الكود وشُغّلت على لينكس.</p>
+      </article>
+
+      <article class="card dl-card">
+        <h3 data-i18n="dl.windows">ويندوز · x86_64</h3>
+        <p class="file"><code class="mono" dir="ltr" data-asset-name="windows">ara-windows-x86_64.exe</code></p>
+        <span data-asset-slot="windows"></span>
+        <p class="dl-wait" data-asset-wait="windows" data-i18n="dl.wait">الإصدار الأول قادم. سيُنشر الملف وبصمته هنا حين يصدر.</p>
+        <div class="code small" data-code="win-verify"></div>
+        <div class="code small" data-code="win-run"></div>
+        <p class="hint warn" data-i18n="dl.winwarn">PE32+ console، x86-64. نسخة ويندوز من الكود نفسه. لم يُشغَّل آرا على ويندوز بعد.</p>
+      </article>
+    </div>
+    <p class="note" data-i18n="dl.note">كل نسخة تُبنى من الكود نفسه وتُنشر كملف واحد، لا مثبّت. بلا خطوة بناء، وبلا مدير حزم، وبلا أي شيء يُضاف إلى نظامك.</p>
+  </section>
+
+  <section class="wrap section">
+    <h2 data-i18n="try.h2">ما يحدث في أول تشغيل</h2>
+    <p data-i18n="try.s3p">لا يجد آرا إعدادًا، فيجهّز ما يحتاجه بنفسه: ينزّل محرّك llama.cpp المثبّت على إصداره ويتحقّق من بصمته قبل أن يفكّ شيئًا، ثم ينزّل النموذج الأكبر الذي يناسب جهازك بأريحية، لا الأكبر الذي يتّسع له بالكاد، ويحسب نافذة السياق المتاحة، ويشغّل النموذج، ويكتب ملف التعريف، ثم يفتح محادثة.</p>
+    <p data-i18n="try.s3p2">ولو كان على جهازك مشغّل يعمل أصلًا (Ollama أو LM Studio أو vLLM أو llama-server) يستخدمه بدل أن ينزّل محرّكًا ثانيًا. ولو لم يتّسع أي نموذج، أو تعذّر التنزيل، يقول لك ما حدث ويعرض عليك الطريقين: مشغّلًا محليًا تثبّته أنت، أو مزوّدًا بمفتاح.</p>
+    <p class="note" data-i18n="try.more">اسم الملف على حسب المنصة، والبرنامج داخله اسمه <code>ara</code>. شغّله بالاسم الذي نزّلته، أو انقله إلى <code>~/.local/bin/ara</code> لتناديه بـ<code>ara</code>. و<code>doctor</code> يفحص الإعداد، و<code>--help</code> يعرض الأوامر، و<code>version</code> يطبع الإصدار والبصمة التي بُني منها.</p>
+    <p class="note" data-i18n="try.models">آرا لا يضمّ نموذجًا. يعمل مع نموذج على جهازك، وأي نقطة وصول متوافقة مع OpenAI تعمل أيضًا لو فضّلت نموذجًا عن بُعد.</p>
+  </section>
+
+  <section class="wrap section">
+    <h2 data-i18n="about.made">من صنعه</h2>
+    <p class="who"><span class="who-name" data-author-name dir="auto">name</span></p>
+  </section>
+
+</main>
+
+<footer class="site-foot">
+  <div class="wrap foot-inner">
+    <p class="foot-links"><strong>Ara</strong><span class="sep" aria-hidden="true">·</span><span data-i18n="foot.lic">مزدوج: <bdi dir="ltr">MIT</bdi> أو <bdi dir="ltr">Apache-2.0</bdi></span><span class="sep" aria-hidden="true">·</span><a data-contact-link data-i18n="foot.contact" href="mailto:Zeroxjacks@gmail.com">تواصل</a></p>
+    <p class="fine foot-copy" data-i18n="foot.copy">حقوق النشر (c) 2026 <bdi>علاء محمود البدوي</bdi></p>
+  </div>
+</footer>
+
+<div class="toast" id="toast" role="status" aria-live="polite" hidden data-i18n="copy.done">تم النسخ</div>
+
+<script src="assets/data.js"></script>
+<script src="assets/app.js"></script>
+</body>
+</html>

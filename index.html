@@ -1,19 +1,19 @@
 <!doctype html>
 <html lang="ar" dir="rtl"
       data-title-en="Ara — an AI agent in your terminal"
-      data-title-ar="آرا — وكيل ذكاء اصطناعي في الطرفية"
-      data-desc-en="Ara is a command-line AI agent that runs on your own machine, asks before it runs a command, and keeps a hash-chained record of what it did."
-      data-desc-ar="آرا وكيل سطر أوامر يعمل على جهازك، ويسألك قبل أن ينفّذ أمرًا، ويحفظ سجلًا متسلسلًا بالهاش لكل ما فعله.">
+      data-title-ar="آرا — وكيل ذكاء اصطناعي في طرفيتك"
+      data-desc-en="Ara runs on your machine, asks before it acts, and keeps a hash-chained log of every step."
+      data-desc-ar="آرا يعمل على جهازك، ويسأل قبل أن ينفّذ، ويحفظ سجلًا متسلسلًا بالهاش لكل خطوة.">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>آرا — وكيل ذكاء اصطناعي في الطرفية</title>
-<meta name="description" content="آرا وكيل سطر أوامر يعمل على جهازك، ويسألك قبل أن ينفّذ أمرًا، ويحفظ سجلًا متسلسلًا بالهاش لكل ما فعله.">
+<title>آرا — وكيل ذكاء اصطناعي في طرفيتك</title>
+<meta name="description" content="آرا يعمل على جهازك، ويسأل قبل أن ينفّذ، ويحفظ سجلًا متسلسلًا بالهاش لكل خطوة.">
 <link rel="canonical" href="https://ara-ai-dev.github.io/ara-site/">
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="Ara">
-<meta property="og:title" content="آرا — وكيل ذكاء اصطناعي في الطرفية">
-<meta property="og:description" content="آرا وكيل سطر أوامر يعمل على جهازك، ويسألك قبل أن ينفّذ أمرًا، ويحفظ سجلًا متسلسلًا بالهاش لكل ما فعله.">
+<meta property="og:title" content="آرا — وكيل ذكاء اصطناعي في طرفيتك">
+<meta property="og:description" content="آرا يعمل على جهازك، ويسأل قبل أن ينفّذ، ويحفظ سجلًا متسلسلًا بالهاش لكل خطوة.">
 <meta property="og:url" content="https://ara-ai-dev.github.io/ara-site/">
 <meta property="og:locale" content="ar_AR">
 <meta property="og:locale:alternate" content="en_US">
@@ -23,29 +23,38 @@
 <meta name="theme-color" content="#f5f7fa" media="(prefers-color-scheme: light)">
 <link rel="icon" href="assets/icon.svg" type="image/svg+xml">
 <link rel="stylesheet" href="assets/styles.css">
-<script src="assets/data.js" defer></script>
-<script src="assets/app.js" defer></script>
+<script>
+/* Set the language before the first paint, from the stored choice or the
+   browser's own language: Arabic browser, Arabic page; anything else, English.
+   Nothing here needs the network and nothing is written to a server. */
+(function () {
+  var lang = null;
+  try { lang = localStorage.getItem("ara:lang"); } catch (e) {}
+  var q = null;
+  try { q = new URLSearchParams(location.search).get("lang"); } catch (e) {}
+  if (q !== "ar" && q !== "en") q = null;
+  if (q) lang = q;
+  if (lang !== "ar" && lang !== "en") {
+    var l = (navigator.languages && navigator.languages[0]) || navigator.language || "";
+    lang = l.toLowerCase().indexOf("ar") === 0 ? "ar" : "en";
+  }
+  var el = document.documentElement;
+  el.lang = lang;
+  el.dir = lang === "ar" ? "rtl" : "ltr";
+})();
+</script>
 </head>
 <body>
 
 <header class="site-head">
   <div class="wrap head-inner">
-    <a class="brand" href="#top" aria-label="آرا — الصفحة الرئيسية" data-i18n-aria="brand.aria">
+    <a class="brand" href="index.html" aria-label="آرا — الصفحة الرئيسية" data-i18n-aria="brand.aria">
       <span class="brand-mark" aria-hidden="true">ع</span>
       <span class="brand-name">Ara</span>
       <span class="brand-ver" data-ver>v—</span>
     </a>
-    <nav class="nav" aria-label="الأقسام" data-i18n-aria="nav.label">
-      <a href="#try" data-i18n="nav.try">جرّبه</a>
-      <a href="#does" data-i18n="nav.does">ما يفعله</a>
-      <a href="#data" data-i18n="nav.data">بياناتك</a>
-      <a href="#limits" data-i18n="nav.limits">الحدود</a>
-      <a href="about.html" data-i18n="nav.about">عن آرا</a>
-    </nav>
     <div class="head-tools">
-      <button type="button" class="icon-btn" id="theme" aria-label="المظهر: حسب النظام" data-i18n-aria="theme.aria">
-        <span class="theme-glyph" aria-hidden="true"></span>
-      </button>
+      <a class="nav-one" href="limits.html" data-i18n="nav.limits">الحدود والبيانات</a>
       <div class="lang-switch" role="group" aria-label="اللغة" data-i18n-aria="lang.aria">
         <button type="button" data-set-lang="en" aria-pressed="false" lang="en">EN</button>
         <button type="button" data-set-lang="ar" aria-pressed="true" lang="ar">ع</button>
@@ -57,150 +66,44 @@
 <main id="top">
 
   <section class="hero wrap">
-    <p class="kicker" data-i18n="hero.kicker">محلي افتراضيًا</p>
-    <h1 data-i18n="hero.h1">وكيل ذكاء اصطناعي في الطرفية يسأل قبل أن ينفّذ.</h1>
-    <p class="lede" data-i18n="hero.lede">آرا وكيل سطر أوامر يعمل على جهازك، ويسألك قبل أن ينفّذ أمرًا، ويحفظ سجلًا متسلسلًا بالهاش لكل ما فعله.</p>
+    <h1 data-i18n="hero.h1">وكيل ذكاء اصطناعي في طرفيتك.</h1>
+    <p class="lede" data-i18n="hero.lede">يعمل على جهازك، ويسأل قبل أن ينفّذ، ويحفظ سجلًا بالهاش لكل خطوة.</p>
     <p class="hero-actions">
-      <a class="btn primary" href="#does" data-i18n="hero.cta">اعرف ما يفعله</a>
+      <button type="button" class="btn primary" data-copy="hero" data-i18n="hero.copy">انسخ الأمر</button>
     </p>
-    <p class="hero-note" data-i18n="hero.note">بلا حساب، وبلا مفتاح API، وبلا سحابة في المسار الافتراضي. يوصلك إلى محادثة تعمل على جهازك.</p>
+    <div class="code hero-cmd" data-code="hero"></div>
   </section>
 
-  <section id="try" class="wrap section">
-    <h2 data-i18n="try.h2">جرّبه</h2>
-    <p class="section-lede" data-i18n="try.lede">ثلاث خطوات على لينكس، ومن غير أي إعداد مسبق.</p>
-    <p class="note" data-i18n="try.wait">الإصدار الأول لم يصدر بعد. وهذه الخطوات التي سيتطلبها.</p>
-
-    <h3 class="sub" data-i18n="dl.h2">الملفات</h3>
-    <p class="section-lede" data-build-identity><span data-i18n="dl.current">البناء الحالي</span> <code class="mono buildid" data-version-line>ara —</code></p>
-    <p class="hint" data-build-identity data-i18n="dl.buildnote">البناء يسمّي نفسه. <code>ara version</code> يطبع هذه السلسلة نفسها، فتقارن ما نزّلته بما يعمل.</p>
-
-    <div class="cards two">
-      <article class="card dl-card">
-        <h3 data-i18n="dl.linux">لينكس · x86_64</h3>
-        <p class="file"><code class="mono" dir="ltr" data-asset-name="linux">ara-linux-x86_64</code></p>
-        <span data-asset-slot="linux"></span>
-        <p class="dl-wait" data-asset-wait="linux" data-i18n="dl.wait">الإصدار الأول قادم. سيُنشر الملف وبصمته هنا حين يصدر.</p>
-        <div class="code small" data-code="linux-verify"></div>
-        <div class="code small" data-code="linux-run"></div>
-        <p class="hint" data-i18n="dl.linuxnote">ELF 64 بت، x86-64. بُنيت من هذا الكود وشُغّلت على لينكس.</p>
-      </article>
-
-      <article class="card dl-card">
-        <h3 data-i18n="dl.windows">ويندوز · x86_64</h3>
-        <p class="file"><code class="mono" dir="ltr" data-asset-name="windows">ara-windows-x86_64.exe</code></p>
-        <span data-asset-slot="windows"></span>
-        <p class="dl-wait" data-asset-wait="windows" data-i18n="dl.wait">الإصدار الأول قادم. سيُنشر الملف وبصمته هنا حين يصدر.</p>
-        <div class="code small" data-code="win-verify"></div>
-        <div class="code small" data-code="win-run"></div>
-        <p class="hint warn" data-i18n="dl.winwarn">PE32+ console، x86-64. نسخة ويندوز من الكود نفسه. لم يُشغَّل آرا على ويندوز بعد.</p>
-      </article>
-    </div>
-
-    <p class="note" data-i18n="dl.note">كل نسخة تُبنى من الكود نفسه وتُنشر كملف واحد، لا مثبّت. بلا خطوة بناء، وبلا مدير حزم، وبلا أي شيء يُضاف إلى نظامك.</p>
-
-    <ol class="steps">
-      <li>
-        <h3 data-i18n="try.s1h">نزّل الملف وتحقّق منه</h3>
-        <p data-i18n="try.s1p">الملف وأمر التحقق منه في الكروت فوق. البصمة المنشورة هي المرجع: لو اختلفت، لا تشغّل الملف.</p>
-      </li>
-      <li>
-        <h3 data-i18n="try.s2h">اجعله قابلًا للتشغيل وابدأ</h3>
-        <p data-i18n="try.s2p">الأمران في كارت لينكس فوق: اجعله قابلًا للتشغيل ثم شغّله. بلا أي أعلام، ولا يقرأ أي ملف إعدادات في أول تشغيل لأنه لا يوجد بعد.</p>
-      </li>
-      <li>
-        <h3 data-i18n="try.s3h">ما يحدث في أول تشغيل</h3>
-        <p data-i18n="try.s3p">لا يجد آرا إعدادًا، فيجهّز ما يحتاجه بنفسه: ينزّل محرّك llama.cpp المثبّت على إصداره ويتحقّق من بصمته قبل أن يفكّ شيئًا، ثم ينزّل النموذج الأكبر الذي يناسب جهازك بأريحية، لا الأكبر الذي يتّسع له بالكاد، ويحسب نافذة السياق المتاحة، ويشغّل النموذج، ويكتب ملف التعريف، ثم يفتح محادثة.</p>
-        <p data-i18n="try.s3p2">ولو كان على جهازك مشغّل يعمل أصلًا (Ollama أو LM Studio أو vLLM أو llama-server) يستخدمه بدل أن ينزّل محرّكًا ثانيًا. ولو لم يتّسع أي نموذج، أو تعذّر التنزيل، يقول لك ما حدث ويعرض عليك الطريقين: مشغّلًا محليًا تثبّته أنت، أو مزوّدًا بمفتاح.</p>
-      </li>
-    </ol>
-
-    <p class="note" data-i18n="try.more">اسم الملف على حسب المنصة، والبرنامج داخله اسمه <code>ara</code>. شغّله بالاسم الذي نزّلته، أو انقله إلى <code>~/.local/bin/ara</code> لتناديه بـ<code>ara</code>. و<code>doctor</code> يفحص الإعداد، و<code>--help</code> يعرض الأوامر، و<code>version</code> يطبع الإصدار والبصمة التي بُني منها.</p>
-
-    <p class="note" data-i18n="try.models">آرا لا يضمّ نموذجًا. يعمل مع نموذج على جهازك، وأي نقطة وصول متوافقة مع OpenAI تعمل أيضًا لو فضّلت نموذجًا عن بُعد.</p>
-  </section>
-
-  <section id="does" class="wrap section">
-    <h2 data-i18n="does.h2">ما يفعله</h2>
+  <section class="wrap section">
     <div class="cards three">
       <article class="card">
-        <h3 data-i18n="does.t1h">في الطرفية</h3>
-        <p data-i18n="does.t1p">أمر واحد يبدأ محادثة. يقرأ الملفات ويكتبها ويشغّل أوامر الصدفة عبر أدوات، وكل استدعاء أداة يحصل على قرار تراه.</p>
-        <div class="code small" data-code="cmd-start"></div>
+        <h3 data-i18n="card1.t">يعمل على جهازك</h3>
+        <p data-i18n="card1.p">النموذج والسجل على قرصك.</p>
       </article>
       <article class="card">
-        <h3 data-i18n="does.t2h">واجهة ويب محلية</h3>
-        <p data-i18n="does.t2p">الوكيل نفسه في تبويب متصفح، يخدمه جهازك لا خدمة خارجية: محادثة، وإعدادات، وسجل التدقيق.</p>
-        <div class="code small" data-code="cmd-ui"></div>
+        <h3 data-i18n="card2.t">يسأل قبل أن ينفّذ</h3>
+        <p data-i18n="card2.p">كل استدعاء أداة يمرّ على سياسة تراها.</p>
       </article>
       <article class="card">
-        <h3 data-i18n="does.t7h">الاتصالات</h3>
-        <p data-i18n="does.t7p">اربط خادم MCP يعمل عبر stdio فتصبح أدواته متاحة للوكيل. والخادم الذي يفشل يظهر فاشلًا مع خطئه بدل أن يختفي بصمت، ولكل صنف من الأدوات مفتاح يكتب allow أو ask أو deny في ملف السياسة.</p>
-      </article>
-      <article class="card">
-        <h3 data-i18n="does.t3h">تليجرام</h3>
-        <p data-i18n="does.t3p">اربط بوتًا وتحدّث إلى الوكيل نفسه من هاتفك، في المحادثة التي تستخدمها أصلًا. ومع تشغيل الوصول العام تفتح المحادثة أيضًا تطبيقًا مصغّرًا للواجهة الكاملة.</p>
-      </article>
-      <article class="card">
-        <h3 data-i18n="does.t4h">خمس لغات</h3>
-        <p data-i18n="does.t4p">الإنجليزية والعربية والتركية والصينية والروسية. الواجهة ورسائل الوكيل مترجمة، والعربية بتخطيط من اليمين إلى اليسار. اللغة في الإعدادات وقابلة للتغيير في أي وقت، والأوامر والمسارات تبقى من اليسار إلى اليمين داخل النص.</p>
-      </article>
-      <article class="card">
-        <h3 data-i18n="does.t5h">أذونات وسجل تدقيق</h3>
-        <p data-i18n="does.t5p">ثلاثة أوضاع: بسيط، وأمني، ومطوّر، وإعدادات السلامة نفسها في الثلاثة. كل قرار يُضاف إلى سجل متسلسل بالهاش يحمل فيه كل سطر بصمة السطر الذي قبله، فأي تغيير في سطر يكسر التطابق.</p>
-      </article>
-      <article class="card">
-        <h3 data-i18n="does.t6h">نماذج محلية وسياق صريح</h3>
-        <p data-i18n="does.t6p">Ollama وLM Studio وvLLM وllama-server. يقرأ آرا النافذة التي دُرِّب عليها النموذج وذاكرة الجهاز، ويحسب النافذة التي سيطلبها فعلًا، ويرفض نموذجًا لا يتّسع له بدل أن يقتطع المحادثة بصمت.</p>
+        <h3 data-i18n="card3.t">سجل متسلسل بالهاش</h3>
+        <p data-i18n="card3.p">كل خطوة تحمل بصمة التي قبلها.</p>
       </article>
     </div>
-  </section>
-
-  <section id="data" class="wrap section">
-    <h2 data-i18n="data.h2">إلى أين تذهب بياناتك</h2>
-    <div class="cards two">
-      <article class="card">
-        <h3 data-i18n="data.localh">البناء الذي يمكنك تنزيله اليوم</h3>
-        <p data-i18n="data.localp">المسار الافتراضي محلي بالكامل. النموذج يعمل على جهازك، وسجل التدقيق يُكتب على قرصك، ولا يخرج شيء إلى أي خادم. الشبكة تُستخدم مرة واحدة لجلب النموذج وبيئة التشغيل، وبعدها يعمل بلا إنترنت.</p>
-      </article>
-      <article class="card">
-        <p class="tag" data-i18n="data.cloudtag">ليس في هذا البناء</p>
-        <h3 data-i18n="data.cloudh">وضع سحابي اختياري</h3>
-        <p data-i18n="data.cloudp">قيد العمل، وليس في هذا البناء. حين يصدر، لن يحمل العميل سوى توكن آرا، وتبقى مفاتيح المزوّدين على الخادم. لا شيء منه يعمل اليوم، وهذه الصفحة لن تدّعي غير ذلك.</p>
-      </article>
-    </div>
-    <p class="note" data-i18n="data.pagep">وهذه الصفحة نفسها: بلا تحليلات، وبلا كوكيز، وبلا أي طلب إلى طرف ثالث.</p>
-  </section>
-
-  <section id="limits" class="wrap section">
-    <h2 data-i18n="lim.h2">الحدود</h2>
-    <p class="section-lede" data-i18n="lim.lede">ما أُثبت وما لم يُثبت، لتحكم قبل أن تنزّل.</p>
-    <ul class="limits">
-      <li data-i18n="lim.1">الإصدار {ver}. برنامج فتِيّ: توقّع خشونة في الحواف، واقرأ السجل حين يفاجئك شيء.</li>
-      <li data-i18n="lim.2">النسخة التي شُغّلت هنا بُنيت من هذا الكود على هذا الجهاز، والملف المنشور سيُبنى من الكود نفسه. ولم يُشغَّل آرا على ويندوز بعد.</li>
-      <li data-i18n="lim.3">لا نموذج مضمّن. الجودة والسرعة للنموذج لا لآرا، وهذه الصفحة لا تنشر أي قياسات أداء.</li>
-      <li data-i18n="lim.4">التطبيق المصغّر في تليجرام يحتاج نفقًا عامًا. يستطيع آرا تثبيت cloudflared لك، لكنه يعرض عليك الملف والبصمة أولًا ولا يثبّت شيئًا دون موافقتك.</li>
-      <li data-i18n="lim.5">سجل التدقيق سجل محلي: يبيّن ما حدث على جهازك وهل تغيّر الملف بعده. وهو ليس شهادة من طرف ثالث.</li>
-      <li data-i18n="lim.6">الأذونات سياسة آرا نفسها، وكل قرار يتخذه يُكتب في السجل الذي تقرأه.</li>
-    </ul>
+    <p class="note rel"><span data-i18n="rel.line">الإصدار الأول لم يصدر بعد.</span> <a href="limits.html" data-i18n="rel.link">الحدود والبيانات</a></p>
   </section>
 
 </main>
 
 <footer class="site-foot">
   <div class="wrap foot-inner">
-    <p class="foot-links"><strong>Ara</strong><span class="sep" aria-hidden="true">·</span><span data-i18n="foot.lic">مزدوج: <bdi dir="ltr">MIT</bdi> أو <bdi dir="ltr">Apache-2.0</bdi></span><span class="sep" aria-hidden="true">·</span><a data-contact-link data-i18n="foot.contact" href="mailto:Zeroxjacks@gmail.com">تواصل</a></p>
-    <p class="fine" data-i18n="foot.fine">لا تحليلات في هذه الصفحة، ولا كوكيز. هي ملف ساكن.</p>
+    <p class="foot-links"><strong>Ara</strong><span class="sep" aria-hidden="true">·</span><span data-i18n="foot.lic">مزدوج: <bdi dir="ltr">MIT</bdi> أو <bdi dir="ltr">Apache-2.0</bdi></span><span class="sep" aria-hidden="true">·</span><a data-contact-link data-i18n="foot.contact" href="mailto:Zeroxjacks@gmail.com">تواصل</a><span class="sep" aria-hidden="true">·</span><a href="limits.html" data-i18n="nav.limits">الحدود والبيانات</a></p>
     <p class="fine foot-copy" data-i18n="foot.copy">حقوق النشر (c) 2026 <bdi>علاء محمود البدوي</bdi></p>
   </div>
 </footer>
 
 <div class="toast" id="toast" role="status" aria-live="polite" hidden data-i18n="copy.done">تم النسخ</div>
 
-<div class="lightbox" id="lightbox" role="dialog" aria-modal="true" aria-label="لقطة شاشة" hidden>
-  <button type="button" class="lb-close" id="lb-close" aria-label="إغلاق" data-i18n-aria="lb.close">✕</button>
-  <img id="lb-img" alt="">
-</div>
-
+<script src="assets/data.js"></script>
+<script src="assets/app.js"></script>
 </body>
 </html>

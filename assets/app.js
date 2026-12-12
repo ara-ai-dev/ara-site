@@ -1,6 +1,7 @@
 /* Ara site behaviour: language, theme, release facts, copy buttons.
-   No dependencies. English is in the HTML; Arabic lives in the table below.
-   If this file fails to load, the page still reads in English. */
+   No dependencies. Arabic is in the HTML, because Arabic is the default and
+   the page must read correctly before this file runs; English lives in the
+   table below. If this file fails to load, the page still reads in Arabic. */
 (function () {
   "use strict";
 
@@ -9,10 +10,12 @@
   var $$ = function (s, r) { return Array.prototype.slice.call((r || document).querySelectorAll(s)); };
 
   var AR = {
+    "brand.aria": "آرا — الصفحة الرئيسية",
     "nav.label": "الأقسام",
     "nav.try": "جرّبه",
     "nav.download": "تنزيل",
     "nav.does": "ما يفعله",
+    "nav.data": "بياناتك",
     "nav.limits": "الحدود",
     "nav.shots": "الشاشات",
     "nav.about": "عن آرا",
@@ -20,9 +23,7 @@
     "hero.kicker": "محلي افتراضيًا",
     "hero.h1": "وكيل ذكاء اصطناعي في الطرفية يسأل قبل أن ينفّذ.",
     "hero.lede": "آرا وكيل سطر أوامر يعمل على جهازك، ويسألك قبل أن ينفّذ أمرًا، ويحفظ سجلًا متسلسلًا بالهاش لكل ما فعله.",
-    "hero.cta": "تنزيل",
-    "hero.try": "جرّبه",
-    "hero.cta2": "كيف يبدأ",
+    "hero.cta": "اعرف ما يفعله",
     "hero.note": "بلا حساب، وبلا مفتاح API، وبلا سحابة في المسار الافتراضي. يوصلك إلى محادثة تعمل على جهازك.",
 
     "try.h2": "جرّبه",
@@ -66,6 +67,14 @@
     "does.t6h": "نماذج محلية وسياق صريح",
     "does.t6p": "Ollama وLM Studio وvLLM وllama-server. يقرأ آرا النافذة التي دُرِّب عليها النموذج وذاكرة الجهاز، ويحسب النافذة التي سيطلبها فعلًا، ويرفض نموذجًا لا يتّسع له بدل أن يقتطع المحادثة بصمت.",
 
+    "data.h2": "إلى أين تذهب بياناتك",
+    "data.localh": "البناء الذي يمكنك تنزيله اليوم",
+    "data.localp": "المسار الافتراضي محلي بالكامل. النموذج يعمل على جهازك، وسجل التدقيق يُكتب على قرصك، ولا يخرج شيء إلى أي خادم. الشبكة تُستخدم مرة واحدة لجلب النموذج وبيئة التشغيل، وبعدها يعمل بلا إنترنت.",
+    "data.cloudtag": "ليس في هذا البناء",
+    "data.cloudh": "وضع سحابي اختياري",
+    "data.cloudp": "قيد العمل، وليس في هذا البناء. حين يصدر، لن يحمل العميل سوى توكن آرا، وتبقى مفاتيح المزوّدين على الخادم. لا شيء منه يعمل اليوم، وهذه الصفحة لن تدّعي غير ذلك.",
+    "data.pagep": "وهذه الصفحة نفسها: بلا تحليلات، وبلا كوكيز، وبلا أي طلب إلى طرف ثالث.",
+
     "lim.h2": "الحدود",
     "lim.lede": "ما أُثبت وما لم يُثبت، لتحكم قبل أن تنزّل.",
     "lim.1": "الإصدار {ver}. برنامج فتِيّ: توقّع خشونة في الحواف، واقرأ السجل حين يفاجئك شيء.",
@@ -87,9 +96,9 @@
     "shots.a4": "محادثة بالعربية رُفض فيها تنفيذ أمر، ويظهر الرفض سطرًا أحمر داخل المحادثة.",
 
     "foot.lic": "مزدوج: <bdi dir=\"ltr\">MIT</bdi> أو <bdi dir=\"ltr\">Apache-2.0</bdi>",
-    "foot.source": "الكود",
     "foot.contact": "تواصل",
     "foot.fine": "لا تحليلات في هذه الصفحة، ولا كوكيز. هي ملف ساكن.",
+    "foot.copy": "حقوق النشر (c) 2026 <bdi>علاء محمود البدوي</bdi>",
 
     "theme.aria": "المظهر",
     "theme.auto": "حسب النظام",
@@ -98,7 +107,7 @@
     "lang.aria": "اللغة",
     "copy.aria": "انسخ",
     "copy.done": "تم النسخ",
-    "pending": "قيد النشر",
+    "lb.close": "إغلاق",
 
     "about.kicker": "عن آرا",
     "about.h1": "عن آرا",
@@ -106,7 +115,7 @@
     "about.made": "من صنعه",
     "about.lic": "الرخصة مزدوجة: <bdi dir=\"ltr\">MIT</bdi> أو <bdi dir=\"ltr\">Apache-2.0</bdi>",
     "about.limits": "الحدود",
-    "about.limitsp": "ينزّل Ara بيئة التشغيل والموديل بنفسه، بلا تثبيت ولا صلاحيات مدير. الحد الحقيقي هو جهازك: موديل كبير على ذاكرة قليلة سيكون بطيئًا، والمنتج يخبرك بذلك قبل أن تبدأ لا بعد ذلك. والشبكة لازمة في المرة الأولى لجلب الموديل، وبعدها يعمل بدون إنترنت.",
+    "about.limitsp": "ينزّل آرا بيئة التشغيل والنموذج بنفسه، بلا تثبيت ولا صلاحيات مدير. الحد الحقيقي هو جهازك: نموذج كبير على ذاكرة قليلة سيكون بطيئًا، والمنتج يخبرك بذلك قبل أن تبدأ لا بعد ذلك. والشبكة لازمة في المرة الأولى لجلب النموذج، وبعدها يعمل بدون إنترنت.",
     "about.limitslink": "القائمة الكاملة في الصفحة الرئيسية",
     "about.contact": "تواصل",
     "about.contactp": "أسئلة أو أخطاء أو بناء يتصرّف بشكل غريب:",
@@ -134,13 +143,107 @@
   var EN_TITLE = "Ara — an AI agent in your terminal";
   var EN_DESC = "Ara is a command-line AI agent that runs on your own machine, asks before it runs a command, and keeps a hash-chained record of what it did.";
 
-  /* English text as authored in the HTML, captured before any swap. */
-  var EN = {}, EN_HTML = {};
-  $$("[data-i18n]").forEach(function (el) {
-    var k = el.getAttribute("data-i18n");
-    EN[k] = el.textContent;
-    EN_HTML[k] = el.innerHTML;
-  });
+  /* English, key for key with the Arabic above. Both languages are applied
+     from these tables, so the two can never drift apart silently. */
+  var EN = {
+    "brand.aria": "Ara — home",
+    "nav.label": "Sections",
+    "nav.try": "Try it",
+    "nav.download": "Download",
+    "nav.does": "What it does",
+    "nav.data": "Your data",
+    "nav.limits": "Limits",
+    "nav.about": "About",
+
+    "hero.kicker": "Local by default",
+    "hero.h1": "An AI agent in your terminal that asks before it acts.",
+    "hero.lede": "Ara is a command-line AI agent that runs on your own machine, asks before it runs a command, and keeps a hash-chained record of what it did.",
+    "hero.cta": "See what it does",
+    "hero.note": "No account, no API key, no cloud in the default path. It gets you to a chat that runs on your own machine.",
+
+    "try.h2": "Try it",
+    "try.lede": "Three steps on Linux. Nothing to configure first.",
+    "try.wait": "The first release is not out yet. These are the steps it will take.",
+    "try.s1h": "Download the binary and check it",
+    "try.s1p": "The checksum should match the one published with the release. If it does not, do not run the file.",
+    "try.s2h": "Make it runnable and start it",
+    "try.s2p": "No flags needed. No config file is read on a first run because there is none yet.",
+    "try.s3h": "What happens on the first run",
+    "try.s3p": "Ara looks for a local model runtime on the usual ports: Ollama, LM Studio, vLLM and llama-server. It lists the models that are installed, picks the smallest one that fits this machine, works out the context window it can afford, writes its profile, and opens a chat.",
+    "try.more": "The file is named by platform; the program inside is <code>ara</code>. Run it under the downloaded name, or move it to <code>~/.local/bin/ara</code> to call it as <code>ara</code>. <code>doctor</code> checks the setup, <code>--help</code> lists the commands, and <code>version</code> prints <code>ara {ver}</code>.",
+    "try.winh": "On Windows",
+    "try.winp": "The Windows build is compiled from the same source but has not been run on a real Windows machine yet. Treat it as untested there.",
+    "try.models": "Ara does not ship a model. It works with a model on your machine, and any OpenAI-compatible endpoint works too if you would rather use a remote one.",
+
+    "dl.h2": "Download",
+    "dl.current": "Current build",
+    "dl.buildnote": "The build names itself. <code>ara version</code> prints exactly that string, so you can compare what you downloaded with what runs.",
+    "dl.linux": "Linux · x86_64",
+    "dl.windows": "Windows · x86_64",
+    "dl.get": "Download",
+    "dl.wait": "The first release is coming. The file and its checksum go here when it is out.",
+    "dl.linuxnote": "ELF 64-bit, x86-64. Built and run on Linux.",
+    "dl.winwarn": "PE32+ console, x86-64. Cross-compiled on Linux and never run on Windows.",
+    "dl.note": "Every release is built from the same source and published as a plain file, not an installer. No build step, no package manager, nothing added to your system.",
+
+    "does.h2": "What it does",
+    "does.t1h": "In the terminal",
+    "does.t1p": "One command starts a chat. It reads files, writes files and runs shell commands through tools, and every tool call gets a decision you can see.",
+    "does.t2h": "A local web UI",
+    "does.t2p": "The same agent in a browser tab, served from your machine and not from a service: chat, settings, and the audit log.",
+    "does.t7h": "Connections",
+    "does.t7p": "Attach a stdio MCP server and its tools become available to the agent. A server that fails shows as failed with its error instead of quietly disappearing, and each class of tool has a switch that writes allow, ask or deny into the policy file.",
+    "does.t3h": "Telegram",
+    "does.t3p": "Connect a bot and talk to the same agent from your phone, in the chat you already use. With public access on, the chat also opens a Mini App for the full interface.",
+    "does.t4h": "Five languages",
+    "does.t4p": "English, Arabic, Turkish, Chinese and Russian. The interface and the agent's own messages are translated, with Arabic laid out right to left. The language is in settings and can be changed at any time; commands and paths stay left to right inside the text.",
+    "does.t5h": "Permissions and an audit log",
+    "does.t5p": "Three modes: simple, security and developer. The safety defaults are the same in all three. Each decision is appended to a hash-chained log, where every entry carries the hash of the one before it, so a changed record stops matching.",
+    "does.t6h": "Local models, honest context",
+    "does.t6p": "Ollama, LM Studio, vLLM and llama-server. Ara reads the model's trained window and the machine's memory, plans the window it will actually ask for, and refuses a model that does not fit instead of silently cutting the conversation.",
+
+    "data.h2": "Where your data goes",
+    "data.localh": "The build you can download today",
+    "data.localp": "The default path is local end to end. The model runs on your machine, the audit log is written to your disk, and nothing is sent to a server. The network is used once, to fetch the model and the runtime; after that it runs without internet.",
+    "data.cloudtag": "Not in this build",
+    "data.cloudh": "Optional cloud mode",
+    "data.cloudp": "In progress, and not part of this build. When it ships, the only thing the client holds is your Ara token; provider keys stay on the server. None of it works today, and this page will not claim otherwise.",
+    "data.pagep": "This page itself: no analytics, no cookies, no requests to a third party.",
+
+    "lim.h2": "Limits",
+    "lim.lede": "What is proven and what is not, so you can judge it before you download.",
+    "lim.1": "It is version {ver}. Young software: expect rough edges and read the log when something surprises you.",
+    "lim.2": "The Linux build is the one that has been run here. The Windows build is cross-compiled and has never been executed on Windows.",
+    "lim.3": "No model is included. Quality and speed are the model's, not Ara's, and this page publishes no benchmarks.",
+    "lim.4": "The Telegram Mini App needs a public tunnel. Ara can install cloudflared for you, but it shows you the exact file and checksum first and installs nothing without your say-so.",
+    "lim.5": "The audit log is a local record. It shows what happened on your machine and whether the file changed afterwards; it is not a notarised proof for anyone else.",
+    "lim.6": "Permissions are Ara's own policy, and every decision it makes lands in the log you can read.",
+
+    "foot.lic": "MIT OR Apache-2.0",
+    "foot.contact": "Contact",
+    "foot.fine": "No analytics on this page. No cookies. It is a static file.",
+    "foot.copy": "Copyright (c) 2026 <bdi>علاء محمود البدوي</bdi>",
+
+    "theme.aria": "Theme",
+    "theme.auto": "follow system",
+    "theme.light": "light",
+    "theme.dark": "dark",
+    "lang.aria": "Language",
+    "copy.aria": "Copy",
+    "copy.done": "Copied",
+    "lb.close": "Close",
+
+    "about.kicker": "About",
+    "about.h1": "About Ara",
+    "about.lede": "Ara is a command-line agent that runs on your machine, asks before it acts, and writes down what it did. It exists because a tool that touches your files should show you what it is about to do, and leave a record you can read afterwards. Nothing in the default path needs an account, an API key, or a server you do not control.",
+    "about.made": "Who made it",
+    "about.lic": "Licence: MIT OR Apache-2.0",
+    "about.limits": "Limits",
+    "about.limitsp": "Ara downloads the runtime and the model itself, with no install and no administrator rights. The real limit is your machine: a large model on little memory will be slow, and the product tells you that before you start, not afterwards. The network is needed the first time to fetch the model; after that it runs without internet.",
+    "about.limitslink": "The full list is on the main page",
+    "about.contact": "Contact",
+    "about.contactp": "Questions, bug reports, or a build that behaves badly:"
+  };
 
   var state = { lang: "en", theme: "auto" };
 
@@ -291,17 +394,22 @@
       var dAr = pageEl.getAttribute("data-desc-ar");
       meta.setAttribute("content", rtl ? (dAr || AR.desc) : (dEn || EN_DESC));
     }
+    /* the preview card has to match the language the link was shared in */
+    var ogTitle = $('meta[property="og:title"]');
+    if (ogTitle) ogTitle.setAttribute("content", document.title);
+    var ogDesc = $('meta[property="og:description"]');
+    if (ogDesc && meta) ogDesc.setAttribute("content", meta.getAttribute("content"));
+    var ogLocale = $('meta[property="og:locale"]');
+    if (ogLocale) ogLocale.setAttribute("content", rtl ? "ar_AR" : "en_US");
+    var ogAlt = $('meta[property="og:locale:alternate"]');
+    if (ogAlt) ogAlt.setAttribute("content", rtl ? "en_US" : "ar_AR");
 
     $$("[data-i18n]").forEach(function (el) {
       var k = el.getAttribute("data-i18n");
-      var ar = state.lang === "ar" ? AR[k] : null;
-      if (ar != null && ar.indexOf("<") >= 0) { el.innerHTML = ar; }
-      else if (ar != null) { el.textContent = ar; }
-      else {
-        var enHtml = EN_HTML[k];
-        if (enHtml != null && enHtml.indexOf("<") >= 0) { el.innerHTML = enHtml; }
-        else { el.textContent = EN[k] != null ? EN[k] : k; }
-      }
+      var val = state.lang === "ar" ? AR[k] : EN[k];
+      if (val == null) return;
+      if (val.indexOf("<") >= 0) { el.innerHTML = val; }
+      else { el.textContent = val; }
       /* a string that names the version holds "{ver}" rather than the number,
          so the release is described in data.js and nowhere else */
       if (el.innerHTML.indexOf("{ver}") >= 0) {
@@ -427,8 +535,9 @@
   var storedLang = null, storedTheme = null;
   try { storedLang = localStorage.getItem("ara:lang"); storedTheme = localStorage.getItem("ara:theme"); } catch (e) {}
 
-  var lang = q.get("lang") || storedLang ||
-    ((navigator.language || "").toLowerCase().indexOf("ar") === 0 ? "ar" : "en");
+  /* Arabic is the default for everyone, whatever the browser asks for:
+     the site is Arabic first and English second. */
+  var lang = q.get("lang") || storedLang || "ar";
   var theme = q.get("theme") || storedTheme || "auto";
 
   $$("[data-set-lang]").forEach(function (b) {

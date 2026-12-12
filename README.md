@@ -5,7 +5,7 @@ no web fonts, no tracking. What is in this folder is what a visitor downloads.
 
 ```
 ara-site/
-├── index.html          the whole page, English in the markup
+├── index.html          the whole page, Arabic in the markup
 ├── about.html          who makes it, limits, contact
 ├── assets/
 │   ├── styles.css      light and dark, mobile first
@@ -17,7 +17,51 @@ ara-site/
 └── .nojekyll           serve the files as they are, no Jekyll processing
 ```
 
-## The credit on the About page
+## Language
+
+Arabic is the default. Both pages ship with `lang="ar" dir="rtl"` and Arabic text in the
+markup, so the page reads correctly with no script and nothing flips after paint. English
+is the second language, behind the EN/ع switch in the header.
+
+Every string exists twice, in the two tables at the top of `assets/app.js`: `AR` and `EN`,
+key for key. Both are applied from the tables, so a missing translation shows as a missing
+key rather than as the wrong language. A visitor's stored choice wins; the URL parameter
+`?lang=en` or `?lang=ar` overrides it for one load. Nothing reads the browser's language
+header, because the site is Arabic first for everyone.
+
+`document.title`, the meta description and the `og:` preview tags follow the active
+language, so a link shared in Arabic previews in Arabic.
+
+## Copyright
+
+The footer of both pages carries `Copyright (c) 2026 علاء محمود البدوي`, and the Arabic
+page carries the same line as `حقوق النشر (c) 2026 علاء محمود البدوي`. The name is wrapped
+in `<bdi>` so it keeps its order inside the English sentence. The About page carries the
+credit line separately, and the licence line under it.
+
+## Where the data goes
+
+`index.html` has a `#data` section stating the two modes plainly, and it must stay true:
+
+- Local, which is what the build does today: the model runs on the machine, the audit log
+  is written to disk, nothing is sent to a server, and the network is used once to fetch
+  the model and the runtime.
+- Cloud, marked `Not in this build`: when it ships, the client holds one Ara token and
+  nothing else, and provider keys stay on the server.
+
+The cloud card carries the status tag because the client cannot do it yet. Do not remove
+the tag or move that card into the present tense until the shipped binary actually does it.
+
+## Link preview
+
+Both pages carry `rel="canonical"`, `og:type`, `og:site_name`, `og:title`,
+`og:description`, `og:url`, `og:locale`/`og:locale:alternate` and `twitter:card`. The URLs
+are absolute and point at `https://ara-ai-dev.github.io/ara-site/`. When a custom domain
+replaces the github.io address, update the canonical and `og:url` on both pages.
+
+There is no `og:image`. A preview card needs a raster image, and the only honest candidate
+is a real capture of the app, so the slot stays empty until the screenshots land.
+
 
 `about.html` credits two people, as one line, taken whole from `assets/data.js`:
 
@@ -133,7 +177,9 @@ this folder can do that part.
 ## Checks that were run
 
 - Page height and layout at 390px and 1440px, in both languages, light and dark.
-- Arabic is `dir="rtl"`; every command, path and hash is isolated left-to-right inside it.
+- Arabic is the default: `lang="ar" dir="rtl"` in the markup, Arabic applied with no
+  script, English behind the switch. No horizontal overflow at 390px in either language
+  (`scrollWidth` equals `clientWidth`).
 - Keyboard: the language buttons, theme button, copy buttons, screenshot buttons and the
   lightbox close button are all reachable by Tab; Escape closes the lightbox.
 - No request leaves the page: no fonts, no scripts, no images from another origin.

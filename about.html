@@ -1,5 +1,5 @@
 <!doctype html>
-<html lang="en" dir="ltr"
+<html lang="ar" dir="rtl"
       data-title-en="About — Ara"
       data-title-ar="عن آرا"
       data-desc-en="Who makes Ara, its limits, and how to reach the person behind it."
@@ -7,8 +7,17 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>About — Ara</title>
-<meta name="description" content="Who makes Ara, its limits, and how to reach the person behind it.">
+<title>عن آرا</title>
+<meta name="description" content="من يصنع آرا، وحدوده، وكيف تصل إلى من يقف خلفه.">
+<link rel="canonical" href="https://ara-ai-dev.github.io/ara-site/about.html">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Ara">
+<meta property="og:title" content="عن آرا">
+<meta property="og:description" content="من يصنع آرا، وحدوده، وكيف تصل إلى من يقف خلفه.">
+<meta property="og:url" content="https://ara-ai-dev.github.io/ara-site/about.html">
+<meta property="og:locale" content="ar_AR">
+<meta property="og:locale:alternate" content="en_US">
+<meta name="twitter:card" content="summary">
 <meta name="color-scheme" content="dark light">
 <meta name="theme-color" content="#0d1117" media="(prefers-color-scheme: dark)">
 <meta name="theme-color" content="#f5f7fa" media="(prefers-color-scheme: light)">
@@ -21,25 +30,26 @@
 
 <header class="site-head">
   <div class="wrap head-inner">
-    <a class="brand" href="index.html" aria-label="Ara — home">
+    <a class="brand" href="index.html" aria-label="آرا — الصفحة الرئيسية" data-i18n-aria="brand.aria">
       <span class="brand-mark" aria-hidden="true">ع</span>
       <span class="brand-name">Ara</span>
       <span class="brand-ver" data-ver>v—</span>
     </a>
-    <nav class="nav" aria-label="Sections" data-i18n-aria="nav.label">
-      <a href="index.html#try" data-i18n="nav.try">Try it</a>
-      <a href="index.html#download" data-i18n="nav.download">Download</a>
-      <a href="index.html#does" data-i18n="nav.does">What it does</a>
-      <a href="index.html#limits" data-i18n="nav.limits">Limits</a>
-      <a href="about.html" aria-current="page" data-i18n="nav.about">About</a>
+    <nav class="nav" aria-label="الأقسام" data-i18n-aria="nav.label">
+      <a href="index.html#try" data-i18n="nav.try">جرّبه</a>
+      <a href="index.html#download" data-i18n="nav.download">تنزيل</a>
+      <a href="index.html#does" data-i18n="nav.does">ما يفعله</a>
+      <a href="index.html#data" data-i18n="nav.data">بياناتك</a>
+      <a href="index.html#limits" data-i18n="nav.limits">الحدود</a>
+      <a href="about.html" aria-current="page" data-i18n="nav.about">عن آرا</a>
     </nav>
     <div class="head-tools">
-      <button type="button" class="icon-btn" id="theme" aria-label="Theme: follow system" data-i18n-aria="theme.aria">
+      <button type="button" class="icon-btn" id="theme" aria-label="المظهر: حسب النظام" data-i18n-aria="theme.aria">
         <span class="theme-glyph" aria-hidden="true"></span>
       </button>
-      <div class="lang-switch" role="group" aria-label="Language" data-i18n-aria="lang.aria">
-        <button type="button" data-set-lang="en" aria-pressed="true">EN</button>
-        <button type="button" data-set-lang="ar" aria-pressed="false" lang="ar">ع</button>
+      <div class="lang-switch" role="group" aria-label="اللغة" data-i18n-aria="lang.aria">
+        <button type="button" data-set-lang="en" aria-pressed="false" lang="en">EN</button>
+        <button type="button" data-set-lang="ar" aria-pressed="true" lang="ar">ع</button>
       </div>
     </div>
   </div>
@@ -48,41 +58,42 @@
 <main id="top">
 
   <section class="hero wrap">
-    <p class="kicker" data-i18n="about.kicker">About</p>
-    <h1 data-i18n="about.h1">About Ara</h1>
-    <p class="lede" data-i18n="about.lede">Ara is a command-line agent that runs on your machine, asks before it acts, and writes down what it did. It exists because a tool that touches your files should show you what it is about to do, and leave a record you can read afterwards. Nothing in the default path needs an account, an API key, or a server you do not control.</p>
+    <p class="kicker" data-i18n="about.kicker">عن آرا</p>
+    <h1 data-i18n="about.h1">عن آرا</h1>
+    <p class="lede" data-i18n="about.lede">آرا وكيل سطر أوامر يعمل على جهازك، ويسألك قبل أن ينفّذ، ويكتب ما فعله. وُجد لأن أداة تلمس ملفاتك ينبغي أن تُظهر لك ما تنوي فعله وتحفظ سجلًا تقرأه بعد ذلك. ولا شيء في المسار الافتراضي يحتاج حسابًا ولا مفتاح API ولا خادمًا لا تملكه.</p>
   </section>
 
   <section id="made" class="wrap section">
-    <h2 data-i18n="about.made">Who made it</h2>
+    <h2 data-i18n="about.made">من صنعه</h2>
     <p class="who">
       <span class="who-name" data-author-name dir="auto">name</span>
     </p>
-    <p class="note" data-i18n="about.lic">Licence: MIT OR Apache-2.0</p>
+    <p class="note" data-i18n="about.lic">الرخصة مزدوجة: <bdi dir="ltr">MIT</bdi> أو <bdi dir="ltr">Apache-2.0</bdi></p>
   </section>
 
   <section id="limits" class="wrap section">
-    <h2 data-i18n="about.limits">Limits</h2>
-    <p class="section-lede" data-i18n="about.limitsp">Ara downloads the runtime and the model itself, with no install and no administrator rights. The real limit is your machine: a large model on little memory will be slow, and the product tells you that before you start, not afterwards. The network is needed the first time to fetch the model; after that it runs without internet.</p>
-    <p class="note"><a href="index.html#limits" data-i18n="about.limitslink">The full list is on the main page</a></p>
+    <h2 data-i18n="about.limits">الحدود</h2>
+    <p class="section-lede" data-i18n="about.limitsp">ينزّل آرا بيئة التشغيل والنموذج بنفسه، بلا تثبيت ولا صلاحيات مدير. الحد الحقيقي هو جهازك: نموذج كبير على ذاكرة قليلة سيكون بطيئًا، والمنتج يخبرك بذلك قبل أن تبدأ لا بعد ذلك. والشبكة لازمة في المرة الأولى لجلب النموذج، وبعدها يعمل بدون إنترنت.</p>
+    <p class="note"><a href="index.html#limits" data-i18n="about.limitslink">القائمة الكاملة في الصفحة الرئيسية</a></p>
   </section>
 
   <section id="contact" class="wrap section">
-    <h2 data-i18n="about.contact">Contact</h2>
-    <p class="note" data-i18n="about.contactp">Questions, bug reports, or a build that behaves badly:</p>
-    <p class="contact-line"><a data-contact-link data-i18n="foot.contact">Contact</a></p>
+    <h2 data-i18n="about.contact">تواصل</h2>
+    <p class="note" data-i18n="about.contactp">أسئلة أو أخطاء أو بناء يتصرّف بشكل غريب:</p>
+    <p class="contact-line"><a data-contact-link data-i18n="foot.contact">تواصل</a></p>
   </section>
 
 </main>
 
 <footer class="site-foot">
   <div class="wrap foot-inner">
-    <p class="foot-links"><strong>Ara</strong><span class="sep" aria-hidden="true">·</span><span data-i18n="foot.lic">MIT OR Apache-2.0</span><span class="sep" aria-hidden="true">·</span><a data-contact-link data-i18n="foot.contact">Contact</a></p>
-    <p class="fine" data-i18n="foot.fine">No analytics on this page. No cookies. It is a static file.</p>
+    <p class="foot-links"><strong>Ara</strong><span class="sep" aria-hidden="true">·</span><span data-i18n="foot.lic">مزدوج: <bdi dir="ltr">MIT</bdi> أو <bdi dir="ltr">Apache-2.0</bdi></span><span class="sep" aria-hidden="true">·</span><a data-contact-link data-i18n="foot.contact">تواصل</a></p>
+    <p class="fine" data-i18n="foot.fine">لا تحليلات في هذه الصفحة، ولا كوكيز. هي ملف ساكن.</p>
+    <p class="fine foot-copy" data-i18n="foot.copy">حقوق النشر (c) 2026 <bdi>علاء محمود البدوي</bdi></p>
   </div>
 </footer>
 
-<div class="toast" id="toast" role="status" aria-live="polite" hidden data-i18n="copy.done">Copied</div>
+<div class="toast" id="toast" role="status" aria-live="polite" hidden data-i18n="copy.done">تم النسخ</div>
 
 </body>
 </html>

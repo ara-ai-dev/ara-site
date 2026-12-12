@@ -113,6 +113,11 @@ html[dir="rtl"] .kicker{letter-spacing:0}
 .section-lede{color:var(--muted);max-width:66ch;margin-top:-.2em}
 .sub{margin-top:30px;font-size:1rem}
 .note{color:var(--muted);font-size:.92rem;margin-top:18px;max-width:66ch}
+/* status tag on a card: says what state something is in, quietly */
+.tag{display:inline-block;margin:0 0 .5em;padding:.1em .55em;border-radius:999px;
+  border:1px solid var(--border);background:var(--surface-2);color:var(--muted);
+  font-size:.76rem;letter-spacing:.02em;unicode-bidi:isolate}
+html[dir="rtl"] .tag{letter-spacing:0}
 .hint{color:var(--muted);font-size:.88rem;margin:10px 0 0}
 .hint.warn{color:var(--warn);background:var(--warn-soft);border:1px solid color-mix(in srgb,var(--warn) 30%,transparent);
   padding:8px 11px;border-radius:var(--radius-sm);display:inline-block}
@@ -188,6 +193,9 @@ figcaption{padding:11px 14px;font-size:.85rem;color:var(--muted)}
   font-size:.9rem;color:var(--muted)}
 .foot-inner p{margin:0}
 .fine{font-size:.82rem}
+/* the copyright sits on its own line under the links, never squeezed in
+   between them */
+.foot-copy{flex-basis:100%;order:3}
 /* the footer line wraps on a phone; the separators go with the wrap so a
    line never starts or ends on a lone dot */
 .foot-links{display:flex;flex-wrap:wrap;align-items:baseline;row-gap:2px}

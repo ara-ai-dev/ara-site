@@ -1,10 +1,23 @@
 <!doctype html>
-<html lang="en" dir="ltr">
+<html lang="ar" dir="rtl"
+      data-title-en="Ara — an AI agent in your terminal"
+      data-title-ar="آرا — وكيل ذكاء اصطناعي في الطرفية"
+      data-desc-en="Ara is a command-line AI agent that runs on your own machine, asks before it runs a command, and keeps a hash-chained record of what it did."
+      data-desc-ar="آرا وكيل سطر أوامر يعمل على جهازك، ويسألك قبل أن ينفّذ أمرًا، ويحفظ سجلًا متسلسلًا بالهاش لكل ما فعله.">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Ara — an AI agent in your terminal</title>
-<meta name="description" content="Ara is a command-line AI agent that runs on your own machine, asks before it runs a command, and keeps a hash-chained record of what it did.">
+<title>آرا — وكيل ذكاء اصطناعي في الطرفية</title>
+<meta name="description" content="آرا وكيل سطر أوامر يعمل على جهازك، ويسألك قبل أن ينفّذ أمرًا، ويحفظ سجلًا متسلسلًا بالهاش لكل ما فعله.">
+<link rel="canonical" href="https://ara-ai-dev.github.io/ara-site/">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Ara">
+<meta property="og:title" content="آرا — وكيل ذكاء اصطناعي في الطرفية">
+<meta property="og:description" content="آرا وكيل سطر أوامر يعمل على جهازك، ويسألك قبل أن ينفّذ أمرًا، ويحفظ سجلًا متسلسلًا بالهاش لكل ما فعله.">
+<meta property="og:url" content="https://ara-ai-dev.github.io/ara-site/">
+<meta property="og:locale" content="ar_AR">
+<meta property="og:locale:alternate" content="en_US">
+<meta name="twitter:card" content="summary">
 <meta name="color-scheme" content="dark light">
 <meta name="theme-color" content="#0d1117" media="(prefers-color-scheme: dark)">
 <meta name="theme-color" content="#f5f7fa" media="(prefers-color-scheme: light)">
@@ -17,25 +30,26 @@
 
 <header class="site-head">
   <div class="wrap head-inner">
-    <a class="brand" href="#top" aria-label="Ara — home">
+    <a class="brand" href="#top" aria-label="آرا — الصفحة الرئيسية" data-i18n-aria="brand.aria">
       <span class="brand-mark" aria-hidden="true">ع</span>
       <span class="brand-name">Ara</span>
       <span class="brand-ver" data-ver>v—</span>
     </a>
-    <nav class="nav" aria-label="Sections" data-i18n-aria="nav.label">
-      <a href="#try" data-i18n="nav.try">Try it</a>
-      <a href="#download" data-i18n="nav.download">Download</a>
-      <a href="#does" data-i18n="nav.does">What it does</a>
-      <a href="#limits" data-i18n="nav.limits">Limits</a>
-      <a href="about.html" data-i18n="nav.about">About</a>
+    <nav class="nav" aria-label="الأقسام" data-i18n-aria="nav.label">
+      <a href="#try" data-i18n="nav.try">جرّبه</a>
+      <a href="#download" data-i18n="nav.download">تنزيل</a>
+      <a href="#does" data-i18n="nav.does">ما يفعله</a>
+      <a href="#data" data-i18n="nav.data">بياناتك</a>
+      <a href="#limits" data-i18n="nav.limits">الحدود</a>
+      <a href="about.html" data-i18n="nav.about">عن آرا</a>
     </nav>
     <div class="head-tools">
-      <button type="button" class="icon-btn" id="theme" aria-label="Theme: follow system" data-i18n-aria="theme.aria">
+      <button type="button" class="icon-btn" id="theme" aria-label="المظهر: حسب النظام" data-i18n-aria="theme.aria">
         <span class="theme-glyph" aria-hidden="true"></span>
       </button>
-      <div class="lang-switch" role="group" aria-label="Language" data-i18n-aria="lang.aria">
-        <button type="button" data-set-lang="en" aria-pressed="true">EN</button>
-        <button type="button" data-set-lang="ar" aria-pressed="false" lang="ar">ع</button>
+      <div class="lang-switch" role="group" aria-label="اللغة" data-i18n-aria="lang.aria">
+        <button type="button" data-set-lang="en" aria-pressed="false" lang="en">EN</button>
+        <button type="button" data-set-lang="ar" aria-pressed="true" lang="ar">ع</button>
       </div>
     </div>
   </div>
@@ -44,137 +58,153 @@
 <main id="top">
 
   <section class="hero wrap">
-    <p class="kicker" data-i18n="hero.kicker">Local by default</p>
-    <h1 data-i18n="hero.h1">An AI agent in your terminal that asks before it acts.</h1>
-    <p class="lede" data-i18n="hero.lede">Ara is a command-line AI agent that runs on your own machine, asks before it runs a command, and keeps a hash-chained record of what it did.</p>
+    <p class="kicker" data-i18n="hero.kicker">محلي افتراضيًا</p>
+    <h1 data-i18n="hero.h1">وكيل ذكاء اصطناعي في الطرفية يسأل قبل أن ينفّذ.</h1>
+    <p class="lede" data-i18n="hero.lede">آرا وكيل سطر أوامر يعمل على جهازك، ويسألك قبل أن ينفّذ أمرًا، ويحفظ سجلًا متسلسلًا بالهاش لكل ما فعله.</p>
     <p class="hero-actions">
-      <a class="btn primary" href="#try" data-i18n="hero.try">Try it</a>
+      <a class="btn primary" href="#does" data-i18n="hero.cta">اعرف ما يفعله</a>
     </p>
-    <p class="hero-note" data-i18n="hero.note">No account, no API key, no cloud in the default path. It gets you to a chat that runs on your own machine.</p>
+    <p class="hero-note" data-i18n="hero.note">بلا حساب، وبلا مفتاح API، وبلا سحابة في المسار الافتراضي. يوصلك إلى محادثة تعمل على جهازك.</p>
   </section>
 
   <section id="try" class="wrap section">
-    <h2 data-i18n="try.h2">Try it</h2>
-    <p class="section-lede" data-i18n="try.lede">Three steps on Linux. Nothing to configure first.</p>
-    <p class="note" data-i18n="try.wait">The first release is not out yet. These are the steps it will take.</p>
+    <h2 data-i18n="try.h2">جرّبه</h2>
+    <p class="section-lede" data-i18n="try.lede">ثلاث خطوات على لينكس، ومن غير أي إعداد مسبق.</p>
+    <p class="note" data-i18n="try.wait">الإصدار الأول لم يصدر بعد. وهذه الخطوات التي سيتطلبها.</p>
 
     <ol class="steps">
       <li>
-        <h3 data-i18n="try.s1h">Download the binary and check it</h3>
+        <h3 data-i18n="try.s1h">نزّل الملف وتحقّق منه</h3>
         <div class="code" data-code="linux-dl"></div>
-        <p class="hint" data-i18n="try.s1p">The checksum should match the one published with the release. If it does not, do not run the file.</p>
+        <p class="hint" data-i18n="try.s1p">يجب أن تطابق البصمة المنشورة مع الإصدار. لو اختلفت، لا تشغّل الملف.</p>
       </li>
       <li>
-        <h3 data-i18n="try.s2h">Make it runnable and start it</h3>
+        <h3 data-i18n="try.s2h">اجعله قابلًا للتشغيل وابدأ</h3>
         <div class="code" data-code="linux-run"></div>
-        <p class="hint" data-i18n="try.s2p">No flags needed. No config file is read on a first run because there is none yet.</p>
+        <p class="hint" data-i18n="try.s2p">بلا أي أعلام. ولا يقرأ أي ملف إعدادات في أول تشغيل لأنه لا يوجد بعد.</p>
       </li>
       <li>
-        <h3 data-i18n="try.s3h">What happens on the first run</h3>
-        <p data-i18n="try.s3p">Ara looks for a local model runtime on the usual ports: Ollama, LM Studio, vLLM and llama-server. It lists the models that are installed, picks the smallest one that fits this machine, works out the context window it can afford, writes its profile, and opens a chat.</p>
+        <h3 data-i18n="try.s3h">ما يحدث في أول تشغيل</h3>
+        <p data-i18n="try.s3p">يبحث آرا عن مشغّل نموذج محلي على المنافذ المعتادة: Ollama وLM Studio وvLLM وllama-server. يعرض النماذج المثبّتة، ويختار أصغرها ملاءمة لهذا الجهاز، ويحسب نافذة السياق المتاحة، ويكتب ملف التعريف، ثم يفتح محادثة.</p>
       </li>
     </ol>
 
-    <p class="note" data-i18n="try.more">The file is named by platform; the program inside is <code>ara</code>. Run it under the downloaded name, or move it to <code>~/.local/bin/ara</code> to call it as <code>ara</code>. <code>doctor</code> checks the setup, <code>--help</code> lists the commands, and <code>version</code> prints <code>ara {ver}</code>.</p>
+    <p class="note" data-i18n="try.more">اسم الملف على حسب المنصة، والبرنامج داخله اسمه <code>ara</code>. شغّله بالاسم الذي نزّلته، أو انقله إلى <code>~/.local/bin/ara</code> لتناديه بـ<code>ara</code>. و<code>doctor</code> يفحص الإعداد، و<code>--help</code> يعرض الأوامر، و<code>version</code> يطبع <code>ara {ver}</code>.</p>
 
-    <h3 class="sub" data-i18n="try.winh">On Windows</h3>
+    <h3 class="sub" data-i18n="try.winh">على ويندوز</h3>
     <div class="code" data-code="win-run"></div>
-    <p class="hint warn" data-i18n="try.winp">The Windows build is compiled from the same source but has not been run on a real Windows machine yet. Treat it as untested there.</p>
+    <p class="hint warn" data-i18n="try.winp">نسخة ويندوز مبنية من الكود نفسه، لكنها لم تُشغَّل على جهاز ويندوز حقيقي بعد. اعتبرها غير مُختبَرة هناك.</p>
 
-    <p class="note" data-i18n="try.models">Ara does not ship a model. It works with a model on your machine, and any OpenAI-compatible endpoint works too if you would rather use a remote one.</p>
+    <p class="note" data-i18n="try.models">آرا لا يضمّ نموذجًا. يعمل مع نموذج على جهازك، وأي نقطة وصول متوافقة مع OpenAI تعمل أيضًا لو فضّلت نموذجًا عن بُعد.</p>
   </section>
 
   <section id="download" class="wrap section">
-    <h2 data-i18n="dl.h2">Download</h2>
-    <p class="section-lede"><span data-i18n="dl.current">Current build</span> <code class="mono buildid" data-version-line>ara —</code></p>
-    <p class="hint" data-i18n="dl.buildnote">The build names itself. <code>ara version</code> prints exactly that string, so you can compare what you downloaded with what runs.</p>
+    <h2 data-i18n="dl.h2">تنزيل</h2>
+    <p class="section-lede"><span data-i18n="dl.current">البناء الحالي</span> <code class="mono buildid" data-version-line>ara —</code></p>
+    <p class="hint" data-i18n="dl.buildnote">البناء يسمّي نفسه. <code>ara version</code> يطبع هذه السلسلة نفسها، فتقارن ما نزّلته بما يعمل.</p>
 
     <div class="cards two">
       <article class="card dl-card">
-        <h3 data-i18n="dl.linux">Linux · x86_64</h3>
+        <h3 data-i18n="dl.linux">لينكس · x86_64</h3>
         <p class="file"><code class="mono" dir="ltr" data-asset-name="linux">ara-linux-x86_64</code></p>
-        <a class="btn primary small" data-asset-href="linux" href="#download" data-i18n="dl.get" hidden>Download</a>
-        <p class="dl-wait" data-asset-wait="linux" data-i18n="dl.wait">The first release is coming. The file and its checksum go here when it is out.</p>
+        <a class="btn primary small" data-asset-href="linux" href="#download" data-i18n="dl.get" hidden>تنزيل</a>
+        <p class="dl-wait" data-asset-wait="linux" data-i18n="dl.wait">الإصدار الأول قادم. سيُنشر الملف وبصمته هنا حين يصدر.</p>
         <div class="code small" data-code="linux-verify"></div>
-        <p class="hint" data-i18n="dl.linuxnote">ELF 64-bit, x86-64. Built and run on Linux.</p>
+        <p class="hint" data-i18n="dl.linuxnote">ELF 64 بت، x86-64. مبنية ومُشغَّلة على لينكس.</p>
       </article>
 
       <article class="card dl-card">
-        <h3 data-i18n="dl.windows">Windows · x86_64</h3>
+        <h3 data-i18n="dl.windows">ويندوز · x86_64</h3>
         <p class="file"><code class="mono" dir="ltr" data-asset-name="windows">ara-windows-x86_64.exe</code></p>
-        <a class="btn primary small" data-asset-href="windows" href="#download" data-i18n="dl.get" hidden>Download</a>
-        <p class="dl-wait" data-asset-wait="windows" data-i18n="dl.wait">The first release is coming. The file and its checksum go here when it is out.</p>
+        <a class="btn primary small" data-asset-href="windows" href="#download" data-i18n="dl.get" hidden>تنزيل</a>
+        <p class="dl-wait" data-asset-wait="windows" data-i18n="dl.wait">الإصدار الأول قادم. سيُنشر الملف وبصمته هنا حين يصدر.</p>
         <div class="code small" data-code="win-verify"></div>
-        <p class="hint warn" data-i18n="dl.winwarn">PE32+ console, x86-64. Cross-compiled on Linux and never run on Windows.</p>
+        <p class="hint warn" data-i18n="dl.winwarn">PE32+ console، x86-64. مبنية بتصليب على لينكس ولم تُشغَّل على ويندوز قط.</p>
       </article>
     </div>
 
-    <p class="note" data-i18n="dl.note">Every release is built from the same source and published as a plain file, not an installer. No build step, no package manager, nothing added to your system.</p>
+    <p class="note" data-i18n="dl.note">كل نسخة تُبنى من الكود نفسه وتُنشر كملف واحد، لا مثبّت. بلا خطوة بناء، وبلا مدير حزم، وبلا أي شيء يُضاف إلى نظامك.</p>
   </section>
 
   <section id="does" class="wrap section">
-    <h2 data-i18n="does.h2">What it does</h2>
+    <h2 data-i18n="does.h2">ما يفعله</h2>
     <div class="cards three">
       <article class="card">
-        <h3 data-i18n="does.t1h">In the terminal</h3>
-        <p data-i18n="does.t1p">One command starts a chat. It reads files, writes files and runs shell commands through tools, and every tool call gets a decision you can see.</p>
+        <h3 data-i18n="does.t1h">في الطرفية</h3>
+        <p data-i18n="does.t1p">أمر واحد يبدأ محادثة. يقرأ الملفات ويكتبها ويشغّل أوامر الصدفة عبر أدوات، وكل استدعاء أداة يحصل على قرار تراه.</p>
         <div class="code small" data-code="cmd-start"></div>
       </article>
       <article class="card">
-        <h3 data-i18n="does.t2h">A local web UI</h3>
-        <p data-i18n="does.t2p">The same agent in a browser tab, served from your machine and not from a service: chat, settings, and the audit log.</p>
+        <h3 data-i18n="does.t2h">واجهة ويب محلية</h3>
+        <p data-i18n="does.t2p">الوكيل نفسه في تبويب متصفح، يخدمه جهازك لا خدمة خارجية: محادثة، وإعدادات، وسجل التدقيق.</p>
         <div class="code small" data-code="cmd-ui"></div>
       </article>
       <article class="card">
-        <h3 data-i18n="does.t7h">Connections</h3>
-        <p data-i18n="does.t7p">Attach a stdio MCP server and its tools become available to the agent. A server that fails shows as failed with its error instead of quietly disappearing, and each class of tool has a switch that writes allow, ask or deny into the policy file.</p>
+        <h3 data-i18n="does.t7h">الاتصالات</h3>
+        <p data-i18n="does.t7p">اربط خادم MCP يعمل عبر stdio فتصبح أدواته متاحة للوكيل. والخادم الذي يفشل يظهر فاشلًا مع خطئه بدل أن يختفي بصمت، ولكل صنف من الأدوات مفتاح يكتب allow أو ask أو deny في ملف السياسة.</p>
       </article>
       <article class="card">
-        <h3 data-i18n="does.t3h">Telegram</h3>
-        <p data-i18n="does.t3p">Connect a bot and talk to the same agent from your phone, in the chat you already use. With public access on, the chat also opens a Mini App for the full interface.</p>
+        <h3 data-i18n="does.t3h">تليجرام</h3>
+        <p data-i18n="does.t3p">اربط بوتًا وتحدّث إلى الوكيل نفسه من هاتفك، في المحادثة التي تستخدمها أصلًا. ومع تشغيل الوصول العام تفتح المحادثة أيضًا تطبيقًا مصغّرًا للواجهة الكاملة.</p>
       </article>
       <article class="card">
-        <h3 data-i18n="does.t4h">Five languages</h3>
-        <p data-i18n="does.t4p">English, Arabic, Turkish, Chinese and Russian. The interface and the agent's own messages are translated, with Arabic laid out right to left. The language is in settings and can be changed at any time; commands and paths stay left to right inside the text.</p>
+        <h3 data-i18n="does.t4h">خمس لغات</h3>
+        <p data-i18n="does.t4p">الإنجليزية والعربية والتركية والصينية والروسية. الواجهة ورسائل الوكيل مترجمة، والعربية بتخطيط من اليمين إلى اليسار. اللغة في الإعدادات وقابلة للتغيير في أي وقت، والأوامر والمسارات تبقى من اليسار إلى اليمين داخل النص.</p>
       </article>
       <article class="card">
-        <h3 data-i18n="does.t5h">Permissions and an audit log</h3>
-        <p data-i18n="does.t5p">Three modes: simple, security and developer. The safety defaults are the same in all three. Each decision is appended to a hash-chained log, where every entry carries the hash of the one before it, so a changed record stops matching.</p>
+        <h3 data-i18n="does.t5h">أذونات وسجل تدقيق</h3>
+        <p data-i18n="does.t5p">ثلاثة أوضاع: بسيط، وأمني، ومطوّر، وإعدادات السلامة نفسها في الثلاثة. كل قرار يُضاف إلى سجل متسلسل بالهاش يحمل فيه كل سطر بصمة السطر الذي قبله، فأي تغيير في سطر يكسر التطابق.</p>
       </article>
       <article class="card">
-        <h3 data-i18n="does.t6h">Local models, honest context</h3>
-        <p data-i18n="does.t6p">Ollama, LM Studio, vLLM and llama-server. Ara reads the model's trained window and the machine's memory, plans the window it will actually ask for, and refuses a model that does not fit instead of silently cutting the conversation.</p>
+        <h3 data-i18n="does.t6h">نماذج محلية وسياق صريح</h3>
+        <p data-i18n="does.t6p">Ollama وLM Studio وvLLM وllama-server. يقرأ آرا النافذة التي دُرِّب عليها النموذج وذاكرة الجهاز، ويحسب النافذة التي سيطلبها فعلًا، ويرفض نموذجًا لا يتّسع له بدل أن يقتطع المحادثة بصمت.</p>
       </article>
     </div>
   </section>
 
-  <section id="limits" class="wrap section">
-    <h2 data-i18n="lim.h2">Limits</h2>
-    <p class="section-lede" data-i18n="lim.lede">What is proven and what is not, so you can judge it before you download.</p>
-    <ul class="limits">
-      <li data-i18n="lim.1">It is version {ver}. Young software: expect rough edges and read the log when something surprises you.</li>
-      <li data-i18n="lim.2">The Linux build is the one that has been run here. The Windows build is cross-compiled and has never been executed on Windows.</li>
-      <li data-i18n="lim.3">No model is included. Quality and speed are the model's, not Ara's, and this page publishes no benchmarks.</li>
-      <li data-i18n="lim.4">The Telegram Mini App needs a public tunnel. Ara can install cloudflared for you, but it shows you the exact file and checksum first and installs nothing without your say-so.</li>
-      <li data-i18n="lim.5">The audit log is a local record. It shows what happened on your machine and whether the file changed afterwards; it is not a notarised proof for anyone else.</li>
-      <li data-i18n="lim.6">Permissions are Ara's own policy, and every decision it makes lands in the log you can read.</li>
-    </ul>
+  <section id="data" class="wrap section">
+    <h2 data-i18n="data.h2">إلى أين تذهب بياناتك</h2>
+    <div class="cards two">
+      <article class="card">
+        <h3 data-i18n="data.localh">البناء الذي يمكنك تنزيله اليوم</h3>
+        <p data-i18n="data.localp">المسار الافتراضي محلي بالكامل. النموذج يعمل على جهازك، وسجل التدقيق يُكتب على قرصك، ولا يخرج شيء إلى أي خادم. الشبكة تُستخدم مرة واحدة لجلب النموذج وبيئة التشغيل، وبعدها يعمل بلا إنترنت.</p>
+      </article>
+      <article class="card">
+        <p class="tag" data-i18n="data.cloudtag">ليس في هذا البناء</p>
+        <h3 data-i18n="data.cloudh">وضع سحابي اختياري</h3>
+        <p data-i18n="data.cloudp">قيد العمل، وليس في هذا البناء. حين يصدر، لن يحمل العميل سوى توكن آرا، وتبقى مفاتيح المزوّدين على الخادم. لا شيء منه يعمل اليوم، وهذه الصفحة لن تدّعي غير ذلك.</p>
+      </article>
+    </div>
+    <p class="note" data-i18n="data.pagep">وهذه الصفحة نفسها: بلا تحليلات، وبلا كوكيز، وبلا أي طلب إلى طرف ثالث.</p>
   </section>
 
+  <section id="limits" class="wrap section">
+    <h2 data-i18n="lim.h2">الحدود</h2>
+    <p class="section-lede" data-i18n="lim.lede">ما أُثبت وما لم يُثبت، لتحكم قبل أن تنزّل.</p>
+    <ul class="limits">
+      <li data-i18n="lim.1">الإصدار {ver}. برنامج فتِيّ: توقّع خشونة في الحواف، واقرأ السجل حين يفاجئك شيء.</li>
+      <li data-i18n="lim.2">نسخة لينكس هي التي شُغّلت هنا. نسخة ويندوز مبنية بتصليب ولم تُشغَّل على ويندوز قط.</li>
+      <li data-i18n="lim.3">لا نموذج مضمّن. الجودة والسرعة للنموذج لا لآرا، وهذه الصفحة لا تنشر أي قياسات أداء.</li>
+      <li data-i18n="lim.4">التطبيق المصغّر في تليجرام يحتاج نفقًا عامًا. يستطيع آرا تثبيت cloudflared لك، لكنه يعرض عليك الملف والبصمة أولًا ولا يثبّت شيئًا دون موافقتك.</li>
+      <li data-i18n="lim.5">سجل التدقيق سجل محلي: يبيّن ما حدث على جهازك وهل تغيّر الملف بعده. وهو ليس شهادة من طرف ثالث.</li>
+      <li data-i18n="lim.6">الأذونات سياسة آرا نفسها، وكل قرار يتخذه يُكتب في السجل الذي تقرأه.</li>
+    </ul>
+  </section>
 
 </main>
 
 <footer class="site-foot">
   <div class="wrap foot-inner">
-    <p class="foot-links"><strong>Ara</strong><span class="sep" aria-hidden="true">·</span><span data-i18n="foot.lic">MIT OR Apache-2.0</span><span class="sep" aria-hidden="true">·</span><a data-contact-link data-i18n="foot.contact">Contact</a></p>
-    <p class="fine" data-i18n="foot.fine">No analytics on this page. No cookies. It is a static file.</p>
+    <p class="foot-links"><strong>Ara</strong><span class="sep" aria-hidden="true">·</span><span data-i18n="foot.lic">مزدوج: <bdi dir="ltr">MIT</bdi> أو <bdi dir="ltr">Apache-2.0</bdi></span><span class="sep" aria-hidden="true">·</span><a data-contact-link data-i18n="foot.contact">تواصل</a></p>
+    <p class="fine" data-i18n="foot.fine">لا تحليلات في هذه الصفحة، ولا كوكيز. هي ملف ساكن.</p>
+    <p class="fine foot-copy" data-i18n="foot.copy">حقوق النشر (c) 2026 <bdi>علاء محمود البدوي</bdi></p>
   </div>
 </footer>
 
-<div class="toast" id="toast" role="status" aria-live="polite" hidden data-i18n="copy.done">Copied</div>
+<div class="toast" id="toast" role="status" aria-live="polite" hidden data-i18n="copy.done">تم النسخ</div>
 
-<div class="lightbox" id="lightbox" role="dialog" aria-modal="true" aria-label="Screenshot" hidden>
-  <button type="button" class="lb-close" id="lb-close" aria-label="Close">✕</button>
+<div class="lightbox" id="lightbox" role="dialog" aria-modal="true" aria-label="لقطة شاشة" hidden>
+  <button type="button" class="lb-close" id="lb-close" aria-label="إغلاق" data-i18n-aria="lb.close">✕</button>
   <img id="lb-img" alt="">
 </div>
 

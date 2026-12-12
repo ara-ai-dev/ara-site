@@ -29,7 +29,7 @@
     "card3.t": "سجل متسلسل بالهاش",
     "card3.p": "كل خطوة تحمل بصمة التي قبلها.",
 
-    "rel.line": "الإصدار الأول لم يصدر بعد.",
+    "rel.line": "الإصدار الأول لم يصدر بعد؛ هذا الأمر يعمل مع أول نسخة.",
     "rel.link": "الحدود والبيانات",
 
     "foot.lic": "مزدوج: <bdi dir=\"ltr\">MIT</bdi> أو <bdi dir=\"ltr\">Apache-2.0</bdi>",
@@ -92,7 +92,7 @@
     "card3.t": "A hash-chained log",
     "card3.p": "Every step carries the hash of the one before it.",
 
-    "rel.line": "The first release is not out yet.",
+    "rel.line": "The first release is not out yet; this command works with the first one.",
     "rel.link": "Limits & data",
 
     "foot.lic": "MIT OR Apache-2.0",

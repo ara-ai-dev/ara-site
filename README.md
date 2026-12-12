@@ -37,8 +37,9 @@ wrong language.
 
 `index.html` is deliberately short and should stay that way: brand and version badge, one
 section link, language toggle, hero (headline, one sentence, one button, the command in a
-copyable box), three cards of one line each, one line saying the first release is not out yet
-with a link to the limits page, and the footer (licence, contact, copyright).
+copyable box, and directly under the box one line saying the first release is not out yet
+with a link to the limits page), three cards of one line each, and the footer (licence,
+contact, copyright).
 
 The button copies the command in the box below it. There is no second control in the box.
 

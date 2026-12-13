@@ -72,10 +72,24 @@ if version:
     if stale:
         problems.append(f"data.js still names a file for {sorted(stale)}")
 
+# The installer sits beside the tarball and carries a version of its own. Left
+# behind by a release, it installs the old build while every other check here
+# stays green, which is the quietest way this page can lie.
+if version:
+    installer = root / "dl" / "install.sh"
+    if not installer.exists():
+        problems.append("dl/install.sh is missing (the installer the page's one-liner runs)")
+    else:
+        m = re.search(r'^VERSION="([^"]+)"', installer.read_text(encoding="utf-8"), re.M)
+        if not m:
+            problems.append("dl/install.sh has no VERSION= line, so it cannot be checked")
+        elif m.group(1) != version:
+            problems.append(f"dl/install.sh installs {m.group(1)} while data.js says {version}")
+
 if problems:
     print("release facts do not agree:\n")
     for p in problems:
         print("  -", p)
     sys.exit(1)
 
-print(f"ok: {name}, {size} bytes, sha256 {sha[:12]}…, version {version} in all six languages")
+print(f"ok: {name}, {size} bytes, sha256 {sha[:12]}…, version {version} in all six languages and in install.sh")

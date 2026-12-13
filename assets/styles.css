@@ -257,7 +257,8 @@ html[dir="rtl"] .dbar .t{letter-spacing:0;font-size:var(--fs-2)}
 .foot-inner{font-size:var(--fs-4);color:var(--dim)}
 .foot-links{display:flex;flex-wrap:wrap;align-items:baseline;gap:.55em}
 .foot-links .sep{opacity:.6}
-.foot-copy{margin-top:8px}
+.foot-credit{margin-top:10px}
+.foot-copy{margin-top:2px}
 .foot-inner a{text-decoration:none;border-bottom:1px solid transparent}
 .foot-inner a:hover{border-bottom-color:var(--rule)}
 

@@ -83,26 +83,30 @@ if version:
 # there.
 if prev_version:
     section = data[data.index("previous:"):]
-    for name, size, sha in re.findall(
+    # These names are not the outer ones on purpose. Reusing `name`, `size` and
+    # `sha` here rebound them, and the "ok:" line at the bottom then named the
+    # last previous asset instead of the current one: a passing check that read
+    # like it had checked the wrong file.
+    for pname, psize, psha in re.findall(
         r'name:\s*"(ara-v[^"]+)",\s*size:\s*(\d+),\s*sha256:\s*"([0-9a-f]{64})"', section
     ):
-        if not name.startswith("ara-v" + prev_version + "-"):
-            problems.append(f"previous release names {name}, which is not v{prev_version}")
-        f = root / "dl" / name
+        if not pname.startswith("ara-v" + prev_version + "-"):
+            problems.append(f"previous release names {pname}, which is not v{prev_version}")
+        f = root / "dl" / pname
         if not f.exists():
-            problems.append(f"dl/{name} is missing (the page offers it as the way back)")
+            problems.append(f"dl/{pname} is missing (the page offers it as the way back)")
             continue
         blob = f.read_bytes()
-        if str(len(blob)) != size:
-            problems.append(f"dl/{name} is {len(blob)} bytes, data.js says {size}")
+        if str(len(blob)) != psize:
+            problems.append(f"dl/{pname} is {len(blob)} bytes, data.js says {psize}")
         digest = hashlib.sha256(blob).hexdigest()
-        if digest != sha:
-            problems.append(f"dl/{name} sha256 is {digest}, data.js says {sha}")
-        sums = root / "dl" / (name + ".sha256")
+        if digest != psha:
+            problems.append(f"dl/{pname} sha256 is {digest}, data.js says {psha}")
+        sums = root / "dl" / (pname + ".sha256")
         if not sums.exists():
-            problems.append(f"dl/{name}.sha256 is missing")
-        elif sha not in sums.read_text(encoding="utf-8"):
-            problems.append(f"dl/{name}.sha256 does not carry {sha}")
+            problems.append(f"dl/{pname}.sha256 is missing")
+        elif psha not in sums.read_text(encoding="utf-8"):
+            problems.append(f"dl/{pname}.sha256 does not carry {psha}")
 
 # Six languages, or the line is missing on one of the pages.
 if prev_version and i18n.count('"dl.previous"') < 6:

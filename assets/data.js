@@ -16,12 +16,12 @@ window.ARA = {
   // nothing on the page is clickable that goes nowhere.
   published: true,
 
-  version: "0.1.6",     // the software version; Cargo.toml says the same
+  version: "0.1.7",     // the software version; Cargo.toml says the same
   // Empty until the release job has produced the file. Fill both from that
   // artifact's own `ara version` output and from nothing else.
   // Both read off the published file itself: `tar xzf`, then `./ara version`.
-  commit: "src-d2e7fc7f2fd8",
-  versionLine: "ara 0.1.6 (src-d2e7fc7f2fd8)",
+  commit: "src-19fb9094601a",
+  versionLine: "ara 0.1.7 (src-19fb9094601a+503f62267f2f)",
 
   // Where the published files live: a plain file host, no account needed.
   releaseBase: "https://ara-ai-dev.github.io/ara-site/dl/",
@@ -61,12 +61,12 @@ window.ARA = {
   // exact file that is published, never before.
   assets: {
     linux: {
-      name: "ara-v0.1.6-linux-x86_64.tar.gz",
+      name: "ara-v0.1.7-linux-x86_64.tar.gz",
       arch: "x86_64",
       format: "ELF 64-bit x86-64",
       proven: true,        // built and run on this platform
-      size: 2570479,       // bytes, from the published file
-      sha256: "45797e95c6b736b9917bff00b296164b71912fa559b40691e717da3741e8a27b",
+      size: 2682594,       // bytes, from the published file
+      sha256: "3f1433f0aae5e09af2ec8fe15ca1456d23c435c9558a8a93b67a8d1398992155",
       sumFile: true,       // a .sha256 file sits beside it on the host
       note: "dl.linuxnote"
     },
@@ -84,12 +84,14 @@ window.ARA = {
       note: ""
     },
     windows: {
-      name: "",
+      name: "ara-v0.1.7-windows-x86_64.zip",
       arch: "x86_64",
       format: "PE32+ console x86-64",
-      proven: false,       // cross-compiled; never executed on Windows
-      size: 0,
-      sha256: ""
+      proven: true,        // built, tested and run on a Windows runner
+      size: 2617693,
+      sha256: "3821cd0aeca3215bb56188236cfa49d5dc85e374a70996e2b1185dc8a7e5da39",
+      sumFile: true,
+      note: "dl.winwarn"
     }
   }
 };

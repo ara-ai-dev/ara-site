@@ -10,7 +10,7 @@ window.ARA_I18N = {
     dir: "ltr",
     meta: {
       title: "Ara — an AI agent in your terminal",
-      desc: "Ara runs on your machine, asks before it acts, and keeps a hash-chained log of every step."
+      desc: "Ara runs on your machine, asks before it acts, and keeps a hash-chained log of every tool decision."
     },
     t: {
       "nav.limits": "Limits & data",
@@ -37,7 +37,7 @@ window.ARA_I18N = {
       "card1.p": "The model and the log stay on your disk.",
       "card2.t": "Asks before it acts",
       "card2.p": "Every tool call goes through a policy you can see.",
-      "card3.t": "A hash-chained log",
+      "card3.t": "A hash-chained log of tool decisions",
       "card3.p": "Every step carries the hash of the one before it.",
 
       "demo.you": "find the failing test and fix it",
@@ -119,7 +119,7 @@ window.ARA_I18N = {
     dir: "rtl",
     meta: {
       title: "آرا — وكيل ذكاء اصطناعي في طرفيتك",
-      desc: "آرا يعمل على جهازك، ويسأل قبل أن ينفّذ، ويحفظ سجلًا متسلسلًا بالهاش لكل خطوة."
+      desc: "آرا يعمل على جهازك، ويسأل قبل أن ينفّذ، ويحفظ سجلًا متسلسلًا بالهاش لكل قرار أداة."
     },
     t: {
       "nav.limits": "الحدود والبيانات",
@@ -146,7 +146,7 @@ window.ARA_I18N = {
       "card1.p": "النموذج والسجل على قرصك.",
       "card2.t": "يسأل قبل أن ينفّذ",
       "card2.p": "كل استدعاء أداة يمرّ على سياسة تراها.",
-      "card3.t": "سجل متسلسل بالهاش",
+      "card3.t": "سجل متسلسل بالهاش لكل قرار أداة",
       "card3.p": "كل خطوة تحمل بصمة التي قبلها.",
 
       "demo.you": "ابحث عن الاختبار الساقط وأصلحه",
@@ -227,7 +227,7 @@ window.ARA_I18N = {
     dir: "ltr",
     meta: {
       title: "Ara — terminalinde bir yapay zekâ ajanı",
-      desc: "Ara makinenizde çalışır, iş yapmadan önce sorar ve her adımı hash zinciriyle kaydeder."
+      desc: "Ara makinenizde çalışır, iş yapmadan önce sorar ve her araç kararını hash zinciriyle kaydeder."
     },
     t: {
       "nav.limits": "Sınırlar ve veriler",
@@ -252,7 +252,7 @@ window.ARA_I18N = {
       "card1.p": "Model ve kayıt diskinde kalır.",
       "card2.t": "İş yapmadan önce sorar",
       "card2.p": "Her araç çağrısı görebildiğiniz bir politikadan geçer.",
-      "card3.t": "Hash zincirli kayıt",
+      "card3.t": "Araç kararlarının hash zincirli kaydı",
       "card3.p": "Her adım kendinden öncekinin özetini taşır.",
       "demo.you": "düşen testi bul ve düzelt",
       "demo.ara1": "buldum: tests/parse.rs:42 — sondaki virgül düşüyor.",
@@ -324,7 +324,7 @@ window.ARA_I18N = {
     dir: "ltr",
     meta: {
       title: "Ara — 终端里的 AI 智能体",
-      desc: "Ara 在你自己的机器上运行，动手前先问你，并用哈希链记录每一步。"
+      desc: "Ara 在你自己的机器上运行，动手前先问你，并用哈希链记录每一次工具决定。"
     },
     t: {
       "nav.limits": "边界与数据",
@@ -349,7 +349,7 @@ window.ARA_I18N = {
       "card1.p": "模型和日志都留在你的磁盘上。",
       "card2.t": "动手前先问你",
       "card2.p": "每次工具调用都要经过你能看到的策略。",
-      "card3.t": "哈希链日志",
+      "card3.t": "工具决定的哈希链日志",
       "card3.p": "每一步都带上一步的哈希。",
       "demo.you": "找到失败的测试并修好",
       "demo.ara1": "找到了：tests/parse.rs:42，末尾逗号被丢弃。",
@@ -423,7 +423,7 @@ window.ARA_I18N = {
     dir: "ltr",
     meta: {
       title: "Ara — ИИ-агент в вашем терминале",
-      desc: "Ara работает на вашей машине, спрашивает перед действием и хранит журнал каждого шага в хеш-цепочке."
+      desc: "Ara работает на вашей машине, спрашивает перед действием и хранит журнал каждого решения инструмента в хеш-цепочке."
     },
     t: {
       "nav.limits": "Границы и данные",
@@ -448,7 +448,7 @@ window.ARA_I18N = {
       "card1.p": "Модель и журнал остаются на вашем диске.",
       "card2.t": "Спрашивает перед действием",
       "card2.p": "Каждый вызов инструмента проходит через политику, которую вы видите.",
-      "card3.t": "Журнал в хеш-цепочке",
+      "card3.t": "Журнал решений инструментов в хеш-цепочке",
       "card3.p": "Каждый шаг несёт хеш предыдущего.",
       "demo.you": "найди падающий тест и почини его",
       "demo.ara1": "нашёл: tests/parse.rs:42 — теряется запятая.",
@@ -520,7 +520,7 @@ window.ARA_I18N = {
     dir: "ltr",
     meta: {
       title: "Ara — un agente de IA en tu terminal",
-      desc: "Ara se ejecuta en tu máquina, pregunta antes de actuar y guarda un registro encadenado por hash de cada paso."
+      desc: "Ara se ejecuta en tu máquina, pregunta antes de actuar y guarda un registro encadenado por hash de cada decisión de herramienta."
     },
     t: {
       "nav.limits": "Límites y datos",
@@ -545,7 +545,7 @@ window.ARA_I18N = {
       "card1.p": "El modelo y el registro se quedan en tu disco.",
       "card2.t": "Pregunta antes de actuar",
       "card2.p": "Cada llamada a una herramienta pasa por una política que puedes ver.",
-      "card3.t": "Un registro encadenado por hash",
+      "card3.t": "Un registro encadenado por hash de cada decisión",
       "card3.p": "Cada paso lleva el hash del anterior.",
       "demo.you": "encuentra la prueba que falla y arréglala",
       "demo.ara1": "encontrada: tests/parse.rs:42 — falta una coma final.",

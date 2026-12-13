@@ -72,9 +72,7 @@
   --fs-1:9px;        /* the window's bar */
   --fs-2:9.5px;      /* the small caps label */
   --fs-3:11px;
-  --fs-4:12px;       /* the note under the command */
-  --fs-cmd:10.5px;   /* the command itself: 67 characters, so it holds one
-                        line at 1440 and wraps only on a phone */
+  --fs-4:12px;       /* the command, the note under it */
   --fs-5:12.5px;     /* the allow button, the log line */
   --fs-6:13px;       /* the caption */
   --fs-7:13.5px;     /* the window's answer lines */
@@ -230,19 +228,24 @@ h1{
 .btn.g{background:transparent;color:var(--ink);border-color:var(--edge-soft)}
 .btn.g:hover{border-color:var(--ink)}
 
-/* the command: quiet, on paper, no button beside it */
-.cmd{max-width:472px}
+/* the command: quiet, on paper, no button beside it. The box is 520px because
+   the install line is 67 characters: at --fs-4 it measures 482px, which leaves
+   the string 492px inside the 28px of padding and 10px of air. Narrower and the
+   line breaks at the URL's own hyphen. */
+.cmd{max-width:520px}
 .cmd .lbl{display:block;margin-bottom:8px}
 .cmd .box{
+  /* the same width as the block, so the install line and the manual line below
+     it end on the same edge instead of each hugging its own text */
   border:1px solid var(--rule);background:var(--paper-2);border-radius:var(--r-sm);
-  padding:12px 14px;display:inline-flex;align-items:center;gap:10px;max-width:100%;
+  padding:12px 14px;display:inline-flex;align-items:center;gap:10px;width:520px;max-width:100%;
 }
 .cmd code{
-  /* the command is set to the width of the string, not the width of the box:
-     the install line is 67 characters and holds one line at 1440 in every
-     language at this size. Below that it wraps at the URL's own hyphen rather
-     than being cut off, and never loses a character. */
-  font-family:var(--mono);font-size:var(--fs-cmd);line-height:1.6;color:var(--code-ink);
+  /* the command wraps instead of being cut off: it is the whole point of the
+     page. At 520px the install line holds one line; on a phone it wraps at the
+     URL's own hyphen rather than losing characters. The box grows down;
+     nothing else moves. */
+  font-family:var(--mono);font-size:var(--fs-4);line-height:1.6;color:var(--code-ink);
   direction:ltr;unicode-bidi:isolate;text-align:left;white-space:normal;
   overflow-wrap:anywhere;min-width:0;
 }
@@ -476,7 +479,7 @@ p code,li code{font-family:var(--mono);font-size:.88em;background:var(--paper-2)
   .acts{margin-bottom:22px;gap:10px}
   .btn{height:45px;padding:0 16px;flex:1 1 auto}
   .cmd{max-width:none}
-  .cmd code{font-size:var(--fs-cmd)}
+  .cmd code{font-size:var(--fs-4)}
   .rel{font-size:var(--fs-3);line-height:1.7}
   .demo{margin-top:22px;border-radius:var(--r-xl)}
   .dbar{padding:10px 13px}

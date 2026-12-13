@@ -1,0 +1,81 @@
+#!/usr/bin/env python3
+"""The page's numbers and the file it hands out have to agree.
+
+Run on every push. It reads assets/data.js, the single source the page builds
+every link and checksum from, and checks it against what is actually in dl/.
+
+This exists because of a real regression: a push replaced data.js with an older
+copy and took dl/ out of the tree, so the live page advertised 0.1.0 and handed
+out 0.1.0 while the release it was supposed to serve was gone. Nothing failed.
+"""
+import hashlib
+import pathlib
+import re
+import sys
+
+root = pathlib.Path(__file__).resolve().parent.parent
+data = (root / "assets/data.js").read_text(encoding="utf-8")
+i18n = (root / "assets/i18n.js").read_text(encoding="utf-8")
+
+problems = []
+
+
+def one(pattern, what):
+    m = re.search(pattern, data)
+    if not m:
+        problems.append(f"data.js: no {what} found")
+        return ""
+    return m.group(1)
+
+
+version = one(r'version:\s*"([^"]+)"', "version")
+name = one(r'name:\s*"(ara-v[^"]+)"', "linux asset name")
+size = one(r'size:\s*(\d+)', "linux asset size")
+sha = one(r'sha256:\s*"([0-9a-f]{64})"', "linux asset sha256")
+version_line = one(r'versionLine:\s*"([^"]*)"', "versionLine")
+
+if version and version_line and f"ara {version} (" not in version_line:
+    problems.append(f"versionLine {version_line!r} does not name version {version}")
+
+# The download file named in data.js has to be in the tree, at the size and hash
+# the page prints.
+if name:
+    f = root / "dl" / name
+    if not f.exists():
+        problems.append(f"dl/{name} is missing (data.js tells visitors to download it)")
+    else:
+        blob = f.read_bytes()
+        if size and str(len(blob)) != size:
+            problems.append(f"dl/{name} is {len(blob)} bytes, data.js says {size}")
+        digest = hashlib.sha256(blob).hexdigest()
+        if sha and digest != sha:
+            problems.append(f"dl/{name} sha256 is {digest}, data.js says {sha}")
+        sums = root / "dl" / (name + ".sha256")
+        if not sums.exists():
+            problems.append(f"dl/{name}.sha256 is missing")
+        else:
+            text = sums.read_text(encoding="utf-8").strip()
+            if sha and sha not in text:
+                problems.append(f"dl/{name}.sha256 does not carry {sha}")
+            if name not in text:
+                problems.append(f"dl/{name}.sha256 does not name {name}")
+
+# No other version may survive anywhere the page reads from: a stale string in
+# one of the six languages is as wrong as a stale file.
+if version:
+    other = {v for v in re.findall(r"\bv(\d+\.\d+\.\d+)\b", i18n) if v != version}
+    if other:
+        problems.append(f"i18n.js still names {sorted(other)} while data.js says {version}")
+    if i18n.count("v" + version) < 6:
+        problems.append(f"i18n.js names v{version} fewer than six times (one per language)")
+    stale = {n for n in re.findall(r"ara-v(\d+\.\d+\.\d+)-", data) if n != version}
+    if stale:
+        problems.append(f"data.js still names a file for {sorted(stale)}")
+
+if problems:
+    print("release facts do not agree:\n")
+    for p in problems:
+        print("  -", p)
+    sys.exit(1)
+
+print(f"ok: {name}, {size} bytes, sha256 {sha[:12]}…, version {version} in all six languages")

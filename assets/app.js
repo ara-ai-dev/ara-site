@@ -32,13 +32,15 @@
       case "hero":
         /* once a release exists the hero line stands on its own: fetch, run.
            Until then it names the file it will use, and the page says so. */
+        /* the published file is a .tar.gz, so the command unpacks it first;
+           running the download itself fails with "Exec format error" */
         if (D.published === true && D.releaseBase) {
           return "curl -fsSL " + String(D.releaseBase).replace(/\/?$/, "/") + linux +
-            " -o ara && chmod +x ara && ./ara";
+            " -o ara.tar.gz && tar xzf ara.tar.gz && ./ara";
         }
-        return "chmod +x " + linux + " && ./" + linux;
+        return "tar xzf " + linux + " && ./ara";
       case "linux-verify": return "sha256sum " + linux;
-      case "linux-run": return "chmod +x " + linux + "\n./" + linux;
+      case "linux-run": return "tar xzf " + linux + "\n./ara";
       case "win-verify": return "Get-FileHash .\\" + win + " -Algorithm SHA256";
       case "win-run": return ".\\" + win;
     }
@@ -83,6 +85,12 @@
 
   function renderFacts() {
     $$("[data-ver]").forEach(function (el) { el.textContent = "v" + (D.version || "—"); });
+
+    /* The line under the hero command says the first release is not out yet and
+       that the command is for it. Once a real file is published the command
+       fetches that file, so the note is no longer true and goes away. */
+    var released = D.published === true && !!D.releaseBase;
+    $$(".rel").forEach(function (el) { el.hidden = released; });
 
     /* The build identity is the string `ara version` prints, and it is only
        known once a release build exists. Until then it is empty in data.js and

@@ -1,0 +1,17 @@
+name: release facts
+
+# Guards the one thing the site cannot be allowed to get wrong: the version and
+# file it hands out. See .github/check-release-facts.py for why it exists.
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+
+jobs:
+  facts:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: data.js and dl/ must agree
+        run: python3 .github/check-release-facts.py

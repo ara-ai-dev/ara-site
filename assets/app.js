@@ -84,6 +84,12 @@
   function renderFacts() {
     $$("[data-ver]").forEach(function (el) { el.textContent = "v" + (D.version || "—"); });
 
+    /* The line under the hero command says the first release is not out yet and
+       that the command is for it. Once a real file is published the command
+       fetches that file, so the note is no longer true and goes away. */
+    var released = D.published === true && !!D.releaseBase;
+    $$(".rel").forEach(function (el) { el.hidden = released; });
+
     /* The build identity is the string `ara version` prints, and it is only
        known once a release build exists. Until then it is empty in data.js and
        the page shows none: a hash the published file never printed is worse

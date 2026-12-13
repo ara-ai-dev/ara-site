@@ -9,6 +9,7 @@ copy and took dl/ out of the tree, so the live page advertised 0.1.0 and handed
 out 0.1.0 while the release it was supposed to serve was gone. Nothing failed.
 """
 import hashlib
+import json
 import pathlib
 import re
 import sys
@@ -126,10 +127,68 @@ if version:
         elif m.group(1) != version:
             problems.append(f"dl/install.sh installs {m.group(1)} while data.js says {version}")
 
+# The manifest is what the tool reads once a day to learn a newer version
+# exists. It has to describe the same bytes the page hands out, or the notice
+# tells people about a file that is not there, at a size that is not its own.
+manifest_path = root / "dl" / "manifest.json"
+manifest = None
+if not manifest_path.exists():
+    problems.append("dl/manifest.json is missing (the tool reads it to announce a release)")
+else:
+    try:
+        manifest = json.loads(manifest_path.read_text(encoding="utf-8"))
+    except json.JSONDecodeError as e:
+        problems.append(f"dl/manifest.json is not JSON: {e}")
+    if manifest is not None:
+        top = ["schema", "channel", "generated_at", "key_id", "artifacts"]
+        if list(manifest.keys()) != top:
+            problems.append(f"dl/manifest.json has keys {list(manifest.keys())}, expected {top}")
+        if manifest.get("schema") != 1:
+            problems.append(f"dl/manifest.json schema is {manifest.get('schema')!r}, expected 1")
+        # A timestamp, a build machine or a run id would make every rebuild a
+        # diff and would say something about the person who built it. Neither
+        # belongs in a document every copy of the tool reads.
+        if manifest.get("generated_at") != "":
+            problems.append("dl/manifest.json carries a generated_at; it must stay empty")
+        if manifest.get("key_id") != "":
+            problems.append("dl/manifest.json names a key_id, but no key is compiled into the tool yet")
+        seen = set()
+        for a in manifest.get("artifacts") or []:
+            fields = ["version", "os", "arch", "url", "sha256", "bytes", "packaging", "min_from"]
+            if list(a.keys()) != fields:
+                problems.append(f"dl/manifest.json artifact has keys {list(a.keys())}, expected {fields}")
+                continue
+            seen.add(a["os"])
+            if version and a["version"] != version:
+                problems.append(
+                    f"dl/manifest.json describes {a['version']} while data.js says {version}"
+                )
+            if not a["url"].startswith("https://ara-ai-dev.github.io/ara-site/dl/"):
+                problems.append(f"dl/manifest.json points at {a['url']}, which is not the download host")
+            fname = a["url"].rsplit("/", 1)[-1]
+            if f"ara-v{a['version']}-{a['os']}-" not in fname:
+                problems.append(f"dl/manifest.json names {fname} for {a['os']} at {a['version']}")
+            f = root / "dl" / fname
+            if not f.exists():
+                problems.append(f"dl/manifest.json describes dl/{fname}, which is not in the tree")
+                continue
+            blob = f.read_bytes()
+            if a["bytes"] != len(blob):
+                problems.append(f"dl/manifest.json says {fname} is {a['bytes']} bytes, it is {len(blob)}")
+            digest = hashlib.sha256(blob).hexdigest()
+            if a["sha256"] != digest:
+                problems.append(f"dl/manifest.json says {fname} hashes to {a['sha256']}, it hashes to {digest}")
+        for want in ("linux", "windows"):
+            if want not in seen:
+                problems.append(f"dl/manifest.json has no {want} artifact (the page offers one)")
+
 if problems:
     print("release facts do not agree:\n")
     for p in problems:
         print("  -", p)
     sys.exit(1)
 
-print(f"ok: {name}, {size} bytes, sha256 {sha[:12]}…, version {version} in all six languages and in install.sh")
+print(
+    f"ok: {name}, {size} bytes, sha256 {sha[:12]}…, version {version} in all six languages and in install.sh, "
+    f"manifest describing {len((manifest or {}).get('artifacts') or [])} artifacts"
+)

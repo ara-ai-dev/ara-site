@@ -16,12 +16,12 @@ window.ARA = {
   // nothing on the page is clickable that goes nowhere.
   published: true,
 
-  version: "0.1.2",     // the software version; Cargo.toml says the same
+  version: "0.1.3",     // the software version; Cargo.toml says the same
   // Empty until the release job has produced the file. Fill both from that
   // artifact's own `ara version` output and from nothing else.
   // Both read off the published file itself: `tar xzf`, then `./ara version`.
-  commit: "src-10fd09fddfd3",
-  versionLine: "ara 0.1.2 (src-10fd09fddfd3)",
+  commit: "src-9504ab2bfbcf",
+  versionLine: "ara 0.1.3 (src-9504ab2bfbcf)",
 
   // Where the published files live: a plain file host, no account needed.
   releaseBase: "https://ara-ai-dev.github.io/ara-site/dl/",
@@ -56,12 +56,12 @@ window.ARA = {
   // exact file that is published, never before.
   assets: {
     linux: {
-      name: "ara-v0.1.2-linux-x86_64.tar.gz",
+      name: "ara-v0.1.3-linux-x86_64.tar.gz",
       arch: "x86_64",
       format: "ELF 64-bit x86-64",
       proven: true,        // built and run on this platform
-      size: 2365396,       // bytes, from the published file
-      sha256: "c8c0b7f88b5fa0a6cf33387f6dbf769f4f8ec3b0ed3c937ffbe4a619b820ce02",
+      size: 2366318,       // bytes, from the published file
+      sha256: "2d9d93d9c5ed31d35d761b3e49fb6f11595f95aee4fdb45daba72851c84b318c",
       sumFile: true,       // a .sha256 file sits beside it on the host
       note: "dl.linuxnote"
     },

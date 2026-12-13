@@ -94,13 +94,18 @@
 
     ["linux", "windows"].forEach(function (plat) {
       var a = (D.assets || {})[plat] || {};
-      $$('[data-asset-name="' + plat + '"]').forEach(function (el) { el.textContent = a.name || "—"; });
+      $$('[data-asset-name="' + plat + '"]').forEach(function (el) {
+        el.textContent = a.name || "";
+        /* no published file: the whole name row goes, not a dash in a box */
+        var row = el.closest ? el.closest(".file") : null;
+        (row || el).hidden = !a.name;
+      });
       var live = D.published === true && !!D.releaseBase && !!a.name;
       $$('[data-asset-slot="' + plat + '"]').forEach(function (slot) {
         slot.textContent = "";
         if (!live) return;
         var btn = document.createElement("a");
-        btn.className = "btn primary small";
+        btn.className = "btn p";
         btn.href = String(D.releaseBase).replace(/\/?$/, "/") + a.name;
         btn.textContent = t("dl.get");
         slot.appendChild(btn);
@@ -180,6 +185,7 @@
 
     renderCode();
     renderFacts();
+    renderDownloads();
     themeColor();
     sizeDemo();
     startDemo();
@@ -417,6 +423,138 @@
   function heroIn() {
     if (reduce) return;
     document.body.classList.add("is-in");
+  }
+
+  /* ---------- the download row ----------
+     Three platforms, read from data.js. The buttons are real links the day the
+     release exists and plain disabled buttons until then, so nothing on the
+     page is clickable and 404s. A platform nobody has run says so, quietly, in
+     the same voice as the release note. */
+
+  function fmtSize(bytes) {
+    var n = Number(bytes) || 0;
+    if (n <= 0) return "";
+    var mb = n / (1024 * 1024);
+    if (mb >= 1) return (mb >= 100 ? Math.round(mb) : Math.round(mb * 10) / 10) + " MB";
+    return Math.max(1, Math.round(n / 1024)) + " KB";
+  }
+
+  function renderDownloads() {
+    var row = $("[data-dl-row]");
+    if (!row) return;
+    row.textContent = "";
+
+    var order = ["linux", "macos", "windows"];
+    var live = D.published === true && !!D.releaseBase;
+
+    order.forEach(function (plat) {
+      var a = (D.assets || {})[plat] || {};
+      var ready = live && !!a.name;
+      var el = document.createElement(ready ? "a" : "button");
+      el.className = "dl-btn";
+      if (ready) {
+        el.href = String(D.releaseBase).replace(/\/?$/, "/") + a.name;
+        el.setAttribute("download", "");
+      } else {
+        el.type = "button";
+        el.disabled = true;
+        el.setAttribute("aria-disabled", "true");
+      }
+
+      var os = document.createElement("span");
+      os.className = "dl-os";
+      os.textContent = t("dl.os" + plat);
+      el.appendChild(os);
+
+      var bits = [];
+      if (a.arch) bits.push(a.arch);
+      if (a.size) bits.push(fmtSize(a.size));
+      if (bits.length) {
+        var meta = document.createElement("span");
+        meta.className = "dl-meta";
+        meta.textContent = bits.join(" · ");
+        el.appendChild(meta);
+      }
+
+      if (!a.name) {
+        /* no published file: the card says so instead of looking broken */
+        var ny = document.createElement("span");
+        ny.className = "dl-tag";
+        ny.textContent = t("dl.notyet");
+        el.appendChild(ny);
+      }
+
+      if (a.note) {
+        var note = document.createElement("span");
+        note.className = "dl-note";
+        note.textContent = t(a.note);
+        el.appendChild(note);
+      }
+
+      if (a.proven === false) {
+        var tag = document.createElement("span");
+        tag.className = "dl-tag";
+        tag.textContent = t("dl.untested");
+        el.appendChild(tag);
+      }
+
+      row.appendChild(el);
+    });
+
+    var box = $("[data-dl-hash]");
+    if (!box) return;
+    box.textContent = "";
+
+    var sums = order.map(function (plat) { return (D.assets || {})[plat] || {}; })
+      .filter(function (a) { return !!a.sha256 && !!a.name; });
+
+    if (sums.length) {
+      sums.forEach(function (a) {
+        var p = document.createElement("p");
+        p.className = "dl-sum";
+        var code = document.createElement("code");
+        code.textContent = a.sha256 + "  " + a.name;
+        if (a.sumFile && live) {
+          /* the checksum file itself is published beside the file */
+          var sumLink = document.createElement("a");
+          sumLink.href = String(D.releaseBase).replace(/\/?$/, "/") + a.name + ".sha256";
+          sumLink.setAttribute("download", "");
+          sumLink.appendChild(code);
+          p.appendChild(sumLink);
+        } else {
+          p.appendChild(code);
+        }
+        box.appendChild(p);
+      });
+    } else {
+      var wait = document.createElement("p");
+      wait.className = "dl-sum";
+      wait.textContent = t("dl.hashwait");
+      box.appendChild(wait);
+    }
+
+    var check = document.createElement("p");
+    check.className = "dl-check";
+    check.appendChild(document.createTextNode(t("dl.check") + " "));
+    ["sha256sum <file>", "shasum -a 256 <file>"].forEach(function (cmd, i) {
+      if (i) {
+        var sep = document.createElement("span");
+        sep.className = "sep";
+        sep.setAttribute("aria-hidden", "true");
+        sep.textContent = "·";
+        check.appendChild(sep);
+      }
+      var c = document.createElement("code");
+      c.textContent = cmd;
+      check.appendChild(c);
+      if (i === 1) {
+        var note = document.createElement("span");
+        note.className = "dl-tag";
+        note.textContent = " " + t("dl.macnote");
+        check.appendChild(note);
+      }
+    });
+    box.appendChild(check);
   }
 
   /* ---------- the capture ---------- */

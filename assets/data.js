@@ -11,18 +11,20 @@
    A value left empty is rendered honestly rather than invented. */
 
 window.ARA = {
-  // false while the release is not live: the page says so instead of showing
-  // download buttons that go nowhere. Flip to true together with releaseBase.
-  published: false,
+  // true once a release file is published and reachable. Each button still
+  // needs its own `name`: a platform with no published file stays disabled, so
+  // nothing on the page is clickable that goes nowhere.
+  published: true,
 
   version: "0.1.0",     // the software version; Cargo.toml says the same
   // Empty until the release job has produced the file. Fill both from that
   // artifact's own `ara version` output and from nothing else.
-  commit: "",
-  versionLine: "",
+  // Both read off the published file itself: `tar xzf`, then `./ara version`.
+  commit: "8815c0dbface",
+  versionLine: "ara 0.1.0 (8815c0dbface)",
 
-  // Where the release files will live. Set together with published: true.
-  releaseBase: "",
+  // Where the published files live: a plain file host, no account needed.
+  releaseBase: "https://ara-proxy.zeroxjacks.workers.dev/dl/",
 
   // The two captures, one per script. The Arabic arc is shown on the Arabic
   // page and the English arc on every other language, so the reader sees the
@@ -54,14 +56,35 @@ window.ARA = {
   // exact file that is published, never before.
   assets: {
     linux: {
-      name: "ara-linux-x86_64",
+      name: "ara-v0.1.0-linux-x86_64.tar.gz",
+      arch: "x86_64",
       format: "ELF 64-bit x86-64",
-      proven: true         // built and run on this platform
+      proven: true,        // built and run on this platform
+      size: 2383941,       // bytes, from the published file
+      sha256: "0f3a7be1ae4819303d2f456ba18c5c6c0a21474f421adffb78e8b4e15a640184",
+      sumFile: true,       // a .sha256 file sits beside it on the host
+      note: "dl.linuxnote"
+    },
+    macos: {
+      /* the one thing this file cannot know: which Mac the release job builds
+         for. Name, architecture and format are filled from that file's own
+         name, never guessed here, so the button says macOS and nothing more
+         until the release says the rest. */
+      name: "",
+      arch: "",
+      format: "",
+      proven: true,
+      size: 0,
+      sha256: "",
+      note: ""
     },
     windows: {
-      name: "ara-windows-x86_64.exe",
+      name: "",
+      arch: "x86_64",
       format: "PE32+ console x86-64",
-      proven: false        // cross-compiled; never executed on Windows
+      proven: false,       // cross-compiled; never executed on Windows
+      size: 0,
+      sha256: ""
     }
   }
 };

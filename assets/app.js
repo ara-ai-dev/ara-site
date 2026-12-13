@@ -315,6 +315,9 @@
     var perm = $("[data-demo-perm]", box);
     var allow = $("[data-demo-allow]", box);
     var ok = $("[data-demo-ok]", box);
+    /* the "logged" line is a p.demo-line; its span holds the text, the line
+       holds the state, so the class goes on the line and never on the span */
+    var okLine = ok && ok.closest ? ok.closest(".demo-line.ok") : ok;
     if (!you || !a1 || !a2 || !perm || !allow || !ok) return;
 
     var lines = [t("demo.you"), t("demo.ara1"), t("demo.ara2"), t("demo.perm"), t("demo.allow"), t("demo.ok")];
@@ -324,7 +327,7 @@
         if (el) el.textContent = "";
       });
       perm.classList.remove("show", "approved");
-      ok.classList.remove("show");
+      if (okLine) okLine.classList.remove("show");
       allow.textContent = lines[4];
     }
 
@@ -352,7 +355,7 @@
       $("[data-demo-perm-text]", box).textContent = lines[3];
       allow.textContent = lines[4];
       ok.textContent = lines[5];
-      ok.classList.add("show");
+      if (okLine) okLine.classList.add("show");
     }
 
     if (reduce) { still(); return; }
@@ -382,7 +385,7 @@
         await sleep(300);
         if (!alive()) return;
         await type(ok, lines[5], alive);
-        ok.classList.add("show");
+        if (okLine) okLine.classList.add("show");
         await sleep(2600);
         if (!alive()) return;
       }

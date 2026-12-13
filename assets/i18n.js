@@ -45,7 +45,9 @@ window.ARA_I18N = {
 
       "foot.lic": "MIT OR Apache-2.0",
       "foot.contact": "Contact",
-      "foot.copy": "Copyright (c) 2026 <bdi>علاء محمود البدوي</bdi>",
+      "foot.copy": "Copyright (c) 2026 <bdi>Alaa Mahmoud Elbadwy</bdi>",
+      /* the second name waits on its Latin spelling, so no separator is left dangling */
+      "foot.credit": "Alaa Mahmoud Elbadwy",
 
       "lim.h1": "Limits & data",
       "lim.lede": "What Ara has proven and what it has not, where your data goes, and what the files are.",
@@ -133,6 +135,7 @@ window.ARA_I18N = {
       "foot.lic": "مزدوج: <bdi dir=\"ltr\">MIT</bdi> أو <bdi dir=\"ltr\">Apache-2.0</bdi>",
       "foot.contact": "تواصل",
       "foot.copy": "حقوق النشر (c) 2026 <bdi>علاء محمود البدوي</bdi>",
+      "foot.credit": "إبراهيم زين الصابرين · علاء محمود البدوي",
 
       "lim.h1": "الحدود والبيانات",
       "lim.lede": "ما أُثبت وما لم يُثبت، وإلى أين تذهب بياناتك، وما هي الملفات.",
@@ -215,7 +218,8 @@ window.ARA_I18N = {
       "demo.ok": "128 geçti · kaydedildi",
       "foot.lic": "MIT OR Apache-2.0",
       "foot.contact": "İletişim",
-      "foot.copy": "Telif (c) 2026 <bdi>علاء محمود البدوي</bdi>",
+      "foot.copy": "Telif (c) 2026 <bdi>Alaa Mahmoud Elbadwy</bdi>",
+      "foot.credit": "Alaa Mahmoud Elbadwy",
       "lim.h1": "Sınırlar ve veriler",
       "lim.lede": "Ara'nın neyi kanıtladığı, neyi kanıtlamadığı, verinizin nereye gittiği ve dosyaların ne olduğu.",
       "lim.h2": "Sınırlar",
@@ -291,7 +295,8 @@ window.ARA_I18N = {
       "demo.ok": "128 通过 · 已记录",
       "foot.lic": "MIT OR Apache-2.0",
       "foot.contact": "联系",
-      "foot.copy": "版权所有 (c) 2026 <bdi>علاء محمود البدوي</bdi>",
+      "foot.copy": "版权所有 (c) 2026 <bdi>Alaa Mahmoud Elbadwy</bdi>",
+      "foot.credit": "Alaa Mahmoud Elbadwy",
       "lim.h1": "边界与数据",
       "lim.lede": "Ara 证明了什么、还没证明什么，你的数据去了哪里，以及这些文件是什么。",
       "lim.h2": "边界",
@@ -369,7 +374,8 @@ window.ARA_I18N = {
       "demo.ok": "128 прошли · в журнале",
       "foot.lic": "MIT OR Apache-2.0",
       "foot.contact": "Связаться",
-      "foot.copy": "Права (c) 2026 <bdi>علاء محمود البدوي</bdi>",
+      "foot.copy": "Права (c) 2026 <bdi>Alaa Mahmoud Elbadwy</bdi>",
+      "foot.credit": "Alaa Mahmoud Elbadwy",
       "lim.h1": "Границы и данные",
       "lim.lede": "Что Ara доказал, а что нет, куда уходят ваши данные и что это за файлы.",
       "lim.h2": "Границы",
@@ -445,7 +451,8 @@ window.ARA_I18N = {
       "demo.ok": "128 pasaron · registrado",
       "foot.lic": "MIT OR Apache-2.0",
       "foot.contact": "Contacto",
-      "foot.copy": "Copyright (c) 2026 <bdi>علاء محمود البدوي</bdi>",
+      "foot.copy": "Copyright (c) 2026 <bdi>Alaa Mahmoud Elbadwy</bdi>",
+      "foot.credit": "Alaa Mahmoud Elbadwy",
       "lim.h1": "Límites y datos",
       "lim.lede": "Lo que Ara ha demostrado y lo que no, adónde van tus datos y qué son los archivos.",
       "lim.h2": "Límites",
@@ -497,8 +504,6 @@ window.ARA_I18N = {
     "dl.osmacos": "macOS",
     "dl.oswindows": "Windows",
     "dl.macnote": "(macOS)",
-    /* the two people who made it: proper names, the same in every language */
-    "foot.credit": "إبراهيم زين الصابرين · علاء محمود البدوي",
     "cmd.label": "Terminal",
     "demo.name": "ara"
   };

@@ -167,9 +167,12 @@ h1{
   padding:12px 14px;display:inline-flex;align-items:center;gap:10px;max-width:100%;
 }
 .cmd code{
+  /* the command wraps instead of being cut off: it is the whole point of the
+     page, and at 472px a fetch-and-unpack line loses more than half of itself
+     to an ellipsis. The box grows down; nothing else moves. */
   font-family:var(--mono);font-size:var(--fs-4);line-height:1.6;color:var(--code-ink);
-  direction:ltr;unicode-bidi:isolate;text-align:left;white-space:nowrap;
-  overflow:hidden;text-overflow:ellipsis;min-width:0;
+  direction:ltr;unicode-bidi:isolate;text-align:left;white-space:normal;
+  overflow-wrap:anywhere;min-width:0;
 }
 .rel{margin-top:9px;font-size:var(--fs-4);line-height:1.65;color:var(--dim);max-width:50ch}
 

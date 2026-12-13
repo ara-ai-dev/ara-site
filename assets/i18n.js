@@ -500,7 +500,6 @@ window.ARA_I18N = {
     /* the two people who made it: proper names, the same in every language */
     "foot.credit": "إبراهيم زين الصابرين · علاء محمود البدوي",
     "cmd.label": "Terminal",
-    "brand.mark": "ع",
     "demo.name": "ara"
   };
   var all = window.ARA_I18N || {};

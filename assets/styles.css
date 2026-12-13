@@ -110,9 +110,7 @@ html[lang="zh"] .sc{letter-spacing:.08em}
 .site-head{position:relative;z-index:2;border-bottom:1px solid var(--rule)}
 .bar{display:flex;align-items:center;height:var(--head);padding-inline:var(--bar-pad);
   max-width:none;margin:0}
-.brand{display:flex;align-items:center;gap:12px;text-decoration:none}
-.mark{width:32px;height:32px;display:grid;place-items:center;background:var(--ink);
-  color:var(--paper);font-size:17px;line-height:1;padding-bottom:4px;border-radius:var(--r-xs)}
+.brand{display:flex;align-items:center;text-decoration:none}
 .word{font-family:var(--serif);font-size:var(--fs-11);color:var(--ink);letter-spacing:.005em}
 .head-tools{margin-inline-start:auto;display:flex;align-items:center;gap:18px}
 
@@ -391,7 +389,6 @@ p code,li code{font-family:var(--mono);font-size:.88em;background:var(--paper-2)
     --lh-h1:1.5;
   }
   html[dir="ltr"]{--lh-h1:1.15;--lh-lede:1.7}
-  .mark{width:28px;height:28px;font-size:15px}
   .lang-btn{font-size:13px}
   .lang-list button{font-size:14px}
   .hero{padding-block:28px 4px}

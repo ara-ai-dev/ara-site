@@ -1,147 +1,25 @@
-/* Ara site behaviour: language, release facts, copy buttons.
-   No dependencies. Arabic is in the markup, English lives in the table below,
-   and both are applied from tables so the two can never drift apart silently.
-   The scripts load at the end of the body without defer, so the language is
-   applied before the first paint and nobody sees the page flip. */
+/* Ara site behaviour: language, copy, release facts, and the motion on the
+   home page. No dependencies, no network, nothing tracked.
+   Every visible string comes from assets/i18n.js; this file only decides which
+   language is showing and when things move. */
 (function () {
   "use strict";
 
   var D = window.ARA || { assets: {} };
+  var I18N = window.ARA_I18N || {};
+  var CODE = { en: "EN", ar: "ع", tr: "TR", zh: "中", ru: "RU", es: "ES" };
   var $ = function (s, r) { return (r || document).querySelector(s); };
   var $$ = function (s, r) { return Array.prototype.slice.call((r || document).querySelectorAll(s)); };
+  var reduce = window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+  var fine = window.matchMedia && window.matchMedia("(hover:hover) and (pointer:fine)").matches;
 
-  var AR = {
-    "brand.aria": "آرا — الصفحة الرئيسية",
-    "nav.limits": "الحدود والبيانات",
-    "nav.home": "الرئيسية",
-    "lang.aria": "اللغة",
-    "copy.aria": "انسخ",
-    "copy.done": "تم النسخ",
-
-    "hero.h1": "وكيل ذكاء اصطناعي في طرفيتك.",
-    "hero.lede": "يعمل على جهازك، ويسأل قبل أن ينفّذ، ويحفظ سجلًا بالهاش لكل خطوة.",
-    "hero.copy": "انسخ الأمر",
-
-    "card1.t": "يعمل على جهازك",
-    "card1.p": "النموذج والسجل على قرصك.",
-    "card2.t": "يسأل قبل أن ينفّذ",
-    "card2.p": "كل استدعاء أداة يمرّ على سياسة تراها.",
-    "card3.t": "سجل متسلسل بالهاش",
-    "card3.p": "كل خطوة تحمل بصمة التي قبلها.",
-
-    "rel.line": "الإصدار الأول لم يصدر بعد؛ هذا الأمر يعمل مع أول نسخة.",
-    "rel.link": "الحدود والبيانات",
-
-    "foot.lic": "مزدوج: <bdi dir=\"ltr\">MIT</bdi> أو <bdi dir=\"ltr\">Apache-2.0</bdi>",
-    "foot.contact": "تواصل",
-    "foot.copy": "حقوق النشر (c) 2026 <bdi>علاء محمود البدوي</bdi>",
-
-    "about.kicker": "عن آرا",
-    "about.made": "من صنعه",
-
-    "lim.h1": "الحدود والبيانات",
-    "lim.lede": "ما أُثبت وما لم يُثبت، وإلى أين تذهب بياناتك، وما هي الملفات.",
-    "lim.h2": "الحدود",
-    "lim.1": "الإصدار {ver}. برنامج فتِيّ: توقّع خشونة في الحواف، واقرأ السجل حين يفاجئك شيء.",
-    "lim.2": "النسخة التي شُغّلت هنا بُنيت من هذا الكود على هذا الجهاز، والملف المنشور سيُبنى من الكود نفسه. ولم يُشغَّل آرا على ويندوز بعد.",
-    "lim.3": "لا نموذج مضمّن. الجودة والسرعة للنموذج لا لآرا، وهذه الصفحة لا تنشر أي قياسات أداء.",
-    "lim.4": "التطبيق المصغّر في تليجرام يحتاج نفقًا عامًا. يستطيع آرا تثبيت cloudflared لك، لكنه يعرض عليك الملف والبصمة أولًا ولا يثبّت شيئًا دون موافقتك.",
-    "lim.5": "سجل التدقيق سجل محلي: يبيّن ما حدث على جهازك وهل تغيّر الملف بعده. وهو ليس شهادة من طرف ثالث.",
-    "lim.6": "الأذونات سياسة آرا نفسها، وكل قرار يتخذه يُكتب في السجل الذي تقرأه.",
-
-    "data.h2": "إلى أين تذهب بياناتك",
-    "data.localh": "البناء الذي يمكنك تنزيله اليوم",
-    "data.localp": "المسار الافتراضي محلي بالكامل. النموذج يعمل على جهازك، وسجل التدقيق يُكتب على قرصك، ولا يخرج شيء إلى أي خادم. الشبكة تُستخدم مرة واحدة لجلب النموذج وبيئة التشغيل، وبعدها يعمل بلا إنترنت.",
-    "data.cloudtag": "ليس في هذا البناء",
-    "data.cloudh": "وضع سحابي اختياري",
-    "data.cloudp": "قيد العمل، وليس في هذا البناء. حين يصدر، لن يحمل العميل سوى توكن آرا، وتبقى مفاتيح المزوّدين على الخادم. لا شيء منه يعمل اليوم، وهذه الصفحة لن تدّعي غير ذلك.",
-    "data.pagep": "وهذه الصفحة نفسها: بلا تحليلات، وبلا كوكيز، وبلا أي طلب إلى طرف ثالث.",
-
-    "dl.h2": "الملفات",
-    "dl.linux": "لينكس · x86_64",
-    "dl.windows": "ويندوز · x86_64",
-    "dl.get": "تنزيل",
-    "dl.wait": "الإصدار الأول قادم. سيُنشر الملف وبصمته هنا حين يصدر.",
-    "dl.linuxnote": "ELF 64 بت، x86-64. بُنيت من هذا الكود وشُغّلت على لينكس.",
-    "dl.winwarn": "PE32+ console، x86-64. نسخة ويندوز من الكود نفسه. لم يُشغَّل آرا على ويندوز بعد.",
-    "dl.note": "كل نسخة تُبنى من الكود نفسه وتُنشر كملف واحد، لا مثبّت. بلا خطوة بناء، وبلا مدير حزم، وبلا أي شيء يُضاف إلى نظامك.",
-
-    "try.h2": "ما يحدث في أول تشغيل",
-    "try.s3p": "لا يجد آرا إعدادًا، فيجهّز ما يحتاجه بنفسه: ينزّل محرّك llama.cpp المثبّت على إصداره ويتحقّق من بصمته قبل أن يفكّ شيئًا، ثم ينزّل النموذج الأكبر الذي يناسب جهازك بأريحية، لا الأكبر الذي يتّسع له بالكاد، ويحسب نافذة السياق المتاحة، ويشغّل النموذج، ويكتب ملف التعريف، ثم يفتح محادثة.",
-    "try.s3p2": "ولو كان على جهازك مشغّل يعمل أصلًا (Ollama أو LM Studio أو vLLM أو llama-server) يستخدمه بدل أن ينزّل محرّكًا ثانيًا. ولو لم يتّسع أي نموذج، أو تعذّر التنزيل، يقول لك ما حدث ويعرض عليك الطريقين: مشغّلًا محليًا تثبّته أنت، أو مزوّدًا بمفتاح.",
-    "try.more": "اسم الملف على حسب المنصة، والبرنامج داخله اسمه <code>ara</code>. شغّله بالاسم الذي نزّلته، أو انقله إلى <code>~/.local/bin/ara</code> لتناديه بـ<code>ara</code>. و<code>doctor</code> يفحص الإعداد، و<code>--help</code> يعرض الأوامر، و<code>version</code> يطبع الإصدار والبصمة التي بُني منها.",
-    "try.models": "آرا لا يضمّ نموذجًا. يعمل مع نموذج على جهازك، وأي نقطة وصول متوافقة مع OpenAI تعمل أيضًا لو فضّلت نموذجًا عن بُعد."
-  };
-
-  var EN = {
-    "brand.aria": "Ara — home",
-    "nav.limits": "Limits & data",
-    "nav.home": "Home",
-    "lang.aria": "Language",
-    "copy.aria": "Copy",
-    "copy.done": "Copied",
-
-    "hero.h1": "An AI agent in your terminal.",
-    "hero.lede": "It runs on your machine, asks before it acts, and keeps a hash-chained log.",
-    "hero.copy": "Copy the command",
-
-    "card1.t": "Runs on your machine",
-    "card1.p": "The model and the log stay on your disk.",
-    "card2.t": "Asks before it acts",
-    "card2.p": "Every tool call goes through a policy you can see.",
-    "card3.t": "A hash-chained log",
-    "card3.p": "Every step carries the hash of the one before it.",
-
-    "rel.line": "The first release is not out yet; this command works with the first one.",
-    "rel.link": "Limits & data",
-
-    "foot.lic": "MIT OR Apache-2.0",
-    "foot.contact": "Contact",
-    "foot.copy": "Copyright (c) 2026 <bdi>علاء محمود البدوي</bdi>",
-
-    "about.kicker": "About",
-    "about.made": "Who made it",
-
-    "lim.h1": "Limits & data",
-    "lim.lede": "What Ara has proven and what it has not, where your data goes, and what the files are.",
-    "lim.h2": "Limits",
-    "lim.1": "It is version {ver}. Young software: expect rough edges and read the log when something surprises you.",
-    "lim.2": "The build that ran here was compiled from this source on this machine; the published file will be built from the same source. Ara has not been run on Windows yet.",
-    "lim.3": "No model is included. Quality and speed are the model's, not Ara's, and this page publishes no benchmarks.",
-    "lim.4": "The Telegram Mini App needs a public tunnel. Ara can install cloudflared for you, but it shows you the exact file and checksum first and installs nothing without your say-so.",
-    "lim.5": "The audit log is a local record. It shows what happened on your machine and whether the file changed afterwards; it is not a notarised proof for anyone else.",
-    "lim.6": "Permissions are Ara's own policy, and every decision it makes lands in the log you can read.",
-
-    "data.h2": "Where your data goes",
-    "data.localh": "The build you can download today",
-    "data.localp": "The default path is local end to end. The model runs on your machine, the audit log is written to your disk, and nothing is sent to a server. The network is used once, to fetch the model and the runtime; after that it runs without internet.",
-    "data.cloudtag": "Not in this build",
-    "data.cloudh": "Optional cloud mode",
-    "data.cloudp": "In progress, and not part of this build. When it ships, the only thing the client holds is your Ara token; provider keys stay on the server. None of it works today, and this page will not claim otherwise.",
-    "data.pagep": "This page itself: no analytics, no cookies, no requests to a third party.",
-
-    "dl.h2": "The files",
-    "dl.linux": "Linux · x86_64",
-    "dl.windows": "Windows · x86_64",
-    "dl.get": "Download",
-    "dl.wait": "The first release is coming. The file and its checksum go here when it is out.",
-    "dl.linuxnote": "ELF 64-bit, x86-64. Built from this source and run on Linux.",
-    "dl.winwarn": "PE32+ console, x86-64. A Windows build of the same source. Ara has not been run on Windows yet.",
-    "dl.note": "Every release is built from the same source and published as a plain file, not an installer. No build step, no package manager, nothing added to your system.",
-
-    "try.h2": "What happens on the first run",
-    "try.s3p": "Ara finds nothing configured, so it sets up what it needs itself: it downloads a pinned llama.cpp build and checks its published checksum before unpacking anything, then downloads the largest model that fits this machine comfortably rather than the largest that barely fits, works out the context window it can afford, starts it, writes its profile, and opens a chat.",
-    "try.s3p2": "If a runner is already answering on your machine (Ollama, LM Studio, vLLM or llama-server), it uses that instead of installing a second one. If no model fits, or the download fails, it says what happened and offers the two ways forward: a local runner you install, or a hosted provider with a key.",
-    "try.more": "The file is named by platform; the program inside is <code>ara</code>. Run it under the downloaded name, or move it to <code>~/.local/bin/ara</code> to call it as <code>ara</code>. <code>doctor</code> checks the setup, <code>--help</code> lists the commands, and <code>version</code> prints the version and the commit it was built from.",
-    "try.models": "Ara does not ship a model. It works with a model on your machine, and any OpenAI-compatible endpoint works too if you would rather use a remote one."
-  };
-
-  var state = { lang: "ar" };
+  var state = { lang: "en" };
 
   function t(key) {
-    var v = state.lang === "ar" ? AR[key] : EN[key];
-    if (v == null) v = EN[key] != null ? EN[key] : AR[key];
-    return v == null ? key : v;
+    var pack = I18N[state.lang] || I18N.en;
+    var v = pack && pack.t ? pack.t[key] : null;
+    if (v == null && I18N.en && I18N.en.t) v = I18N.en.t[key];
+    return v == null ? "" : v;
   }
 
   /* ---------- commands ---------- */
@@ -151,7 +29,14 @@
     var linux = (a.linux && a.linux.name) || "ara-linux-x86_64";
     var win = (a.windows && a.windows.name) || "ara-windows-x86_64.exe";
     switch (key) {
-      case "hero": return "chmod +x " + linux + "\n./" + linux;
+      case "hero":
+        /* once a release exists the hero line stands on its own: fetch, run.
+           Until then it names the file it will use, and the page says so. */
+        if (D.published === true && D.releaseBase) {
+          return "curl -fsSL " + String(D.releaseBase).replace(/\/?$/, "/") + linux +
+            " -o ara && chmod +x ara && ./ara";
+        }
+        return "chmod +x " + linux + " && ./" + linux;
       case "linux-verify": return "sha256sum " + linux;
       case "linux-run": return "chmod +x " + linux + "\n./" + linux;
       case "win-verify": return "Get-FileHash .\\" + win + " -Algorithm SHA256";
@@ -167,17 +52,20 @@
       var pre = document.createElement("pre");
       pre.textContent = text;
       box.appendChild(pre);
-      /* the hero's command is copied by the one button above it, so the box
-         carries no second control of its own */
-      if (!box.classList.contains("hero-cmd")) {
-        var btn = document.createElement("button");
-        btn.type = "button";
-        btn.className = "copy";
-        btn.setAttribute("aria-label", t("copy.aria"));
-        btn.textContent = "⧉";
-        btn.addEventListener("click", function () { copy(text); });
-        box.appendChild(btn);
-      }
+      /* the hero's command is copied by the button above it, so it carries no
+         second control of its own */
+      if (box.classList.contains("hero-cmd")) return;
+      var btn = document.createElement("button");
+      btn.type = "button";
+      btn.className = "copy";
+      btn.setAttribute("aria-label", t("hero.copy"));
+      btn.textContent = "⧉";
+      btn.addEventListener("click", function () {
+        copy(text);
+        btn.textContent = "✓";
+        setTimeout(function () { btn.textContent = "⧉"; }, 1600);
+      });
+      box.appendChild(btn);
     });
   }
 
@@ -232,35 +120,31 @@
   /* ---------- language ---------- */
 
   function applyLang(lang) {
-    state.lang = lang === "ar" ? "ar" : "en";
-    var rtl = state.lang === "ar";
+    state.lang = I18N[lang] ? lang : "en";
+    var pack = I18N[state.lang];
+    var rtl = pack.dir === "rtl";
     var root = document.documentElement;
     root.lang = state.lang;
     root.dir = rtl ? "rtl" : "ltr";
+    root.setAttribute("data-lang", state.lang);
 
-    var tEn = root.getAttribute("data-title-en");
-    var tAr = root.getAttribute("data-title-ar");
-    if (tAr || tEn) document.title = rtl ? tAr : tEn;
+    document.title = pack.meta.title;
     var meta = $('meta[name="description"]');
-    if (meta) {
-      var dEn = root.getAttribute("data-desc-en");
-      var dAr = root.getAttribute("data-desc-ar");
-      if (rtl ? dAr : dEn) meta.setAttribute("content", rtl ? dAr : dEn);
-    }
+    if (meta) meta.setAttribute("content", pack.meta.desc);
     var ogTitle = $('meta[property="og:title"]');
-    if (ogTitle) ogTitle.setAttribute("content", document.title);
+    if (ogTitle) ogTitle.setAttribute("content", pack.meta.title);
     var ogDesc = $('meta[property="og:description"]');
-    if (ogDesc && meta) ogDesc.setAttribute("content", meta.getAttribute("content"));
+    if (ogDesc) ogDesc.setAttribute("content", pack.meta.desc);
     var ogLocale = $('meta[property="og:locale"]');
-    if (ogLocale) ogLocale.setAttribute("content", rtl ? "ar_AR" : "en_US");
+    if (ogLocale) ogLocale.setAttribute("content", state.lang === "ar" ? "ar_AR" : state.lang + "_" + state.lang.toUpperCase());
     var ogAlt = $('meta[property="og:locale:alternate"]');
-    if (ogAlt) ogAlt.setAttribute("content", rtl ? "en_US" : "ar_AR");
+    if (ogAlt) ogAlt.setAttribute("content", state.lang === "ar" ? "en_US" : "ar_AR");
 
     $$("[data-i18n]").forEach(function (el) {
-      var val = state.lang === "ar" ? AR[el.getAttribute("data-i18n")] : EN[el.getAttribute("data-i18n")];
-      if (val == null) return;
+      var val = t(el.getAttribute("data-i18n"));
+      if (!val) return;
       if (val.indexOf("<") >= 0) el.innerHTML = val; else el.textContent = val;
-      if (el.innerHTML.indexOf("{ver}") >= 0) {
+      if (val.indexOf("{ver}") >= 0) {
         var v = D.version || "—";
         if (el.childElementCount === 0) el.textContent = el.textContent.replace(/\{ver\}/g, v);
         else el.innerHTML = el.innerHTML.replace(/\{ver\}/g, v);
@@ -269,26 +153,76 @@
     $$("[data-i18n-aria]").forEach(function (el) {
       el.setAttribute("aria-label", t(el.getAttribute("data-i18n-aria")));
     });
+    $$("[data-i18n-alt]").forEach(function (el) {
+      el.setAttribute("alt", t(el.getAttribute("data-i18n-alt")));
+    });
+
+    var btn = $("[data-lang-btn]");
+    if (btn) {
+      var codeEl = $("[data-lang-code]", btn);
+      if (codeEl) codeEl.textContent = CODE[state.lang] || "EN";
+      btn.setAttribute("aria-label", t("lang.label"));
+    }
     $$("[data-set-lang]").forEach(function (b) {
-      b.setAttribute("aria-pressed", String(b.getAttribute("data-set-lang") === state.lang));
+      b.setAttribute("aria-selected", String(b.getAttribute("data-set-lang") === state.lang));
     });
 
     renderCode();
     renderFacts();
+    sizeDemo();
+    startDemo();
     try { localStorage.setItem("ara:lang", state.lang); } catch (e) {}
   }
 
-  /* ---------- copy ---------- */
+  function buildLangMenu() {
+    var list = $("[data-lang-list]");
+    if (!list) return;
+    list.textContent = "";
+    Object.keys(I18N).forEach(function (code) {
+      var li = document.createElement("li");
+      var b = document.createElement("button");
+      b.type = "button";
+      b.setAttribute("role", "option");
+      b.setAttribute("data-set-lang", code);
+      b.setAttribute("lang", code);
+      b.innerHTML = '<span class="lang-code">' + (CODE[code] || "") + "</span>" +
+                    '<span class="lang-name">' + I18N[code].name + "</span>";
+      b.addEventListener("click", function () {
+        applyLang(code);
+        closeMenu();
+        var trigger = $("[data-lang-btn]");
+        if (trigger) trigger.focus();
+      });
+      li.appendChild(b);
+      list.appendChild(li);
+    });
+  }
 
-  var toastTimer = null;
+  function closeMenu() {
+    var menu = $("[data-lang-menu]");
+    var list = $("[data-lang-list]");
+    var btn = $("[data-lang-btn]");
+    if (list) list.hidden = true;
+    if (menu) menu.classList.remove("open");
+    if (btn) btn.setAttribute("aria-expanded", "false");
+  }
+
+  /* ---------- copy, with the label doing the talking ---------- */
+
+  var labelTimer = null;
   function copy(text) {
     var done = function () {
-      var toast = $("#toast");
-      if (!toast) return;
-      toast.textContent = t("copy.done");
-      toast.hidden = false;
-      clearTimeout(toastTimer);
-      toastTimer = setTimeout(function () { toast.hidden = true; }, 1500);
+      $$("[data-copy]").forEach(function (b) {
+        var label = $("[data-copy-label]", b) || b;
+        if (!b.getAttribute("data-label")) b.setAttribute("data-label", label.textContent);
+        b.classList.add("copied");
+        label.textContent = t("hero.copied");
+        clearTimeout(labelTimer);
+        labelTimer = setTimeout(function () {
+          b.classList.remove("copied");
+          label.textContent = t("hero.copy");
+        }, 2000);
+      });
     };
     if (navigator.clipboard && navigator.clipboard.writeText) {
       navigator.clipboard.writeText(text).then(done, function () { fallback(text, done); });
@@ -308,18 +242,259 @@
     document.body.removeChild(ta);
   }
 
+  /* ---------- the demo: a real exchange, typed out ---------- */
+
+  /* One height for every language: measure the tallest of the six at the
+     current width and hold the window there, so switching language never
+     moves the page and no line is ever cut. */
+  var sizeTimer = null;
+  function sizeDemo() {
+    var demo = $("[data-demo]");
+    if (!demo) return;
+    var body = $(".demo-body", demo);
+    if (!body) return;
+    var probe = document.createElement("div");
+    probe.className = "demo-body";
+    probe.setAttribute("aria-hidden", "true");
+    probe.style.cssText = "position:absolute;left:0;right:0;top:0;height:auto;" +
+      "visibility:hidden;pointer-events:none;min-height:0";
+    demo.appendChild(probe);
+    var tallest = 0;
+    Object.keys(I18N).forEach(function (code) {
+      var pack = I18N[code].t || {};
+      probe.textContent = "";
+      ["you", "ara1", "ara2", "perm", "ok"].forEach(function (k) {
+        var p = document.createElement("p");
+        p.className = "demo-line";
+        p.textContent = pack["demo." + k] || "";
+        probe.appendChild(p);
+      });
+      tallest = Math.max(tallest, probe.scrollHeight);
+    });
+    probe.remove();
+    if (tallest) body.style.height = Math.ceil(tallest + 8) + "px";
+  }
+
+  var demoToken = 0;
+  function sleep(ms) { return new Promise(function (r) { setTimeout(r, ms); }); }
+
+  function startDemo() {
+    var box = $("[data-demo]");
+    if (!box) return;
+    var token = ++demoToken;
+    var you = $("[data-demo-you]", box);
+    var a1 = $("[data-demo-a1]", box);
+    var a2 = $("[data-demo-a2]", box);
+    var perm = $("[data-demo-perm]", box);
+    var allow = $("[data-demo-allow]", box);
+    var ok = $("[data-demo-ok]", box);
+    if (!you || !a1 || !a2 || !perm || !allow || !ok) return;
+
+    var lines = [t("demo.you"), t("demo.ara1"), t("demo.ara2"), t("demo.perm"), t("demo.allow"), t("demo.ok")];
+
+    function clear() {
+      [you, a1, a2, $("[data-demo-perm-text]", box) || perm, ok].forEach(function (el) {
+        if (el) el.textContent = "";
+      });
+      perm.classList.remove("show", "approved");
+      ok.classList.remove("show");
+      allow.textContent = lines[4];
+    }
+
+    function type(el, text, alive) {
+      return new Promise(function (resolve) {
+        var i = 0;
+        var step = Math.max(9, Math.min(34, Math.round(640 / Math.max(1, text.length))));
+        (function tick() {
+          if (!alive()) return resolve();
+          if (i >= text.length) { el.classList.remove("typing"); return resolve(); }
+          el.classList.add("typing");
+          el.textContent = text.slice(0, ++i);
+          setTimeout(tick, step);
+        })();
+      });
+    }
+
+    /* the finished exchange, held still, for anyone who asked for less motion */
+    function still() {
+      clear();
+      you.textContent = lines[0];
+      a1.textContent = lines[1];
+      a2.textContent = lines[2];
+      perm.classList.add("show", "approved");
+      $("[data-demo-perm-text]", box).textContent = lines[3];
+      allow.textContent = lines[4];
+      ok.textContent = lines[5];
+      ok.classList.add("show");
+    }
+
+    if (reduce) { still(); return; }
+
+    var alive = function () { return token === demoToken; };
+
+    (async function loop() {
+      for (;;) {
+        if (!alive()) return;
+        clear();
+        await sleep(320);
+        if (!alive()) return;
+        await type(you, lines[0], alive);
+        await sleep(420);
+        if (!alive()) return;
+        await type(a1, lines[1], alive);
+        await sleep(220);
+        if (!alive()) return;
+        await type(a2, lines[2], alive);
+        await sleep(420);
+        if (!alive()) return;
+        $("[data-demo-perm-text]", box).textContent = lines[3];
+        perm.classList.add("show");
+        await sleep(760);
+        if (!alive()) return;
+        perm.classList.add("approved");
+        await sleep(300);
+        if (!alive()) return;
+        await type(ok, lines[5], alive);
+        ok.classList.add("show");
+        await sleep(2600);
+        if (!alive()) return;
+      }
+    })();
+  }
+
+  /* ---------- motion ---------- */
+
+  function reveals() {
+    var items = $$("[data-reveal]");
+    if (!items.length) return;
+    if (reduce || !("IntersectionObserver" in window)) {
+      items.forEach(function (el) { el.classList.add("in"); });
+      return;
+    }
+    var io = new IntersectionObserver(function (entries) {
+      entries.forEach(function (e) {
+        if (!e.isIntersecting) return;
+        var el = e.target;
+        var i = Number(el.getAttribute("data-reveal") || 0);
+        el.style.transitionDelay = (i * 90) + "ms";
+        el.classList.add("in");
+        io.unobserve(el);
+      });
+    }, { rootMargin: "0px 0px -12% 0px", threshold: 0.08 });
+    items.forEach(function (el) { io.observe(el); });
+  }
+
+  function heroIn() {
+    if (reduce) return;
+    document.body.classList.add("is-in");
+  }
+
+  /* the frame answers the pointer, and rides the scroll a little slower than
+     the page so it reads as an object */
+  function frame() {
+    var el = $("[data-frame]");
+    if (!el || reduce) return;
+    var wrap = el.parentNode;
+    var tilt = false, tx = 0, ty = 0, py = 0, raf = 0;
+
+    function paint() {
+      raf = 0;
+      el.style.transform = "translate3d(0," + py.toFixed(2) + "px,0) " +
+        "rotateX(" + tx.toFixed(2) + "deg) rotateY(" + ty.toFixed(2) + "deg)";
+    }
+    function queue() { if (!raf) raf = requestAnimationFrame(paint); }
+
+    function onScroll() {
+      var r = wrap.getBoundingClientRect();
+      var vh = window.innerHeight || 800;
+      var p = Math.max(-1, Math.min(1, (r.top + r.height / 2 - vh / 2) / vh));
+      py = p * -18;
+      queue();
+    }
+    window.addEventListener("scroll", onScroll, { passive: true });
+    window.addEventListener("resize", onScroll, { passive: true });
+    onScroll();
+
+    if (!fine) return;
+    wrap.addEventListener("pointermove", function (e) {
+      var r = wrap.getBoundingClientRect();
+      var x = (e.clientX - r.left) / r.width - 0.5;
+      var y = (e.clientY - r.top) / r.height - 0.5;
+      tilt = true;
+      ty = Math.max(-3.2, Math.min(3.2, x * 6));
+      tx = Math.max(-2.2, Math.min(2.2, -y * 4.4));
+      el.classList.add("tilting");
+      queue();
+    });
+    wrap.addEventListener("pointerleave", function () {
+      if (!tilt) return;
+      tilt = false; tx = 0; ty = 0;
+      el.classList.remove("tilting");
+      queue();
+    });
+  }
+
   /* ---------- boot ---------- */
 
   var stored = null;
   try { stored = localStorage.getItem("ara:lang"); } catch (e) {}
-  var lang = stored === "ar" || stored === "en" ? stored : document.documentElement.lang;
+  /* an explicit ?lang= wins over the remembered choice, so a link can point at
+     one language without changing what the reader keeps */
+  try {
+    var q = new URLSearchParams(location.search).get("lang");
+    if (q && I18N[q]) stored = q;
+  } catch (e) {}
+  var boot = stored && I18N[stored] ? stored : document.documentElement.lang;
 
-  $$("[data-set-lang]").forEach(function (b) {
-    b.addEventListener("click", function () { applyLang(b.getAttribute("data-set-lang")); });
-  });
+  buildLangMenu();
+  applyLang(boot);
+
+  var langBtn = $("[data-lang-btn]");
+  var langList = $("[data-lang-list]");
+  if (langBtn && langList) {
+    langBtn.addEventListener("click", function () {
+      var open = langList.hidden;
+      langList.hidden = !open;
+      langBtn.setAttribute("aria-expanded", String(open));
+      var menu = $("[data-lang-menu]");
+      if (menu) menu.classList.toggle("open", open);
+      if (open) {
+        var cur = $('[data-set-lang="' + state.lang + '"]', langList);
+        if (cur) cur.focus();
+      }
+    });
+    document.addEventListener("click", function (e) {
+      var menu = $("[data-lang-menu]");
+      if (menu && !menu.contains(e.target)) closeMenu();
+    });
+    document.addEventListener("keydown", function (e) {
+      if (e.key === "Escape") { closeMenu(); langBtn.focus(); }
+    });
+  }
+
   $$("[data-copy]").forEach(function (b) {
     b.addEventListener("click", function () { copy(codeFor(b.getAttribute("data-copy"))); });
   });
 
-  applyLang(lang);
+  /* the primary button has a job today, before any binary exists: show the
+     thing moving. It never copies a command nobody can run yet. */
+  $$("[data-demo-jump]").forEach(function (b) {
+    b.addEventListener("click", function () {
+      var demo = $("[data-demo]");
+      if (!demo) return;
+      demo.scrollIntoView({ behavior: reduce ? "auto" : "smooth", block: "nearest" });
+      startDemo();
+      demo.classList.add("live");
+      setTimeout(function () { demo.classList.remove("live"); }, 1800);
+    });
+  });
+
+  heroIn();
+  reveals();
+  frame();
+  sizeDemo();
+  window.addEventListener("resize", function () {
+    clearTimeout(sizeTimer);
+    sizeTimer = setTimeout(sizeDemo, 160);
+  }, { passive: true });
 })();

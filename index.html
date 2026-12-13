@@ -1,42 +1,40 @@
 <!doctype html>
-<html lang="ar" dir="rtl"
-      data-title-en="Ara — an AI agent in your terminal"
-      data-title-ar="آرا — وكيل ذكاء اصطناعي في طرفيتك"
-      data-desc-en="Ara runs on your machine, asks before it acts, and keeps a hash-chained log of every step."
-      data-desc-ar="آرا يعمل على جهازك، ويسأل قبل أن ينفّذ، ويحفظ سجلًا متسلسلًا بالهاش لكل خطوة.">
+<html lang="en" dir="ltr">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>آرا — وكيل ذكاء اصطناعي في طرفيتك</title>
-<meta name="description" content="آرا يعمل على جهازك، ويسأل قبل أن ينفّذ، ويحفظ سجلًا متسلسلًا بالهاش لكل خطوة.">
+<title>Ara</title>
+<meta name="description" content="">
 <link rel="canonical" href="https://ara-ai-dev.github.io/ara-site/">
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="Ara">
-<meta property="og:title" content="آرا — وكيل ذكاء اصطناعي في طرفيتك">
-<meta property="og:description" content="آرا يعمل على جهازك، ويسأل قبل أن ينفّذ، ويحفظ سجلًا متسلسلًا بالهاش لكل خطوة.">
+<meta property="og:title" content="Ara">
+<meta property="og:description" content="">
 <meta property="og:url" content="https://ara-ai-dev.github.io/ara-site/">
-<meta property="og:locale" content="ar_AR">
-<meta property="og:locale:alternate" content="en_US">
+<meta property="og:locale" content="en_US">
+<meta property="og:locale:alternate" content="ar_AR">
 <meta name="twitter:card" content="summary">
-<meta name="color-scheme" content="dark light">
-<meta name="theme-color" content="#0d1117" media="(prefers-color-scheme: dark)">
-<meta name="theme-color" content="#f5f7fa" media="(prefers-color-scheme: light)">
+<meta name="color-scheme" content="dark">
+<meta name="theme-color" content="#0d1117">
 <link rel="icon" href="assets/icon.svg" type="image/svg+xml">
 <link rel="stylesheet" href="assets/styles.css">
 <script>
-/* Set the language before the first paint, from the stored choice or the
-   browser's own language: Arabic browser, Arabic page; anything else, English.
-   Nothing here needs the network and nothing is written to a server. */
+/* Language before the first paint: the stored choice, else the browser's own
+   preference list, else English. Nothing here uses the network. */
 (function () {
+  var known = { ar: "ar", tr: "tr", zh: "zh", ru: "ru", es: "es", en: "en" };
   var lang = null;
   try { lang = localStorage.getItem("ara:lang"); } catch (e) {}
   var q = null;
   try { q = new URLSearchParams(location.search).get("lang"); } catch (e) {}
-  if (q !== "ar" && q !== "en") q = null;
-  if (q) lang = q;
-  if (lang !== "ar" && lang !== "en") {
-    var l = (navigator.languages && navigator.languages[0]) || navigator.language || "";
-    lang = l.toLowerCase().indexOf("ar") === 0 ? "ar" : "en";
+  if (q && known[q]) lang = q;
+  if (!lang || !known[lang]) {
+    var list = navigator.languages || [navigator.language || "en"];
+    lang = "en";
+    for (var i = 0; i < list.length; i++) {
+      var code = String(list[i] || "").toLowerCase().split("-")[0];
+      if (known[code]) { lang = known[code]; break; }
+    }
   }
   var el = document.documentElement;
   el.lang = lang;
@@ -44,66 +42,97 @@
 })();
 </script>
 </head>
-<body>
+<body class="home">
 
 <header class="site-head">
   <div class="wrap head-inner">
-    <a class="brand" href="index.html" aria-label="آرا — الصفحة الرئيسية" data-i18n-aria="brand.aria">
+    <a class="brand" href="index.html" data-i18n-aria="brand.aria">
       <span class="brand-mark" aria-hidden="true">ع</span>
       <span class="brand-name">Ara</span>
-      <span class="brand-ver" data-ver>v—</span>
+      <span class="brand-ver" data-ver>v0.1.0</span>
     </a>
     <div class="head-tools">
-      <a class="nav-one" href="limits.html" data-i18n="nav.limits">الحدود والبيانات</a>
-      <div class="lang-switch" role="group" aria-label="اللغة" data-i18n-aria="lang.aria">
-        <button type="button" data-set-lang="en" aria-pressed="false" lang="en">EN</button>
-        <button type="button" data-set-lang="ar" aria-pressed="true" lang="ar">ع</button>
+      <a class="nav-one" href="limits.html" data-i18n="nav.limits"></a>
+      <div class="lang-menu" data-lang-menu>
+        <button class="lang-btn" type="button" data-lang-btn aria-haspopup="listbox" aria-expanded="false" data-i18n-aria="lang.label">
+          <span data-lang-code>EN</span>
+          <svg class="chev" viewBox="0 0 12 12" aria-hidden="true"><path d="M2.5 4.5 6 8l3.5-3.5" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"/></svg>
+        </button>
+        <ul class="lang-list" data-lang-list role="listbox" hidden></ul>
       </div>
     </div>
   </div>
 </header>
 
 <main id="top">
+  <div class="glow" aria-hidden="true"></div>
 
   <section class="hero wrap">
-    <h1 data-i18n="hero.h1">وكيل ذكاء اصطناعي في طرفيتك.</h1>
-    <p class="lede" data-i18n="hero.lede">يعمل على جهازك، ويسأل قبل أن ينفّذ، ويحفظ سجلًا بالهاش لكل خطوة.</p>
-    <p class="hero-actions">
-      <button type="button" class="btn primary" data-copy="hero" data-i18n="hero.copy">انسخ الأمر</button>
-    </p>
-    <div class="code hero-cmd" data-code="hero"></div>
-    <p class="note rel"><span data-i18n="rel.line">الإصدار الأول لم يصدر بعد؛ هذا الأمر يعمل مع أول نسخة.</span> <a href="limits.html" data-i18n="rel.link">الحدود والبيانات</a></p>
+    <div class="hero-text">
+      <h1 class="rise" style="--d:0ms" data-i18n="hero.h1"></h1>
+      <p class="lede rise" style="--d:90ms" data-i18n="hero.lede"></p>
+      <div class="hero-actions rise" style="--d:180ms">
+        <button type="button" class="btn primary" data-demo-jump data-i18n="hero.see"></button>
+        <a class="btn ghost" href="limits.html" data-i18n="hero.limits"></a>
+      </div>
+      <div class="rise" style="--d:270ms">
+        <div class="hero-cmd" data-code="hero"></div>
+        <p class="rel" data-i18n="rel.line"></p>
+      </div>
+    </div>
+
+    <div class="hero-demo rise" style="--d:360ms">
+      <div class="demo" data-demo aria-hidden="true">
+        <div class="demo-bar">
+          <span class="demo-dot"></span><span class="demo-dot"></span><span class="demo-dot"></span>
+          <span class="demo-name">ara</span>
+        </div>
+        <div class="demo-body">
+          <p class="demo-line you"><span class="demo-prompt">›</span><span data-demo-you></span></p>
+          <p class="demo-line ara" data-demo-a1></p>
+          <p class="demo-line ara" data-demo-a2></p>
+          <p class="demo-perm" data-demo-perm><span data-demo-perm-text></span><span class="demo-key" data-demo-allow></span></p>
+          <p class="demo-line ok" data-demo-ok></p>
+        </div>
+      </div>
+    </div>
+    <p class="shot-cap" data-i18n="shot.cap"></p>
   </section>
 
-  <section class="wrap section">
-    <div class="cards three">
-      <article class="card">
-        <h3 data-i18n="card1.t">يعمل على جهازك</h3>
-        <p data-i18n="card1.p">النموذج والسجل على قرصك.</p>
+  <div class="wrap shot">
+    <div class="shot-frame" data-frame>
+      <img src="assets/shots/app.png" width="1600" height="882" alt="" data-i18n-alt="shot.alt" decoding="async">
+    </div>
+  </div>
+
+  <section class="wrap cards-sec">
+    <div class="cards three quiet">
+      <article class="card" data-reveal="0">
+        <h3 data-i18n="card1.t"></h3>
+        <p data-i18n="card1.p"></p>
       </article>
-      <article class="card">
-        <h3 data-i18n="card2.t">يسأل قبل أن ينفّذ</h3>
-        <p data-i18n="card2.p">كل استدعاء أداة يمرّ على سياسة تراها.</p>
+      <article class="card" data-reveal="1">
+        <h3 data-i18n="card2.t"></h3>
+        <p data-i18n="card2.p"></p>
       </article>
-      <article class="card">
-        <h3 data-i18n="card3.t">سجل متسلسل بالهاش</h3>
-        <p data-i18n="card3.p">كل خطوة تحمل بصمة التي قبلها.</p>
+      <article class="card" data-reveal="2">
+        <h3 data-i18n="card3.t"></h3>
+        <p data-i18n="card3.p"></p>
       </article>
     </div>
   </section>
 
 </main>
 
-<footer class="site-foot">
+<footer class="site-foot" data-reveal="3">
   <div class="wrap foot-inner">
-    <p class="foot-links"><strong>Ara</strong><span class="sep" aria-hidden="true">·</span><span data-i18n="foot.lic">مزدوج: <bdi dir="ltr">MIT</bdi> أو <bdi dir="ltr">Apache-2.0</bdi></span><span class="sep" aria-hidden="true">·</span><a data-contact-link data-i18n="foot.contact" href="mailto:Zeroxjacks@gmail.com">تواصل</a><span class="sep" aria-hidden="true">·</span><a href="limits.html" data-i18n="nav.limits">الحدود والبيانات</a></p>
-    <p class="fine foot-copy" data-i18n="foot.copy">حقوق النشر (c) 2026 <bdi>علاء محمود البدوي</bdi></p>
+    <p class="foot-links"><strong>Ara</strong><span class="sep" aria-hidden="true">·</span><span data-i18n="foot.lic"></span><span class="sep" aria-hidden="true">·</span><a data-contact-link data-i18n="foot.contact" href="mailto:Zeroxjacks@gmail.com"></a><span class="sep" aria-hidden="true">·</span><a href="limits.html" data-i18n="nav.limits"></a></p>
+    <p class="fine foot-copy" data-i18n="foot.copy"></p>
   </div>
 </footer>
 
-<div class="toast" id="toast" role="status" aria-live="polite" hidden data-i18n="copy.done">تم النسخ</div>
-
 <script src="assets/data.js"></script>
+<script src="assets/i18n.js"></script>
 <script src="assets/app.js"></script>
 </body>
 </html>

@@ -558,62 +558,39 @@
   }
 
   /* ---------- the capture ---------- */
-  /* One capture, and for now it is the Arabic one on every language: the other
-     five are being re-shot and a frame about to be replaced twice is worse than
-     no frame at all. The paths live in data.js; this only picks one. */
+  /* One rule: a capture is shown only on the page of its own language. There is
+     no falling back to another language's frame and no cropping a wide one into
+     a phone shape, because a screenshot cut mid-sentence reads as broken, not as
+     minimal. No file for this language, or no phone file on a phone: the slot
+     and its caption are simply not there. The paths live in data.js. */
   var PHONE = "(max-width:639px)";
 
   function shotFor(lang) {
     var map = D.shots || {};
-    return map[lang] || map.ar || "";
+    return map[lang] || "";
   }
 
-  /* the phone capture is its own file for the same slot. Until one exists the
-     slot stays open and shows the wide capture cropped to the phone's shape:
-     the whole height of the frame, the middle of its width, never a stretched
-     or squeezed image and never an empty hero. */
   function shotForPhone(lang) {
     var map = D.shotsPhone || {};
-    return map[lang] || map.ar || "";
-  }
-
-  /* which language's capture is actually on screen: a language with no file of
-     its own falls back to the Arabic one, so the crop has to follow the picture,
-     not the page */
-  var RTL_LANGS = { ar: 1, fa: 1, he: 1, ur: 1 };
-  function shotLangFor(lang) {
-    var map = D.shots || {};
-    if (map[lang]) return lang;
-    if (map.ar) return "ar";
-    var keys = Object.keys(map);
-    return keys.length ? keys[0] : "";
+    return map[lang] || "";
   }
 
   function setShot() {
     var img = $("[data-shot]");
     if (!img) return;
     var wrap = img.closest ? img.closest(".shot") : null;
+    var cap = $("[data-shot-cap]");
     var phone = !!(window.matchMedia && window.matchMedia(PHONE).matches);
-    if (phone) {
-      var p = shotForPhone(state.lang);
-      if (wrap) {
-        wrap.hidden = false;
-        if (wrap.classList) wrap.classList.toggle("cropped", !p);
-      }
-      var src = p || shotFor(state.lang);
-      if (src && img.getAttribute("src") !== src) img.src = src;
-      if (wrap && wrap.classList) {
-        var shown = p ? state.lang : shotLangFor(state.lang);
-        wrap.classList.toggle("crop-rtl", !!RTL_LANGS[shown]);
-      }
+    var src = phone ? shotForPhone(state.lang) : shotFor(state.lang);
+
+    if (!src) {
+      if (wrap) wrap.hidden = true;
+      if (cap) cap.hidden = true;
       return;
     }
-    if (wrap) {
-      wrap.hidden = false;
-      if (wrap.classList) { wrap.classList.remove("cropped"); wrap.classList.remove("crop-rtl"); }
-    }
-    var wide = shotFor(state.lang);
-    if (wide && img.getAttribute("src") !== wide) img.src = wide;
+    if (wrap) wrap.hidden = false;
+    if (cap) cap.hidden = false;
+    if (img.getAttribute("src") !== src) img.src = src;
   }
 
   function shotBreakpoint() {
@@ -624,14 +601,16 @@
     else if (mq.addListener) mq.addListener(on);
   }
 
-  /* if a capture is missing the Arabic one stays: a real capture of the app is
-     always better than a broken image, and never a redrawn or invented one */
+  /* a capture that fails to load closes the slot: a broken image, or another
+     language's frame in its place, is worse than no frame at all */
   function shotFallback() {
     var img = $("[data-shot]");
     if (!img) return;
     img.addEventListener("error", function () {
-      var ar = (D.shots && D.shots.ar) || "";
-      if (ar && img.getAttribute("src") !== ar) img.src = ar;
+      var wrap = img.closest ? img.closest(".shot") : null;
+      var cap = $("[data-shot-cap]");
+      if (wrap) wrap.hidden = true;
+      if (cap) cap.hidden = true;
     });
   }
 

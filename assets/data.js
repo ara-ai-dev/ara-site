@@ -33,6 +33,11 @@ window.ARA = {
   shots: {
     ar: "assets/shots/app-ar.png"
   },
+  /* the same slot on a phone, its own file and its own ratio; empty means the
+     slot stays closed on phones */
+  shotsPhone: {
+    ar: ""
+  },
 
   // Contact. The address is held as two parts and joined in the browser, so the
   // finished "name@domain" string never appears in the served HTML or in this

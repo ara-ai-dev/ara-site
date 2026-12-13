@@ -464,3 +464,36 @@ window.ARA_I18N = {
     }
   });
 })();
+
+/* Which language the page opens in, in one place: an explicit ?lang= wins,
+   then the reader's own remembered choice, then the first language their
+   browser asks for that this page has, and English if none of them match.
+   Detection is not written back: only a choice the reader made is kept. */
+function araPickLang() {
+  var all = window.ARA_I18N || {};
+  var found = null, chosen = false;
+
+  var q = null;
+  try { q = new URLSearchParams(location.search).get("lang"); } catch (e) {}
+  /* a link can point at one language without changing what the reader keeps */
+  if (q && all[q]) { found = q; }
+
+  if (!found) {
+    var remembered = null;
+    try { remembered = localStorage.getItem("ara:lang"); } catch (e) {}
+    if (remembered && all[remembered]) { found = remembered; chosen = true; }
+  }
+
+  if (!found) {
+    var list = (navigator.languages && navigator.languages.length)
+      ? navigator.languages : [navigator.language || ""];
+    for (var i = 0; i < list.length; i++) {
+      var base = String(list[i] || "").toLowerCase().split("-")[0];
+      if (base && all[base]) { found = base; break; }
+    }
+  }
+
+  if (!found) found = "en";
+  var pack = all[found] || {};
+  return { lang: found, chosen: chosen, dir: pack.dir === "rtl" ? "rtl" : "ltr" };
+}

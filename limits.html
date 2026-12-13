@@ -42,6 +42,14 @@
   el.dir = lang === "ar" ? "rtl" : "ltr";
 })();
 </script>
+<script src="assets/i18n.js"></script>
+<script>
+/* the language is set before the first paint, so an Arabic reader never sees a
+   flash of the English page turned the wrong way round */
+var _l = araPickLang();
+document.documentElement.lang = _l.lang;
+document.documentElement.dir = _l.dir;
+</script>
 </head>
 <body>
 
@@ -145,7 +153,6 @@
 </footer>
 
 <script src="assets/data.js"></script>
-<script src="assets/i18n.js"></script>
 <script src="assets/app.js"></script>
 </body>
 </html>

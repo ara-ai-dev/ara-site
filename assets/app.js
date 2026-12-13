@@ -129,7 +129,7 @@
 
   /* ---------- language ---------- */
 
-  function applyLang(lang) {
+  function applyLang(lang, remember) {
     state.lang = I18N[lang] ? lang : "en";
     var pack = I18N[state.lang];
     var rtl = pack.dir === "rtl";
@@ -183,7 +183,7 @@
     themeColor();
     sizeDemo();
     startDemo();
-    try { localStorage.setItem("ara:lang", state.lang); } catch (e) {}
+    if (remember) { try { localStorage.setItem("ara:lang", state.lang); } catch (e) {} }
   }
 
   function buildLangMenu() {
@@ -199,7 +199,7 @@
       b.setAttribute("lang", code);
       b.textContent = I18N[code].name;
       b.addEventListener("click", function () {
-        applyLang(code);
+        applyLang(code, true);
         closeMenu();
         var trigger = $("[data-lang-btn]");
         if (trigger) trigger.focus();
@@ -422,17 +422,45 @@
   /* ---------- the capture ---------- */
   /* One capture, and for now it is the Arabic one on every language: the other
      five are being re-shot and a frame about to be replaced twice is worse than
-     no frame at all. The path lives in data.js; this only picks one. */
+     no frame at all. The paths live in data.js; this only picks one. */
+  var PHONE = "(max-width:639px)";
+
   function shotFor(lang) {
     var map = D.shots || {};
+    return map[lang] || map.ar || "";
+  }
+
+  /* the phone capture is its own file for the same slot; until it exists the
+     slot is closed on phones rather than showing a wide capture too small to
+     read */
+  function shotForPhone(lang) {
+    var map = D.shotsPhone || {};
     return map[lang] || map.ar || "";
   }
 
   function setShot() {
     var img = $("[data-shot]");
     if (!img) return;
+    var wrap = img.closest ? img.closest(".shot") : null;
+    var phone = !!(window.matchMedia && window.matchMedia(PHONE).matches);
+    if (phone) {
+      var p = shotForPhone(state.lang);
+      if (!p) { if (wrap) wrap.hidden = true; return; }
+      if (wrap) wrap.hidden = false;
+      if (img.getAttribute("src") !== p) img.src = p;
+      return;
+    }
+    if (wrap) wrap.hidden = false;
     var src = shotFor(state.lang);
     if (src && img.getAttribute("src") !== src) img.src = src;
+  }
+
+  function shotBreakpoint() {
+    if (!window.matchMedia) return;
+    var mq = window.matchMedia(PHONE);
+    var on = function () { setShot(); };
+    if (mq.addEventListener) mq.addEventListener("change", on);
+    else if (mq.addListener) mq.addListener(on);
   }
 
   /* if a capture is missing the Arabic one stays: a real capture of the app is
@@ -448,19 +476,14 @@
 
   /* ---------- boot ---------- */
 
-  var stored = null;
-  try { stored = localStorage.getItem("ara:lang"); } catch (e) {}
-  /* an explicit ?lang= wins over the remembered choice, so a link can point at
-     one language without changing what the reader keeps */
-  try {
-    var q = new URLSearchParams(location.search).get("lang");
-    if (q && I18N[q]) stored = q;
-  } catch (e) {}
-  var boot = stored && I18N[stored] ? stored : document.documentElement.lang;
+  /* ?lang= first, then what the reader chose before, then their browser */
+  var pick = araPickLang();
+  var boot = pick.lang;
 
   shotFallback();
+  shotBreakpoint();
   buildLangMenu();
-  applyLang(boot);
+  applyLang(boot, pick.chosen);
 
   var langBtn = $("[data-lang-btn]");
   var langList = $("[data-lang-list]");

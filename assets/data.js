@@ -33,7 +33,12 @@ window.ARA = {
   /* one file, one ratio: the capture the page shows. It is swapped by
      replacing this file, never by editing the layout. */
   shots: {
-    ar: "assets/shots/app-ar.png"
+    /* empty on purpose. The capture that was here showed the dark card with
+       the green accents, which 0.1.4 replaced with the paper palette, and the
+       caption under it says this is what the question looks like. A page that
+       shows a product that no longer exists is worse than a page with no
+       picture. The first real capture of the current UI fills this map and the
+       slot opens by itself; nothing else has to change. */
   },
   /* the same slot on a phone, its own file and its own ratio; empty means the
      slot stays closed on phones */

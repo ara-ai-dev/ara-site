@@ -70,7 +70,7 @@
   --col:740px;
   --gutter:24px;
   --bar-pad:56px;
-  --slot-peek:132px;                 /* how much of the capture shows in the first screen */
+  --slot-peek:112px;                 /* how much of the capture shows in the first screen */
 }
 
 /* Latin scripts are set tighter than Arabic: the same leading that gives Arabic

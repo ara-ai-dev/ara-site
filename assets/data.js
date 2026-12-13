@@ -24,6 +24,15 @@ window.ARA = {
   // Where the release files will live. Set together with published: true.
   releaseBase: "",
 
+  // The two captures, one per script. The Arabic arc is shown on the Arabic
+  // page and the English arc on every other language, so the reader sees the
+  // app speaking their language. Two files, not six copies: this map is the
+  // only place the paths live.
+  shots: {
+    ar: "assets/shots/app-ar.png",
+    en: "assets/shots/app-en.png"
+  },
+
   // Contact. The address is held as two parts and joined in the browser, so the
   // finished "name@domain" string never appears in the served HTML or in this
   // file. The page shows the whole address and opens a mail draft from it.

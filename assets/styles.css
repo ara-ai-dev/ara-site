@@ -102,9 +102,13 @@ html[dir="rtl"] h1,html[dir="rtl"] h2,html[dir="rtl"] h3{letter-spacing:0}
 /* the caption that closes the first screen and says what the frame is */
 .shot-cap{margin:0 0 12px;font-size:.86rem;color:var(--muted);max-width:56ch}
 html[dir="rtl"] .shot-cap{max-width:56ch}
+/* the panel takes the capture's own background colour, sampled from the image
+   itself (#15130f), so the app and the frame are one surface and the hairline
+   border is the only seam between the panel and the page. The border is warm
+   for the same reason: a cool line would cut the panel out of the page. */
 .shot-frame{position:relative;z-index:1;width:100%;max-width:1600px;aspect-ratio:1600/882;
-  overflow:hidden;border:1px solid var(--border);border-radius:12px;
-  background:var(--surface);box-shadow:none}
+  overflow:hidden;border:1px solid #2b251c;border-radius:12px;
+  background:#15130f;box-shadow:none}
 .shot-frame img{display:block;width:100%;height:100%;object-fit:contain;
   object-position:top center}
 /* placeholder while there is no real capture: an empty slot, clearly empty */
@@ -269,6 +273,10 @@ main#top{position:relative;overflow-x:clip}
 /* ambient: one slow drifting glow in the product's own colour. Transform only,
    no canvas, no filters, so it costs nothing on a phone. */
 .glow{position:absolute;inset:0 0 auto;height:min(820px,92vh);pointer-events:none;z-index:0;
+  /* the light ends above the frame at every width, so it never crosses the
+     border or washes over the capture */
+  -webkit-mask-image:linear-gradient(to bottom,#000 0 60%,rgba(0,0,0,0) 74%);
+  mask-image:linear-gradient(to bottom,#000 0 60%,rgba(0,0,0,0) 74%);
   background:
     radial-gradient(40% 55% at 30% 16%,rgba(86,212,176,.14),transparent 70%),
     radial-gradient(36% 48% at 74% 6%,rgba(86,212,176,.07),transparent 72%);

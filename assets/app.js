@@ -156,6 +156,7 @@
     $$("[data-i18n-alt]").forEach(function (el) {
       el.setAttribute("alt", t(el.getAttribute("data-i18n-alt")));
     });
+    setShot();
 
     var btn = $("[data-lang-btn]");
     if (btn) {
@@ -389,6 +390,33 @@
     document.body.classList.add("is-in");
   }
 
+  /* ---------- the capture ---------- */
+  /* One capture per script: the Arabic arc on the Arabic page, the English arc
+     on every other language, so the reader sees the app speaking their
+     language. The paths live in data.js; this only picks one. */
+  function shotFor(lang) {
+    var map = D.shots || {};
+    return map[lang] || map.en || map.ar || "";
+  }
+
+  function setShot() {
+    var img = $("[data-shot]");
+    if (!img) return;
+    var src = shotFor(state.lang);
+    if (src && img.getAttribute("src") !== src) img.src = src;
+  }
+
+  /* if a capture is missing the Arabic one stays: a real capture of the app is
+     always better than a broken image, and never a redrawn or invented one */
+  function shotFallback() {
+    var img = $("[data-shot]");
+    if (!img) return;
+    img.addEventListener("error", function () {
+      var ar = (D.shots && D.shots.ar) || "";
+      if (ar && img.getAttribute("src") !== ar) img.src = ar;
+    });
+  }
+
   /* the frame answers the pointer, and rides the scroll a little slower than
      the page so it reads as an object */
   function frame() {
@@ -446,6 +474,7 @@
   } catch (e) {}
   var boot = stored && I18N[stored] ? stored : document.documentElement.lang;
 
+  shotFallback();
   buildLangMenu();
   applyLang(boot);
 

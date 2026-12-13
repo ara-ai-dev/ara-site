@@ -563,6 +563,46 @@
       }
     });
     box.appendChild(check);
+
+    /* The way back. Exactly one previous pair is kept, so a build that
+       installs and then will not start has somewhere to go. The current
+       release stays above; this line moves with each release. */
+    var prev = D.previous || null;
+    var pbox = $("[data-dl-prev]");
+    if (pbox && prev && prev.version && prev.assets) {
+      pbox.hidden = false;
+      pbox.textContent = "";
+      var lead = document.createElement("p");
+      lead.className = "dl-prev-lead";
+      lead.textContent = t("dl.previous").replace("{prev}", prev.version);
+      pbox.appendChild(lead);
+      ["linux", "windows"].forEach(function (plat) {
+        var a = prev.assets[plat];
+        if (!a || !a.name) return;
+        var line = document.createElement("p");
+        line.className = "dl-sum";
+        var link = document.createElement("a");
+        link.href = String(D.releaseBase).replace(/\/?$/, "/") + a.name;
+        link.setAttribute("download", "");
+        link.textContent = a.name;
+        line.appendChild(link);
+        if (a.size) {
+          var meta = document.createElement("span");
+          meta.className = "dl-meta";
+          meta.textContent = " \u00b7 " + fmtSize(a.size);
+          line.appendChild(meta);
+        }
+        pbox.appendChild(line);
+        if (a.sha256) {
+          var hashLine = document.createElement("p");
+          hashLine.className = "dl-sum dl-prev-hash";
+          var code = document.createElement("code");
+          code.textContent = a.sha256 + "  " + a.name;
+          hashLine.appendChild(code);
+          pbox.appendChild(hashLine);
+        }
+      });
+    }
   }
 
   /* ---------- the capture ---------- */

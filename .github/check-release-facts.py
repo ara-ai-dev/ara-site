@@ -68,9 +68,45 @@ if version:
         problems.append(f"i18n.js still names {sorted(other)} while data.js says {version}")
     if i18n.count("v" + version) < 6:
         problems.append(f"i18n.js names v{version} fewer than six times (one per language)")
-    stale = {n for n in re.findall(r"ara-v(\d+\.\d+\.\d+)-", data) if n != version}
+    # The page keeps exactly one previous release as the way back, so the
+    # previous version's file names are allowed and every other one is stale.
+    prev_version = one(r'previous:\s*\{\s*version:\s*"([^"]+)"', "previous version")
+    allowed = {version, prev_version} - {""}
+    stale = {n for n in re.findall(r"ara-v(\d+\.\d+\.\d+)-", data) if n not in allowed}
     if stale:
         problems.append(f"data.js still names a file for {sorted(stale)}")
+    if prev_version and prev_version == version:
+        problems.append(f"data.js offers {version} as its own previous release")
+
+# The way back has to be real: the previous release's files must be in dl/ at
+# the size and hash the page prints, or the line offers a download that is not
+# there.
+if prev_version:
+    section = data[data.index("previous:"):]
+    for name, size, sha in re.findall(
+        r'name:\s*"(ara-v[^"]+)",\s*size:\s*(\d+),\s*sha256:\s*"([0-9a-f]{64})"', section
+    ):
+        if not name.startswith("ara-v" + prev_version + "-"):
+            problems.append(f"previous release names {name}, which is not v{prev_version}")
+        f = root / "dl" / name
+        if not f.exists():
+            problems.append(f"dl/{name} is missing (the page offers it as the way back)")
+            continue
+        blob = f.read_bytes()
+        if str(len(blob)) != size:
+            problems.append(f"dl/{name} is {len(blob)} bytes, data.js says {size}")
+        digest = hashlib.sha256(blob).hexdigest()
+        if digest != sha:
+            problems.append(f"dl/{name} sha256 is {digest}, data.js says {sha}")
+        sums = root / "dl" / (name + ".sha256")
+        if not sums.exists():
+            problems.append(f"dl/{name}.sha256 is missing")
+        elif sha not in sums.read_text(encoding="utf-8"):
+            problems.append(f"dl/{name}.sha256 does not carry {sha}")
+
+# Six languages, or the line is missing on one of the pages.
+if prev_version and i18n.count('"dl.previous"') < 6:
+    problems.append('i18n.js has "dl.previous" fewer than six times (one per language)')
 
 # The installer sits beside the tarball and carries a version of its own. Left
 # behind by a release, it installs the old build while every other check here

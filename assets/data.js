@@ -93,5 +93,21 @@ window.ARA = {
       sumFile: true,
       note: "dl.winwarn"
     }
+  },
+
+  // The way back: exactly one previous release stays on this page, with both
+  // its files and their hashes. It moves with each release: when 0.1.8 ships,
+  // this becomes 0.1.7. Read every value off the file that is in dl/.
+  previous: {
+    version: "0.1.6",
+    assets: {
+      linux: {
+        name: "ara-v0.1.6-linux-x86_64.tar.gz",
+        size: 2570479,
+        sha256: "45797e95c6b736b9917bff00b296164b71912fa559b40691e717da3741e8a27b"
+      },
+      windows: null
+    }
   }
 };
+

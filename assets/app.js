@@ -49,6 +49,7 @@
     $$("[data-code]").forEach(function (box) {
       var text = codeFor(box.getAttribute("data-code"));
       box.textContent = "";
+      if (box.tagName === "CODE") { box.textContent = text; return; }
       var pre = document.createElement("pre");
       pre.textContent = text;
       box.appendChild(pre);
@@ -67,6 +68,15 @@
       });
       box.appendChild(btn);
     });
+  }
+
+  /* the browser's own chrome follows the page's ground, read from the token, so
+     even the one colour the HTML would otherwise carry stays in the CSS */
+  function themeColor() {
+    var meta = $('meta[name="theme-color"]');
+    if (!meta) return;
+    var v = getComputedStyle(document.documentElement).getPropertyValue("--paper").trim();
+    if (v) meta.setAttribute("content", v);
   }
 
   /* ---------- release facts ---------- */
@@ -161,7 +171,7 @@
     var btn = $("[data-lang-btn]");
     if (btn) {
       var codeEl = $("[data-lang-code]", btn);
-      if (codeEl) codeEl.textContent = CODE[state.lang] || "EN";
+      if (codeEl) codeEl.textContent = (I18N[state.lang] && I18N[state.lang].name) || "English";
       btn.setAttribute("aria-label", t("lang.label"));
     }
     $$("[data-set-lang]").forEach(function (b) {
@@ -170,6 +180,7 @@
 
     renderCode();
     renderFacts();
+    themeColor();
     sizeDemo();
     startDemo();
     try { localStorage.setItem("ara:lang", state.lang); } catch (e) {}
@@ -186,8 +197,7 @@
       b.setAttribute("role", "option");
       b.setAttribute("data-set-lang", code);
       b.setAttribute("lang", code);
-      b.innerHTML = '<span class="lang-code">' + (CODE[code] || "") + "</span>" +
-                    '<span class="lang-name">' + I18N[code].name + "</span>";
+      b.textContent = I18N[code].name;
       b.addEventListener("click", function () {
         applyLang(code);
         closeMenu();
@@ -264,16 +274,32 @@
     Object.keys(I18N).forEach(function (code) {
       var pack = I18N[code].t || {};
       probe.textContent = "";
-      ["you", "ara1", "ara2", "perm", "ok"].forEach(function (k) {
+      var you = document.createElement("p");
+      you.className = "demo-line you";
+      you.innerHTML = '<span class="pr">›</span><span></span>';
+      you.lastChild.textContent = pack["demo.you"] || "";
+      probe.appendChild(you);
+      ["ara1", "ara2"].forEach(function (k) {
         var p = document.createElement("p");
-        p.className = "demo-line";
+        p.className = "demo-line ara";
         p.textContent = pack["demo." + k] || "";
         probe.appendChild(p);
       });
+      var perm = document.createElement("div");
+      perm.className = "demo-perm show";
+      var q = document.createElement("p");
+      q.className = "q";
+      q.textContent = pack["demo.perm"] || "";
+      perm.appendChild(q);
+      probe.appendChild(perm);
+      var ok = document.createElement("p");
+      ok.className = "demo-line ok show";
+      ok.textContent = pack["demo.ok"] || "";
+      probe.appendChild(ok);
       tallest = Math.max(tallest, probe.scrollHeight);
     });
     probe.remove();
-    if (tallest) body.style.height = Math.ceil(tallest + 8) + "px";
+    if (tallest) body.style.height = Math.ceil(tallest + 4) + "px";
   }
 
   var demoToken = 0;
@@ -417,51 +443,6 @@
     });
   }
 
-  /* the frame answers the pointer, and rides the scroll a little slower than
-     the page so it reads as an object */
-  function frame() {
-    var el = $("[data-frame]");
-    if (!el || reduce) return;
-    var wrap = el.parentNode;
-    var tilt = false, tx = 0, ty = 0, py = 0, raf = 0;
-
-    function paint() {
-      raf = 0;
-      el.style.transform = "translate3d(0," + py.toFixed(2) + "px,0) " +
-        "rotateX(" + tx.toFixed(2) + "deg) rotateY(" + ty.toFixed(2) + "deg)";
-    }
-    function queue() { if (!raf) raf = requestAnimationFrame(paint); }
-
-    function onScroll() {
-      var r = wrap.getBoundingClientRect();
-      var vh = window.innerHeight || 800;
-      var p = Math.max(-1, Math.min(1, (r.top + r.height / 2 - vh / 2) / vh));
-      py = p * -18;
-      queue();
-    }
-    window.addEventListener("scroll", onScroll, { passive: true });
-    window.addEventListener("resize", onScroll, { passive: true });
-    onScroll();
-
-    if (!fine) return;
-    wrap.addEventListener("pointermove", function (e) {
-      var r = wrap.getBoundingClientRect();
-      var x = (e.clientX - r.left) / r.width - 0.5;
-      var y = (e.clientY - r.top) / r.height - 0.5;
-      tilt = true;
-      ty = Math.max(-3.2, Math.min(3.2, x * 6));
-      tx = Math.max(-2.2, Math.min(2.2, -y * 4.4));
-      el.classList.add("tilting");
-      queue();
-    });
-    wrap.addEventListener("pointerleave", function () {
-      if (!tilt) return;
-      tilt = false; tx = 0; ty = 0;
-      el.classList.remove("tilting");
-      queue();
-    });
-  }
-
   /* ---------- boot ---------- */
 
   var stored = null;
@@ -520,7 +501,6 @@
 
   heroIn();
   reveals();
-  frame();
   sizeDemo();
   window.addEventListener("resize", function () {
     clearTimeout(sizeTimer);

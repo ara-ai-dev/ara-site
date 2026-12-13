@@ -14,9 +14,10 @@
 <meta property="og:locale" content="en_US">
 <meta property="og:locale:alternate" content="ar_AR">
 <meta name="twitter:card" content="summary">
-<meta name="color-scheme" content="dark">
-<meta name="theme-color" content="#0d1117">
+<meta name="color-scheme" content="light">
+<meta name="theme-color" content="">
 <link rel="icon" href="assets/icon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="assets/fonts.css">
 <link rel="stylesheet" href="assets/styles.css">
 <script>
 /* Language before the first paint: the stored choice, else the browser's own
@@ -42,20 +43,18 @@
 })();
 </script>
 </head>
-<body class="home">
+<body>
 
 <header class="site-head">
-  <div class="wrap head-inner">
+  <div class="bar">
     <a class="brand" href="index.html" data-i18n-aria="brand.aria">
-      <span class="brand-mark" aria-hidden="true">ع</span>
-      <span class="brand-name">Ara</span>
-      <span class="brand-ver" data-ver>v0.1.0</span>
+      <span class="mark" aria-hidden="true" data-i18n="brand.mark"></span>
+      <span class="word" data-i18n="brand.name"></span>
     </a>
     <div class="head-tools">
-      <a class="nav-one" href="limits.html" data-i18n="nav.limits"></a>
       <div class="lang-menu" data-lang-menu>
         <button class="lang-btn" type="button" data-lang-btn aria-haspopup="listbox" aria-expanded="false" data-i18n-aria="lang.label">
-          <span data-lang-code>EN</span>
+          <span data-lang-code></span>
           <svg class="chev" viewBox="0 0 12 12" aria-hidden="true"><path d="M2.5 4.5 6 8l3.5-3.5" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"/></svg>
         </button>
         <ul class="lang-list" data-lang-list role="listbox" hidden></ul>
@@ -65,68 +64,72 @@
 </header>
 
 <main id="top">
-  <div class="glow" aria-hidden="true"></div>
-
   <section class="hero wrap">
-    <div class="hero-text">
-      <h1 class="rise" style="--d:0ms" data-i18n="hero.h1"></h1>
-      <p class="lede rise" style="--d:90ms" data-i18n="hero.lede"></p>
-      <div class="hero-actions rise" style="--d:180ms">
-        <button type="button" class="btn primary" data-demo-jump data-i18n="hero.see"></button>
-        <a class="btn ghost" href="limits.html" data-i18n="hero.limits"></a>
+    <h1 class="rise" style="--d:0ms" data-i18n="hero.h1"></h1>
+    <p class="lede rise" style="--d:70ms" data-i18n="hero.lede"></p>
+    <div class="acts rise" style="--d:140ms">
+      <button type="button" class="btn p" data-demo-jump data-i18n="hero.see"></button>
+      <a class="btn g" href="limits.html" data-i18n="hero.limits"></a>
+    </div>
+    <div class="cmd rise" style="--d:210ms">
+      <span class="lbl sc" data-i18n="cmd.label"></span>
+      <div class="box"><code data-code="hero"></code></div>
+      <p class="rel" data-i18n="rel.line"></p>
+    </div>
+    <div class="demo rise" style="--d:280ms" data-demo aria-hidden="true">
+      <div class="dbar">
+        <span class="dots"><i></i><i></i><i></i></span>
+        <span class="t sc" data-i18n="demo.name"></span>
+        <span class="r">zsh</span>
       </div>
-      <div class="rise" style="--d:270ms">
-        <div class="hero-cmd" data-code="hero"></div>
-        <p class="rel" data-i18n="rel.line"></p>
+      <div class="demo-body">
+        <p class="demo-line you"><span class="pr">›</span><span data-demo-you></span></p>
+        <p class="demo-line ara" data-demo-a1></p>
+        <p class="demo-line ara" data-demo-a2></p>
+        <div class="demo-perm" data-demo-perm><p class="q"><span data-demo-perm-text></span></p><span class="demo-key" data-demo-allow></span></div>
+        <p class="demo-line ok"><span class="tick" aria-hidden="true">✓</span><span data-demo-ok></span></p>
       </div>
     </div>
-
-    <div class="hero-demo rise" style="--d:360ms">
-      <div class="demo" data-demo aria-hidden="true">
-        <div class="demo-bar">
-          <span class="demo-dot"></span><span class="demo-dot"></span><span class="demo-dot"></span>
-          <span class="demo-name">ara</span>
-        </div>
-        <div class="demo-body">
-          <p class="demo-line you"><span class="demo-prompt">›</span><span data-demo-you></span></p>
-          <p class="demo-line ara" data-demo-a1></p>
-          <p class="demo-line ara" data-demo-a2></p>
-          <p class="demo-perm" data-demo-perm><span data-demo-perm-text></span><span class="demo-key" data-demo-allow></span></p>
-          <p class="demo-line ok" data-demo-ok></p>
-        </div>
-      </div>
-    </div>
-    <p class="shot-cap" data-i18n="shot.cap"></p>
+    <p class="cap rise" style="--d:340ms"><i aria-hidden="true"></i><span data-i18n="shot.cap"></span></p>
   </section>
 
   <div class="wrap shot">
-    <div class="shot-frame" data-frame>
+    <div class="matte">
       <img src="assets/shots/app-ar.png" width="1600" height="882" alt="" data-shot data-i18n-alt="shot.alt" decoding="async">
     </div>
   </div>
 
-  <section class="wrap cards-sec">
-    <div class="cards three quiet">
-      <article class="card" data-reveal="0">
-        <h3 data-i18n="card1.t"></h3>
-        <p data-i18n="card1.p"></p>
-      </article>
-      <article class="card" data-reveal="1">
-        <h3 data-i18n="card2.t"></h3>
-        <p data-i18n="card2.p"></p>
-      </article>
-      <article class="card" data-reveal="2">
-        <h3 data-i18n="card3.t"></h3>
-        <p data-i18n="card3.p"></p>
-      </article>
+  <section class="sec">
+    <div class="wrap">
+      <div class="sec-head"><span class="label sc" data-i18n="how.label"></span></div>
+      <div class="cards three">
+        <article class="card" data-reveal="0">
+          <h3 data-i18n="card1.t"></h3>
+          <p data-i18n="card1.p"></p>
+        </article>
+        <article class="card" data-reveal="1">
+          <h3 data-i18n="card2.t"></h3>
+          <p data-i18n="card2.p"></p>
+        </article>
+        <article class="card" data-reveal="2">
+          <h3 data-i18n="card3.t"></h3>
+          <p data-i18n="card3.p"></p>
+        </article>
+      </div>
     </div>
   </section>
 
+  <section class="sec">
+    <div class="wrap limits-row">
+      <p data-i18n="lim.lede"></p>
+      <a class="btn g" href="limits.html" data-i18n="hero.limits"></a>
+    </div>
+  </section>
 </main>
 
-<footer class="site-foot" data-reveal="3">
+<footer class="site-foot">
   <div class="wrap foot-inner">
-    <p class="foot-links"><strong>Ara</strong><span class="sep" aria-hidden="true">·</span><span data-i18n="foot.lic"></span><span class="sep" aria-hidden="true">·</span><a data-contact-link data-i18n="foot.contact" href="mailto:Zeroxjacks@gmail.com"></a><span class="sep" aria-hidden="true">·</span><a href="limits.html" data-i18n="nav.limits"></a></p>
+    <p class="foot-links"><span data-i18n="brand.name"></span><span class="sep" aria-hidden="true">·</span><span data-i18n="foot.lic"></span><span class="sep" aria-hidden="true">·</span><a data-contact-link data-i18n="foot.contact"></a><span class="sep" aria-hidden="true">·</span><a href="limits.html" data-i18n="nav.limits"></a></p>
     <p class="fine foot-copy" data-i18n="foot.copy"></p>
   </div>
 </footer>

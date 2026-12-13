@@ -16,6 +16,7 @@ window.ARA_I18N = {
       "nav.limits": "Limits & data",
       "nav.home": "Home",
       "lang.label": "Language",
+      "how.label": "How it works",
 
       "hero.h1": "An AI agent in your terminal.",
       "hero.lede": "It runs on your machine, asks before it acts, and keeps a hash-chained log.",
@@ -95,6 +96,7 @@ window.ARA_I18N = {
       "nav.limits": "الحدود والبيانات",
       "nav.home": "الرئيسية",
       "lang.label": "اللغة",
+      "how.label": "كيف يعمل",
 
       "hero.h1": "وكيل ذكاء اصطناعي في طرفيتك.",
       "hero.lede": "يعمل على جهازك، ويسأل قبل أن ينفّذ، ويحفظ سجلًا بالهاش لكل خطوة.",
@@ -174,6 +176,7 @@ window.ARA_I18N = {
       "nav.limits": "Sınırlar ve veriler",
       "nav.home": "Ana sayfa",
       "lang.label": "Dil",
+      "how.label": "Nasıl çalışır",
       "hero.h1": "Terminalinde bir yapay zekâ ajanı.",
       "hero.lede": "Makinenizde çalışır, iş yapmadan önce sorar ve her adımı hash zinciriyle kaydeder.",
       "hero.copy": "Komutu kopyala",
@@ -242,6 +245,7 @@ window.ARA_I18N = {
       "nav.limits": "边界与数据",
       "nav.home": "首页",
       "lang.label": "语言",
+      "how.label": "如何运作",
       "hero.h1": "终端里的 AI 智能体。",
       "hero.lede": "它在你自己的机器上运行，动手前先问你，并用哈希链记录每一步。",
       "hero.copy": "复制命令",
@@ -312,6 +316,7 @@ window.ARA_I18N = {
       "nav.limits": "Границы и данные",
       "nav.home": "Главная",
       "lang.label": "Язык",
+      "how.label": "Как это работает",
       "hero.h1": "ИИ-агент в вашем терминале.",
       "hero.lede": "Работает на вашей машине, спрашивает перед действием и ведёт журнал каждого шага в хеш-цепочке.",
       "hero.copy": "Скопировать команду",
@@ -380,6 +385,7 @@ window.ARA_I18N = {
       "nav.limits": "Límites y datos",
       "nav.home": "Inicio",
       "lang.label": "Idioma",
+      "how.label": "Cómo funciona",
       "hero.h1": "Un agente de IA en tu terminal.",
       "hero.lede": "Se ejecuta en tu máquina, pregunta antes de actuar y guarda un registro encadenado por hash.",
       "hero.copy": "Copiar el comando",
@@ -439,3 +445,22 @@ window.ARA_I18N = {
   }
 
 };
+
+/* The product's own names: the same in every language, so no pack carries a
+   copy of them. Added once, here, and every pack gets them. */
+(function () {
+  var common = {
+    "brand.name": "Ara",
+    "cmd.label": "Terminal",
+    "brand.mark": "ع",
+    "demo.name": "ara"
+  };
+  var all = window.ARA_I18N || {};
+  Object.keys(all).forEach(function (code) {
+    var pack = all[code];
+    if (!pack || !pack.t) return;
+    for (var k in common) {
+      if (!Object.prototype.hasOwnProperty.call(pack.t, k)) pack.t[k] = common[k];
+    }
+  });
+})();

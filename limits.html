@@ -14,11 +14,14 @@
 <meta property="og:locale" content="en_US">
 <meta property="og:locale:alternate" content="ar_AR">
 <meta name="twitter:card" content="summary">
-<meta name="color-scheme" content="dark">
-<meta name="theme-color" content="#0d1117">
+<meta name="color-scheme" content="light">
+<meta name="theme-color" content="">
 <link rel="icon" href="assets/icon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="assets/fonts.css">
 <link rel="stylesheet" href="assets/styles.css">
 <script>
+/* Language before the first paint: the stored choice, else the browser's own
+   preference list, else English. Nothing here uses the network. */
 (function () {
   var known = { ar: "ar", tr: "tr", zh: "zh", ru: "ru", es: "es", en: "en" };
   var lang = null;
@@ -40,20 +43,18 @@
 })();
 </script>
 </head>
-<body class="page-limits">
+<body>
 
 <header class="site-head">
-  <div class="wrap head-inner">
+  <div class="bar">
     <a class="brand" href="index.html" data-i18n-aria="brand.aria">
-      <span class="brand-mark" aria-hidden="true">ع</span>
-      <span class="brand-name">Ara</span>
-      <span class="brand-ver" data-ver>v0.1.0</span>
+      <span class="mark" aria-hidden="true" data-i18n="brand.mark"></span>
+      <span class="word" data-i18n="brand.name"></span>
     </a>
     <div class="head-tools">
-      <a class="nav-one" href="index.html" data-i18n="nav.home"></a>
       <div class="lang-menu" data-lang-menu>
         <button class="lang-btn" type="button" data-lang-btn aria-haspopup="listbox" aria-expanded="false" data-i18n-aria="lang.label">
-          <span data-lang-code>EN</span>
+          <span data-lang-code></span>
           <svg class="chev" viewBox="0 0 12 12" aria-hidden="true"><path d="M2.5 4.5 6 8l3.5-3.5" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"/></svg>
         </button>
         <ul class="lang-list" data-lang-list role="listbox" hidden></ul>
@@ -63,8 +64,7 @@
 </header>
 
 <main id="top">
-
-  <section class="hero wrap page-head">
+  <section class="wrap page-head">
     <h1 data-i18n="lim.h1"></h1>
     <p class="lede" data-i18n="lim.lede"></p>
   </section>
@@ -102,7 +102,7 @@
     <div class="cards two">
       <article class="card dl-card">
         <h3 data-i18n="dl.linux"></h3>
-        <p class="file"><code class="mono" dir="ltr" data-asset-name="linux">ara-linux-x86_64</code></p>
+        <p class="file"><code class="mono" dir="ltr" data-asset-name="linux"></code></p>
         <span data-asset-slot="linux"></span>
         <p class="dl-wait" data-asset-wait="linux" data-i18n="dl.wait"></p>
         <div class="code small" data-code="linux-verify"></div>
@@ -112,7 +112,7 @@
 
       <article class="card dl-card">
         <h3 data-i18n="dl.windows"></h3>
-        <p class="file"><code class="mono" dir="ltr" data-asset-name="windows">ara-windows-x86_64.exe</code></p>
+        <p class="file"><code class="mono" dir="ltr" data-asset-name="windows"></code></p>
         <span data-asset-slot="windows"></span>
         <p class="dl-wait" data-asset-wait="windows" data-i18n="dl.wait"></p>
         <div class="code small" data-code="win-verify"></div>
@@ -135,12 +135,11 @@
     <h2 data-i18n="about.made"></h2>
     <p class="who"><span class="who-name" data-author-name dir="auto"></span></p>
   </section>
-
 </main>
 
 <footer class="site-foot">
   <div class="wrap foot-inner">
-    <p class="foot-links"><strong>Ara</strong><span class="sep" aria-hidden="true">·</span><span data-i18n="foot.lic"></span><span class="sep" aria-hidden="true">·</span><a data-contact-link data-i18n="foot.contact" href="mailto:Zeroxjacks@gmail.com"></a></p>
+    <p class="foot-links"><span data-i18n="brand.name"></span><span class="sep" aria-hidden="true">·</span><span data-i18n="foot.lic"></span><span class="sep" aria-hidden="true">·</span><a data-contact-link data-i18n="foot.contact"></a><span class="sep" aria-hidden="true">·</span><a href="limits.html" data-i18n="nav.limits"></a></p>
     <p class="fine foot-copy" data-i18n="foot.copy"></p>
   </div>
 </footer>

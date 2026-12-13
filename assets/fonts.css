@@ -1,0 +1,19 @@
+/* The page's own fonts, subsetted and served from this repo. No CDN: the page
+   renders the same offline, on a slow connection, and in every language.
+
+   IBM Plex, in three files per weight, because one subset cannot carry every
+   script: the Arabic file carries the Arabic and the basic Latin, the extended
+   Latin file carries Turkish and Spanish, the Cyrillic file carries Russian.
+   They are stacked in that order, so a glyph a file does not have falls to the
+   next one, and only then to the system. EB Garamond and JetBrains Mono are cut
+   down to the Latin they are used for. */
+@font-face{font-family:"Ara Sans";src:url("fonts/plex-arabic-400.woff2") format("woff2");font-weight:400;font-style:normal;font-display:swap}
+@font-face{font-family:"Ara Sans";src:url("fonts/plex-arabic-600.woff2") format("woff2");font-weight:600;font-style:normal;font-display:swap}
+@font-face{font-family:"Ara Sans Ext";src:url("fonts/plex-latin-ext-400.woff2") format("woff2");font-weight:400;font-style:normal;font-display:swap}
+@font-face{font-family:"Ara Sans Ext";src:url("fonts/plex-latin-ext-600.woff2") format("woff2");font-weight:600;font-style:normal;font-display:swap}
+@font-face{font-family:"Ara Sans Cyr";src:url("fonts/plexsans-cyrillic-400.woff2") format("woff2");font-weight:400;font-style:normal;font-display:swap}
+@font-face{font-family:"Ara Sans Cyr";src:url("fonts/plexsans-cyrillic-600.woff2") format("woff2");font-weight:600;font-style:normal;font-display:swap}
+@font-face{font-family:"Ara Sans Cyr Ext";src:url("fonts/plexsans-cyrillic-ext-400.woff2") format("woff2");font-weight:400;font-style:normal;font-display:swap}
+@font-face{font-family:"Ara Sans Cyr Ext";src:url("fonts/plexsans-cyrillic-ext-600.woff2") format("woff2");font-weight:600;font-style:normal;font-display:swap}
+@font-face{font-family:"Ara Serif";src:url("fonts/garamond.woff2") format("woff2");font-weight:400 600;font-style:normal;font-display:swap}
+@font-face{font-family:"Ara Mono";src:url("fonts/mono.woff2") format("woff2");font-weight:400;font-style:normal;font-display:swap}

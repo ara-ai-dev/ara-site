@@ -631,11 +631,16 @@
     var phone = !!(window.matchMedia && window.matchMedia(PHONE).matches);
     var src = phone ? shotForPhone(state.lang) : shotFor(state.lang);
 
+    var note = $("[data-shot-note]");
     if (!src) {
+      // Nothing to show is not the same as nothing to say: the slot explains
+      // itself rather than leaving a reader wondering what is missing.
       if (wrap) wrap.hidden = true;
       if (cap) cap.hidden = true;
+      if (note) note.hidden = false;
       return;
     }
+    if (note) note.hidden = true;
     if (wrap) wrap.hidden = false;
     if (cap) cap.hidden = false;
     if (img.getAttribute("src") !== src) img.src = src;

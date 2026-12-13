@@ -16,12 +16,12 @@ window.ARA = {
   // nothing on the page is clickable that goes nowhere.
   published: true,
 
-  version: "0.1.11",     // the software version; Cargo.toml says the same
+  version: "0.1.12",     // the software version; Cargo.toml says the same
   // Empty until the release job has produced the file. Fill both from that
   // artifact's own `ara version` output and from nothing else.
   // Both read off the published file itself: `tar xzf`, then `./ara version`.
-  commit: "src-8cf46e81d2a6",
-  versionLine: "ara 0.1.11 (src-8cf46e81d2a6+d48138496980)",
+  commit: "src-5e126a21e8fc",
+  versionLine: "ara 0.1.12 (src-5e126a21e8fc+e29359382b7f)",
 
   // Where the published files live: a plain file host, no account needed.
   releaseBase: "https://ara-ai-dev.github.io/ara-site/dl/",
@@ -32,18 +32,16 @@ window.ARA = {
   // only place the paths live.
   /* one file, one ratio: the capture the page shows. It is swapped by
      replacing this file, never by editing the layout. */
+  /* The capture is the shipped binary: 0.1.12 run from the tarball on this
+     page, `ara ui`, photographed at 1440. It is the English interface, so it
+     fills the English page only - the rule is that a capture is shown on the
+     page of its own language, never translated by cropping or swapping. */
   shots: {
-    /* empty on purpose. The capture that was here showed the dark card with
-       the green accents, which 0.1.4 replaced with the paper palette, and the
-       caption under it says this is what the question looks like. A page that
-       shows a product that no longer exists is worse than a page with no
-       picture. The first real capture of the current UI fills this map and the
-       slot opens by itself; nothing else has to change. */
+    en: "assets/shot-0.1.12-en.png"
   },
-  /* the same slot on a phone, its own file and its own ratio; empty means the
-     slot stays closed on phones */
+  /* the same window at 390, its own file and its own ratio */
   shotsPhone: {
-    ar: ""
+    en: "assets/shot-0.1.12-phone-en.png"
   },
 
   // Contact. The address is held as two parts and joined in the browser, so the
@@ -61,12 +59,12 @@ window.ARA = {
   // exact file that is published, never before.
   assets: {
     linux: {
-      name: "ara-v0.1.11-linux-x86_64.tar.gz",
+      name: "ara-v0.1.12-linux-x86_64.tar.gz",
       arch: "x86_64",
       format: "ELF 64-bit x86-64",
       proven: true,        // built and run on this platform
-      size: 2613065,       // bytes, from the published file
-      sha256: "05b5654ea71403b6f74e3930b125d18014843667a1e27d45015df804a30028df",
+      size: 2612214,       // bytes, from the published file
+      sha256: "778e87660ca48ef137d76994e4a91c91ce29556800dc8b36820415ba7bddd146",
       sumFile: true,       // a .sha256 file sits beside it on the host
       note: "dl.linuxnote"
     },
@@ -84,12 +82,12 @@ window.ARA = {
       note: ""
     },
     windows: {
-      name: "ara-v0.1.11-windows-x86_64.zip",
+      name: "ara-v0.1.12-windows-x86_64.zip",
       arch: "x86_64",
       format: "PE32+ console x86-64",
       proven: true,        // built, tested and run on a Windows runner
-      size: 2560157,
-      sha256: "dc4f6c876f83dbf068a7c74861a5265fbcde1b1f5e66de16c022b4a412b0945f",
+      size: 2559320,
+      sha256: "ebe93e60c3446aa9c0749dbcb6ba884c7d3a496823148641dc4a7bc78389484f",
       sumFile: true,
       note: "dl.winwarn"
     }
@@ -99,17 +97,17 @@ window.ARA = {
   // its files and their hashes. It moves with each release: when 0.1.8 ships,
   // this becomes 0.1.7. Read every value off the file that is in dl/.
   previous: {
-    version: "0.1.10",
+    version: "0.1.11",
     assets: {
       linux: {
-        name: "ara-v0.1.10-linux-x86_64.tar.gz",
-        size: 2757604,
-        sha256: "fe2e98b3c30f22d6872c616f0e3dfdf07bd5c8c8510b506a6744b96ac98f61d0"
+        name: "ara-v0.1.11-linux-x86_64.tar.gz",
+        size: 2613065,
+        sha256: "05b5654ea71403b6f74e3930b125d18014843667a1e27d45015df804a30028df"
       },
       windows: {
-        name: "ara-v0.1.10-windows-x86_64.zip",
-        size: 2703943,
-        sha256: "123d95d83985612ecfbddb1f9384fbc734b93549a605301222a748800c4d362e"
+        name: "ara-v0.1.11-windows-x86_64.zip",
+        size: 2560157,
+        sha256: "dc4f6c876f83dbf068a7c74861a5265fbcde1b1f5e66de16c022b4a412b0945f"
       }
     }
   }

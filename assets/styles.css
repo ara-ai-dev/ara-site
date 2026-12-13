@@ -71,6 +71,7 @@
   --gutter:24px;
   --bar-pad:56px;
   --slot-peek:112px;                 /* how much of the capture shows in the first screen */
+  --shot-ratio:1600 / 798;           /* the capture's own ratio: the only place it is set */
 }
 
 /* Latin scripts are set tighter than Arabic: the same leading that gives Arabic
@@ -229,7 +230,7 @@ html[dir="rtl"] .dbar .t{letter-spacing:0;font-size:var(--fs-2)}
   background:var(--paper-2);border:1px solid var(--rule);border-radius:var(--r-xl);
   padding:12px;
 }
-.matte img{width:100%;height:auto;border-radius:var(--r-sm);display:block}
+.matte img{width:100%;height:auto;aspect-ratio:var(--shot-ratio);border-radius:var(--r-sm);display:block}
 
 /* ---------- below the first screen: the same paper, the same rules ---------- */
 .sec{border-top:1px solid var(--rule);padding-block:clamp(52px,7vw,84px)}

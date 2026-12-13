@@ -417,12 +417,12 @@
   }
 
   /* ---------- the capture ---------- */
-  /* One capture per script: the Arabic arc on the Arabic page, the English arc
-     on every other language, so the reader sees the app speaking their
-     language. The paths live in data.js; this only picks one. */
+  /* One capture, and for now it is the Arabic one on every language: the other
+     five are being re-shot and a frame about to be replaced twice is worse than
+     no frame at all. The path lives in data.js; this only picks one. */
   function shotFor(lang) {
     var map = D.shots || {};
-    return map[lang] || map.en || map.ar || "";
+    return map[lang] || map.ar || "";
   }
 
   function setShot() {

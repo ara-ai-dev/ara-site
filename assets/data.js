@@ -28,9 +28,10 @@ window.ARA = {
   // page and the English arc on every other language, so the reader sees the
   // app speaking their language. Two files, not six copies: this map is the
   // only place the paths live.
+  /* one file, one ratio: the capture the page shows. It is swapped by
+     replacing this file, never by editing the layout. */
   shots: {
-    ar: "assets/shots/app-ar.png",
-    en: "assets/shots/app-en.png"
+    ar: "assets/shots/app-ar.png"
   },
 
   // Contact. The address is held as two parts and joined in the browser, so the

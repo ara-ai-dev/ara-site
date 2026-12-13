@@ -72,6 +72,8 @@
   --bar-pad:56px;
   --slot-peek:112px;                 /* how much of the capture shows in the first screen */
   --shot-ratio:1600 / 798;           /* the capture's own ratio: the only place it is set */
+  --shot-ratio-crop:4 / 5;           /* the shape the wide capture is cut to when a phone
+                                        capture does not exist yet */
 }
 
 /* Latin scripts are set tighter than Arabic: the same leading that gives Arabic
@@ -230,6 +232,12 @@ html[dir="rtl"] .dbar .t{letter-spacing:0;font-size:var(--fs-2)}
   padding:12px;
 }
 .matte img{width:100%;height:auto;aspect-ratio:var(--shot-ratio);border-radius:var(--r-sm);display:block}
+/* no phone capture: the wide one, cut to the phone's shape. Cover keeps the
+   whole height of the frame and takes the middle of its width. */
+.shot.cropped .matte img{aspect-ratio:var(--shot-ratio-crop);object-fit:cover;object-position:0% 50%}
+/* the capture's own text sits on one side, so the crop keeps that side and
+   never the empty middle of the window */
+.shot.cropped.crop-rtl .matte img{object-position:100% 50%}
 
 /* ---------- the download row: a platform, its architecture, its file ---------- */
 .dl-state{margin:0 0 8px;font-size:var(--fs-5);color:var(--mute)}

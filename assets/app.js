@@ -32,15 +32,13 @@
       case "hero":
         /* once a release exists the hero line stands on its own: fetch, run.
            Until then it names the file it will use, and the page says so. */
-        /* the published file is a .tar.gz, so the command unpacks it first;
-           running the download itself fails with "Exec format error" */
         if (D.published === true && D.releaseBase) {
           return "curl -fsSL " + String(D.releaseBase).replace(/\/?$/, "/") + linux +
-            " -o ara.tar.gz && tar xzf ara.tar.gz && ./ara";
+            " -o ara && chmod +x ara && ./ara";
         }
-        return "tar xzf " + linux + " && ./ara";
+        return "chmod +x " + linux + " && ./" + linux;
       case "linux-verify": return "sha256sum " + linux;
-      case "linux-run": return "tar xzf " + linux + "\n./ara";
+      case "linux-run": return "chmod +x " + linux + "\n./" + linux;
       case "win-verify": return "Get-FileHash .\\" + win + " -Algorithm SHA256";
       case "win-run": return ".\\" + win;
     }
@@ -85,12 +83,6 @@
 
   function renderFacts() {
     $$("[data-ver]").forEach(function (el) { el.textContent = "v" + (D.version || "—"); });
-
-    /* The line under the hero command says the first release is not out yet and
-       that the command is for it. Once a real file is published the command
-       fetches that file, so the note is no longer true and goes away. */
-    var released = D.published === true && !!D.releaseBase;
-    $$(".rel").forEach(function (el) { el.hidden = released; });
 
     /* The build identity is the string `ara version` prints, and it is only
        known once a release build exists. Until then it is empty in data.js and
@@ -576,12 +568,25 @@
     return map[lang] || map.ar || "";
   }
 
-  /* the phone capture is its own file for the same slot; until it exists the
-     slot is closed on phones rather than showing a wide capture too small to
-     read */
+  /* the phone capture is its own file for the same slot. Until one exists the
+     slot stays open and shows the wide capture cropped to the phone's shape:
+     the whole height of the frame, the middle of its width, never a stretched
+     or squeezed image and never an empty hero. */
   function shotForPhone(lang) {
     var map = D.shotsPhone || {};
     return map[lang] || map.ar || "";
+  }
+
+  /* which language's capture is actually on screen: a language with no file of
+     its own falls back to the Arabic one, so the crop has to follow the picture,
+     not the page */
+  var RTL_LANGS = { ar: 1, fa: 1, he: 1, ur: 1 };
+  function shotLangFor(lang) {
+    var map = D.shots || {};
+    if (map[lang]) return lang;
+    if (map.ar) return "ar";
+    var keys = Object.keys(map);
+    return keys.length ? keys[0] : "";
   }
 
   function setShot() {
@@ -591,14 +596,24 @@
     var phone = !!(window.matchMedia && window.matchMedia(PHONE).matches);
     if (phone) {
       var p = shotForPhone(state.lang);
-      if (!p) { if (wrap) wrap.hidden = true; return; }
-      if (wrap) wrap.hidden = false;
-      if (img.getAttribute("src") !== p) img.src = p;
+      if (wrap) {
+        wrap.hidden = false;
+        if (wrap.classList) wrap.classList.toggle("cropped", !p);
+      }
+      var src = p || shotFor(state.lang);
+      if (src && img.getAttribute("src") !== src) img.src = src;
+      if (wrap && wrap.classList) {
+        var shown = p ? state.lang : shotLangFor(state.lang);
+        wrap.classList.toggle("crop-rtl", !!RTL_LANGS[shown]);
+      }
       return;
     }
-    if (wrap) wrap.hidden = false;
-    var src = shotFor(state.lang);
-    if (src && img.getAttribute("src") !== src) img.src = src;
+    if (wrap) {
+      wrap.hidden = false;
+      if (wrap.classList) { wrap.classList.remove("cropped"); wrap.classList.remove("crop-rtl"); }
+    }
+    var wide = shotFor(state.lang);
+    if (wide && img.getAttribute("src") !== wide) img.src = wide;
   }
 
   function shotBreakpoint() {

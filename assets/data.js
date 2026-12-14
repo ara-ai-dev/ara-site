@@ -37,11 +37,11 @@ window.ARA = {
      fills the English page only - the rule is that a capture is shown on the
      page of its own language, never translated by cropping or swapping. */
   shots: {
-    en: "assets/shot-0.1.18-en.png"
+    en: "assets/shot-0.1.20-en.png"
   },
   /* the same window at 390, its own file and its own ratio */
   shotsPhone: {
-    en: "assets/shot-0.1.18-phone-en.png"
+    en: "assets/shot-0.1.20-phone-en.png"
   },
 
   // Contact. The address is held as two parts and joined in the browser, so the

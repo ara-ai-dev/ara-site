@@ -82,17 +82,17 @@ window.ARA = {
       note: ""
     },
     windows: {
-      /* the same source as the Linux file, cross-built with mingw-w64 in a
-         Codespace. It starts under Wine and prints its version; it has not been
-         run on a real Windows machine, and the note says exactly that. */
-      name: "",
-      arch: "",
-      format: "",
+      /* the same source as the Linux file, cross-built with mingw-w64. It starts
+         under Wine 9.0 and prints the same build identity; it has not been run
+         on a real Windows machine, and the note says exactly that. */
+      name: "ara-v0.1.26-windows-x86_64.zip",
+      arch: "x86_64",
+      format: "PE32+ console, x86-64",
       proven: true,
-      size: 0,
-      sha256: "",
-      sumFile: false,
-      note: ""
+      size: 4905183,
+      sha256: "028c3fdd09856e48be42b22fb44b3773c7f47cd49c85ea7846d631dbbf58c37f",
+      sumFile: true,
+      note: "dl.winwarn"
     }
   },
 

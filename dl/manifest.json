@@ -13,6 +13,16 @@
       "bytes": 3525640,
       "packaging": "tar.gz",
       "min_from": null
+    },
+    {
+      "version": "0.1.25",
+      "os": "windows",
+      "arch": "x86_64",
+      "url": "https://ara-ai-dev.github.io/ara-site/dl/ara-v0.1.25-windows-x86_64.zip",
+      "sha256": "abeeac177140bfd575c0e51cb1bd0ca3ff4c6c165f766083444220f0abaa8b38",
+      "bytes": 4899823,
+      "packaging": "zip",
+      "min_from": null
     }
   ]
 }

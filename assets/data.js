@@ -82,17 +82,17 @@ window.ARA = {
       note: ""
     },
     windows: {
-      /* no Windows file in this release: the machine it was built on has no
-         mingw linker. An empty name leaves the button disabled, which is the
-         honest state, rather than pointing at the previous release's zip. */
-      name: "",
-      arch: "",
-      format: "",
-      proven: false,
-      size: 0,
-      sha256: "",
-      sumFile: false,
-      note: ""
+      /* the same source as the Linux file, cross-built with mingw-w64 in a
+         Codespace. It starts under Wine and prints its version; it has not been
+         run on a real Windows machine, and the note says exactly that. */
+      name: "ara-v0.1.25-windows-x86_64.zip",
+      arch: "x86_64",
+      format: "PE32+ console, x86-64",
+      proven: true,
+      size: 4899823,
+      sha256: "abeeac177140bfd575c0e51cb1bd0ca3ff4c6c165f766083444220f0abaa8b38",
+      sumFile: true,
+      note: "dl.winwarn"
     }
   },
 

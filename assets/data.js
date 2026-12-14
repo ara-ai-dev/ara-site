@@ -16,12 +16,12 @@ window.ARA = {
   // nothing on the page is clickable that goes nowhere.
   published: true,
 
-  version: "0.1.22",     // the software version; Cargo.toml says the same
+  version: "0.1.23",     // the software version; Cargo.toml says the same
   // Empty until the release job has produced the file. Fill both from that
   // artifact's own `ara version` output and from nothing else.
   // Both read off the published file itself: `tar xzf`, then `./ara version`.
-  commit: "src-6a8f98bfc17f",
-  versionLine: "ara 0.1.22 (src-6a8f98bfc17f+c07d673b9a6f)",
+  commit: "src-5036f260f102",
+  versionLine: "ara 0.1.23 (src-5036f260f102+0007f6e82e51)",
 
   // Where the published files live: a plain file host, no account needed.
   releaseBase: "https://ara-ai-dev.github.io/ara-site/dl/",
@@ -59,12 +59,12 @@ window.ARA = {
   // exact file that is published, never before.
   assets: {
     linux: {
-      name: "ara-v0.1.22-linux-x86_64.tar.gz",
+      name: "ara-v0.1.23-linux-x86_64.tar.gz",
       arch: "x86_64",
       format: "ELF 64-bit x86-64",
       proven: true,        // built and run on this platform
-      size: 3519753,       // bytes, from the published file
-      sha256: "6551f064703028fe47095ff52d215ae73fa0a78bb2c6ee7950de7e060c93ce99",
+      size: 3526183,       // bytes, from the published file
+      sha256: "3b1170bdebcc7f9251a9d570778e7df846193824e876f117a8fd61bc890e1834",
       sumFile: true,       // a .sha256 file sits beside it on the host
       note: "dl.linuxnote"
     },
@@ -100,14 +100,14 @@ window.ARA = {
   // its files and their hashes. It moves with each release: when 0.1.8 ships,
   // this becomes 0.1.7. Read every value off the file that is in dl/.
   previous: {
-    version: "0.1.21",
+    version: "0.1.22",
     assets: {
       linux: {
-        name: "ara-v0.1.21-linux-x86_64.tar.gz",
-        size: 3523595,
-        sha256: "6e19525d6a0db4502c7a52eb4ec3e09f768dc84e8766ddef4054de47878177aa"
+        name: "ara-v0.1.22-linux-x86_64.tar.gz",
+        size: 3519753,
+        sha256: "6551f064703028fe47095ff52d215ae73fa0a78bb2c6ee7950de7e060c93ce99"
       },
-      /* 0.1.21 shipped no Windows file, so the way back to it is the linux one */
+      /* 0.1.22 shipped no Windows file either: the way back to it is the linux one */
       windows: {
         name: "",
         size: 0,

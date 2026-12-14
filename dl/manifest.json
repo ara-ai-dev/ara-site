@@ -5,12 +5,12 @@
   "key_id": "",
   "artifacts": [
     {
-      "version": "0.1.22",
+      "version": "0.1.23",
       "os": "linux",
       "arch": "x86_64",
-      "url": "https://ara-ai-dev.github.io/ara-site/dl/ara-v0.1.22-linux-x86_64.tar.gz",
-      "sha256": "6551f064703028fe47095ff52d215ae73fa0a78bb2c6ee7950de7e060c93ce99",
-      "bytes": 3519753,
+      "url": "https://ara-ai-dev.github.io/ara-site/dl/ara-v0.1.23-linux-x86_64.tar.gz",
+      "sha256": "3b1170bdebcc7f9251a9d570778e7df846193824e876f117a8fd61bc890e1834",
+      "bytes": 3526183,
       "packaging": "tar.gz",
       "min_from": null
     }

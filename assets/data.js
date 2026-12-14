@@ -16,12 +16,12 @@ window.ARA = {
   // nothing on the page is clickable that goes nowhere.
   published: true,
 
-  version: "0.1.21",     // the software version; Cargo.toml says the same
+  version: "0.1.22",     // the software version; Cargo.toml says the same
   // Empty until the release job has produced the file. Fill both from that
   // artifact's own `ara version` output and from nothing else.
   // Both read off the published file itself: `tar xzf`, then `./ara version`.
-  commit: "src-459dc0f75277",
-  versionLine: "ara 0.1.21 (src-459dc0f75277+b24bf1f0c8e4)",
+  commit: "src-6a8f98bfc17f",
+  versionLine: "ara 0.1.22 (src-6a8f98bfc17f+c07d673b9a6f)",
 
   // Where the published files live: a plain file host, no account needed.
   releaseBase: "https://ara-ai-dev.github.io/ara-site/dl/",
@@ -59,12 +59,12 @@ window.ARA = {
   // exact file that is published, never before.
   assets: {
     linux: {
-      name: "ara-v0.1.21-linux-x86_64.tar.gz",
+      name: "ara-v0.1.22-linux-x86_64.tar.gz",
       arch: "x86_64",
       format: "ELF 64-bit x86-64",
       proven: true,        // built and run on this platform
-      size: 3523595,       // bytes, from the published file
-      sha256: "6e19525d6a0db4502c7a52eb4ec3e09f768dc84e8766ddef4054de47878177aa",
+      size: 3519753,       // bytes, from the published file
+      sha256: "6551f064703028fe47095ff52d215ae73fa0a78bb2c6ee7950de7e060c93ce99",
       sumFile: true,       // a .sha256 file sits beside it on the host
       note: "dl.linuxnote"
     },
@@ -100,17 +100,18 @@ window.ARA = {
   // its files and their hashes. It moves with each release: when 0.1.8 ships,
   // this becomes 0.1.7. Read every value off the file that is in dl/.
   previous: {
-    version: "0.1.20",
+    version: "0.1.21",
     assets: {
       linux: {
-        name: "ara-v0.1.20-linux-x86_64.tar.gz",
-        size: 3576614,
-        sha256: "bfb3714dbbb8f02ba3cf97d069185dfffb0d42ffe28b16b9b1d55d0c9f807582"
+        name: "ara-v0.1.21-linux-x86_64.tar.gz",
+        size: 3523595,
+        sha256: "6e19525d6a0db4502c7a52eb4ec3e09f768dc84e8766ddef4054de47878177aa"
       },
+      /* 0.1.21 shipped no Windows file, so the way back to it is the linux one */
       windows: {
-        name: "ara-v0.1.20-windows-x86_64.zip",
-        size: 3565671,
-        sha256: "e8f5f4a6b93776c86f9db6f2820563569a3005c477cdf42acab811c9633ad153"
+        name: "",
+        size: 0,
+        sha256: ""
       }
     }
   }

@@ -178,9 +178,22 @@ else:
             digest = hashlib.sha256(blob).hexdigest()
             if a["sha256"] != digest:
                 problems.append(f"dl/manifest.json says {fname} hashes to {a['sha256']}, it hashes to {digest}")
-        for want in ("linux", "windows"):
+        # Every platform the page offers must be described in the manifest, and
+        # the manifest must not describe a platform the page has stopped
+        # offering. A fixed list of platforms would do neither: 0.1.21 ships no
+        # Windows file, because the machine it was built on has no mingw linker.
+        assets_block = data[data.index("assets: {"):][len("assets: {"):]
+        assets_block = assets_block[: assets_block.index("\n  },")]
+        offered = set()
+        for plat, body in re.findall(r"(\w+):\s*\{(.*?)\n    \}", assets_block, re.S):
+            m3 = re.search(r'name:\s*"([^"]*)"', body)
+            if m3 and m3.group(1):
+                offered.add(plat)
+        for want in sorted(offered):
             if want not in seen:
-                problems.append(f"dl/manifest.json has no {want} artifact (the page offers one)")
+                problems.append(f"data.js offers a {want} download, dl/manifest.json does not describe it")
+        for got in sorted(seen - offered):
+            problems.append(f"dl/manifest.json describes a {got} file that data.js does not offer")
 
 if problems:
     print("release facts do not agree:\n")

@@ -519,3 +519,7 @@ p code,li code{font-family:var(--mono);font-size:.88em;background:var(--paper-2)
 .upd-tag{font-size:var(--fs-4);color:var(--dim);border:1px solid var(--rule);
   border-radius:999px;padding:2px 10px;white-space:nowrap;line-height:1.6}
 .upd-tag.pending{border-style:dashed;border-color:var(--rule-strong)}
+
+/* how this release was made: beside the download, not buried in the notes */
+.dl-made{margin:0 0 24px;padding:12px 14px;border-left:2px solid var(--rule-strong);
+  font-size:var(--fs-4);line-height:1.75;color:var(--dim);max-width:70ch}

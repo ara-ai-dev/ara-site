@@ -67,6 +67,13 @@ if version:
     other = {v for v in re.findall(r"\bv(\d+\.\d+\.\d+)\b", i18n) if v != version}
     if other:
         problems.append(f"i18n.js still names {sorted(other)} while data.js says {version}")
+    # A version with no "v" in front is just as stale and just as visible: the
+    # release tag on the Updates card is written that way, and it sat at the
+    # previous version through a whole cut because this check only looked for
+    # "vX.Y.Z".
+    bare = {v for v in re.findall(r"\b(\d+\.\d+\.\d+)\b", i18n) if v != version}
+    if bare:
+        problems.append(f"i18n.js names {sorted(bare)} without a v, while data.js says {version}")
     if i18n.count("v" + version) < 6:
         problems.append(f"i18n.js names v{version} fewer than six times (one per language)")
     # The page keeps exactly one previous release as the way back, so the

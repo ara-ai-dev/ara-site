@@ -1,6 +1,6 @@
 {
   "schema": 1,
-  "updated": "2026-12-18T19:32:41Z",
+  "updated": "2026-12-18T19:37:15Z",
   "addons": [
     {
       "id": "notes",
@@ -8,7 +8,7 @@
       "summary": "Append and search markdown notes in one folder.",
       "description": "Two tools: notes_add writes a line into today's file, notes_search finds text across the notes. It asks for one folder, read and write. Nothing else on the machine is reachable, because Ara confines the process to the folder you grant.",
       "author": "Ara project",
-      "version": "1.0.0",
+      "version": "1.1.0",
       "homepage": "https://github.com/ara-ai-dev/ara",
       "license": "MIT",
       "permissions": {
@@ -25,16 +25,16 @@
         {
           "os": "linux",
           "arch": "x86_64",
-          "url": "https://ara-ai-dev.github.io/ara-site/addons/dl/notes-1.0.0.tar.gz",
-          "sha256": "f0c85edbb223c8c06a1f22c96bde5bd151285b89f56ff9db8c82bffdecd417b5",
-          "size": 2044
+          "url": "https://ara-ai-dev.github.io/ara-site/addons/dl/notes-1.1.0.tar.gz",
+          "sha256": "f3f3090bae2009f9b0100c6dc06f4e437f05120c3b120e8ee29ab38ea00cf62d",
+          "size": 2102
         },
         {
           "os": "linux",
           "arch": "aarch64",
-          "url": "https://ara-ai-dev.github.io/ara-site/addons/dl/notes-1.0.0.tar.gz",
-          "sha256": "f0c85edbb223c8c06a1f22c96bde5bd151285b89f56ff9db8c82bffdecd417b5",
-          "size": 2044
+          "url": "https://ara-ai-dev.github.io/ara-site/addons/dl/notes-1.1.0.tar.gz",
+          "sha256": "f3f3090bae2009f9b0100c6dc06f4e437f05120c3b120e8ee29ab38ea00cf62d",
+          "size": 2102
         }
       ]
     },
@@ -44,7 +44,7 @@
       "summary": "Fetch one web page and return its readable text.",
       "description": "One tool: webread_fetch takes a URL and returns the page title and text. It asks for the network and nothing else. If you refuse the network, it still installs, and the call fails with EACCES from the kernel rather than quietly reaching the internet.",
       "author": "Ara project",
-      "version": "1.0.0",
+      "version": "1.1.1",
       "homepage": "https://github.com/ara-ai-dev/ara",
       "license": "MIT",
       "permissions": {
@@ -59,16 +59,16 @@
         {
           "os": "linux",
           "arch": "x86_64",
-          "url": "https://ara-ai-dev.github.io/ara-site/addons/dl/webread-1.0.0.tar.gz",
-          "sha256": "9c0d2fd63d7d7fd25ed164ffab707cd0864dd06ccbed923d8574fbd49702c0a7",
-          "size": 1926
+          "url": "https://ara-ai-dev.github.io/ara-site/addons/dl/webread-1.1.1.tar.gz",
+          "sha256": "5b1d3827495397baadba8945af8586c21dd4d22b6fd611f7870b81671b6b8f80",
+          "size": 1995
         },
         {
           "os": "linux",
           "arch": "aarch64",
-          "url": "https://ara-ai-dev.github.io/ara-site/addons/dl/webread-1.0.0.tar.gz",
-          "sha256": "9c0d2fd63d7d7fd25ed164ffab707cd0864dd06ccbed923d8574fbd49702c0a7",
-          "size": 1926
+          "url": "https://ara-ai-dev.github.io/ara-site/addons/dl/webread-1.1.1.tar.gz",
+          "sha256": "5b1d3827495397baadba8945af8586c21dd4d22b6fd611f7870b81671b6b8f80",
+          "size": 1995
         }
       ]
     }

@@ -79,8 +79,8 @@
    "applicationCategory": "DeveloperApplication",
    "applicationSubCategory": "AI agent",
    "operatingSystem": "Linux x86_64",
-   "softwareVersion": "0.1.28",
-   "downloadUrl": "https://ara-ai-dev.github.io/ara-site/dl/ara-v0.1.28-linux-x86_64.tar.gz",
+   "softwareVersion": "0.1.30",
+   "downloadUrl": "https://ara-ai-dev.github.io/ara-site/dl/ara-v0.1.30-linux-x86_64.tar.gz",
    "softwareHelp": "https://ara-ai-dev.github.io/ara-site/limits.html",
    "isAccessibleForFree": true,
    "offers": {
@@ -238,11 +238,11 @@ window.ARA_ROUTES = {"en":{"index":"../","limits":"../limits.html"},"ar":{"index
   <section class="sec" id="download">
     <div class="wrap">
       <div class="sec-head"><h2 class="label sc" data-i18n="dl.label">下载</h2></div>
-      <p class="dl-state" data-i18n="dl.state">v0.1.28 已发布。Linux 与 Windows 文件可以下载；macOS 文件尚未发布。</p>
+      <p class="dl-state" data-i18n="dl.state">v0.1.30 已发布。Linux 文件已就绪。此版本暂无 Windows 文件，macOS 文件尚未发布。</p>
       <p class="dl-what" data-i18n="dl.what">Ara 可以在本机运行模型，并在本地保存审计日志。设置、更新检查和网络工具可能会使用网络。</p>
       <p class="dl-what" data-i18n="dl.install">安装脚本只适用于 Linux x86_64。它在解压前先核对文件的 sha256 校验和，装到 <bdi dir="ltr">~/.local</bdi>，需要时打印 <bdi dir="ltr">PATH</bdi> 那一行。首次运行时 Ara 只问一个问题：用你自己的 API key 接托管模型，还是下载一个本地模型放到这台机器上；下载之前它会等你同意。</p>
       <p class="dl-made" data-i18n="dl.made">本版本在开发机上构建和验证，而不是由 CI 流水线完成，因为流水线卡在项目账号上。替代的检查是：在本地运行完整测试套件，测量这台机器的内存带宽并据此打印上限，用稠密模型和混合专家文件运行可执行文件，以及把本文件从本页下载回来、比对哈希、解包并再次运行。</p>
-      <div class="dl-what dl-steps" data-i18n="dl.winsteps"><ol><li>从本页下载 ara-v0.1.28-windows-x86_64.zip 及其 .sha256 文件。</li><li>校验：<code>Get-FileHash .\ara-v0.1.28-windows-x86_64.zip -Algorithm SHA256</code>，与公布的哈希比对。</li><li>解压：右键 Extract All，或 <code>Expand-Archive .\ara-v0.1.28-windows-x86_64.zip -DestinationPath ara</code></li><li>在该文件夹打开 Terminal 或 PowerShell，运行 <code>.\ara.exe</code>。首次运行会走一遍设置：提供方密钥，或本地模型。</li><li>由于 exe 未签名，Windows 多半会提示 "Windows protected your PC"。选择 More info，再选 Run anyway。</li><li>可选：把该文件夹加入 PATH，以便在任何位置运行 ara。</li></ol></div>
+      <div class="dl-what dl-steps" data-i18n="dl.winsteps"><ol><li>此版本暂无 Windows 文件。发布后会放在这里，并附校验值。</li><li>若你已有文件，可校验：<code>Get-FileHash .\\ara-windows-x86_64.zip -Algorithm SHA256</code>，与公布的哈希比对。</li><li>解压：右键 Extract All，或 <code>Expand-Archive .\\ara-windows-x86_64.zip -DestinationPath ara</code></li><li>在该文件夹打开 Terminal 或 PowerShell，运行 <code>.\\ara.exe</code>。首次运行会走一遍设置：提供方密钥，或本地模型。</li><li>由于 exe 未签名，Windows 多半会提示 \"Windows protected your PC\"。选择 More info，再选 Run anyway。</li></ol></div>
       <div class="dl-row" data-dl-row></div>
       <div class="dl-hash" data-dl-hash></div>
       <div class="dl-prev" data-dl-prev hidden></div>
@@ -256,7 +256,7 @@ window.ARA_ROUTES = {"en":{"index":"../","limits":"../limits.html"},"ar":{"index
         <article class="card">
           <div class="upd-head">
             <h3 data-i18n="sv.t">审批卡片，以及来自真实会话的另外六项</h3>
-            <span class="upd-tag pending" data-i18n="sv.tag">已包含在 0.1.28</span>
+            <span class="upd-tag pending" data-i18n="sv.tag">已包含在 0.1.30</span>
           </div>
           <p data-i18n="sv.p1">浏览器里的一个会话请求执行一条 shell 命令，却收到了没有人做出的拒绝。卡片只有 120 秒的窗口，而模型到达第一个词元用了 154 秒，于是问题出现在页面已经放弃它之后；超时和在 Deny 上点击在网络上是同一个事件；失败的回合只回了一个 "Error"。现在窗口是十五分钟，超时的问题会画成超时并带重试，失败的回合会显示自己的原因并带重试。</p>
           <p data-i18n="sv.p2">模型列表在一台四核机器上把 qwen2.5:7b 描述为“能装下，会很快”，而它每秒只生成 4.79 个词元。“快”现在要求本机实测的内存带宽能把生成推到每秒 8 个词元以上，没有测量就绝不说出口。适配判断改为按已安装内存计算，同一台机器不再因为加载了什么而给出两个答案。</p>
@@ -273,7 +273,7 @@ window.ARA_ROUTES = {"en":{"index":"../","limits":"../limits.html"},"ar":{"index
         <article class="card">
           <div class="upd-head">
             <h3 data-i18n="up.1.t">审批卡片在回合仍在进行时就显示</h3>
-            <span class="upd-tag" data-i18n="up.1.tag">0.1.28</span>
+            <span class="upd-tag" data-i18n="up.1.tag">0.1.30</span>
           </div>
           <p data-i18n="up.1.p1">在一台四核机器上用 7B 模型时，模型发出了工具调用，服务器立刻用待处理的问题作答，而六十秒后页面仍显示“思考中…”：轮询在第一次空答复后就停了，于是慢模型永远等不到卡片，本该由人批准的工具也从未运行。现在这一串轮询属于回合本身：消息发出时开始，无论单次答复说什么都继续询问，回合结束时停止。在本版本上实测：卡片在 t=10 秒时就带着“允许/拒绝”出现，而上一个版本什么都没有显示。</p>
           <p data-i18n="up.1.p2">一个回合在进行期间会一直持有服务器状态锁，而状态路由也要拿这把锁，于是回合期间刷新页面就会一直等待。现在它最多等 400 毫秒，然后回答 {"busy": true}，页面再问一次：回合期间 0.40 秒返回 200，而上一个版本六秒后仍未作答。另外，页面现在可以按你给定的名字提供服务：ara ui 接受 --bind、--public-origin 和 --allow-host。默认仍只监听回环，外部来源即使带着令牌也仍被拒绝；具名的公开来源会被提供，横幅会在端口对回环之外应答时说明这一点。</p>

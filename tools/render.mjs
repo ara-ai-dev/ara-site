@@ -243,6 +243,7 @@ function headFor(lang, page) {
   return `<!-- seo:head -->
 <title>${esc(title)}</title>
 <meta name="description" content="${esc(desc)}">
+${lang === "en" && page === "index" ? '<meta name="google-site-verification" content="bpwi4Ty5yGZOriNH1yQhTHKXeT0k3Ump2E-9xzoAud8">' : ""}
 <meta name="robots" content="index,follow,max-image-preview:large,max-snippet:-1">
 <meta name="author" content="${esc(AUTHOR)}">
 <link rel="canonical" href="${url}">

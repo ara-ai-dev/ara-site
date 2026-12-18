@@ -242,7 +242,7 @@ window.ARA_ROUTES = {"en":{"index":"../","limits":"../limits.html"},"ar":{"index
       <p class="dl-what" data-i18n="dl.what">Ara modeli cihazınızda çalıştırabilir ve denetim kaydını yerel olarak tutar. Kurulum, güncelleme kontrolleri ve ağ araçları ağ bağlantısı kullanabilir.</p>
       <p class="dl-what" data-i18n="dl.install">Kurulum yalnızca Linux x86_64 içindir. Hiçbir şeyi açmadan önce dosyayı yayımlanan sha256 özetiyle karşılaştırır, <bdi dir="ltr">~/.local</bdi> içine kurar ve gerekiyorsa <bdi dir="ltr">PATH</bdi> satırını yazdırır. İlk çalıştırmada Ara tek bir soru sorar: kendi API anahtarınızla barındırılan bir model, ya da bu makineye indirilecek bir model; indirmeye başlamadan önce onayınızı bekler.</p>
       <p class="dl-made" data-i18n="dl.made">Bu sürüm CI hattında değil, bir geliştirme makinesinde derlendi ve doğrulandı; hat projenin hesabında takılı. Onun yerine kontrol edilenler: test paketinin tamamının yerelde çalıştırılması, bu makinede bellek bant genişliğinin ölçülmesi ve tavanın ondan yazılması, ikili dosyanın yoğun bir modelde ve bir uzman karışımı dosyasında çalıştırılması, ve bu dosyanın bu sayfadan geri indirilip özetinin karşılaştırılması, açılması ve yeniden çalıştırılması.</p>
-      <div class="dl-what dl-steps" data-i18n="dl.winsteps"><ol><li>ara-v0.1.32-windows-x86_64.zip ve .sha256 dosyasını bu sayfadan indirin.</li><li>Doğrulayın: <code>Get-FileHash .\\ara-v0.1.32-windows-x86_64.zip -Algorithm SHA256</code> ve yayımlanan özetle karşılaştırın.</li><li>Açın: sağ tık, Extract All, ya da <code>Expand-Archive .\\ara-v0.1.32-windows-x86_64.zip -DestinationPath ara</code></li><li>O klasörde Terminal veya PowerShell açın ve <code>.\\ara.exe</code> çalıştırın. İlk çalıştırma kısa bir kurulum yapar: sağlayıcı anahtarı ya da yerel model.</li><li>Windows, exe imzasız olduğu için büyük olasılıkla \"Windows protected your PC\" der. More info, sonra Run anyway.</li><li>İsteğe bağlı: ara'yı her yerden çalıştırmak için o klasörü PATH'e ekleyin.</li></ol></div>
+      <div class="dl-what dl-steps" data-i18n="dl.winsteps"><ol><li>ara-v0.1.32-windows-x86_64.zip ve .sha256 dosyasını bu sayfadan indirin.</li><li>Doğrulayın: <code>Get-FileHash .\ara-v0.1.32-windows-x86_64.zip -Algorithm SHA256</code> ve yayımlanan özetle karşılaştırın.</li><li>Açın: sağ tık, Extract All, ya da <code>Expand-Archive .\ara-v0.1.32-windows-x86_64.zip -DestinationPath ara</code></li><li>O klasörde Terminal veya PowerShell açın ve <code>.\ara.exe</code> çalıştırın. İlk çalıştırma kısa bir kurulum yapar: sağlayıcı anahtarı ya da yerel model.</li><li>Windows, exe imzasız olduğu için büyük olasılıkla "Windows protected your PC" der. More info, sonra Run anyway.</li><li>İsteğe bağlı: ara'yı her yerden çalıştırmak için o klasörü PATH'e ekleyin.</li></ol></div>
       <div class="dl-row" data-dl-row></div>
       <div class="dl-hash" data-dl-hash></div>
       <div class="dl-prev" data-dl-prev hidden></div>
@@ -255,12 +255,12 @@ window.ARA_ROUTES = {"en":{"index":"../","limits":"../limits.html"},"ar":{"index
       <div class="cards">
         <article class="card">
           <div class="upd-head">
-            <h3 data-i18n="sv.t">Onay kartı ve gerçek oturumlardan altı konu daha</h3>
+            <h3 data-i18n="sv.t">Gösterge, çalışma kartı ve okunabilen bir tur</h3>
             <span class="upd-tag pending" data-i18n="sv.tag">0.1.32 içinde</span>
           </div>
-          <p data-i18n="sv.p1">Tarayıcıdaki bir oturum kabuk komutu istedi ve kimsenin vermediği bir ret aldı. Kartın penceresi 120 saniyeydi, oysa model ilk simgeye 154 saniyede ulaştı; soru, sayfa ondan vazgeçtikten sonra ortaya çıktı. Zaman aşımı ile Reddet'e basmak ağda aynı olaydı ve başarısız tur sayfaya yalnızca "Error" olarak ulaşıyordu. Pencere artık on beş dakika, süresi dolan soru yeniden denemeyle birlikte zaman aşımı olarak çiziliyor, başarısız tur kendi nedenini yeniden denemeyle gösteriyor.</p>
-          <p data-i18n="sv.p2">Model listesi, saniyede 4.79 simge üreten dört çekirdekli bir makinede qwen2.5:7b için "sığar, hızlı olur" diyordu. "Hızlı" artık bu makinede ölçülen bellek bant genişliğinin üretimi saniyede 8 simgeye çıkarmasını gerektiriyor ve ölçüm olmadan hiç söylenmiyor. Uyum kararı kurulu belleğe göre veriliyor, böylece aynı makine yüke göre iki farklı yanıt vermiyor.</p>
-          <p data-i18n="sv.p3">Gerçek bir Ollama dosyası katman sayısını qwen2.block_count olarak yazar; planlayıcı yalnızca iki başka adı biliyordu ve içinde bu sayı olan dosyayı reddediyordu. Artık son eki okuyor. Yerel model okuma zaman aşımından önce en az 1200 saniye alıyor ve zaman aşımı, bağlantı koptu demek yerine modelin hâlâ istemi okuduğunu söylüyor. Uyum cümlesindeki virgül artık dile ait. Bir kusur, web yolunda iç içe parantezli araç çıktısı, yeniden üretilemedi ve sürüm notlarında böyle yazıldı.</p>
+          <p data-i18n="sv.p1">Gösterge, bir profil olduğunda, hiçbir şey dinlemiyor olsa bile hazır diyordu. Artık çalışma sondasını okuyor: yalnızca model seçili ve çalışma yanıt veriyorsa yeşil, hiçbir şey yanıt vermiyorsa amber, bilmeden önce nötr.</p>
+          <p data-i18n="sv.p2">Ana sayfa konuşmanın nerede çalıştığıyla açılıyor: çalışma türü, adres, yerel ya da uzak, etkin model, bağlam penceresi, GPU, kullanılabilir bellek ve o çalışmanın gerçekten yanıt verip vermediği.</p>
+          <p data-i18n="sv.p3">Son tur artık bir metin değil bir şekil: denetim kaydından yürütme zaman çizelgesi, salt okunur, onaylanmış ya da reddedilmiş, ve yanıt kendi sonuç kartında.</p>
         </article>
       </div>
     </div>
@@ -272,12 +272,12 @@ window.ARA_ROUTES = {"en":{"index":"../","limits":"../limits.html"},"ar":{"index
       <div class="cards two">
         <article class="card">
           <div class="upd-head">
-            <h3 data-i18n="up.1.t">Onay kartı tur hâlâ sürerken çiziliyor</h3>
+            <h3 data-i18n="up.1.t">Eklentiler için mağaza ve çekirdeğin koruduğu izinler</h3>
             <span class="upd-tag" data-i18n="up.1.tag">0.1.32</span>
           </div>
-          <p data-i18n="up.1.p1">Dört çekirdekte bir 7B modeliyle model bir araç çağrısı üretti ve sunucu bekleyen soruyu hemen yanıtladı, altmış saniye sonra sayfa hâlâ "düşünüyor…" diyordu: anket ilk boş yanıttan sonra durmuştu, bu yüzden yavaş bir model kartını hiç göremedi ve onaylanması gereken araç hiç çalışmadı. Dizi artık tura ait: mesaj gönderilince başlıyor, tek bir yanıt ne derse desin sormaya devam ediyor ve tur bitince duruyor. Bu derlemede ölçüldü: kart t=10 s'de İzin Ver ve Reddet ile görünüyor; önceki sürüm hiçbir şey göstermiyordu.</p>
-          <p data-i18n="up.1.p2">Bir tur, model ne kadar sürerse sürsün sunucunun durum kilidini tutuyor ve durum yolu o kilidi alıyordu; tur sırasında yenilenen sayfa bekliyordu. Artık 400 ms bekleyip {"busy": true} yanıtı veriyor ve sayfa yeniden soruyor: tur sırasında 0.40 s'de 200; önceki sürüm altı saniye sonra hâlâ yanıt vermemişti. Ayrıca sayfa artık verdiğiniz bir ad üzerinde sunulabiliyor: ara ui --bind, --public-origin ve --allow-host alıyor. Varsayılan hâlâ yalnızca geri döngü ve yabancı kaynak, belirteç olsa bile reddediliyor; adlandırılmış bir genel kaynak sunuluyor ve şerit, bağlantı noktası geri döngü dışına yanıt verdiğinde bunu söylüyor.</p>
-          <p data-i18n="up.1.p3">Yerel model artık okuma zaman aşımından önce en az 1200 saniye alıyor ve bu zaman aşımı, bağlantı koptu demek yerine modelin hâlâ istemi okuduğunu söylüyor. Uyum cümlesindeki virgül artık dile ait. Bir kusur, web yolunda iç içe parantezli araç çıktısı, yeniden üretilemedi; sürüm notları bunu ve sayıların neredeyse kesin olarak ne olduğunu yazıyor.</p>
+          <p data-i18n="up.1.p1">Eklentiler imzalı bir katalogdan özeti doğrulanmış paketler olarak gelir ve izin kartı çalışmadan önce neye dokunacağını yazar. Verilen izni çekirdek uygular - Linux'ta Landlock - böylece bildirdiğinden fazlasına uzanan eklentiye Ara'nın sözü değil sistemin reddi gelir. Çekirdeğin sınırlayamadığı yerde mağaza bunu söyler ve ayrı bir soru sorar.</p>
+          <p data-i18n="up.1.p2">Pencere on beş dakika: yavaş bir ilk token birinin hiç görmediği bir soruyu kaybetmesine yol açtıktan sonra notların verdiği söz bu. Sonundaki sessizlik reddir, asla izin değildir ve kart bunu sözlerle söyler.</p>
+          <p data-i18n="up.1.p3">Kayıt artık bir kipin arkasında değil: İzinler her kipte menüde kalır, çünkü ekranın geri kalanına inanmanın sebebi denetim zinciridir.</p>
         </article>
         <article class="card">
           <div class="upd-head">

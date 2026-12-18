@@ -190,7 +190,7 @@ window.ARA_ROUTES = {"en":{"index":"../","limits":"../limits.html"},"ar":{"index
         <p class="dl-wait" data-asset-wait="windows" data-i18n="dl.wait">此文件尚未发布。发布后会连同校验和显示在这里。</p>
         <div class="code small" data-code="win-verify"></div>
         <div class="code small" data-code="win-run"></div>
-        <p class="hint warn" data-i18n="dl.winwarn">PE32+ 控制台，x86-64。与 Linux 文件由同一份源码构建，使用 mingw-w64 链接器。已验证：文件自报为 PE32+ x86-64，只导入 Windows 系统库；它能在 Wine 9.0 下启动并打印版本，构建标识与 Linux 文件相同。未验证：它没有在真实的 Windows 机器上运行过。没有安装程序；解压 zip 后在终端运行 ara.exe。</p>
+        <p class="hint warn" data-i18n="dl.winwarn">在 Linux 上用 llvm-mingw 交叉编译，随后在 Ubuntu 24.04 的 Wine 9.0 下运行（这不是 Windows）：ara --version 输出 ara 0.1.32 (45036fbbeb15)，--help、policy、hardware、models local、tools、doctor 和 audit 均可运行，一次使用本地 Ollama 模型的智能体任务写入了文件，审计链校验完整。尚未在真实的 Windows 机器上运行。</p>
       </article>
     </div>
     <p class="note" data-i18n="dl.note">每个版本都由同一份源码构建，作为单个文件发布，而不是安装程序。没有构建步骤，没有包管理器，不会向你的系统添加任何东西。</p>

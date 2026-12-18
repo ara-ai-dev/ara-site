@@ -190,7 +190,7 @@ window.ARA_ROUTES = {"en":{"index":"./","limits":"limits.html"},"ar":{"index":"a
         <p class="dl-wait" data-asset-wait="windows" data-i18n="dl.wait">This file is not published yet. It goes here, with its checksum, when it is.</p>
         <div class="code small" data-code="win-verify"></div>
         <div class="code small" data-code="win-run"></div>
-        <p class="hint warn" data-i18n="dl.winwarn">PE32+ console, x86-64. Built from the same source as the Linux file, with the mingw-w64 linker. Verified: the file reports PE32+ x86-64 and imports only Windows system libraries; it starts under Wine 9.0 and prints its version, the same build identity as the Linux file. Not verified: it has not been run on a real Windows machine. There is no installer; unpack the zip and run ara.exe from a terminal.</p>
+        <p class="hint warn" data-i18n="dl.winwarn">Cross-built on Linux with llvm-mingw, then run under Wine 9.0 on Ubuntu 24.04, which is not Windows: ara --version printed ara 0.1.32 (45036fbbeb15), --help, policy, hardware, models local, tools, doctor and audit all ran, and a one-shot agent turn with a local Ollama model wrote a file and left a verified audit chain. Not yet started on a real Windows machine.</p>
       </article>
     </div>
     <p class="note" data-i18n="dl.note">Every release is built from the same source and published as a plain file, not an installer. No build step, no package manager, nothing added to your system.</p>

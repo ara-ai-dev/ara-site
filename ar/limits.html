@@ -190,7 +190,7 @@ window.ARA_ROUTES = {"en":{"index":"../","limits":"../limits.html"},"ar":{"index
         <p class="dl-wait" data-asset-wait="windows" data-i18n="dl.wait">لم يُنشر هذا الملف بعد. سيظهر هنا مع بصمته حين يُنشر.</p>
         <div class="code small" data-code="win-verify"></div>
         <div class="code small" data-code="win-run"></div>
-        <p class="hint warn" data-i18n="dl.winwarn">PE32+ console، x86-64. بُني من الكود نفسه الذي بُني منه ملف لينكس، بمُوصِّل mingw-w64. المُتحقَّق منه: الملف يوصّف نفسه PE32+ x86-64 ولا يستورد إلا مكتبات ويندوز النظامية، ويعمل تحت Wine 9.0 ويطبع إصداره، وهو نفس هوية بناء ملف لينكس. وغير المُتحقَّق منه: أنه لم يُشغَّل على جهاز ويندوز حقيقي. لا يوجد مثبّت؛ فُكّ ضغط الملف وشغّل ara.exe من الطرفية.</p>
+        <p class="hint warn" data-i18n="dl.winwarn">بُني على لينكس بـ llvm-mingw ثم شُغّل تحت Wine 9.0 على أوبونتو 24.04، وهذا ليس ويندوز: طبع ara --version النص ara 0.1.32 (45036fbbeb15)، وعملت أوامر --help وpolicy وhardware وmodels local وtools وdoctor وaudit، ونفّذ الوكيل في تشغيل واحد مهمةً بنموذج Ollama محلي فكتب ملفًا وبقي سجل التدقيق سليمًا. ولم يُشغَّل بعد على جهاز ويندوز حقيقي.</p>
       </article>
     </div>
     <p class="note" data-i18n="dl.note">كل نسخة تُبنى من الكود نفسه وتُنشر كملف واحد، لا مثبّت. بلا خطوة بناء، وبلا مدير حزم، وبلا أي شيء يُضاف إلى نظامك.</p>

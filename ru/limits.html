@@ -190,7 +190,7 @@ window.ARA_ROUTES = {"en":{"index":"../","limits":"../limits.html"},"ar":{"index
         <p class="dl-wait" data-asset-wait="windows" data-i18n="dl.wait">Этот файл ещё не опубликован. Он появится здесь вместе с контрольной суммой, когда выйдет.</p>
         <div class="code small" data-code="win-verify"></div>
         <div class="code small" data-code="win-run"></div>
-        <p class="hint warn" data-i18n="dl.winwarn">PE32+ консоль, x86-64. Собран из того же исходного кода, что и файл для Linux, компоновщиком mingw-w64. Проверено: файл сообщает о себе PE32+ x86-64 и импортирует только системные библиотеки Windows; он запускается под Wine 9.0 и печатает свою версию, идентичность сборки та же, что у файла Linux. Не проверено: на настоящей машине с Windows он не запускался. Установщика нет; распакуйте zip и запустите ara.exe из терминала.</p>
+        <p class="hint warn" data-i18n="dl.winwarn">Собрано на Linux с llvm-mingw и запущено под Wine 9.0 на Ubuntu 24.04 — это не Windows: ara --version вывел ara 0.1.32 (45036fbbeb15), команды --help, policy, hardware, models local, tools, doctor и audit отработали, один запуск агента с локальной моделью Ollama записал файл, а цепочка аудита проверена как целая. На настоящей машине с Windows пока не запускалось.</p>
       </article>
     </div>
     <p class="note" data-i18n="dl.note">Каждый релиз собирается из того же кода и публикуется одним файлом, без установщика. Без шага сборки, без пакетного менеджера, ничего не добавляется в систему.</p>

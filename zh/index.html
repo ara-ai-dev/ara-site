@@ -242,7 +242,7 @@ window.ARA_ROUTES = {"en":{"index":"../","limits":"../limits.html"},"ar":{"index
       <p class="dl-what" data-i18n="dl.what">Ara 可以在本机运行模型，并在本地保存审计日志。设置、更新检查和网络工具可能会使用网络。</p>
       <p class="dl-what" data-i18n="dl.install">安装脚本只适用于 Linux x86_64。它在解压前先核对文件的 sha256 校验和，装到 <bdi dir="ltr">~/.local</bdi>，需要时打印 <bdi dir="ltr">PATH</bdi> 那一行。首次运行时 Ara 只问一个问题：用你自己的 API key 接托管模型，还是下载一个本地模型放到这台机器上；下载之前它会等你同意。</p>
       <p class="dl-made" data-i18n="dl.made">本版本在开发机上构建和验证，而不是由 CI 流水线完成，因为流水线卡在项目账号上。替代的检查是：在本地运行完整测试套件，测量这台机器的内存带宽并据此打印上限，用稠密模型和混合专家文件运行可执行文件，以及把本文件从本页下载回来、比对哈希、解包并再次运行。</p>
-      <div class="dl-what dl-steps" data-i18n="dl.winsteps"><ol><li>从本页下载 ara-v0.1.32-windows-x86_64.zip 及其 .sha256 文件。</li><li>校验：<code>Get-FileHash .\\ara-v0.1.32-windows-x86_64.zip -Algorithm SHA256</code>，与公布的哈希比对。</li><li>解压：右键 Extract All，或 <code>Expand-Archive .\\ara-v0.1.32-windows-x86_64.zip -DestinationPath ara</code></li><li>在该文件夹打开 Terminal 或 PowerShell，运行 <code>.\\ara.exe</code>。首次运行会走一遍设置：提供方密钥，或本地模型。</li><li>由于 exe 未签名，Windows 多半会提示 \"Windows protected your PC\"。选择 More info，再选 Run anyway。</li><li>可选：把该文件夹加入 PATH，以便在任何位置运行 ara。</li></ol></div>
+      <div class="dl-what dl-steps" data-i18n="dl.winsteps"><ol><li>从本页下载 ara-v0.1.32-windows-x86_64.zip 及其 .sha256 文件。</li><li>校验：<code>Get-FileHash .\ara-v0.1.32-windows-x86_64.zip -Algorithm SHA256</code>，与公布的哈希比对。</li><li>解压：右键 Extract All，或 <code>Expand-Archive .\ara-v0.1.32-windows-x86_64.zip -DestinationPath ara</code></li><li>在该文件夹打开 Terminal 或 PowerShell，运行 <code>.\ara.exe</code>。首次运行会走一遍设置：提供方密钥，或本地模型。</li><li>由于 exe 未签名，Windows 多半会提示 "Windows protected your PC"。选择 More info，再选 Run anyway。</li><li>可选：把该文件夹加入 PATH，以便在任何位置运行 ara。</li></ol></div>
       <div class="dl-row" data-dl-row></div>
       <div class="dl-hash" data-dl-hash></div>
       <div class="dl-prev" data-dl-prev hidden></div>
@@ -255,12 +255,12 @@ window.ARA_ROUTES = {"en":{"index":"../","limits":"../limits.html"},"ar":{"index
       <div class="cards">
         <article class="card">
           <div class="upd-head">
-            <h3 data-i18n="sv.t">审批卡片，以及来自真实会话的另外六项</h3>
+            <h3 data-i18n="sv.t">状态指示、运行卡片，以及可读的一次运行</h3>
             <span class="upd-tag pending" data-i18n="sv.tag">已包含在 0.1.32</span>
           </div>
-          <p data-i18n="sv.p1">浏览器里的一个会话请求执行一条 shell 命令，却收到了没有人做出的拒绝。卡片只有 120 秒的窗口，而模型到达第一个词元用了 154 秒，于是问题出现在页面已经放弃它之后；超时和在 Deny 上点击在网络上是同一个事件；失败的回合只回了一个 "Error"。现在窗口是十五分钟，超时的问题会画成超时并带重试，失败的回合会显示自己的原因并带重试。</p>
-          <p data-i18n="sv.p2">模型列表在一台四核机器上把 qwen2.5:7b 描述为“能装下，会很快”，而它每秒只生成 4.79 个词元。“快”现在要求本机实测的内存带宽能把生成推到每秒 8 个词元以上，没有测量就绝不说出口。适配判断改为按已安装内存计算，同一台机器不再因为加载了什么而给出两个答案。</p>
-          <p data-i18n="sv.p3">真实的 Ollama 文件把层数写成 qwen2.block_count，而规划器只认识另外两个名字，于是拒绝了一个明明有层数的文件。现在按后缀读取。本地模型在读取超时前至少获得 1200 秒，超时会说模型可能仍在读取提示，而不是报告连接中断。适配句里的逗号改为来自语言本身。有一个缺陷，网页路径上形如嵌套元组的工具输出，无法复现，已在发行说明中如实写明。</p>
+          <p data-i18n="sv.p1">只要存在配置，指示就写着就绪，哪怕没有任何东西在监听。现在它读取运行探测：仅当已选模型且运行有回应时才为绿色，没有回应时为琥珀色，未知之前保持中性。</p>
+          <p data-i18n="sv.p2">首页先说明对话在哪里运行：运行类型、地址、本地或远程、当前模型、上下文窗口、显卡、可用内存，以及该运行是否真的有回应。</p>
+          <p data-i18n="sv.p3">上一次运行有了形状，而不只是文字：来自审计日志的执行时间线，只读、已批准或已拒绝，回答单独放在结果卡片里。</p>
         </article>
       </div>
     </div>
@@ -272,12 +272,12 @@ window.ARA_ROUTES = {"en":{"index":"../","limits":"../limits.html"},"ar":{"index
       <div class="cards two">
         <article class="card">
           <div class="upd-head">
-            <h3 data-i18n="up.1.t">审批卡片在回合仍在进行时就显示</h3>
+            <h3 data-i18n="up.1.t">扩展商店，以及由内核执行的权限</h3>
             <span class="upd-tag" data-i18n="up.1.tag">0.1.32</span>
           </div>
-          <p data-i18n="up.1.p1">在一台四核机器上用 7B 模型时，模型发出了工具调用，服务器立刻用待处理的问题作答，而六十秒后页面仍显示“思考中…”：轮询在第一次空答复后就停了，于是慢模型永远等不到卡片，本该由人批准的工具也从未运行。现在这一串轮询属于回合本身：消息发出时开始，无论单次答复说什么都继续询问，回合结束时停止。在本版本上实测：卡片在 t=10 秒时就带着“允许/拒绝”出现，而上一个版本什么都没有显示。</p>
-          <p data-i18n="up.1.p2">一个回合在进行期间会一直持有服务器状态锁，而状态路由也要拿这把锁，于是回合期间刷新页面就会一直等待。现在它最多等 400 毫秒，然后回答 {"busy": true}，页面再问一次：回合期间 0.40 秒返回 200，而上一个版本六秒后仍未作答。另外，页面现在可以按你给定的名字提供服务：ara ui 接受 --bind、--public-origin 和 --allow-host。默认仍只监听回环，外部来源即使带着令牌也仍被拒绝；具名的公开来源会被提供，横幅会在端口对回环之外应答时说明这一点。</p>
-          <p data-i18n="up.1.p3">本地模型现在在读取超时前至少获得 1200 秒，而且这个超时会说模型可能仍在读取提示，而不是报告连接中断。适配句里的逗号改为来自语言本身。有一个缺陷，网页路径上形如嵌套元组的工具输出，无法复现；发行说明写明了这一点，也写明了那些数字几乎可以肯定是什么。</p>
+          <p data-i18n="up.1.p1">扩展来自签名的目录，以经过哈希校验的包安装，权限卡片会在运行前写明它将接触什么。授予的权限由内核执行——Linux 上是 Landlock——所以越界的扩展得到的是系统的拒绝，而不是 Ara 的承诺。内核无法限制的地方，商店会说明并另外询问。</p>
+          <p data-i18n="up.1.p2">等待窗口是十五分钟，这是发布说明给出的数字：曾经一个缓慢的首个令牌让人错过了一个从未看到的问题。窗口结束仍无回答即为拒绝，绝不是允许，卡片会用文字说明。</p>
+          <p data-i18n="up.1.p3">记录不再藏在某个模式后面：无论哪种模式，权限页都留在导航里，因为审计链才是相信屏幕其余部分的理由。</p>
         </article>
         <article class="card">
           <div class="upd-head">

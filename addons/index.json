@@ -1,6 +1,6 @@
 {
   "schema": 1,
-  "updated": "2026-12-18T19:39:53Z",
+  "updated": "2026-12-18T23:11:55Z",
   "addons": [
     {
       "id": "notes",
@@ -26,17 +26,25 @@
           "os": "linux",
           "arch": "x86_64",
           "url": "https://ara-ai-dev.github.io/ara-site/addons/dl/notes-1.1.0.tar.gz",
-          "sha256": "753a3fa169bf99c104a4d523876bf5eb79f8ac914a5690765a1c15de777fe39a",
-          "size": 2104
+          "sha256": "6d1f662ebb8a1e61653cfa78629faf0875dacb80640aa579b1a3b2dc7e18d321",
+          "size": 2467
         },
         {
           "os": "linux",
           "arch": "aarch64",
           "url": "https://ara-ai-dev.github.io/ara-site/addons/dl/notes-1.1.0.tar.gz",
-          "sha256": "753a3fa169bf99c104a4d523876bf5eb79f8ac914a5690765a1c15de777fe39a",
-          "size": 2104
+          "sha256": "6d1f662ebb8a1e61653cfa78629faf0875dacb80640aa579b1a3b2dc7e18d321",
+          "size": 2467
         }
-      ]
+      ],
+      "name_ar": "ملاحظات",
+      "summary_ar": "إضافة ملاحظات والبحث فيها داخل مجلد واحد.",
+      "description_ar": "أداتان: notes_add يضيف سطرًا إلى ملف اليوم، وnotes_search يبحث عن نص في الملاحظات. تطلب مجلدًا واحدًا، قراءةً وكتابةً، ولا تصل إلى شيء غيره.",
+      "author_ar": "مشروع آرا",
+      "permission_ar": {
+        "read:~/.local/share/ara/notes": "تقرأ الملاحظات المحفوظة في مجلد ملاحظاتك على هذا الجهاز (~/.local/share/ara/notes). لا تقرأ أي ملف آخر.",
+        "write:~/.local/share/ara/notes": "تضيف ملاحظات جديدة إلى المجلد نفسه (~/.local/share/ara/notes). لا تعدّل أي ملف آخر."
+      }
     },
     {
       "id": "webread",
@@ -60,17 +68,24 @@
           "os": "linux",
           "arch": "x86_64",
           "url": "https://ara-ai-dev.github.io/ara-site/addons/dl/webread-1.1.2.tar.gz",
-          "sha256": "f8533e8c88d02e1f4ad51a48cbfa732e52f5570cae25ac0ca51057173ac0f58b",
-          "size": 2120
+          "sha256": "ca6b5e746160de719c12f392fcfa8ce2bf50227402ce864b270a647ee7a21d9b",
+          "size": 2404
         },
         {
           "os": "linux",
           "arch": "aarch64",
           "url": "https://ara-ai-dev.github.io/ara-site/addons/dl/webread-1.1.2.tar.gz",
-          "sha256": "f8533e8c88d02e1f4ad51a48cbfa732e52f5570cae25ac0ca51057173ac0f58b",
-          "size": 2120
+          "sha256": "ca6b5e746160de719c12f392fcfa8ce2bf50227402ce864b270a647ee7a21d9b",
+          "size": 2404
         }
-      ]
+      ],
+      "name_ar": "قراءة صفحة من الويب",
+      "summary_ar": "تجلب صفحة واحدة من الويب وتعيد نصها.",
+      "description_ar": "أداة واحدة: webread_fetch تأخذ رابطًا وتعيد عنوان الصفحة ونصها المقروء. تطلب الاتصال بالإنترنت ولا شيء غيره.",
+      "author_ar": "مشروع آرا",
+      "permission_ar": {
+        "net:*": "تتصل بالإنترنت لجلب الصفحة التي تطلبها. لا تصل إلى ملفاتك، ولا ترسل شيئًا من جهازك."
+      }
     }
   ]
 }

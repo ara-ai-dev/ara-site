@@ -190,7 +190,7 @@ window.ARA_ROUTES = {"en":{"index":"../","limits":"../limits.html"},"ar":{"index
         <p class="dl-wait" data-asset-wait="windows" data-i18n="dl.wait">此文件尚未发布。发布后会连同校验和显示在这里。</p>
         <div class="code small" data-code="win-verify"></div>
         <div class="code small" data-code="win-run"></div>
-        <p class="hint warn" data-i18n="dl.winwarn">在 Linux 上用 llvm-mingw 交叉编译，随后在 Ubuntu 24.04 的 Wine 9.0 下运行（这不是 Windows）：ara --version 输出 ara 0.1.32 (45036fbbeb15)，--help、policy、hardware、models local、tools、doctor 和 audit 均可运行，一次使用本地 Ollama 模型的智能体任务写入了文件，审计链校验完整。尚未在真实的 Windows 机器上运行。</p>
+        <p class="hint warn" data-i18n="dl.winwarn">在 Linux 上用 llvm-mingw 交叉编译，随后在 Ubuntu 24.04 的 Wine 9.0 下运行（这不是 Windows）：ara --version 输出 ara 0.1.32 (45036fbbeb15)，--help、policy、hardware、models local、tools、doctor 和 audit 均可运行，一次使用本地 Ollama 模型的智能体任务写入了文件，审计链校验完整。尚未在真实的 Windows 机器上运行。仍有两项限制明说而不隐瞒：仍在开发中的全屏终端界面不在本次下载中，它的 Windows 控制台代码已编译，但从未在真实的 Windows 控制台上执行过，该界面也从未在 Windows 上运行。</p>
       </article>
     </div>
     <p class="note" data-i18n="dl.note">每个版本都由同一份源码构建，作为单个文件发布，而不是安装程序。没有构建步骤，没有包管理器，不会向你的系统添加任何东西。</p>

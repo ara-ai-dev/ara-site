@@ -1,6 +1,6 @@
 # ara-site
 
-The Ara product site: two static pages, no build step, no dependencies, no
+The Ara product site: two static pages in six languages, no server-side build, no
 analytics, no third-party requests. Open `index.html` and it works.
 
 ## Files
@@ -21,7 +21,7 @@ English is the source. `assets/i18n.js` holds English, Arabic, Turkish, Chinese
 (Simplified), Russian and Spanish. Each language carries its own `name`, its
 `dir`, its page title and description, and a `t` table keyed by the same ids.
 
-- No string is typed into the markup: elements carry `data-i18n="key"`.
+- Elements use `data-i18n="key"`. Run `node tools/render.mjs` (Node 22) after editing pages or changing `assets/i18n.js`, `assets/seo-i18n.js`, or `assets/data.js`. Commit the generated HTML and `sitemap.xml`. Run `node tools/og.mjs` (Chrome required) and commit changed preview images after editing the main headline or lede.
 - The choice is remembered in `localStorage` under `ara:lang`.
 - `?lang=tr` overrides it for one visit without changing what the reader keeps.
 - With nothing stored, the first match in `navigator.languages` wins; anything
@@ -29,8 +29,7 @@ English is the source. `assets/i18n.js` holds English, Arabic, Turkish, Chinese
 - `lang` and `dir` are set by the inline script in `<head>`, before the first
   paint, so nobody sees the page flip direction.
 
-Adding a language: add one block to `i18n.js` with the same 55 keys, and one
-entry to the `known` map in the two `<head>` scripts. Nothing else changes.
+Each non-English language has a stable path and keeps its language. The root English pages keep the browser auto-switch behavior for readers. The project `robots.txt` is a reference until a hostname-root file is under project control.
 
 ## Motion
 

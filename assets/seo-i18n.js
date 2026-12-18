@@ -1,0 +1,221 @@
+/* Ara site — the strings that were added for search, in six languages.
+
+   They live here rather than in i18n.js so the search work is one file that can
+   be read on its own. The merge at the bottom folds them into ARA_I18N, so the
+   runtime picks them up exactly like every other string: nothing downstream
+   needs to know this file exists.
+
+   Every sentence here is a fact the product page already states elsewhere:
+   no benchmark, no claim about another product, and the Windows file keeps its
+   Wine-only caveat. The `meta` block replaces the shorter title and description
+   in i18n.js, because the title is what a search result shows. */
+window.ARA_SEO_I18N = {
+
+  en: {
+    meta: {"title": "Ara Local AI Agent for Ollama and LM Studio", "desc": "Run Ara with local models in your terminal or browser. Connect Ollama or LM Studio, review tool approvals, and check a local audit log."},
+    limitsMeta: {"title": "Limits, privacy and downloads | Ara", "desc": "Check which platforms Ara has been tested on, where model data goes, and how to verify your Linux or Windows download."},
+    t: {
+      "dl.what": "Ara can run the model on your machine and writes its audit log locally. Setup, update checks and network tools can use the network.",
+      "data.localp": "Ara can run the model on your machine and writes its audit log locally. Setup, update checks and network tools can use the network.",
+      "data.cloudp": "If you choose a hosted model, Ara sends prompts and context to the provider you configure.",
+      "lim.2": "A Linux x86_64 build is published. The Windows x86_64 download has only been checked under Wine, not on native Windows.",
+      "data.cloudtag": "",
+      "hero.h1": "Local AI agent for your terminal",
+
+      "caps.label": "What is in it",
+      "caps.h2": "Run local models with Ara",
+      "cap1.t": "Runs on your own model",
+      "cap1.p": "Ara works with a model on your machine through Ollama, LM Studio, vLLM or llama-server, or with any OpenAI-compatible endpoint if you would rather use a remote one. No model is bundled; the first run finds what fits and says what it measured.",
+
+      "cap4.t": "Terminal, browser, Telegram",
+      "cap4.p": "One binary: a terminal interface, a local web UI on loopback with a token, and a Telegram bot with a Mini App. The Mini App needs a public tunnel, which Ara sets up only after showing you the file and its checksum.",
+      "cap5.t": "Arabic, and five more",
+      "cap5.p": "The interface is translated into Arabic with a right-to-left layout, plus Turkish, Chinese, Russian and Spanish. English is the source, and the Arabic is written in Modern Standard Arabic.",
+
+      "faq.label": "Questions",
+      "faq.h2": "What people ask before they run it",
+
+      "faq.q2": "Which models can it use?",
+      "faq.a2": "A model already running on your machine (Ollama, LM Studio, vLLM, llama-server), or any OpenAI-compatible endpoint. Ara ships no model and publishes no benchmarks: quality and speed are the model's, not Ara's.",
+      "faq.q3": "Does it run on Windows?",
+      "faq.a3": "A Windows x86_64 zip is published, built from the same source with mingw-w64. It has been checked under Wine and not yet on a real Windows machine, it is not code-signed, and there is no installer: unpack the zip and run ara.exe.",
+
+    }
+  },
+
+  ar: {
+    meta: {"title": "آرا | وكيل ذكاء اصطناعي محلي يدعم Ollama وLM Studio", "desc": "شغّل آرا مع نماذج محلية من الطرفية أو المتصفح. اربط Ollama أو LM Studio وراجع طلبات الموافقة وسجل التدقيق المحلي."},
+    limitsMeta: {"title": "الحدود والخصوصية والتنزيل | آرا", "desc": "تعرّف على المنصات التي اختُبر عليها آرا، وأين تذهب بيانات النموذج، وكيف تتحقق من ملفات تنزيل لينكس وويندوز."},
+    t: {
+      "dl.what": "يمكن لآرا تشغيل النموذج على جهازك، ويكتب سجل التدقيق محليًا. قد يستخدم الإعداد والتحقق من التحديثات وأدوات الشبكة اتصالًا بالإنترنت.",
+      "data.localp": "يمكن لآرا تشغيل النموذج على جهازك، ويكتب سجل التدقيق محليًا. قد يستخدم الإعداد والتحقق من التحديثات وأدوات الشبكة اتصالًا بالإنترنت.",
+      "data.cloudp": "إذا اخترت نموذجًا مستضافًا، يرسل آرا المطالبات والسياق إلى المزوّد الذي تضبطه.",
+      "lim.2": "تتوفر نسخة لينكس x86_64. اختُبر ملف ويندوز x86_64 تحت Wine فقط، وليس على ويندوز مباشرة.",
+      "data.cloudtag": "",
+      "hero.h1": "وكيل ذكاء اصطناعي محلي للطرفية",
+
+      "caps.label": "المزايا",
+      "caps.h2": "تشغيل النماذج المحلية مع آرا",
+      "cap1.t": "يعمل مع نموذجك المحلي",
+      "cap1.p": "يعمل آرا مع نموذج على جهازك عبر Ollama أو LM Studio أو vLLM أو llama-server، أو مع أي نقطة نهاية متوافقة مع OpenAI إن فضّلت نموذجًا بعيدًا. لا يأتي بنموذج معه؛ التشغيل الأول يجد ما يناسب الجهاز ويقول ما قاسه.",
+
+      "cap4.t": "طرفية ومتصفح وتيليجرام",
+      "cap4.p": "ملف واحد: واجهة طرفية، وواجهة ويب محلية على loopback مع رمز، وبوت تيليجرام مع Mini App. التطبيق المصغّر يحتاج نفقًا عامًا، وآرا يجهّزه بعد أن يعرض عليك الملف وبصمته فقط.",
+      "cap5.t": "العربية وخمس لغات",
+      "cap5.p": "الواجهة مترجمة إلى العربية بتخطيط من اليمين إلى اليسار، ومعها التركية والصينية والروسية والإسبانية. الإنجليزية هي الأصل، والعربية مكتوبة بالفصحى.",
+
+      "faq.label": "أسئلة",
+      "faq.h2": "أسئلة تُسأل قبل التشغيل",
+
+      "faq.q2": "أي نموذجات يستخدم؟",
+      "faq.a2": "نموذجًا يعمل على جهازك (Ollama أو LM Studio أو vLLM أو llama-server)، أو أي نقطة نهاية متوافقة مع OpenAI. لا يشحن آرا نموذجًا ولا ينشر أرقام أداء: الجودة والسرعة للنموذج لا لآرا.",
+      "faq.q3": "هل يعمل على ويندوز؟",
+      "faq.a3": "يوجد ملف zip لويندوز x86_64، مبني من المصدر نفسه بـ mingw-w64. فُحص تحت Wine ولم يُشغَّل بعد على جهاز ويندوز حقيقي، وغير موقّع بشهادة، وبلا مثبّت: فكّ الضغط وشغّل ara.exe.",
+
+    }
+  },
+
+  tr: {
+    meta: {"title": "Ara: Ollama ve LM Studio için yerel yapay zekâ ajanı", "desc": "Ara ile yerel modelleri terminalde veya tarayıcıda kullanın. Ollama ya da LM Studio’yu bağlayın, araç izinlerini ve denetim kaydını inceleyin."},
+    limitsMeta: {"title": "Sınırlar, gizlilik ve indirmeler | Ara", "desc": "Ara’nın hangi platformlarda denendiğini, model verilerinin nereye gittiğini ve Linux ile Windows indirmelerini nasıl doğrulayacağınızı öğrenin."},
+    t: {
+      "dl.what": "Ara modeli cihazınızda çalıştırabilir ve denetim kaydını yerel olarak tutar. Kurulum, güncelleme kontrolleri ve ağ araçları ağ bağlantısı kullanabilir.",
+      "data.localp": "Ara modeli cihazınızda çalıştırabilir ve denetim kaydını yerel olarak tutar. Kurulum, güncelleme kontrolleri ve ağ araçları ağ bağlantısı kullanabilir.",
+      "data.cloudp": "Barındırılan bir model seçerseniz Ara, istemleri ve bağlamı ayarladığınız sağlayıcıya gönderir.",
+      "lim.2": "Linux x86_64 sürümü yayımlandı. Windows x86_64 dosyası yalnızca Wine altında kontrol edildi, doğrudan Windows üzerinde denenmedi.",
+      "data.cloudtag": "",
+      "hero.h1": "Terminalinizde yerel yapay zekâ ajanı",
+
+      "caps.label": "İçinde ne var",
+      "caps.h2": "Ara ile yerel modeller",
+      "cap1.t": "Kendi modelinizle çalışır",
+      "cap1.p": "Ara, makinenizdeki bir modelle Ollama, LM Studio, vLLM veya llama-server üzerinden çalışır; uzak bir model isterseniz OpenAI uyumlu herhangi bir uç noktayla da. Model paketle gelmez; ilk çalıştırma makineye uyanı bulur ve neyi ölçtüğünü söyler.",
+
+      "cap4.t": "Terminal, tarayıcı, Telegram",
+      "cap4.p": "Tek ikili dosya: terminal arayüzü, belirteçli ve yalnızca yerel arayüzde bir web arayüzü ve Mini App'li bir Telegram botu. Mini App genel bir tünel ister; Ara tüneli ancak dosyayı ve sağlama toplamını gösterdikten sonra kurar.",
+      "cap5.t": "Arapça ve beş dil daha",
+      "cap5.p": "Arayüz Arapça olarak sağdan sola düzenle, ayrıca Türkçe, Çince, Rusça ve İspanyolca çevrilmiştir. Kaynak İngilizcedir.",
+
+      "faq.label": "Sorular",
+      "faq.h2": "Çalıştırmadan önce sorulanlar",
+
+      "faq.q2": "Hangi modellerle çalışır?",
+      "faq.a2": "Makinenizde çalışan bir modelle (Ollama, LM Studio, vLLM, llama-server) veya OpenAI uyumlu herhangi bir uç noktayla. Ara model içermez ve ölçüm yayımlamaz: kalite ve hız modelin, Ara'nın değil.",
+      "faq.q3": "Windows'ta çalışır mı?",
+      "faq.a3": "Windows x86_64 için bir zip yayımlandı; aynı kaynaktan mingw-w64 ile derlendi. Wine altında denetlendi, gerçek bir Windows makinesinde henüz çalıştırılmadı, kod imzası yok ve kurulum dosyası yok: zipi açıp ara.exe çalıştırın.",
+
+    }
+  },
+
+  zh: {
+    meta: {"title": "Ara 本地 AI 智能体：支持 Ollama 和 LM Studio", "desc": "在终端或浏览器中使用 Ara 运行本地模型。连接 Ollama 或 LM Studio，审批工具操作并查看本地审计日志。"},
+    limitsMeta: {"title": "限制、隐私与下载 | Ara", "desc": "了解 Ara 已测试的平台、模型数据的去向，以及如何校验 Linux 和 Windows 下载文件。"},
+    t: {
+      "dl.what": "Ara 可以在本机运行模型，并在本地保存审计日志。设置、更新检查和网络工具可能会使用网络。",
+      "data.localp": "Ara 可以在本机运行模型，并在本地保存审计日志。设置、更新检查和网络工具可能会使用网络。",
+      "data.cloudp": "如果选择托管模型，Ara 会将提示和上下文发送给你配置的提供商。",
+      "lim.2": "已发布 Linux x86_64 版本。Windows x86_64 文件仅在 Wine 下检查过，未在原生 Windows 上验证。",
+      "data.cloudtag": "",
+      "hero.h1": "终端里的本地 AI 智能体",
+
+      "caps.label": "包含什么",
+      "caps.h2": "在 Ara 中使用本地模型",
+      "cap1.t": "用你自己的模型",
+      "cap1.p": "Ara 通过 Ollama、LM Studio、vLLM 或 llama-server 使用你机器上的模型；想用远程模型，任何兼容 OpenAI 的端点也可以。它不附带模型；首次运行会找出适合这台机器的模型，并说明它测到了什么。",
+
+      "cap4.t": "终端、浏览器、Telegram",
+      "cap4.p": "同一个二进制文件：终端界面、只监听本机并带令牌的网页界面，以及带 Mini App 的 Telegram 机器人。Mini App 需要公网隧道，Ara 会先把文件和校验和给你看，然后才配置。",
+      "cap5.t": "阿拉伯语，另加五种语言",
+      "cap5.p": "界面已翻译成阿拉伯语（从右到左排版），另有土耳其语、中文、俄语和西班牙语。英语是原文。",
+
+      "faq.label": "问题",
+      "faq.h2": "运行之前人们会问的",
+
+      "faq.q2": "能用哪些模型？",
+      "faq.a2": "你机器上已经在运行的模型（Ollama、LM Studio、vLLM、llama-server），或任何兼容 OpenAI 的端点。Ara 不附带模型，也不公布基准数字：质量和速度是模型的，不是 Ara 的。",
+      "faq.q3": "能在 Windows 上运行吗？",
+      "faq.a3": "已发布 Windows x86_64 的 zip，用 mingw-w64 从同一份源码构建。它在 Wine 下检查过，还没有在真实的 Windows 机器上运行；没有代码签名，也没有安装程序：解压后运行 ara.exe。",
+
+    }
+  },
+
+  ru: {
+    meta: {"title": "Ara: локальный ИИ-агент для Ollama и LM Studio", "desc": "Запускайте Ara с локальными моделями в терминале или браузере. Подключайте Ollama или LM Studio, проверяйте запросы и журнал аудита."},
+    limitsMeta: {"title": "Ограничения, данные и загрузка | Ara", "desc": "Проверенные платформы, обработка данных модели и проверка файлов для Linux и Windows."},
+    t: {
+      "dl.what": "Ara может запускать модель на вашем компьютере и хранит журнал аудита локально. Настройка, проверка обновлений и сетевые инструменты могут использовать сеть.",
+      "data.localp": "Ara может запускать модель на вашем компьютере и хранит журнал аудита локально. Настройка, проверка обновлений и сетевые инструменты могут использовать сеть.",
+      "data.cloudp": "Если вы выберете удалённую модель, Ara отправит запросы и контекст выбранному провайдеру.",
+      "lim.2": "Доступна сборка Linux x86_64. Файл Windows x86_64 проверен только в Wine, не в самой Windows.",
+      "data.cloudtag": "",
+      "hero.h1": "Локальный ИИ-агент в вашем терминале",
+
+      "caps.label": "Что внутри",
+      "caps.h2": "Локальные модели в Ara",
+      "cap1.t": "Работает на вашей модели",
+      "cap1.p": "Ara работает с моделью на вашей машине через Ollama, LM Studio, vLLM или llama-server, либо с любой совместимой с OpenAI точкой входа, если вы предпочитаете удалённую модель. Модель не входит в комплект: первый запуск находит подходящую и сообщает, что он измерил.",
+
+      "cap4.t": "Терминал, браузер, Telegram",
+      "cap4.p": "Один файл: интерфейс в терминале, локальный веб-интерфейс на loopback с токеном и бот Telegram с Mini App. Для Mini App нужен публичный туннель, и Ara настраивает его, только показав вам файл и его контрольную сумму.",
+      "cap5.t": "Арабский и ещё пять",
+      "cap5.p": "Интерфейс переведён на арабский с раскладкой справа налево, а также на турецкий, китайский, русский и испанский. Исходный язык — английский.",
+
+      "faq.label": "Вопросы",
+      "faq.h2": "Что спрашивают перед запуском",
+
+      "faq.q2": "С какими моделями он работает?",
+      "faq.a2": "С моделью, уже работающей на вашей машине (Ollama, LM Studio, vLLM, llama-server), или с любой совместимой с OpenAI точкой входа. Ara не включает модель и не публикует замеров: качество и скорость принадлежат модели, а не Ara.",
+      "faq.q3": "Работает ли он на Windows?",
+      "faq.a3": "Опубликован zip для Windows x86_64, собранный из того же исходного кода с mingw-w64. Он проверен под Wine и ещё не запускался на настоящей машине с Windows; подписи кода нет, установщика нет: распакуйте zip и запустите ara.exe.",
+
+    }
+  },
+
+  es: {
+    meta: {"title": "Ara, agente de IA local para Ollama y LM Studio", "desc": "Usa Ara con modelos locales desde el terminal o el navegador. Conecta Ollama o LM Studio y revisa los permisos y el registro de auditoría."},
+    limitsMeta: {"title": "Límites, privacidad y descargas | Ara", "desc": "Consulta las plataformas probadas, dónde van los datos del modelo y cómo verificar las descargas de Linux y Windows."},
+    t: {
+      "dl.what": "Ara puede ejecutar el modelo en tu equipo y guarda el registro de auditoría localmente. La configuración, las actualizaciones y las herramientas de red pueden usar Internet.",
+      "data.localp": "Ara puede ejecutar el modelo en tu equipo y guarda el registro de auditoría localmente. La configuración, las actualizaciones y las herramientas de red pueden usar Internet.",
+      "data.cloudp": "Si eliges un modelo alojado, Ara envía las solicitudes y el contexto al proveedor que configures.",
+      "lim.2": "Hay una versión de Linux x86_64. La descarga de Windows x86_64 se ha comprobado solo en Wine, no en Windows nativo.",
+      "data.cloudtag": "",
+      "hero.h1": "Un agente de IA local en tu terminal",
+
+      "caps.label": "Qué incluye",
+      "caps.h2": "Modelos locales con Ara",
+      "cap1.t": "Funciona con tu propio modelo",
+      "cap1.p": "Ara trabaja con un modelo en tu máquina mediante Ollama, LM Studio, vLLM o llama-server, o con cualquier endpoint compatible con OpenAI si prefieres uno remoto. No incluye ningún modelo; la primera ejecución encuentra el que encaja y dice qué midió.",
+
+      "cap4.t": "Terminal, navegador, Telegram",
+      "cap4.p": "Un solo binario: interfaz de terminal, interfaz web local en loopback con un token, y un bot de Telegram con Mini App. La Mini App necesita un túnel público, y Ara lo prepara solo después de mostrarte el archivo y su suma de comprobación.",
+      "cap5.t": "Árabe y cinco más",
+      "cap5.p": "La interfaz está traducida al árabe con diseño de derecha a izquierda, además de turco, chino, ruso y español. El inglés es el original.",
+
+      "faq.label": "Preguntas",
+      "faq.h2": "Lo que se pregunta antes de ejecutarlo",
+
+      "faq.q2": "¿Con qué modelos funciona?",
+      "faq.a2": "Con un modelo que ya corra en tu máquina (Ollama, LM Studio, vLLM, llama-server), o con cualquier endpoint compatible con OpenAI. Ara no incluye modelo y no publica cifras: la calidad y la velocidad son del modelo, no de Ara.",
+      "faq.q3": "¿Funciona en Windows?",
+      "faq.a3": "Hay un zip para Windows x86_64, compilado desde el mismo código con mingw-w64. Se ha comprobado bajo Wine y todavía no se ha ejecutado en una máquina Windows real; no está firmado y no hay instalador: descomprime el zip y ejecuta ara.exe.",
+
+    }
+  }
+};
+
+/* Fold the added strings and the longer titles into ARA_I18N, so the runtime
+   and the static renderer see one table and nothing else has to change. */
+(function () {
+  var extra = window.ARA_SEO_I18N || {};
+  var all = window.ARA_I18N || {};
+  Object.keys(extra).forEach(function (code) {
+    var pack = all[code];
+    if (!pack) return;
+    if (!pack.t) pack.t = {};
+    var add = extra[code].t || {};
+    for (var k in add) pack.t[k] = add[k];
+    if (extra[code].meta) pack.meta = extra[code].meta;
+    pack.limitsMeta = extra[code].limitsMeta;
+  });
+})();

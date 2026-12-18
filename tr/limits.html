@@ -1,0 +1,223 @@
+<!doctype html>
+<html lang="tr" dir="ltr" data-page="limits" data-lang-lock="tr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<script src="../assets/i18n.js"></script>
+<script src="../assets/seo-i18n.js"></script>
+<!-- seo:head -->
+<title>Sınırlar, gizlilik ve indirmeler | Ara</title>
+<meta name="description" content="Ara’nın hangi platformlarda denendiğini, model verilerinin nereye gittiğini ve Linux ile Windows indirmelerini nasıl doğrulayacağınızı öğrenin.">
+<meta name="robots" content="index,follow,max-image-preview:large,max-snippet:-1">
+<meta name="author" content="إبراهيم زين الصابرين · علاء محمود البدوي">
+<link rel="canonical" href="https://ara-ai-dev.github.io/ara-site/tr/limits.html">
+<link rel="alternate" hreflang="en" href="https://ara-ai-dev.github.io/ara-site/limits.html">
+<link rel="alternate" hreflang="ar" href="https://ara-ai-dev.github.io/ara-site/ar/limits.html">
+<link rel="alternate" hreflang="tr" href="https://ara-ai-dev.github.io/ara-site/tr/limits.html">
+<link rel="alternate" hreflang="zh" href="https://ara-ai-dev.github.io/ara-site/zh/limits.html">
+<link rel="alternate" hreflang="ru" href="https://ara-ai-dev.github.io/ara-site/ru/limits.html">
+<link rel="alternate" hreflang="es" href="https://ara-ai-dev.github.io/ara-site/es/limits.html">
+<link rel="alternate" hreflang="x-default" href="https://ara-ai-dev.github.io/ara-site/limits.html">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Ara">
+<meta property="og:title" content="Sınırlar, gizlilik ve indirmeler | Ara">
+<meta property="og:description" content="Ara’nın hangi platformlarda denendiğini, model verilerinin nereye gittiğini ve Linux ile Windows indirmelerini nasıl doğrulayacağınızı öğrenin.">
+<meta property="og:url" content="https://ara-ai-dev.github.io/ara-site/tr/limits.html">
+<meta property="og:image" content="https://ara-ai-dev.github.io/ara-site/assets/og-tr.png">
+<meta property="og:image:type" content="image/png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Sınırlar, gizlilik ve indirmeler | Ara">
+<meta property="og:locale" content="tr_TR">
+<meta property="og:locale:alternate" content="en_US">
+<meta property="og:locale:alternate" content="ar_AR">
+<meta property="og:locale:alternate" content="zh_CN">
+<meta property="og:locale:alternate" content="ru_RU">
+<meta property="og:locale:alternate" content="es_ES">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Sınırlar, gizlilik ve indirmeler | Ara">
+<meta name="twitter:description" content="Ara’nın hangi platformlarda denendiğini, model verilerinin nereye gittiğini ve Linux ile Windows indirmelerini nasıl doğrulayacağınızı öğrenin.">
+<meta name="twitter:image" content="https://ara-ai-dev.github.io/ara-site/assets/og-tr.png">
+<meta name="color-scheme" content="dark light">
+<meta name="theme-color" content="#0B0906" media="(prefers-color-scheme: dark)">
+<meta name="theme-color" content="#F5F0E6" media="(prefers-color-scheme: light)">
+<script type="application/ld+json">
+{
+ "@context": "https://schema.org",
+ "@graph": [
+  {
+   "@type": "WebPage",
+   "@id": "https://ara-ai-dev.github.io/ara-site/tr/limits.html",
+   "url": "https://ara-ai-dev.github.io/ara-site/tr/limits.html",
+   "name": "Sınırlar, gizlilik ve indirmeler | Ara",
+   "description": "Ara’nın hangi platformlarda denendiğini, model verilerinin nereye gittiğini ve Linux ile Windows indirmelerini nasıl doğrulayacağınızı öğrenin.",
+   "inLanguage": "tr",
+   "isPartOf": {
+    "@id": "https://ara-ai-dev.github.io/ara-site/#site"
+   },
+   "about": {
+    "@id": "https://ara-ai-dev.github.io/ara-site/#app"
+   },
+   "publisher": {
+    "@id": "https://ara-ai-dev.github.io/ara-site/#org"
+   }
+  },
+  {
+   "@type": "BreadcrumbList",
+   "itemListElement": [
+    {
+     "@type": "ListItem",
+     "position": 1,
+     "name": "Ara",
+     "item": "https://ara-ai-dev.github.io/ara-site/"
+    },
+    {
+     "@type": "ListItem",
+     "position": 2,
+     "name": "Sınırlar ve veriler",
+     "item": "https://ara-ai-dev.github.io/ara-site/tr/limits.html"
+    }
+   ]
+  }
+ ]
+}
+</script>
+<script>
+/* The language before the first paint. A page that exists in one language
+   locks it; the rest follow ?lang=, then the reader's stored choice, then the
+   browser's list, then English. Nothing here uses the network. */
+(function () {
+  var known = { ar: "ar", tr: "tr", zh: "zh", ru: "ru", es: "es", en: "en" };
+  var lock = document.documentElement.getAttribute("data-lang-lock");
+  var lang = null;
+  if (!lock) {
+    try { lang = localStorage.getItem("ara:lang"); } catch (e) {}
+    var q = null;
+    try { q = new URLSearchParams(location.search).get("lang"); } catch (e) {}
+    if (q && known[q]) lang = q;
+    if (!lang || !known[lang]) {
+      var list = navigator.languages || [navigator.language || "en"];
+      lang = "en";
+      for (var i = 0; i < list.length; i++) {
+        var code = String(list[i] || "").toLowerCase().split("-")[0];
+        if (known[code]) { lang = known[code]; break; }
+      }
+    }
+  } else {
+    lang = known[lock] ? lock : "en";
+  }
+  var el = document.documentElement;
+  el.lang = lang;
+  el.dir = lang === "ar" ? "rtl" : "ltr";
+})();
+window.ARA_ROUTES = {"en":{"index":"../","limits":"../limits.html"},"ar":{"index":"../ar/","limits":"../ar/limits.html"},"tr":{"index":"../tr/","limits":"../tr/limits.html"},"zh":{"index":"../zh/","limits":"../zh/limits.html"},"ru":{"index":"../ru/","limits":"../ru/limits.html"},"es":{"index":"../es/","limits":"../es/limits.html"}};
+</script>
+<!-- /seo:head -->
+<link rel="icon" href="../assets/icon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="../assets/fonts.css">
+<link rel="stylesheet" href="../assets/styles.css">
+</head>
+<body>
+
+<header class="site-head">
+  <div class="bar">
+    <a class="brand" href="./" data-i18n-aria="brand.aria">
+      <span class="word" data-i18n="brand.name">Ara</span>
+    </a>
+    <div class="head-tools">
+      <div class="lang-menu" data-lang-menu>
+        <button class="lang-btn" type="button" data-lang-btn aria-haspopup="listbox" aria-expanded="false" data-i18n-aria="lang.label" aria-label="Dil">
+          <span data-lang-code></span>
+          <svg class="chev" viewBox="0 0 12 12" aria-hidden="true"><path d="M2.5 4.5 6 8l3.5-3.5" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"/></svg>
+        </button>
+        <ul class="lang-list" data-lang-list role="listbox" hidden></ul>
+      </div>
+    </div>
+  </div>
+</header>
+
+<main id="top">
+  <section class="wrap page-head">
+    <h1 data-i18n="lim.h1">Sınırlar ve veriler</h1>
+    <p class="lede" data-i18n="lim.lede">Ara'nın neyi kanıtladığı, neyi kanıtlamadığı, verinizin nereye gittiği ve dosyaların ne olduğu.</p>
+  </section>
+
+  <section class="wrap section">
+    <h2 data-i18n="lim.h2">Sınırlar</h2>
+    <ul class="limits">
+      <li data-i18n="lim.1">Sürüm 0.1.28. Genç yazılım: pürüzleri bekleyin ve bir şey sizi şaşırttığında kaydı okuyun.</li>
+      <li data-i18n="lim.2">Linux x86_64 sürümü yayımlandı. Windows x86_64 dosyası yalnızca Wine altında kontrol edildi, doğrudan Windows üzerinde denenmedi.</li>
+      <li data-i18n="lim.3">Model içermez. Kalite ve hız modele aittir, Ara'ya değil; bu sayfa hiçbir ölçüm yayımlamaz.</li>
+      <li data-i18n="lim.4">Telegram Mini App genel bir tünel gerektirir. Ara sizin için cloudflared kurabilir, ama önce dosyayı ve özetini gösterir ve izniniz olmadan hiçbir şey kurmaz.</li>
+      <li data-i18n="lim.5">Denetim kaydı yerel bir kayıttır: makinenizde ne olduğunu ve dosyanın sonradan değişip değişmediğini gösterir; başkası için onaylı bir kanıt değildir.</li>
+      <li data-i18n="lim.6">İzinler Ara'nın kendi politikasıdır ve verdiği her karar okuduğunuz kayda yazılır.</li>
+    </ul>
+  </section>
+
+  <section class="wrap section">
+    <h2 data-i18n="data.h2">Veriniz nereye gider</h2>
+    <div class="cards two">
+      <article class="card">
+        <h3 data-i18n="data.localh">Bugün indirebileceğiniz derleme</h3>
+        <p data-i18n="data.localp">Ara modeli cihazınızda çalıştırabilir ve denetim kaydını yerel olarak tutar. Kurulum, güncelleme kontrolleri ve ağ araçları ağ bağlantısı kullanabilir.</p>
+      </article>
+      <article class="card">
+        <h3 data-i18n="data.cloudh">İsteğe bağlı bulut modu</h3>
+        <p data-i18n="data.cloudp">Barındırılan bir model seçerseniz Ara, istemleri ve bağlamı ayarladığınız sağlayıcıya gönderir.</p>
+      </article>
+    </div>
+    <p class="note" data-i18n="data.pagep">Bu sayfanın kendisi: analitik yok, çerez yok, üçüncü tarafa istek yok.</p>
+  </section>
+
+  <section class="wrap section">
+    <h2 data-i18n="dl.h2">Dosyalar</h2>
+    <div class="cards two">
+      <article class="card dl-card">
+        <h3 data-i18n="dl.linux">Linux · x86_64</h3>
+        <p class="file"><code class="mono" dir="ltr" data-asset-name="linux"></code></p>
+        <span data-asset-slot="linux"></span>
+        <p class="dl-wait" data-asset-wait="linux" data-i18n="dl.wait">Bu dosya henüz yayımlanmadı. Yayımlandığında özetiyle birlikte burada olacak.</p>
+        <div class="code small" data-code="linux-verify"></div>
+        <div class="code small" data-code="linux-run"></div>
+        <p class="hint" data-i18n="dl.linuxnote">Bir .tar.gz: içinde tek dosya, ara. ELF 64-bit x86-64.</p>
+      </article>
+
+      <article class="card dl-card">
+        <h3 data-i18n="dl.windows">Windows · x86_64</h3>
+        <p class="file"><code class="mono" dir="ltr" data-asset-name="windows"></code></p>
+        <span data-asset-slot="windows"></span>
+        <p class="dl-wait" data-asset-wait="windows" data-i18n="dl.wait">Bu dosya henüz yayımlanmadı. Yayımlandığında özetiyle birlikte burada olacak.</p>
+        <div class="code small" data-code="win-verify"></div>
+        <div class="code small" data-code="win-run"></div>
+        <p class="hint warn" data-i18n="dl.winwarn">PE32+ konsol, x86-64. Linux dosyasıyla aynı kaynaktan, mingw-w64 bağlayıcısıyla derlendi. Doğrulanan: dosya kendini PE32+ x86-64 olarak bildiriyor ve yalnızca Windows sistem kitaplıklarını içe aktarıyor; Wine 9.0 altında açılıyor ve sürümünü yazıyor, yani Linux dosyasıyla aynı derleme kimliği. Doğrulanmayan: gerçek bir Windows makinesinde çalıştırılmadı. Kurulum yok; zip'i açın ve ara.exe'yi bir terminalden çalıştırın.</p>
+      </article>
+    </div>
+    <p class="note" data-i18n="dl.note">Her sürüm aynı kaynaktan derlenir ve kurulum programı değil, düz bir dosya olarak yayımlanır. Derleme adımı yok, paket yöneticisi yok, sisteminize eklenen bir şey yok.</p>
+  </section>
+
+  <section class="wrap section">
+    <h2 data-i18n="try.h2">İlk çalıştırmada ne olur</h2>
+    <p data-i18n="try.s3p">Ara yapılandırma bulamaz, ihtiyacı olanı kendisi kurar: sabitlenmiş bir llama.cpp derlemesini indirir ve hiçbir şeyi açmadan önce yayımlanmış özetini doğrular; sonra bu makineye rahatça sığan en büyük modeli indirir (zar zor sığanı değil), karşılayabileceği bağlam penceresini hesaplar, modeli başlatır, profilini yazar ve sohbeti açar.</p>
+    <p data-i18n="try.s3p2">Makinenizde zaten yanıt veren bir çalıştırıcı varsa (Ollama, LM Studio, vLLM veya llama-server) ikinci bir tane kurmak yerine onu kullanır. Hiçbir model sığmazsa ya da indirme başarısız olursa ne olduğunu söyler ve iki yolu sunar: kendi kuracağınız yerel bir çalıştırıcı ya da anahtarlı barındırılan bir sağlayıcı.</p>
+    <p class="note" data-i18n="try.more">Dosya platforma göre adlandırılır; içindeki programın adı <code>ara</code>. İndirdiğiniz adla çalıştırın ya da <code>~/.local/bin/ara</code> konumuna taşıyıp <code>ara</code> diye çağırın. <code>doctor</code> kurulumu denetler, <code>--help</code> komutları listeler, <code>version</code> sürümü ve derlendiği commit'i yazdırır.</p>
+    <p class="note" data-i18n="try.models">Ara bir model içermez. Makinenizdeki bir modelle çalışır; uzak bir modeli tercih ederseniz OpenAI uyumlu her uç nokta da çalışır.</p>
+  </section>
+
+  <section class="wrap section">
+    <h2 data-i18n="about.made">Kim yaptı</h2>
+    <p class="who"><span class="who-name" data-author-name dir="auto"></span></p>
+  </section>
+</main>
+
+<footer class="site-foot">
+  <div class="wrap foot-inner">
+    <p class="foot-links"><span data-i18n="brand.name">Ara</span><span class="sep" aria-hidden="true">·</span><span data-i18n="foot.lic">MIT OR Apache-2.0</span><span class="sep" aria-hidden="true">·</span><a data-contact-link data-i18n="foot.contact">İletişim</a><span class="sep" aria-hidden="true">·</span><a href="limits.html" data-i18n="nav.limits">Sınırlar ve veriler</a></p>
+    <p class="fine foot-credit" data-i18n="foot.credit">Alaa Mahmoud Elbadwy</p>
+    <p class="fine foot-copy" data-i18n="foot.copy">Telif (c) 2026 <bdi>Alaa Mahmoud Elbadwy</bdi></p>
+  </div>
+</footer>
+
+<script src="../assets/data.js"></script>
+<script src="../assets/app.js"></script>
+</body>
+</html>

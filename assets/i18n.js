@@ -687,6 +687,14 @@ function araPickLang() {
   var all = window.ARA_I18N || {};
   var found = null, chosen = false;
 
+  /* a page that exists in one language says so, and that wins over everything:
+     /ar/ stays Arabic whatever the browser asks for or the reader stored. */
+  var lock = null;
+  try { lock = document.documentElement.getAttribute("data-lang-lock"); } catch (e) {}
+  if (lock && all[lock]) {
+    return { lang: lock, chosen: false, dir: all[lock].dir === "rtl" ? "rtl" : "ltr" };
+  }
+
   var q = null;
   try { q = new URLSearchParams(location.search).get("lang"); } catch (e) {}
   /* a link can point at one language without changing what the reader keeps */

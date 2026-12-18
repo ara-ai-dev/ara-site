@@ -1,0 +1,223 @@
+<!doctype html>
+<html lang="ru" dir="ltr" data-page="limits" data-lang-lock="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<script src="../assets/i18n.js"></script>
+<script src="../assets/seo-i18n.js"></script>
+<!-- seo:head -->
+<title>Ограничения, данные и загрузка | Ara</title>
+<meta name="description" content="Проверенные платформы, обработка данных модели и проверка файлов для Linux и Windows.">
+<meta name="robots" content="index,follow,max-image-preview:large,max-snippet:-1">
+<meta name="author" content="إبراهيم زين الصابرين · علاء محمود البدوي">
+<link rel="canonical" href="https://ara-ai-dev.github.io/ara-site/ru/limits.html">
+<link rel="alternate" hreflang="en" href="https://ara-ai-dev.github.io/ara-site/limits.html">
+<link rel="alternate" hreflang="ar" href="https://ara-ai-dev.github.io/ara-site/ar/limits.html">
+<link rel="alternate" hreflang="tr" href="https://ara-ai-dev.github.io/ara-site/tr/limits.html">
+<link rel="alternate" hreflang="zh" href="https://ara-ai-dev.github.io/ara-site/zh/limits.html">
+<link rel="alternate" hreflang="ru" href="https://ara-ai-dev.github.io/ara-site/ru/limits.html">
+<link rel="alternate" hreflang="es" href="https://ara-ai-dev.github.io/ara-site/es/limits.html">
+<link rel="alternate" hreflang="x-default" href="https://ara-ai-dev.github.io/ara-site/limits.html">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Ara">
+<meta property="og:title" content="Ограничения, данные и загрузка | Ara">
+<meta property="og:description" content="Проверенные платформы, обработка данных модели и проверка файлов для Linux и Windows.">
+<meta property="og:url" content="https://ara-ai-dev.github.io/ara-site/ru/limits.html">
+<meta property="og:image" content="https://ara-ai-dev.github.io/ara-site/assets/og-ru.png">
+<meta property="og:image:type" content="image/png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Ограничения, данные и загрузка | Ara">
+<meta property="og:locale" content="ru_RU">
+<meta property="og:locale:alternate" content="en_US">
+<meta property="og:locale:alternate" content="ar_AR">
+<meta property="og:locale:alternate" content="tr_TR">
+<meta property="og:locale:alternate" content="zh_CN">
+<meta property="og:locale:alternate" content="es_ES">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Ограничения, данные и загрузка | Ara">
+<meta name="twitter:description" content="Проверенные платформы, обработка данных модели и проверка файлов для Linux и Windows.">
+<meta name="twitter:image" content="https://ara-ai-dev.github.io/ara-site/assets/og-ru.png">
+<meta name="color-scheme" content="dark light">
+<meta name="theme-color" content="#0B0906" media="(prefers-color-scheme: dark)">
+<meta name="theme-color" content="#F5F0E6" media="(prefers-color-scheme: light)">
+<script type="application/ld+json">
+{
+ "@context": "https://schema.org",
+ "@graph": [
+  {
+   "@type": "WebPage",
+   "@id": "https://ara-ai-dev.github.io/ara-site/ru/limits.html",
+   "url": "https://ara-ai-dev.github.io/ara-site/ru/limits.html",
+   "name": "Ограничения, данные и загрузка | Ara",
+   "description": "Проверенные платформы, обработка данных модели и проверка файлов для Linux и Windows.",
+   "inLanguage": "ru",
+   "isPartOf": {
+    "@id": "https://ara-ai-dev.github.io/ara-site/#site"
+   },
+   "about": {
+    "@id": "https://ara-ai-dev.github.io/ara-site/#app"
+   },
+   "publisher": {
+    "@id": "https://ara-ai-dev.github.io/ara-site/#org"
+   }
+  },
+  {
+   "@type": "BreadcrumbList",
+   "itemListElement": [
+    {
+     "@type": "ListItem",
+     "position": 1,
+     "name": "Ara",
+     "item": "https://ara-ai-dev.github.io/ara-site/"
+    },
+    {
+     "@type": "ListItem",
+     "position": 2,
+     "name": "Границы и данные",
+     "item": "https://ara-ai-dev.github.io/ara-site/ru/limits.html"
+    }
+   ]
+  }
+ ]
+}
+</script>
+<script>
+/* The language before the first paint. A page that exists in one language
+   locks it; the rest follow ?lang=, then the reader's stored choice, then the
+   browser's list, then English. Nothing here uses the network. */
+(function () {
+  var known = { ar: "ar", tr: "tr", zh: "zh", ru: "ru", es: "es", en: "en" };
+  var lock = document.documentElement.getAttribute("data-lang-lock");
+  var lang = null;
+  if (!lock) {
+    try { lang = localStorage.getItem("ara:lang"); } catch (e) {}
+    var q = null;
+    try { q = new URLSearchParams(location.search).get("lang"); } catch (e) {}
+    if (q && known[q]) lang = q;
+    if (!lang || !known[lang]) {
+      var list = navigator.languages || [navigator.language || "en"];
+      lang = "en";
+      for (var i = 0; i < list.length; i++) {
+        var code = String(list[i] || "").toLowerCase().split("-")[0];
+        if (known[code]) { lang = known[code]; break; }
+      }
+    }
+  } else {
+    lang = known[lock] ? lock : "en";
+  }
+  var el = document.documentElement;
+  el.lang = lang;
+  el.dir = lang === "ar" ? "rtl" : "ltr";
+})();
+window.ARA_ROUTES = {"en":{"index":"../","limits":"../limits.html"},"ar":{"index":"../ar/","limits":"../ar/limits.html"},"tr":{"index":"../tr/","limits":"../tr/limits.html"},"zh":{"index":"../zh/","limits":"../zh/limits.html"},"ru":{"index":"../ru/","limits":"../ru/limits.html"},"es":{"index":"../es/","limits":"../es/limits.html"}};
+</script>
+<!-- /seo:head -->
+<link rel="icon" href="../assets/icon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="../assets/fonts.css">
+<link rel="stylesheet" href="../assets/styles.css">
+</head>
+<body>
+
+<header class="site-head">
+  <div class="bar">
+    <a class="brand" href="./" data-i18n-aria="brand.aria">
+      <span class="word" data-i18n="brand.name">Ara</span>
+    </a>
+    <div class="head-tools">
+      <div class="lang-menu" data-lang-menu>
+        <button class="lang-btn" type="button" data-lang-btn aria-haspopup="listbox" aria-expanded="false" data-i18n-aria="lang.label" aria-label="Язык">
+          <span data-lang-code></span>
+          <svg class="chev" viewBox="0 0 12 12" aria-hidden="true"><path d="M2.5 4.5 6 8l3.5-3.5" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"/></svg>
+        </button>
+        <ul class="lang-list" data-lang-list role="listbox" hidden></ul>
+      </div>
+    </div>
+  </div>
+</header>
+
+<main id="top">
+  <section class="wrap page-head">
+    <h1 data-i18n="lim.h1">Границы и данные</h1>
+    <p class="lede" data-i18n="lim.lede">Что Ara доказал, а что нет, куда уходят ваши данные и что это за файлы.</p>
+  </section>
+
+  <section class="wrap section">
+    <h2 data-i18n="lim.h2">Границы</h2>
+    <ul class="limits">
+      <li data-i18n="lim.1">Версия 0.1.28. Молодое ПО: ждите шероховатостей и читайте журнал, когда что-то удивляет.</li>
+      <li data-i18n="lim.2">Доступна сборка Linux x86_64. Файл Windows x86_64 проверен только в Wine, не в самой Windows.</li>
+      <li data-i18n="lim.3">Модель не входит в комплект. Качество и скорость — от модели, а не от Ara; эта страница не публикует замеров.</li>
+      <li data-i18n="lim.4">Мини-приложение Telegram требует публичного туннеля. Ara может установить cloudflared за вас, но сначала показывает сам файл и его контрольную сумму и ничего не устанавливает без вашего согласия.</li>
+      <li data-i18n="lim.5">Журнал аудита — локальная запись: он показывает, что произошло на вашей машине и изменился ли файл после этого. Это не нотариальное доказательство для других.</li>
+      <li data-i18n="lim.6">Разрешения — это политика самого Ara, и каждое его решение попадает в журнал, который вы можете прочитать.</li>
+    </ul>
+  </section>
+
+  <section class="wrap section">
+    <h2 data-i18n="data.h2">Куда уходят ваши данные</h2>
+    <div class="cards two">
+      <article class="card">
+        <h3 data-i18n="data.localh">Сборка, которую можно скачать сегодня</h3>
+        <p data-i18n="data.localp">Ara может запускать модель на вашем компьютере и хранит журнал аудита локально. Настройка, проверка обновлений и сетевые инструменты могут использовать сеть.</p>
+      </article>
+      <article class="card">
+        <h3 data-i18n="data.cloudh">Необязательный облачный режим</h3>
+        <p data-i18n="data.cloudp">Если вы выберете удалённую модель, Ara отправит запросы и контекст выбранному провайдеру.</p>
+      </article>
+    </div>
+    <p class="note" data-i18n="data.pagep">Сама эта страница: без аналитики, без cookie, без запросов к третьим сторонам.</p>
+  </section>
+
+  <section class="wrap section">
+    <h2 data-i18n="dl.h2">Файлы</h2>
+    <div class="cards two">
+      <article class="card dl-card">
+        <h3 data-i18n="dl.linux">Linux · x86_64</h3>
+        <p class="file"><code class="mono" dir="ltr" data-asset-name="linux"></code></p>
+        <span data-asset-slot="linux"></span>
+        <p class="dl-wait" data-asset-wait="linux" data-i18n="dl.wait">Этот файл ещё не опубликован. Он появится здесь вместе с контрольной суммой, когда выйдет.</p>
+        <div class="code small" data-code="linux-verify"></div>
+        <div class="code small" data-code="linux-run"></div>
+        <p class="hint" data-i18n="dl.linuxnote">Архив .tar.gz: внутри один файл, ara. ELF 64-бит x86-64.</p>
+      </article>
+
+      <article class="card dl-card">
+        <h3 data-i18n="dl.windows">Windows · x86_64</h3>
+        <p class="file"><code class="mono" dir="ltr" data-asset-name="windows"></code></p>
+        <span data-asset-slot="windows"></span>
+        <p class="dl-wait" data-asset-wait="windows" data-i18n="dl.wait">Этот файл ещё не опубликован. Он появится здесь вместе с контрольной суммой, когда выйдет.</p>
+        <div class="code small" data-code="win-verify"></div>
+        <div class="code small" data-code="win-run"></div>
+        <p class="hint warn" data-i18n="dl.winwarn">PE32+ консоль, x86-64. Собран из того же исходного кода, что и файл для Linux, компоновщиком mingw-w64. Проверено: файл сообщает о себе PE32+ x86-64 и импортирует только системные библиотеки Windows; он запускается под Wine 9.0 и печатает свою версию, идентичность сборки та же, что у файла Linux. Не проверено: на настоящей машине с Windows он не запускался. Установщика нет; распакуйте zip и запустите ara.exe из терминала.</p>
+      </article>
+    </div>
+    <p class="note" data-i18n="dl.note">Каждый релиз собирается из того же кода и публикуется одним файлом, без установщика. Без шага сборки, без пакетного менеджера, ничего не добавляется в систему.</p>
+  </section>
+
+  <section class="wrap section">
+    <h2 data-i18n="try.h2">Что происходит при первом запуске</h2>
+    <p data-i18n="try.s3p">Ara не находит конфигурации и готовит всё сам: скачивает закреплённую сборку llama.cpp и проверяет опубликованную контрольную сумму, прежде чем что-либо распаковать; затем скачивает самую большую модель, которая помещается на этой машине с запасом, а не ту, что влезает еле-еле, вычисляет доступное окно контекста, запускает её, пишет профиль и открывает чат.</p>
+    <p data-i18n="try.s3p2">Если на вашей машине уже отвечает раннер (Ollama, LM Studio, vLLM или llama-server), он использует его вместо установки второго. Если ни одна модель не помещается или загрузка не удалась, он говорит, что произошло, и предлагает два пути: локальный раннер, который установите вы, или провайдер с ключом.</p>
+    <p class="note" data-i18n="try.more">Имя файла зависит от платформы; программа внутри называется <code>ara</code>. Запускайте под скачанным именем или перенесите в <code>~/.local/bin/ara</code>, чтобы вызывать как <code>ara</code>. <code>doctor</code> проверяет настройку, <code>--help</code> перечисляет команды, а <code>version</code> печатает версию и коммит сборки.</p>
+    <p class="note" data-i18n="try.models">Ara не включает модель. Он работает с моделью на вашей машине; если предпочитаете удалённую, подойдёт любая конечная точка, совместимая с OpenAI.</p>
+  </section>
+
+  <section class="wrap section">
+    <h2 data-i18n="about.made">Кто сделал</h2>
+    <p class="who"><span class="who-name" data-author-name dir="auto"></span></p>
+  </section>
+</main>
+
+<footer class="site-foot">
+  <div class="wrap foot-inner">
+    <p class="foot-links"><span data-i18n="brand.name">Ara</span><span class="sep" aria-hidden="true">·</span><span data-i18n="foot.lic">MIT OR Apache-2.0</span><span class="sep" aria-hidden="true">·</span><a data-contact-link data-i18n="foot.contact">Связаться</a><span class="sep" aria-hidden="true">·</span><a href="limits.html" data-i18n="nav.limits">Границы и данные</a></p>
+    <p class="fine foot-credit" data-i18n="foot.credit">Alaa Mahmoud Elbadwy</p>
+    <p class="fine foot-copy" data-i18n="foot.copy">Права (c) 2026 <bdi>Alaa Mahmoud Elbadwy</bdi></p>
+  </div>
+</footer>
+
+<script src="../assets/data.js"></script>
+<script src="../assets/app.js"></script>
+</body>
+</html>

@@ -151,18 +151,6 @@
     root.dir = rtl ? "rtl" : "ltr";
     root.setAttribute("data-lang", state.lang);
 
-    document.title = pack.meta.title;
-    var meta = $('meta[name="description"]');
-    if (meta) meta.setAttribute("content", pack.meta.desc);
-    var ogTitle = $('meta[property="og:title"]');
-    if (ogTitle) ogTitle.setAttribute("content", pack.meta.title);
-    var ogDesc = $('meta[property="og:description"]');
-    if (ogDesc) ogDesc.setAttribute("content", pack.meta.desc);
-    var ogLocale = $('meta[property="og:locale"]');
-    if (ogLocale) ogLocale.setAttribute("content", state.lang === "ar" ? "ar_AR" : state.lang + "_" + state.lang.toUpperCase());
-    var ogAlt = $('meta[property="og:locale:alternate"]');
-    if (ogAlt) ogAlt.setAttribute("content", state.lang === "ar" ? "en_US" : "ar_AR");
-
     $$("[data-i18n]").forEach(function (el) {
       var val = t(el.getAttribute("data-i18n"));
       if (!val) return;
@@ -213,6 +201,19 @@
       b.setAttribute("lang", code);
       b.textContent = I18N[code].name;
       b.addEventListener("click", function () {
+        /* Every language has its own address, so a chosen language can be
+           linked, indexed and shared. The menu goes there instead of
+           rewriting the page in place; the string table stays the same. */
+        var routes = window.ARA_ROUTES || null;
+        var page = document.documentElement.getAttribute("data-page") || "index";
+        var to = routes && routes[code] ? routes[code][page] : null;
+        try { localStorage.setItem("ara:lang", code); } catch (e) {}
+        if (to != null) {
+          closeMenu();
+          var target = new URL(to, location.href);
+          if (target.href !== location.href || code !== state.lang) location.href = target.href;
+          return;
+        }
         applyLang(code, true);
         closeMenu();
         var trigger = $("[data-lang-btn]");

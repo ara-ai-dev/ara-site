@@ -1,0 +1,5 @@
+# Crawlers use the hostname-root robots.txt on this GitHub Pages project.
+# If the site moves to its own host root, this file will become effective.
+User-agent: *
+Allow: /
+Sitemap: https://ara-ai-dev.github.io/ara-site/sitemap.xml

@@ -1,0 +1,223 @@
+<!doctype html>
+<html lang="ar" dir="rtl" data-page="limits" data-lang-lock="ar">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<script src="../assets/i18n.js"></script>
+<script src="../assets/seo-i18n.js"></script>
+<!-- seo:head -->
+<title>الحدود والخصوصية والتنزيل | آرا</title>
+<meta name="description" content="تعرّف على المنصات التي اختُبر عليها آرا، وأين تذهب بيانات النموذج، وكيف تتحقق من ملفات تنزيل لينكس وويندوز.">
+<meta name="robots" content="index,follow,max-image-preview:large,max-snippet:-1">
+<meta name="author" content="إبراهيم زين الصابرين · علاء محمود البدوي">
+<link rel="canonical" href="https://ara-ai-dev.github.io/ara-site/ar/limits.html">
+<link rel="alternate" hreflang="en" href="https://ara-ai-dev.github.io/ara-site/limits.html">
+<link rel="alternate" hreflang="ar" href="https://ara-ai-dev.github.io/ara-site/ar/limits.html">
+<link rel="alternate" hreflang="tr" href="https://ara-ai-dev.github.io/ara-site/tr/limits.html">
+<link rel="alternate" hreflang="zh" href="https://ara-ai-dev.github.io/ara-site/zh/limits.html">
+<link rel="alternate" hreflang="ru" href="https://ara-ai-dev.github.io/ara-site/ru/limits.html">
+<link rel="alternate" hreflang="es" href="https://ara-ai-dev.github.io/ara-site/es/limits.html">
+<link rel="alternate" hreflang="x-default" href="https://ara-ai-dev.github.io/ara-site/limits.html">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Ara">
+<meta property="og:title" content="الحدود والخصوصية والتنزيل | آرا">
+<meta property="og:description" content="تعرّف على المنصات التي اختُبر عليها آرا، وأين تذهب بيانات النموذج، وكيف تتحقق من ملفات تنزيل لينكس وويندوز.">
+<meta property="og:url" content="https://ara-ai-dev.github.io/ara-site/ar/limits.html">
+<meta property="og:image" content="https://ara-ai-dev.github.io/ara-site/assets/og-ar.png">
+<meta property="og:image:type" content="image/png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="الحدود والخصوصية والتنزيل | آرا">
+<meta property="og:locale" content="ar_AR">
+<meta property="og:locale:alternate" content="en_US">
+<meta property="og:locale:alternate" content="tr_TR">
+<meta property="og:locale:alternate" content="zh_CN">
+<meta property="og:locale:alternate" content="ru_RU">
+<meta property="og:locale:alternate" content="es_ES">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="الحدود والخصوصية والتنزيل | آرا">
+<meta name="twitter:description" content="تعرّف على المنصات التي اختُبر عليها آرا، وأين تذهب بيانات النموذج، وكيف تتحقق من ملفات تنزيل لينكس وويندوز.">
+<meta name="twitter:image" content="https://ara-ai-dev.github.io/ara-site/assets/og-ar.png">
+<meta name="color-scheme" content="dark light">
+<meta name="theme-color" content="#0B0906" media="(prefers-color-scheme: dark)">
+<meta name="theme-color" content="#F5F0E6" media="(prefers-color-scheme: light)">
+<script type="application/ld+json">
+{
+ "@context": "https://schema.org",
+ "@graph": [
+  {
+   "@type": "WebPage",
+   "@id": "https://ara-ai-dev.github.io/ara-site/ar/limits.html",
+   "url": "https://ara-ai-dev.github.io/ara-site/ar/limits.html",
+   "name": "الحدود والخصوصية والتنزيل | آرا",
+   "description": "تعرّف على المنصات التي اختُبر عليها آرا، وأين تذهب بيانات النموذج، وكيف تتحقق من ملفات تنزيل لينكس وويندوز.",
+   "inLanguage": "ar",
+   "isPartOf": {
+    "@id": "https://ara-ai-dev.github.io/ara-site/#site"
+   },
+   "about": {
+    "@id": "https://ara-ai-dev.github.io/ara-site/#app"
+   },
+   "publisher": {
+    "@id": "https://ara-ai-dev.github.io/ara-site/#org"
+   }
+  },
+  {
+   "@type": "BreadcrumbList",
+   "itemListElement": [
+    {
+     "@type": "ListItem",
+     "position": 1,
+     "name": "Ara",
+     "item": "https://ara-ai-dev.github.io/ara-site/"
+    },
+    {
+     "@type": "ListItem",
+     "position": 2,
+     "name": "الحدود والبيانات",
+     "item": "https://ara-ai-dev.github.io/ara-site/ar/limits.html"
+    }
+   ]
+  }
+ ]
+}
+</script>
+<script>
+/* The language before the first paint. A page that exists in one language
+   locks it; the rest follow ?lang=, then the reader's stored choice, then the
+   browser's list, then English. Nothing here uses the network. */
+(function () {
+  var known = { ar: "ar", tr: "tr", zh: "zh", ru: "ru", es: "es", en: "en" };
+  var lock = document.documentElement.getAttribute("data-lang-lock");
+  var lang = null;
+  if (!lock) {
+    try { lang = localStorage.getItem("ara:lang"); } catch (e) {}
+    var q = null;
+    try { q = new URLSearchParams(location.search).get("lang"); } catch (e) {}
+    if (q && known[q]) lang = q;
+    if (!lang || !known[lang]) {
+      var list = navigator.languages || [navigator.language || "en"];
+      lang = "en";
+      for (var i = 0; i < list.length; i++) {
+        var code = String(list[i] || "").toLowerCase().split("-")[0];
+        if (known[code]) { lang = known[code]; break; }
+      }
+    }
+  } else {
+    lang = known[lock] ? lock : "en";
+  }
+  var el = document.documentElement;
+  el.lang = lang;
+  el.dir = lang === "ar" ? "rtl" : "ltr";
+})();
+window.ARA_ROUTES = {"en":{"index":"../","limits":"../limits.html"},"ar":{"index":"../ar/","limits":"../ar/limits.html"},"tr":{"index":"../tr/","limits":"../tr/limits.html"},"zh":{"index":"../zh/","limits":"../zh/limits.html"},"ru":{"index":"../ru/","limits":"../ru/limits.html"},"es":{"index":"../es/","limits":"../es/limits.html"}};
+</script>
+<!-- /seo:head -->
+<link rel="icon" href="../assets/icon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="../assets/fonts.css">
+<link rel="stylesheet" href="../assets/styles.css">
+</head>
+<body>
+
+<header class="site-head">
+  <div class="bar">
+    <a class="brand" href="./" data-i18n-aria="brand.aria">
+      <span class="word" data-i18n="brand.name">Ara</span>
+    </a>
+    <div class="head-tools">
+      <div class="lang-menu" data-lang-menu>
+        <button class="lang-btn" type="button" data-lang-btn aria-haspopup="listbox" aria-expanded="false" data-i18n-aria="lang.label" aria-label="اللغة">
+          <span data-lang-code></span>
+          <svg class="chev" viewBox="0 0 12 12" aria-hidden="true"><path d="M2.5 4.5 6 8l3.5-3.5" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"/></svg>
+        </button>
+        <ul class="lang-list" data-lang-list role="listbox" hidden></ul>
+      </div>
+    </div>
+  </div>
+</header>
+
+<main id="top">
+  <section class="wrap page-head">
+    <h1 data-i18n="lim.h1">الحدود والبيانات</h1>
+    <p class="lede" data-i18n="lim.lede">ما أُثبت وما لم يُثبت، وإلى أين تذهب بياناتك، وما هي الملفات.</p>
+  </section>
+
+  <section class="wrap section">
+    <h2 data-i18n="lim.h2">الحدود</h2>
+    <ul class="limits">
+      <li data-i18n="lim.1">الإصدار 0.1.28. برنامج فتِيّ: توقّع خشونة في الحواف، واقرأ السجل حين يفاجئك شيء.</li>
+      <li data-i18n="lim.2">تتوفر نسخة لينكس x86_64. اختُبر ملف ويندوز x86_64 تحت Wine فقط، وليس على ويندوز مباشرة.</li>
+      <li data-i18n="lim.3">لا نموذج مضمّن. الجودة والسرعة للنموذج لا لآرا، وهذه الصفحة لا تنشر أي قياسات أداء.</li>
+      <li data-i18n="lim.4">التطبيق المصغّر في تليجرام يحتاج نفقًا عامًا. يستطيع آرا تثبيت cloudflared لك، لكنه يعرض عليك الملف والبصمة أولًا ولا يثبّت شيئًا دون موافقتك.</li>
+      <li data-i18n="lim.5">سجل التدقيق سجل محلي: يبيّن ما حدث على جهازك وهل تغيّر الملف بعده. وهو ليس شهادة من طرف ثالث.</li>
+      <li data-i18n="lim.6">الأذونات سياسة آرا نفسها، وكل قرار يتخذه يُكتب في السجل الذي تقرأه.</li>
+    </ul>
+  </section>
+
+  <section class="wrap section">
+    <h2 data-i18n="data.h2">إلى أين تذهب بياناتك</h2>
+    <div class="cards two">
+      <article class="card">
+        <h3 data-i18n="data.localh">البناء الذي يمكنك تنزيله اليوم</h3>
+        <p data-i18n="data.localp">يمكن لآرا تشغيل النموذج على جهازك، ويكتب سجل التدقيق محليًا. قد يستخدم الإعداد والتحقق من التحديثات وأدوات الشبكة اتصالًا بالإنترنت.</p>
+      </article>
+      <article class="card">
+        <h3 data-i18n="data.cloudh">وضع سحابي اختياري</h3>
+        <p data-i18n="data.cloudp">إذا اخترت نموذجًا مستضافًا، يرسل آرا المطالبات والسياق إلى المزوّد الذي تضبطه.</p>
+      </article>
+    </div>
+    <p class="note" data-i18n="data.pagep">وهذه الصفحة نفسها: بلا تحليلات، وبلا كوكيز، وبلا أي طلب إلى طرف ثالث.</p>
+  </section>
+
+  <section class="wrap section">
+    <h2 data-i18n="dl.h2">الملفات</h2>
+    <div class="cards two">
+      <article class="card dl-card">
+        <h3 data-i18n="dl.linux">لينكس · x86_64</h3>
+        <p class="file"><code class="mono" dir="ltr" data-asset-name="linux"></code></p>
+        <span data-asset-slot="linux"></span>
+        <p class="dl-wait" data-asset-wait="linux" data-i18n="dl.wait">لم يُنشر هذا الملف بعد. سيظهر هنا مع بصمته حين يُنشر.</p>
+        <div class="code small" data-code="linux-verify"></div>
+        <div class="code small" data-code="linux-run"></div>
+        <p class="hint" data-i18n="dl.linuxnote">أرشيف ‎.tar.gz‎: ملف واحد داخله اسمه ‎ara‎. ELF 64 بت x86-64.</p>
+      </article>
+
+      <article class="card dl-card">
+        <h3 data-i18n="dl.windows">ويندوز · x86_64</h3>
+        <p class="file"><code class="mono" dir="ltr" data-asset-name="windows"></code></p>
+        <span data-asset-slot="windows"></span>
+        <p class="dl-wait" data-asset-wait="windows" data-i18n="dl.wait">لم يُنشر هذا الملف بعد. سيظهر هنا مع بصمته حين يُنشر.</p>
+        <div class="code small" data-code="win-verify"></div>
+        <div class="code small" data-code="win-run"></div>
+        <p class="hint warn" data-i18n="dl.winwarn">PE32+ console، x86-64. بُني من الكود نفسه الذي بُني منه ملف لينكس، بمُوصِّل mingw-w64. المُتحقَّق منه: الملف يوصّف نفسه PE32+ x86-64 ولا يستورد إلا مكتبات ويندوز النظامية، ويعمل تحت Wine 9.0 ويطبع إصداره، وهو نفس هوية بناء ملف لينكس. وغير المُتحقَّق منه: أنه لم يُشغَّل على جهاز ويندوز حقيقي. لا يوجد مثبّت؛ فُكّ ضغط الملف وشغّل ara.exe من الطرفية.</p>
+      </article>
+    </div>
+    <p class="note" data-i18n="dl.note">كل نسخة تُبنى من الكود نفسه وتُنشر كملف واحد، لا مثبّت. بلا خطوة بناء، وبلا مدير حزم، وبلا أي شيء يُضاف إلى نظامك.</p>
+  </section>
+
+  <section class="wrap section">
+    <h2 data-i18n="try.h2">ما يحدث في أول تشغيل</h2>
+    <p data-i18n="try.s3p">لا يجد آرا إعدادًا، فيجهّز ما يحتاجه بنفسه: ينزّل محرّك llama.cpp المثبّت على إصداره ويتحقّق من بصمته قبل أن يفكّ شيئًا، ثم ينزّل النموذج الأكبر الذي يناسب جهازك بأريحية، لا الأكبر الذي يتّسع له بالكاد، ويحسب نافذة السياق المتاحة، ويشغّل النموذج، ويكتب ملف التعريف، ثم يفتح محادثة.</p>
+    <p data-i18n="try.s3p2">ولو كان على جهازك مشغّل يعمل أصلًا (Ollama أو LM Studio أو vLLM أو llama-server) يستخدمه بدل أن ينزّل محرّكًا ثانيًا. ولو لم يتّسع أي نموذج، أو تعذّر التنزيل، يقول لك ما حدث ويعرض عليك الطريقين: مشغّلًا محليًا تثبّته أنت، أو مزوّدًا بمفتاح.</p>
+    <p class="note" data-i18n="try.more">اسم الملف على حسب المنصة، والبرنامج داخله اسمه <code>ara</code>. شغّله بالاسم الذي نزّلته، أو انقله إلى <code>~/.local/bin/ara</code> لتناديه بـ<code>ara</code>. و<code>doctor</code> يفحص الإعداد، و<code>--help</code> يعرض الأوامر، و<code>version</code> يطبع الإصدار والبصمة التي بُني منها.</p>
+    <p class="note" data-i18n="try.models">آرا لا يضمّ نموذجًا. يعمل مع نموذج على جهازك، وأي نقطة وصول متوافقة مع OpenAI تعمل أيضًا لو فضّلت نموذجًا عن بُعد.</p>
+  </section>
+
+  <section class="wrap section">
+    <h2 data-i18n="about.made">من صنعه</h2>
+    <p class="who"><span class="who-name" data-author-name dir="auto"></span></p>
+  </section>
+</main>
+
+<footer class="site-foot">
+  <div class="wrap foot-inner">
+    <p class="foot-links"><span data-i18n="brand.name">Ara</span><span class="sep" aria-hidden="true">·</span><span data-i18n="foot.lic">مزدوج: <bdi dir="ltr">MIT</bdi> أو <bdi dir="ltr">Apache-2.0</bdi></span><span class="sep" aria-hidden="true">·</span><a data-contact-link data-i18n="foot.contact">تواصل</a><span class="sep" aria-hidden="true">·</span><a href="limits.html" data-i18n="nav.limits">الحدود والبيانات</a></p>
+    <p class="fine foot-credit" data-i18n="foot.credit">إبراهيم زين الصابرين · علاء محمود البدوي</p>
+    <p class="fine foot-copy" data-i18n="foot.copy">حقوق النشر (c) 2026 <bdi>علاء محمود البدوي</bdi></p>
+  </div>
+</footer>
+
+<script src="../assets/data.js"></script>
+<script src="../assets/app.js"></script>
+</body>
+</html>

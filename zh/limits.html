@@ -1,0 +1,223 @@
+<!doctype html>
+<html lang="zh" dir="ltr" data-page="limits" data-lang-lock="zh">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<script src="../assets/i18n.js"></script>
+<script src="../assets/seo-i18n.js"></script>
+<!-- seo:head -->
+<title>限制、隐私与下载 | Ara</title>
+<meta name="description" content="了解 Ara 已测试的平台、模型数据的去向，以及如何校验 Linux 和 Windows 下载文件。">
+<meta name="robots" content="index,follow,max-image-preview:large,max-snippet:-1">
+<meta name="author" content="إبراهيم زين الصابرين · علاء محمود البدوي">
+<link rel="canonical" href="https://ara-ai-dev.github.io/ara-site/zh/limits.html">
+<link rel="alternate" hreflang="en" href="https://ara-ai-dev.github.io/ara-site/limits.html">
+<link rel="alternate" hreflang="ar" href="https://ara-ai-dev.github.io/ara-site/ar/limits.html">
+<link rel="alternate" hreflang="tr" href="https://ara-ai-dev.github.io/ara-site/tr/limits.html">
+<link rel="alternate" hreflang="zh" href="https://ara-ai-dev.github.io/ara-site/zh/limits.html">
+<link rel="alternate" hreflang="ru" href="https://ara-ai-dev.github.io/ara-site/ru/limits.html">
+<link rel="alternate" hreflang="es" href="https://ara-ai-dev.github.io/ara-site/es/limits.html">
+<link rel="alternate" hreflang="x-default" href="https://ara-ai-dev.github.io/ara-site/limits.html">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Ara">
+<meta property="og:title" content="限制、隐私与下载 | Ara">
+<meta property="og:description" content="了解 Ara 已测试的平台、模型数据的去向，以及如何校验 Linux 和 Windows 下载文件。">
+<meta property="og:url" content="https://ara-ai-dev.github.io/ara-site/zh/limits.html">
+<meta property="og:image" content="https://ara-ai-dev.github.io/ara-site/assets/og-zh.png">
+<meta property="og:image:type" content="image/png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="限制、隐私与下载 | Ara">
+<meta property="og:locale" content="zh_CN">
+<meta property="og:locale:alternate" content="en_US">
+<meta property="og:locale:alternate" content="ar_AR">
+<meta property="og:locale:alternate" content="tr_TR">
+<meta property="og:locale:alternate" content="ru_RU">
+<meta property="og:locale:alternate" content="es_ES">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="限制、隐私与下载 | Ara">
+<meta name="twitter:description" content="了解 Ara 已测试的平台、模型数据的去向，以及如何校验 Linux 和 Windows 下载文件。">
+<meta name="twitter:image" content="https://ara-ai-dev.github.io/ara-site/assets/og-zh.png">
+<meta name="color-scheme" content="dark light">
+<meta name="theme-color" content="#0B0906" media="(prefers-color-scheme: dark)">
+<meta name="theme-color" content="#F5F0E6" media="(prefers-color-scheme: light)">
+<script type="application/ld+json">
+{
+ "@context": "https://schema.org",
+ "@graph": [
+  {
+   "@type": "WebPage",
+   "@id": "https://ara-ai-dev.github.io/ara-site/zh/limits.html",
+   "url": "https://ara-ai-dev.github.io/ara-site/zh/limits.html",
+   "name": "限制、隐私与下载 | Ara",
+   "description": "了解 Ara 已测试的平台、模型数据的去向，以及如何校验 Linux 和 Windows 下载文件。",
+   "inLanguage": "zh",
+   "isPartOf": {
+    "@id": "https://ara-ai-dev.github.io/ara-site/#site"
+   },
+   "about": {
+    "@id": "https://ara-ai-dev.github.io/ara-site/#app"
+   },
+   "publisher": {
+    "@id": "https://ara-ai-dev.github.io/ara-site/#org"
+   }
+  },
+  {
+   "@type": "BreadcrumbList",
+   "itemListElement": [
+    {
+     "@type": "ListItem",
+     "position": 1,
+     "name": "Ara",
+     "item": "https://ara-ai-dev.github.io/ara-site/"
+    },
+    {
+     "@type": "ListItem",
+     "position": 2,
+     "name": "边界与数据",
+     "item": "https://ara-ai-dev.github.io/ara-site/zh/limits.html"
+    }
+   ]
+  }
+ ]
+}
+</script>
+<script>
+/* The language before the first paint. A page that exists in one language
+   locks it; the rest follow ?lang=, then the reader's stored choice, then the
+   browser's list, then English. Nothing here uses the network. */
+(function () {
+  var known = { ar: "ar", tr: "tr", zh: "zh", ru: "ru", es: "es", en: "en" };
+  var lock = document.documentElement.getAttribute("data-lang-lock");
+  var lang = null;
+  if (!lock) {
+    try { lang = localStorage.getItem("ara:lang"); } catch (e) {}
+    var q = null;
+    try { q = new URLSearchParams(location.search).get("lang"); } catch (e) {}
+    if (q && known[q]) lang = q;
+    if (!lang || !known[lang]) {
+      var list = navigator.languages || [navigator.language || "en"];
+      lang = "en";
+      for (var i = 0; i < list.length; i++) {
+        var code = String(list[i] || "").toLowerCase().split("-")[0];
+        if (known[code]) { lang = known[code]; break; }
+      }
+    }
+  } else {
+    lang = known[lock] ? lock : "en";
+  }
+  var el = document.documentElement;
+  el.lang = lang;
+  el.dir = lang === "ar" ? "rtl" : "ltr";
+})();
+window.ARA_ROUTES = {"en":{"index":"../","limits":"../limits.html"},"ar":{"index":"../ar/","limits":"../ar/limits.html"},"tr":{"index":"../tr/","limits":"../tr/limits.html"},"zh":{"index":"../zh/","limits":"../zh/limits.html"},"ru":{"index":"../ru/","limits":"../ru/limits.html"},"es":{"index":"../es/","limits":"../es/limits.html"}};
+</script>
+<!-- /seo:head -->
+<link rel="icon" href="../assets/icon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="../assets/fonts.css">
+<link rel="stylesheet" href="../assets/styles.css">
+</head>
+<body>
+
+<header class="site-head">
+  <div class="bar">
+    <a class="brand" href="./" data-i18n-aria="brand.aria">
+      <span class="word" data-i18n="brand.name">Ara</span>
+    </a>
+    <div class="head-tools">
+      <div class="lang-menu" data-lang-menu>
+        <button class="lang-btn" type="button" data-lang-btn aria-haspopup="listbox" aria-expanded="false" data-i18n-aria="lang.label" aria-label="语言">
+          <span data-lang-code></span>
+          <svg class="chev" viewBox="0 0 12 12" aria-hidden="true"><path d="M2.5 4.5 6 8l3.5-3.5" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"/></svg>
+        </button>
+        <ul class="lang-list" data-lang-list role="listbox" hidden></ul>
+      </div>
+    </div>
+  </div>
+</header>
+
+<main id="top">
+  <section class="wrap page-head">
+    <h1 data-i18n="lim.h1">边界与数据</h1>
+    <p class="lede" data-i18n="lim.lede">Ara 证明了什么、还没证明什么，你的数据去了哪里，以及这些文件是什么。</p>
+  </section>
+
+  <section class="wrap section">
+    <h2 data-i18n="lim.h2">边界</h2>
+    <ul class="limits">
+      <li data-i18n="lim.1">版本 0.1.28。年轻的软件：请预期毛边，遇到意外时读日志。</li>
+      <li data-i18n="lim.2">已发布 Linux x86_64 版本。Windows x86_64 文件仅在 Wine 下检查过，未在原生 Windows 上验证。</li>
+      <li data-i18n="lim.3">不包含模型。质量与速度取决于模型，而不是 Ara；本页不发布任何基准测试。</li>
+      <li data-i18n="lim.4">Telegram 小程序需要一条公网隧道。Ara 可以替你安装 cloudflared，但它会先给你看确切的文件和校验和，未经你同意不安装任何东西。</li>
+      <li data-i18n="lim.5">审计日志是本地记录：它显示你的机器上发生了什么、文件之后有没有变。它不是给他人看的公证证明。</li>
+      <li data-i18n="lim.6">权限是 Ara 自己的策略，它做出的每个决定都会写进你能读的日志。</li>
+    </ul>
+  </section>
+
+  <section class="wrap section">
+    <h2 data-i18n="data.h2">你的数据去了哪里</h2>
+    <div class="cards two">
+      <article class="card">
+        <h3 data-i18n="data.localh">今天可以下载的构建</h3>
+        <p data-i18n="data.localp">Ara 可以在本机运行模型，并在本地保存审计日志。设置、更新检查和网络工具可能会使用网络。</p>
+      </article>
+      <article class="card">
+        <h3 data-i18n="data.cloudh">可选的云模式</h3>
+        <p data-i18n="data.cloudp">如果选择托管模型，Ara 会将提示和上下文发送给你配置的提供商。</p>
+      </article>
+    </div>
+    <p class="note" data-i18n="data.pagep">本页本身：没有分析，没有 Cookie，不向第三方发起任何请求。</p>
+  </section>
+
+  <section class="wrap section">
+    <h2 data-i18n="dl.h2">文件</h2>
+    <div class="cards two">
+      <article class="card dl-card">
+        <h3 data-i18n="dl.linux">Linux · x86_64</h3>
+        <p class="file"><code class="mono" dir="ltr" data-asset-name="linux"></code></p>
+        <span data-asset-slot="linux"></span>
+        <p class="dl-wait" data-asset-wait="linux" data-i18n="dl.wait">此文件尚未发布。发布后会连同校验和显示在这里。</p>
+        <div class="code small" data-code="linux-verify"></div>
+        <div class="code small" data-code="linux-run"></div>
+        <p class="hint" data-i18n="dl.linuxnote">一个 .tar.gz，里面只有一个文件 ara。ELF 64 位 x86-64。</p>
+      </article>
+
+      <article class="card dl-card">
+        <h3 data-i18n="dl.windows">Windows · x86_64</h3>
+        <p class="file"><code class="mono" dir="ltr" data-asset-name="windows"></code></p>
+        <span data-asset-slot="windows"></span>
+        <p class="dl-wait" data-asset-wait="windows" data-i18n="dl.wait">此文件尚未发布。发布后会连同校验和显示在这里。</p>
+        <div class="code small" data-code="win-verify"></div>
+        <div class="code small" data-code="win-run"></div>
+        <p class="hint warn" data-i18n="dl.winwarn">PE32+ 控制台，x86-64。与 Linux 文件由同一份源码构建，使用 mingw-w64 链接器。已验证：文件自报为 PE32+ x86-64，只导入 Windows 系统库；它能在 Wine 9.0 下启动并打印版本，构建标识与 Linux 文件相同。未验证：它没有在真实的 Windows 机器上运行过。没有安装程序；解压 zip 后在终端运行 ara.exe。</p>
+      </article>
+    </div>
+    <p class="note" data-i18n="dl.note">每个版本都由同一份源码构建，作为单个文件发布，而不是安装程序。没有构建步骤，没有包管理器，不会向你的系统添加任何东西。</p>
+  </section>
+
+  <section class="wrap section">
+    <h2 data-i18n="try.h2">首次运行会发生什么</h2>
+    <p data-i18n="try.s3p">Ara 找不到任何配置，于是自己准备所需的东西：下载固定版本的 llama.cpp 构建，并在解压任何东西之前核对已发布的校验和；然后下载这台机器能舒适容纳的最大模型（而不是勉强塞下的最大模型），算出可用的上下文窗口，启动它，写入配置文件，然后打开对话。</p>
+    <p data-i18n="try.s3p2">如果你机器上已经有正在应答的运行器（Ollama、LM Studio、vLLM 或 llama-server），它会直接用那个，而不是再装一个。如果没有任何模型能装下，或者下载失败，它会说明发生了什么，并给出两条路：你自己安装的本地运行器，或者带密钥的托管服务。</p>
+    <p class="note" data-i18n="try.more">文件名按平台而定，里面的程序叫 <code>ara</code>。用下载时的名字运行，或把它移到 <code>~/.local/bin/ara</code> 以便直接用 <code>ara</code> 调用。<code>doctor</code> 检查配置，<code>--help</code> 列出命令，<code>version</code> 打印版本和构建时的提交。</p>
+    <p class="note" data-i18n="try.models">Ara 不附带模型。它与你机器上的模型配合工作；如果你更想用远程模型，任何兼容 OpenAI 的端点也可以。</p>
+  </section>
+
+  <section class="wrap section">
+    <h2 data-i18n="about.made">谁做的</h2>
+    <p class="who"><span class="who-name" data-author-name dir="auto"></span></p>
+  </section>
+</main>
+
+<footer class="site-foot">
+  <div class="wrap foot-inner">
+    <p class="foot-links"><span data-i18n="brand.name">Ara</span><span class="sep" aria-hidden="true">·</span><span data-i18n="foot.lic">MIT OR Apache-2.0</span><span class="sep" aria-hidden="true">·</span><a data-contact-link data-i18n="foot.contact">联系</a><span class="sep" aria-hidden="true">·</span><a href="limits.html" data-i18n="nav.limits">边界与数据</a></p>
+    <p class="fine foot-credit" data-i18n="foot.credit">Alaa Mahmoud Elbadwy</p>
+    <p class="fine foot-copy" data-i18n="foot.copy">版权所有 (c) 2026 <bdi>Alaa Mahmoud Elbadwy</bdi></p>
+  </div>
+</footer>
+
+<script src="../assets/data.js"></script>
+<script src="../assets/app.js"></script>
+</body>
+</html>

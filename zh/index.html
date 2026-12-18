@@ -1,0 +1,326 @@
+<!doctype html>
+<html lang="zh" dir="ltr" data-page="index" data-lang-lock="zh">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<script src="../assets/i18n.js"></script>
+<script src="../assets/seo-i18n.js"></script>
+<!-- seo:head -->
+<title>Ara 本地 AI 智能体：支持 Ollama 和 LM Studio</title>
+<meta name="description" content="在终端或浏览器中使用 Ara 运行本地模型。连接 Ollama 或 LM Studio，审批工具操作并查看本地审计日志。">
+<meta name="robots" content="index,follow,max-image-preview:large,max-snippet:-1">
+<meta name="author" content="إبراهيم زين الصابرين · علاء محمود البدوي">
+<link rel="canonical" href="https://ara-ai-dev.github.io/ara-site/zh/">
+<link rel="alternate" hreflang="en" href="https://ara-ai-dev.github.io/ara-site/">
+<link rel="alternate" hreflang="ar" href="https://ara-ai-dev.github.io/ara-site/ar/">
+<link rel="alternate" hreflang="tr" href="https://ara-ai-dev.github.io/ara-site/tr/">
+<link rel="alternate" hreflang="zh" href="https://ara-ai-dev.github.io/ara-site/zh/">
+<link rel="alternate" hreflang="ru" href="https://ara-ai-dev.github.io/ara-site/ru/">
+<link rel="alternate" hreflang="es" href="https://ara-ai-dev.github.io/ara-site/es/">
+<link rel="alternate" hreflang="x-default" href="https://ara-ai-dev.github.io/ara-site/">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Ara">
+<meta property="og:title" content="Ara 本地 AI 智能体：支持 Ollama 和 LM Studio">
+<meta property="og:description" content="在终端或浏览器中使用 Ara 运行本地模型。连接 Ollama 或 LM Studio，审批工具操作并查看本地审计日志。">
+<meta property="og:url" content="https://ara-ai-dev.github.io/ara-site/zh/">
+<meta property="og:image" content="https://ara-ai-dev.github.io/ara-site/assets/og-zh.png">
+<meta property="og:image:type" content="image/png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Ara 本地 AI 智能体：支持 Ollama 和 LM Studio">
+<meta property="og:locale" content="zh_CN">
+<meta property="og:locale:alternate" content="en_US">
+<meta property="og:locale:alternate" content="ar_AR">
+<meta property="og:locale:alternate" content="tr_TR">
+<meta property="og:locale:alternate" content="ru_RU">
+<meta property="og:locale:alternate" content="es_ES">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Ara 本地 AI 智能体：支持 Ollama 和 LM Studio">
+<meta name="twitter:description" content="在终端或浏览器中使用 Ara 运行本地模型。连接 Ollama 或 LM Studio，审批工具操作并查看本地审计日志。">
+<meta name="twitter:image" content="https://ara-ai-dev.github.io/ara-site/assets/og-zh.png">
+<meta name="color-scheme" content="dark light">
+<meta name="theme-color" content="#0B0906" media="(prefers-color-scheme: dark)">
+<meta name="theme-color" content="#F5F0E6" media="(prefers-color-scheme: light)">
+<script type="application/ld+json">
+{
+ "@context": "https://schema.org",
+ "@graph": [
+  {
+   "@type": "Organization",
+   "@id": "https://ara-ai-dev.github.io/ara-site/#org",
+   "name": "Ara",
+   "url": "https://ara-ai-dev.github.io/ara-site/",
+   "logo": "https://ara-ai-dev.github.io/ara-site/assets/icon.svg"
+  },
+  {
+   "@type": "WebSite",
+   "@id": "https://ara-ai-dev.github.io/ara-site/#site",
+   "url": "https://ara-ai-dev.github.io/ara-site/",
+   "name": "Ara",
+   "inLanguage": [
+    "en",
+    "ar",
+    "tr",
+    "zh",
+    "ru",
+    "es"
+   ],
+   "publisher": {
+    "@id": "https://ara-ai-dev.github.io/ara-site/#org"
+   }
+  },
+  {
+   "@type": "SoftwareApplication",
+   "@id": "https://ara-ai-dev.github.io/ara-site/#app",
+   "name": "Ara",
+   "url": "https://ara-ai-dev.github.io/ara-site/",
+   "description": "在终端或浏览器中使用 Ara 运行本地模型。连接 Ollama 或 LM Studio，审批工具操作并查看本地审计日志。",
+   "applicationCategory": "DeveloperApplication",
+   "applicationSubCategory": "AI agent",
+   "operatingSystem": "Linux x86_64",
+   "softwareVersion": "0.1.28",
+   "downloadUrl": "https://ara-ai-dev.github.io/ara-site/dl/ara-v0.1.28-linux-x86_64.tar.gz",
+   "softwareHelp": "https://ara-ai-dev.github.io/ara-site/limits.html",
+   "isAccessibleForFree": true,
+   "offers": {
+    "@type": "Offer",
+    "price": "0",
+    "priceCurrency": "USD"
+   },
+   "inLanguage": [
+    "en",
+    "ar",
+    "tr",
+    "zh",
+    "ru",
+    "es"
+   ],
+   "screenshot": "https://ara-ai-dev.github.io/ara-site/assets/shot-0.1.20-en.png",
+   "publisher": {
+    "@id": "https://ara-ai-dev.github.io/ara-site/#org"
+   },
+   "featureList": [
+    "用你自己的模型",
+    "阿拉伯语，另加五种语言"
+   ]
+  }
+ ]
+}
+</script>
+<script>
+/* The language before the first paint. A page that exists in one language
+   locks it; the rest follow ?lang=, then the reader's stored choice, then the
+   browser's list, then English. Nothing here uses the network. */
+(function () {
+  var known = { ar: "ar", tr: "tr", zh: "zh", ru: "ru", es: "es", en: "en" };
+  var lock = document.documentElement.getAttribute("data-lang-lock");
+  var lang = null;
+  if (!lock) {
+    try { lang = localStorage.getItem("ara:lang"); } catch (e) {}
+    var q = null;
+    try { q = new URLSearchParams(location.search).get("lang"); } catch (e) {}
+    if (q && known[q]) lang = q;
+    if (!lang || !known[lang]) {
+      var list = navigator.languages || [navigator.language || "en"];
+      lang = "en";
+      for (var i = 0; i < list.length; i++) {
+        var code = String(list[i] || "").toLowerCase().split("-")[0];
+        if (known[code]) { lang = known[code]; break; }
+      }
+    }
+  } else {
+    lang = known[lock] ? lock : "en";
+  }
+  var el = document.documentElement;
+  el.lang = lang;
+  el.dir = lang === "ar" ? "rtl" : "ltr";
+})();
+window.ARA_ROUTES = {"en":{"index":"../","limits":"../limits.html"},"ar":{"index":"../ar/","limits":"../ar/limits.html"},"tr":{"index":"../tr/","limits":"../tr/limits.html"},"zh":{"index":"../zh/","limits":"../zh/limits.html"},"ru":{"index":"../ru/","limits":"../ru/limits.html"},"es":{"index":"../es/","limits":"../es/limits.html"}};
+</script>
+<!-- /seo:head -->
+<link rel="icon" href="../assets/icon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="../assets/fonts.css">
+<link rel="stylesheet" href="../assets/styles.css">
+</head>
+<body>
+
+<header class="site-head">
+  <div class="bar">
+    <a class="brand" href="./" data-i18n-aria="brand.aria">
+      <span class="word" data-i18n="brand.name">Ara</span>
+    </a>
+    <div class="head-tools">
+      <div class="lang-menu" data-lang-menu>
+        <button class="lang-btn" type="button" data-lang-btn aria-haspopup="listbox" aria-expanded="false" data-i18n-aria="lang.label" aria-label="语言">
+          <span data-lang-code></span>
+          <svg class="chev" viewBox="0 0 12 12" aria-hidden="true"><path d="M2.5 4.5 6 8l3.5-3.5" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"/></svg>
+        </button>
+        <ul class="lang-list" data-lang-list role="listbox" hidden></ul>
+      </div>
+    </div>
+  </div>
+</header>
+
+<main id="top">
+  <section class="hero wrap">
+    <h1 class="rise" style="--d:0ms" data-i18n="hero.h1">终端里的本地 AI 智能体</h1>
+    <p class="lede rise" style="--d:70ms" data-i18n="hero.lede">它在你自己的机器上运行，动手前先问你，并用哈希链记录每一次工具决定。</p>
+    <div class="acts rise" style="--d:140ms">
+      <button type="button" class="btn p" data-demo-jump data-i18n="hero.see">看看它怎么工作</button>
+      <a class="btn g" href="limits.html" data-i18n="hero.limits">边界与数据</a>
+    </div>
+    <div class="cmd rise" style="--d:210ms">
+      <span class="lbl sc" data-i18n="cmd.label">Terminal</span>
+      <div class="box"><code data-i18n="cmd.install">curl -fsSL https://ara-ai-dev.github.io/ara-site/dl/install.sh | sh</code></div>
+      <p class="hint"><span data-i18n="cmd.install.note">这是一个简短的 shell 脚本，请先读再运行：</span> <a href="../dl/install.sh" data-i18n="cmd.install.read">install.sh</a></p>
+      <p class="hint" data-i18n="rel.line">或者手动：下载当前文件，在此目录解压并运行。</p>
+      <div class="box"><code data-code="hero"></code></div>
+    </div>
+    <div class="demo rise" style="--d:280ms" data-demo aria-hidden="true">
+      <div class="dbar">
+        <span class="dots"><i></i><i></i><i></i></span>
+        <span class="t sc" data-i18n="demo.name">ara</span>
+        <span class="r">zsh</span>
+      </div>
+      <div class="demo-body">
+        <p class="demo-line you"><span class="pr">›</span><span data-demo-you></span></p>
+        <p class="demo-line ara" data-demo-a1></p>
+        <p class="demo-line ara" data-demo-a2></p>
+        <div class="demo-perm" data-demo-perm><p class="q"><span data-demo-perm-text></span></p><span class="demo-key" data-demo-allow></span></div>
+        <p class="demo-line ok"><span class="tick" aria-hidden="true">✓</span><span data-demo-ok></span></p>
+      </div>
+    </div>
+  </section>
+
+  <div class="wrap shot">
+    <div class="matte">
+      <img alt="Ara 首次运行时的窗口：对话面板、包含扩展的面板列表，以及消息输入框。" data-shot data-i18n-alt="shot.alt" decoding="async">
+    </div>
+    <p class="cap" data-shot-cap><i aria-hidden="true"></i><span data-i18n="shot.cap">发布的版本，第一次打开时：对话、它提供的面板，以及消息输入框。</span></p>
+    <p class="cap" data-shot-note hidden><span data-i18n="shot.none">本页的截图是英文界面。等有中文界面的截图时再补上。</span></p>
+  </div>
+
+
+
+  <section class="sec" id="caps">
+    <div class="wrap">
+      <div class="sec-head"><span class="label sc" data-i18n="caps.label">包含什么</span></div>
+      <h2 class="sec-lead" data-i18n="caps.h2">在 Ara 中使用本地模型</h2>
+      <div class="cards three">
+        <article class="card"><h3 data-i18n="cap1.t">用你自己的模型</h3><p data-i18n="cap1.p">Ara 通过 Ollama、LM Studio、vLLM 或 llama-server 使用你机器上的模型；想用远程模型，任何兼容 OpenAI 的端点也可以。它不附带模型；首次运行会找出适合这台机器的模型，并说明它测到了什么。</p></article>
+        <article class="card"><h3 data-i18n="cap4.t">终端、浏览器、Telegram</h3><p data-i18n="cap4.p">同一个二进制文件：终端界面、只监听本机并带令牌的网页界面，以及带 Mini App 的 Telegram 机器人。Mini App 需要公网隧道，Ara 会先把文件和校验和给你看，然后才配置。</p></article>
+        <article class="card"><h3 data-i18n="cap5.t">阿拉伯语，另加五种语言</h3><p data-i18n="cap5.p">界面已翻译成阿拉伯语（从右到左排版），另有土耳其语、中文、俄语和西班牙语。英语是原文。</p></article>
+      </div>
+    </div>
+  </section>
+
+  <section class="sec">
+    <div class="wrap">
+      <div class="sec-head"><h2 class="label sc" data-i18n="how.label">如何运作</h2></div>
+      <div class="cards three">
+        <article class="card" data-reveal="0">
+          <h3 data-i18n="card1.t">在你的机器上运行</h3>
+          <p data-i18n="card1.p">模型和日志都留在你的磁盘上。</p>
+        </article>
+        <article class="card" data-reveal="1">
+          <h3 data-i18n="card2.t">动手前先问你</h3>
+          <p data-i18n="card2.p">每次工具调用都要经过你能看到的策略。</p>
+        </article>
+        <article class="card" data-reveal="2">
+          <h3 data-i18n="card3.t">工具决定的哈希链日志</h3>
+          <p data-i18n="card3.p">每一步都带上一步的哈希。</p>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <section class="sec" id="download">
+    <div class="wrap">
+      <div class="sec-head"><h2 class="label sc" data-i18n="dl.label">下载</h2></div>
+      <p class="dl-state" data-i18n="dl.state">v0.1.28 已发布。Linux 与 Windows 文件可以下载；macOS 文件尚未发布。</p>
+      <p class="dl-what" data-i18n="dl.what">Ara 可以在本机运行模型，并在本地保存审计日志。设置、更新检查和网络工具可能会使用网络。</p>
+      <p class="dl-what" data-i18n="dl.install">安装脚本只适用于 Linux x86_64。它在解压前先核对文件的 sha256 校验和，装到 <bdi dir="ltr">~/.local</bdi>，需要时打印 <bdi dir="ltr">PATH</bdi> 那一行。首次运行时 Ara 只问一个问题：用你自己的 API key 接托管模型，还是下载一个本地模型放到这台机器上；下载之前它会等你同意。</p>
+      <p class="dl-made" data-i18n="dl.made">本版本在开发机上构建和验证，而不是由 CI 流水线完成，因为流水线卡在项目账号上。替代的检查是：在本地运行完整测试套件，测量这台机器的内存带宽并据此打印上限，用稠密模型和混合专家文件运行可执行文件，以及把本文件从本页下载回来、比对哈希、解包并再次运行。</p>
+      <div class="dl-what dl-steps" data-i18n="dl.winsteps"><ol><li>从本页下载 ara-v0.1.28-windows-x86_64.zip 及其 .sha256 文件。</li><li>校验：<code>Get-FileHash .\ara-v0.1.28-windows-x86_64.zip -Algorithm SHA256</code>，与公布的哈希比对。</li><li>解压：右键 Extract All，或 <code>Expand-Archive .\ara-v0.1.28-windows-x86_64.zip -DestinationPath ara</code></li><li>在该文件夹打开 Terminal 或 PowerShell，运行 <code>.\ara.exe</code>。首次运行会走一遍设置：提供方密钥，或本地模型。</li><li>由于 exe 未签名，Windows 多半会提示 "Windows protected your PC"。选择 More info，再选 Run anyway。</li><li>可选：把该文件夹加入 PATH，以便在任何位置运行 ara。</li></ol></div>
+      <div class="dl-row" data-dl-row></div>
+      <div class="dl-hash" data-dl-hash></div>
+      <div class="dl-prev" data-dl-prev hidden></div>
+    </div>
+  </section>
+
+  <section class="sec" id="serve">
+    <div class="wrap">
+      <div class="sec-head"><h2 class="label sc" data-i18n="sv.label">ara serve</h2></div>
+      <div class="cards">
+        <article class="card">
+          <div class="upd-head">
+            <h3 data-i18n="sv.t">审批卡片，以及来自真实会话的另外六项</h3>
+            <span class="upd-tag pending" data-i18n="sv.tag">已包含在 0.1.28</span>
+          </div>
+          <p data-i18n="sv.p1">浏览器里的一个会话请求执行一条 shell 命令，却收到了没有人做出的拒绝。卡片只有 120 秒的窗口，而模型到达第一个词元用了 154 秒，于是问题出现在页面已经放弃它之后；超时和在 Deny 上点击在网络上是同一个事件；失败的回合只回了一个 "Error"。现在窗口是十五分钟，超时的问题会画成超时并带重试，失败的回合会显示自己的原因并带重试。</p>
+          <p data-i18n="sv.p2">模型列表在一台四核机器上把 qwen2.5:7b 描述为“能装下，会很快”，而它每秒只生成 4.79 个词元。“快”现在要求本机实测的内存带宽能把生成推到每秒 8 个词元以上，没有测量就绝不说出口。适配判断改为按已安装内存计算，同一台机器不再因为加载了什么而给出两个答案。</p>
+          <p data-i18n="sv.p3">真实的 Ollama 文件把层数写成 qwen2.block_count，而规划器只认识另外两个名字，于是拒绝了一个明明有层数的文件。现在按后缀读取。本地模型在读取超时前至少获得 1200 秒，超时会说模型可能仍在读取提示，而不是报告连接中断。适配句里的逗号改为来自语言本身。有一个缺陷，网页路径上形如嵌套元组的工具输出，无法复现，已在发行说明中如实写明。</p>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <section class="sec" id="updates">
+    <div class="wrap">
+      <div class="sec-head"><h2 class="label sc" data-i18n="up.label">更新</h2></div>
+      <div class="cards two">
+        <article class="card">
+          <div class="upd-head">
+            <h3 data-i18n="up.1.t">审批卡片在回合仍在进行时就显示</h3>
+            <span class="upd-tag" data-i18n="up.1.tag">0.1.28</span>
+          </div>
+          <p data-i18n="up.1.p1">在一台四核机器上用 7B 模型时，模型发出了工具调用，服务器立刻用待处理的问题作答，而六十秒后页面仍显示“思考中…”：轮询在第一次空答复后就停了，于是慢模型永远等不到卡片，本该由人批准的工具也从未运行。现在这一串轮询属于回合本身：消息发出时开始，无论单次答复说什么都继续询问，回合结束时停止。在本版本上实测：卡片在 t=10 秒时就带着“允许/拒绝”出现，而上一个版本什么都没有显示。</p>
+          <p data-i18n="up.1.p2">一个回合在进行期间会一直持有服务器状态锁，而状态路由也要拿这把锁，于是回合期间刷新页面就会一直等待。现在它最多等 400 毫秒，然后回答 {"busy": true}，页面再问一次：回合期间 0.40 秒返回 200，而上一个版本六秒后仍未作答。另外，页面现在可以按你给定的名字提供服务：ara ui 接受 --bind、--public-origin 和 --allow-host。默认仍只监听回环，外部来源即使带着令牌也仍被拒绝；具名的公开来源会被提供，横幅会在端口对回环之外应答时说明这一点。</p>
+          <p data-i18n="up.1.p3">本地模型现在在读取超时前至少获得 1200 秒，而且这个超时会说模型可能仍在读取提示，而不是报告连接中断。适配句里的逗号改为来自语言本身。有一个缺陷，网页路径上形如嵌套元组的工具输出，无法复现；发行说明写明了这一点，也写明了那些数字几乎可以肯定是什么。</p>
+        </article>
+        <article class="card">
+          <div class="upd-head">
+            <h3 data-i18n="up.2.t">漏洞发现</h3>
+            <span class="upd-tag pending" data-i18n="up.2.tag">尚未发布</span>
+          </div>
+          <p data-i18n="up.2.p1">Ara 将保留一份决策账本，而不是一份发现清单。它提出的每个假设都会处于四种状态之一：行动、收集、等待，或上报给你。</p>
+          <p data-i18n="up.2.p2">信心将来自实际执行了什么，而不是模型对自己的断言。</p>
+          <p data-i18n="up.2.p3">在另一轮独立检查尝试推翻它并失败之前，任何东西都不会被称为结果。</p>
+          <p data-i18n="up.2.p4">这项工作处于设计阶段，不在下载中。</p>
+        </article>
+      </div>
+    </div>
+  </section>
+
+
+  <section class="sec" id="faq">
+    <div class="wrap">
+      <div class="sec-head"><span class="label sc" data-i18n="faq.label">问题</span></div>
+      <h2 class="sec-lead" data-i18n="faq.h2">运行之前人们会问的</h2>
+      <div class="cards two">
+        <article class="card"><h3 data-i18n="faq.q2">能用哪些模型？</h3><p data-i18n="faq.a2">你机器上已经在运行的模型（Ollama、LM Studio、vLLM、llama-server），或任何兼容 OpenAI 的端点。Ara 不附带模型，也不公布基准数字：质量和速度是模型的，不是 Ara 的。</p></article>
+        <article class="card"><h3 data-i18n="faq.q3">能在 Windows 上运行吗？</h3><p data-i18n="faq.a3">已发布 Windows x86_64 的 zip，用 mingw-w64 从同一份源码构建。它在 Wine 下检查过，还没有在真实的 Windows 机器上运行；没有代码签名，也没有安装程序：解压后运行 ara.exe。</p></article>
+      </div>
+    </div>
+  </section>
+
+  <section class="sec">
+    <div class="wrap limits-row">
+      <p data-i18n="lim.lede">Ara 证明了什么、还没证明什么，你的数据去了哪里，以及这些文件是什么。</p>
+      <a class="btn g" href="limits.html" data-i18n="hero.limits">边界与数据</a>
+    </div>
+  </section>
+</main>
+
+<footer class="site-foot">
+  <div class="wrap foot-inner">
+    <p class="foot-links"><span data-i18n="brand.name">Ara</span><span class="sep" aria-hidden="true">·</span><span data-i18n="foot.lic">MIT OR Apache-2.0</span><span class="sep" aria-hidden="true">·</span><a data-contact-link data-i18n="foot.contact">联系</a><span class="sep" aria-hidden="true">·</span><a href="./#updates" data-i18n="nav.updates">更新</a><span class="sep" aria-hidden="true">·</span><a href="limits.html" data-i18n="nav.limits">边界与数据</a></p>
+    <p class="fine foot-credit" data-i18n="foot.credit">Alaa Mahmoud Elbadwy</p>
+    <p class="fine foot-copy" data-i18n="foot.copy">版权所有 (c) 2026 <bdi>Alaa Mahmoud Elbadwy</bdi></p>
+  </div>
+</footer>
+
+<script src="../assets/data.js"></script>
+<script src="../assets/app.js"></script>
+</body>
+</html>

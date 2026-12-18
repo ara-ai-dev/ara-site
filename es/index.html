@@ -1,0 +1,326 @@
+<!doctype html>
+<html lang="es" dir="ltr" data-page="index" data-lang-lock="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<script src="../assets/i18n.js"></script>
+<script src="../assets/seo-i18n.js"></script>
+<!-- seo:head -->
+<title>Ara, agente de IA local para Ollama y LM Studio</title>
+<meta name="description" content="Usa Ara con modelos locales desde el terminal o el navegador. Conecta Ollama o LM Studio y revisa los permisos y el registro de auditoría.">
+<meta name="robots" content="index,follow,max-image-preview:large,max-snippet:-1">
+<meta name="author" content="إبراهيم زين الصابرين · علاء محمود البدوي">
+<link rel="canonical" href="https://ara-ai-dev.github.io/ara-site/es/">
+<link rel="alternate" hreflang="en" href="https://ara-ai-dev.github.io/ara-site/">
+<link rel="alternate" hreflang="ar" href="https://ara-ai-dev.github.io/ara-site/ar/">
+<link rel="alternate" hreflang="tr" href="https://ara-ai-dev.github.io/ara-site/tr/">
+<link rel="alternate" hreflang="zh" href="https://ara-ai-dev.github.io/ara-site/zh/">
+<link rel="alternate" hreflang="ru" href="https://ara-ai-dev.github.io/ara-site/ru/">
+<link rel="alternate" hreflang="es" href="https://ara-ai-dev.github.io/ara-site/es/">
+<link rel="alternate" hreflang="x-default" href="https://ara-ai-dev.github.io/ara-site/">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Ara">
+<meta property="og:title" content="Ara, agente de IA local para Ollama y LM Studio">
+<meta property="og:description" content="Usa Ara con modelos locales desde el terminal o el navegador. Conecta Ollama o LM Studio y revisa los permisos y el registro de auditoría.">
+<meta property="og:url" content="https://ara-ai-dev.github.io/ara-site/es/">
+<meta property="og:image" content="https://ara-ai-dev.github.io/ara-site/assets/og-es.png">
+<meta property="og:image:type" content="image/png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Ara, agente de IA local para Ollama y LM Studio">
+<meta property="og:locale" content="es_ES">
+<meta property="og:locale:alternate" content="en_US">
+<meta property="og:locale:alternate" content="ar_AR">
+<meta property="og:locale:alternate" content="tr_TR">
+<meta property="og:locale:alternate" content="zh_CN">
+<meta property="og:locale:alternate" content="ru_RU">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Ara, agente de IA local para Ollama y LM Studio">
+<meta name="twitter:description" content="Usa Ara con modelos locales desde el terminal o el navegador. Conecta Ollama o LM Studio y revisa los permisos y el registro de auditoría.">
+<meta name="twitter:image" content="https://ara-ai-dev.github.io/ara-site/assets/og-es.png">
+<meta name="color-scheme" content="dark light">
+<meta name="theme-color" content="#0B0906" media="(prefers-color-scheme: dark)">
+<meta name="theme-color" content="#F5F0E6" media="(prefers-color-scheme: light)">
+<script type="application/ld+json">
+{
+ "@context": "https://schema.org",
+ "@graph": [
+  {
+   "@type": "Organization",
+   "@id": "https://ara-ai-dev.github.io/ara-site/#org",
+   "name": "Ara",
+   "url": "https://ara-ai-dev.github.io/ara-site/",
+   "logo": "https://ara-ai-dev.github.io/ara-site/assets/icon.svg"
+  },
+  {
+   "@type": "WebSite",
+   "@id": "https://ara-ai-dev.github.io/ara-site/#site",
+   "url": "https://ara-ai-dev.github.io/ara-site/",
+   "name": "Ara",
+   "inLanguage": [
+    "en",
+    "ar",
+    "tr",
+    "zh",
+    "ru",
+    "es"
+   ],
+   "publisher": {
+    "@id": "https://ara-ai-dev.github.io/ara-site/#org"
+   }
+  },
+  {
+   "@type": "SoftwareApplication",
+   "@id": "https://ara-ai-dev.github.io/ara-site/#app",
+   "name": "Ara",
+   "url": "https://ara-ai-dev.github.io/ara-site/",
+   "description": "Usa Ara con modelos locales desde el terminal o el navegador. Conecta Ollama o LM Studio y revisa los permisos y el registro de auditoría.",
+   "applicationCategory": "DeveloperApplication",
+   "applicationSubCategory": "AI agent",
+   "operatingSystem": "Linux x86_64",
+   "softwareVersion": "0.1.28",
+   "downloadUrl": "https://ara-ai-dev.github.io/ara-site/dl/ara-v0.1.28-linux-x86_64.tar.gz",
+   "softwareHelp": "https://ara-ai-dev.github.io/ara-site/limits.html",
+   "isAccessibleForFree": true,
+   "offers": {
+    "@type": "Offer",
+    "price": "0",
+    "priceCurrency": "USD"
+   },
+   "inLanguage": [
+    "en",
+    "ar",
+    "tr",
+    "zh",
+    "ru",
+    "es"
+   ],
+   "screenshot": "https://ara-ai-dev.github.io/ara-site/assets/shot-0.1.20-en.png",
+   "publisher": {
+    "@id": "https://ara-ai-dev.github.io/ara-site/#org"
+   },
+   "featureList": [
+    "Funciona con tu propio modelo",
+    "Árabe y cinco más"
+   ]
+  }
+ ]
+}
+</script>
+<script>
+/* The language before the first paint. A page that exists in one language
+   locks it; the rest follow ?lang=, then the reader's stored choice, then the
+   browser's list, then English. Nothing here uses the network. */
+(function () {
+  var known = { ar: "ar", tr: "tr", zh: "zh", ru: "ru", es: "es", en: "en" };
+  var lock = document.documentElement.getAttribute("data-lang-lock");
+  var lang = null;
+  if (!lock) {
+    try { lang = localStorage.getItem("ara:lang"); } catch (e) {}
+    var q = null;
+    try { q = new URLSearchParams(location.search).get("lang"); } catch (e) {}
+    if (q && known[q]) lang = q;
+    if (!lang || !known[lang]) {
+      var list = navigator.languages || [navigator.language || "en"];
+      lang = "en";
+      for (var i = 0; i < list.length; i++) {
+        var code = String(list[i] || "").toLowerCase().split("-")[0];
+        if (known[code]) { lang = known[code]; break; }
+      }
+    }
+  } else {
+    lang = known[lock] ? lock : "en";
+  }
+  var el = document.documentElement;
+  el.lang = lang;
+  el.dir = lang === "ar" ? "rtl" : "ltr";
+})();
+window.ARA_ROUTES = {"en":{"index":"../","limits":"../limits.html"},"ar":{"index":"../ar/","limits":"../ar/limits.html"},"tr":{"index":"../tr/","limits":"../tr/limits.html"},"zh":{"index":"../zh/","limits":"../zh/limits.html"},"ru":{"index":"../ru/","limits":"../ru/limits.html"},"es":{"index":"../es/","limits":"../es/limits.html"}};
+</script>
+<!-- /seo:head -->
+<link rel="icon" href="../assets/icon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="../assets/fonts.css">
+<link rel="stylesheet" href="../assets/styles.css">
+</head>
+<body>
+
+<header class="site-head">
+  <div class="bar">
+    <a class="brand" href="./" data-i18n-aria="brand.aria">
+      <span class="word" data-i18n="brand.name">Ara</span>
+    </a>
+    <div class="head-tools">
+      <div class="lang-menu" data-lang-menu>
+        <button class="lang-btn" type="button" data-lang-btn aria-haspopup="listbox" aria-expanded="false" data-i18n-aria="lang.label" aria-label="Idioma">
+          <span data-lang-code></span>
+          <svg class="chev" viewBox="0 0 12 12" aria-hidden="true"><path d="M2.5 4.5 6 8l3.5-3.5" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"/></svg>
+        </button>
+        <ul class="lang-list" data-lang-list role="listbox" hidden></ul>
+      </div>
+    </div>
+  </div>
+</header>
+
+<main id="top">
+  <section class="hero wrap">
+    <h1 class="rise" style="--d:0ms" data-i18n="hero.h1">Un agente de IA local en tu terminal</h1>
+    <p class="lede rise" style="--d:70ms" data-i18n="hero.lede">Se ejecuta en tu máquina, pregunta antes de actuar y guarda un registro encadenado por hash de cada decisión de herramienta.</p>
+    <div class="acts rise" style="--d:140ms">
+      <button type="button" class="btn p" data-demo-jump data-i18n="hero.see">Mira cómo funciona</button>
+      <a class="btn g" href="limits.html" data-i18n="hero.limits">Límites y datos</a>
+    </div>
+    <div class="cmd rise" style="--d:210ms">
+      <span class="lbl sc" data-i18n="cmd.label">Terminal</span>
+      <div class="box"><code data-i18n="cmd.install">curl -fsSL https://ara-ai-dev.github.io/ara-site/dl/install.sh | sh</code></div>
+      <p class="hint"><span data-i18n="cmd.install.note">Es un script de shell corto, pensado para leerse antes de ejecutarlo:</span> <a href="../dl/install.sh" data-i18n="cmd.install.read">install.sh</a></p>
+      <p class="hint" data-i18n="rel.line">O a mano: descarga el archivo actual, descomprímelo en esta carpeta y ejecútalo.</p>
+      <div class="box"><code data-code="hero"></code></div>
+    </div>
+    <div class="demo rise" style="--d:280ms" data-demo aria-hidden="true">
+      <div class="dbar">
+        <span class="dots"><i></i><i></i><i></i></span>
+        <span class="t sc" data-i18n="demo.name">ara</span>
+        <span class="r">zsh</span>
+      </div>
+      <div class="demo-body">
+        <p class="demo-line you"><span class="pr">›</span><span data-demo-you></span></p>
+        <p class="demo-line ara" data-demo-a1></p>
+        <p class="demo-line ara" data-demo-a2></p>
+        <div class="demo-perm" data-demo-perm><p class="q"><span data-demo-perm-text></span></p><span class="demo-key" data-demo-allow></span></div>
+        <p class="demo-line ok"><span class="tick" aria-hidden="true">✓</span><span data-demo-ok></span></p>
+      </div>
+    </div>
+  </section>
+
+  <div class="wrap shot">
+    <div class="matte">
+      <img alt="La ventana de Ara en el primer arranque: el panel de conversación, la lista de paneles que ofrece y el cuadro de escritura del mensaje." data-shot data-i18n-alt="shot.alt" decoding="async">
+    </div>
+    <p class="cap" data-shot-cap><i aria-hidden="true"></i><span data-i18n="shot.cap">La versión publicada, abierta por primera vez: la conversación, los paneles que ofrece y el cuadro de escritura.</span></p>
+    <p class="cap" data-shot-note hidden><span data-i18n="shot.none">La captura de esta página es de la interfaz en inglés. Habrá una captura en este idioma cuando exista.</span></p>
+  </div>
+
+
+
+  <section class="sec" id="caps">
+    <div class="wrap">
+      <div class="sec-head"><span class="label sc" data-i18n="caps.label">Qué incluye</span></div>
+      <h2 class="sec-lead" data-i18n="caps.h2">Modelos locales con Ara</h2>
+      <div class="cards three">
+        <article class="card"><h3 data-i18n="cap1.t">Funciona con tu propio modelo</h3><p data-i18n="cap1.p">Ara trabaja con un modelo en tu máquina mediante Ollama, LM Studio, vLLM o llama-server, o con cualquier endpoint compatible con OpenAI si prefieres uno remoto. No incluye ningún modelo; la primera ejecución encuentra el que encaja y dice qué midió.</p></article>
+        <article class="card"><h3 data-i18n="cap4.t">Terminal, navegador, Telegram</h3><p data-i18n="cap4.p">Un solo binario: interfaz de terminal, interfaz web local en loopback con un token, y un bot de Telegram con Mini App. La Mini App necesita un túnel público, y Ara lo prepara solo después de mostrarte el archivo y su suma de comprobación.</p></article>
+        <article class="card"><h3 data-i18n="cap5.t">Árabe y cinco más</h3><p data-i18n="cap5.p">La interfaz está traducida al árabe con diseño de derecha a izquierda, además de turco, chino, ruso y español. El inglés es el original.</p></article>
+      </div>
+    </div>
+  </section>
+
+  <section class="sec">
+    <div class="wrap">
+      <div class="sec-head"><h2 class="label sc" data-i18n="how.label">Cómo funciona</h2></div>
+      <div class="cards three">
+        <article class="card" data-reveal="0">
+          <h3 data-i18n="card1.t">Se ejecuta en tu máquina</h3>
+          <p data-i18n="card1.p">El modelo y el registro se quedan en tu disco.</p>
+        </article>
+        <article class="card" data-reveal="1">
+          <h3 data-i18n="card2.t">Pregunta antes de actuar</h3>
+          <p data-i18n="card2.p">Cada llamada a una herramienta pasa por una política que puedes ver.</p>
+        </article>
+        <article class="card" data-reveal="2">
+          <h3 data-i18n="card3.t">Un registro encadenado por hash de cada decisión</h3>
+          <p data-i18n="card3.p">Cada paso lleva el hash del anterior.</p>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <section class="sec" id="download">
+    <div class="wrap">
+      <div class="sec-head"><h2 class="label sc" data-i18n="dl.label">Descargar</h2></div>
+      <p class="dl-state" data-i18n="dl.state">La v0.1.28 ya está disponible. Los archivos para Linux y Windows están listos; el de macOS aún no se ha publicado.</p>
+      <p class="dl-what" data-i18n="dl.what">Ara puede ejecutar el modelo en tu equipo y guarda el registro de auditoría localmente. La configuración, las actualizaciones y las herramientas de red pueden usar Internet.</p>
+      <p class="dl-what" data-i18n="dl.install">El instalador es solo para Linux x86_64. Comprueba el archivo contra su suma publicada antes de descomprimir nada, lo instala en <bdi dir="ltr">~/.local</bdi> y escribe la línea de <bdi dir="ltr">PATH</bdi> si hace falta. En el primer arranque Ara hace una sola pregunta: tu propia clave de API para un modelo alojado, o un modelo descargado en esta máquina, y espera tu sí antes de descargar nada.</p>
+      <p class="dl-made" data-i18n="dl.made">Esta versión se construyó y verificó en una máquina de desarrollo, no con el conducto de CI, que está bloqueado en la cuenta del proyecto. Lo que se comprobó en su lugar: la suite completa ejecutada en local, el ancho de banda de memoria medido en esta máquina y el techo impreso a partir de él, el binario ejecutado con un modelo denso y con un archivo de mezcla de expertos, y este mismo archivo descargado desde esta página, con su hash comparado, descomprimido y ejecutado de nuevo.</p>
+      <div class="dl-what dl-steps" data-i18n="dl.winsteps"><ol><li>Descarga ara-v0.1.28-windows-x86_64.zip y su .sha256 de esta página.</li><li>Compruébalo: <code>Get-FileHash .\ara-v0.1.28-windows-x86_64.zip -Algorithm SHA256</code>, y compara con el hash publicado.</li><li>Descomprímelo: clic derecho, Extract All, o <code>Expand-Archive .\ara-v0.1.28-windows-x86_64.zip -DestinationPath ara</code></li><li>Abre Terminal o PowerShell en esa carpeta y ejecuta <code>.\ara.exe</code>. La primera ejecución recorre la configuración: una clave de proveedor, o un modelo local.</li><li>Windows probablemente dirá "Windows protected your PC" porque el exe no está firmado. More info y luego Run anyway.</li><li>Opcional: añade esa carpeta al PATH para ejecutar ara desde cualquier sitio.</li></ol></div>
+      <div class="dl-row" data-dl-row></div>
+      <div class="dl-hash" data-dl-hash></div>
+      <div class="dl-prev" data-dl-prev hidden></div>
+    </div>
+  </section>
+
+  <section class="sec" id="serve">
+    <div class="wrap">
+      <div class="sec-head"><h2 class="label sc" data-i18n="sv.label">ara serve</h2></div>
+      <div class="cards">
+        <article class="card">
+          <div class="upd-head">
+            <h3 data-i18n="sv.t">La tarjeta de aprobación, y seis temas más de sesiones reales</h3>
+            <span class="upd-tag pending" data-i18n="sv.tag">Incluido en 0.1.28</span>
+          </div>
+          <p data-i18n="sv.p1">Una sesión en el navegador pidió un comando de shell y recibió una negativa que nadie dio. La tarjeta tenía una ventana de 120 segundos mientras el modelo tardaba 154 en su primer token, así que la pregunta aparecía cuando la página ya la había abandonado; el tiempo agotado y un clic en Deny eran el mismo evento en la red; y un turno fallido respondía con un "Error" a secas. Ahora la ventana es de quince minutos, una pregunta agotada se dibuja como tiempo agotado con reintento, y un turno fallido muestra su motivo con reintento.</p>
+          <p data-i18n="sv.p2">La lista de modelos decía de qwen2.5:7b «cabe, será rápido» en una máquina de cuatro núcleos donde generaba 4,79 tokens por segundo. «Rápido» ahora exige que el ancho de banda de memoria medido en esta máquina sitúe la generación en 8 tokens por segundo o más, y nunca se afirma sin una medición. El veredicto de encaje se calcula sobre la memoria instalada, así que la misma máquina ya no responde dos veces según lo que tenga cargado.</p>
+          <p data-i18n="sv.p3">Un archivo real de Ollama declara su número de capas como qwen2.block_count, y el planificador solo conocía otros dos nombres, así que rechazaba un archivo que sí lo tiene. Ahora lee el sufijo. Un modelo local recibe al menos 1200 segundos antes del tiempo de espera de lectura, y ese tiempo agotado dice que el modelo puede seguir leyendo el prompt en vez de informar de una conexión rota. La coma de la frase de encaje viene del idioma. Un defecto, la salida de una herramienta con forma de tuplas anidadas en la ruta web, no se pudo reproducir y así queda escrito en las notas.</p>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <section class="sec" id="updates">
+    <div class="wrap">
+      <div class="sec-head"><h2 class="label sc" data-i18n="up.label">Actualizaciones</h2></div>
+      <div class="cards two">
+        <article class="card">
+          <div class="upd-head">
+            <h3 data-i18n="up.1.t">La tarjeta de aprobación se dibuja mientras el turno sigue en marcha</h3>
+            <span class="upd-tag" data-i18n="up.1.tag">0.1.28</span>
+          </div>
+          <p data-i18n="up.1.p1">Con un modelo 7B en cuatro núcleos, el modelo produjo una llamada a herramienta y el servidor respondió con la pregunta pendiente al instante, y sesenta segundos después la página seguía diciendo «pensando…»: el sondeo se había detenido tras su primera respuesta vacía, así que un modelo lento nunca recibía su tarjeta y la herramienta que la persona debía aprobar nunca se ejecutaba. Ahora la serie pertenece al turno: empieza al enviar el mensaje, sigue preguntando diga lo que diga una respuesta suelta, y se detiene cuando el turno termina. Medido en esta versión: la tarjeta aparece en t=10 s con Permitir y Denegar, donde la versión anterior no mostraba nada.</p>
+          <p data-i18n="up.1.p2">Un turno mantiene el bloqueo de estado del servidor mientras el modelo tarda, y la ruta de estado tomaba ese bloqueo, así que una página recargada durante un turno esperaba. Ahora espera 400 ms y responde {"busy": true}, y la página vuelve a preguntar: 200 en 0,40 s durante un turno, donde la versión anterior seguía sin responder a los seis segundos. Aparte, la página ya puede servirse en un nombre que usted indique: ara ui acepta --bind, --public-origin y --allow-host. El valor por defecto sigue siendo solo loopback, y un origen ajeno sigue rechazándose incluso con el token; un origen público con nombre sí se sirve, y la banda lo dice cuando el puerto responde más allá de loopback.</p>
+          <p data-i18n="up.1.p3">Un modelo local recibe ahora al menos 1200 segundos antes del tiempo de espera de lectura, y ese tiempo agotado dice que el modelo puede seguir leyendo el prompt en vez de informar de una conexión rota. La coma de la frase de encaje viene del idioma. Un defecto, la salida de una herramienta con forma de tuplas anidadas en la ruta web, no se pudo reproducir; las notas lo dicen y dicen qué eran casi con seguridad esos números.</p>
+        </article>
+        <article class="card">
+          <div class="upd-head">
+            <h3 data-i18n="up.2.t">Descubrimiento de vulnerabilidades</h3>
+            <span class="upd-tag pending" data-i18n="up.2.tag">Sin publicar</span>
+          </div>
+          <p data-i18n="up.2.p1">Ara llevará un registro de decisiones en lugar de una lista de hallazgos. Cada hipótesis que forme estará en uno de cuatro estados: actuar, reunir, esperar o escalar a ti.</p>
+          <p data-i18n="up.2.p2">La confianza vendrá de lo que se ejecutó de verdad, no de lo que el modelo afirma sobre sí mismo.</p>
+          <p data-i18n="up.2.p3">Nada se llamará resultado hasta que un paso separado intente matarlo y falle.</p>
+          <p data-i18n="up.2.p4">Este trabajo está en diseño. No está en la descarga.</p>
+        </article>
+      </div>
+    </div>
+  </section>
+
+
+  <section class="sec" id="faq">
+    <div class="wrap">
+      <div class="sec-head"><span class="label sc" data-i18n="faq.label">Preguntas</span></div>
+      <h2 class="sec-lead" data-i18n="faq.h2">Lo que se pregunta antes de ejecutarlo</h2>
+      <div class="cards two">
+        <article class="card"><h3 data-i18n="faq.q2">¿Con qué modelos funciona?</h3><p data-i18n="faq.a2">Con un modelo que ya corra en tu máquina (Ollama, LM Studio, vLLM, llama-server), o con cualquier endpoint compatible con OpenAI. Ara no incluye modelo y no publica cifras: la calidad y la velocidad son del modelo, no de Ara.</p></article>
+        <article class="card"><h3 data-i18n="faq.q3">¿Funciona en Windows?</h3><p data-i18n="faq.a3">Hay un zip para Windows x86_64, compilado desde el mismo código con mingw-w64. Se ha comprobado bajo Wine y todavía no se ha ejecutado en una máquina Windows real; no está firmado y no hay instalador: descomprime el zip y ejecuta ara.exe.</p></article>
+      </div>
+    </div>
+  </section>
+
+  <section class="sec">
+    <div class="wrap limits-row">
+      <p data-i18n="lim.lede">Lo que Ara ha demostrado y lo que no, adónde van tus datos y qué son los archivos.</p>
+      <a class="btn g" href="limits.html" data-i18n="hero.limits">Límites y datos</a>
+    </div>
+  </section>
+</main>
+
+<footer class="site-foot">
+  <div class="wrap foot-inner">
+    <p class="foot-links"><span data-i18n="brand.name">Ara</span><span class="sep" aria-hidden="true">·</span><span data-i18n="foot.lic">MIT OR Apache-2.0</span><span class="sep" aria-hidden="true">·</span><a data-contact-link data-i18n="foot.contact">Contacto</a><span class="sep" aria-hidden="true">·</span><a href="./#updates" data-i18n="nav.updates">Actualizaciones</a><span class="sep" aria-hidden="true">·</span><a href="limits.html" data-i18n="nav.limits">Límites y datos</a></p>
+    <p class="fine foot-credit" data-i18n="foot.credit">Alaa Mahmoud Elbadwy</p>
+    <p class="fine foot-copy" data-i18n="foot.copy">Copyright (c) 2026 <bdi>Alaa Mahmoud Elbadwy</bdi></p>
+  </div>
+</footer>
+
+<script src="../assets/data.js"></script>
+<script src="../assets/app.js"></script>
+</body>
+</html>

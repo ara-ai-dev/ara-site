@@ -1,67 +1,132 @@
 <!doctype html>
-<html lang="en" dir="ltr">
+<html lang="en" dir="ltr" data-page="limits">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Ara</title>
-<meta name="description" content="">
+<script src="assets/i18n.js"></script>
+<script src="assets/seo-i18n.js"></script>
+<!-- seo:head -->
+<title>Limits, privacy and downloads | Ara</title>
+<meta name="description" content="Check which platforms Ara has been tested on, where model data goes, and how to verify your Linux or Windows download.">
+<meta name="robots" content="index,follow,max-image-preview:large,max-snippet:-1">
+<meta name="author" content="إبراهيم زين الصابرين · علاء محمود البدوي">
 <link rel="canonical" href="https://ara-ai-dev.github.io/ara-site/limits.html">
+<link rel="alternate" hreflang="en" href="https://ara-ai-dev.github.io/ara-site/limits.html">
+<link rel="alternate" hreflang="ar" href="https://ara-ai-dev.github.io/ara-site/ar/limits.html">
+<link rel="alternate" hreflang="tr" href="https://ara-ai-dev.github.io/ara-site/tr/limits.html">
+<link rel="alternate" hreflang="zh" href="https://ara-ai-dev.github.io/ara-site/zh/limits.html">
+<link rel="alternate" hreflang="ru" href="https://ara-ai-dev.github.io/ara-site/ru/limits.html">
+<link rel="alternate" hreflang="es" href="https://ara-ai-dev.github.io/ara-site/es/limits.html">
+<link rel="alternate" hreflang="x-default" href="https://ara-ai-dev.github.io/ara-site/limits.html">
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="Ara">
-<meta property="og:title" content="Ara">
-<meta property="og:description" content="">
+<meta property="og:title" content="Limits, privacy and downloads | Ara">
+<meta property="og:description" content="Check which platforms Ara has been tested on, where model data goes, and how to verify your Linux or Windows download.">
 <meta property="og:url" content="https://ara-ai-dev.github.io/ara-site/limits.html">
+<meta property="og:image" content="https://ara-ai-dev.github.io/ara-site/assets/og-en.png">
+<meta property="og:image:type" content="image/png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Limits, privacy and downloads | Ara">
 <meta property="og:locale" content="en_US">
 <meta property="og:locale:alternate" content="ar_AR">
-<meta name="twitter:card" content="summary">
+<meta property="og:locale:alternate" content="tr_TR">
+<meta property="og:locale:alternate" content="zh_CN">
+<meta property="og:locale:alternate" content="ru_RU">
+<meta property="og:locale:alternate" content="es_ES">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Limits, privacy and downloads | Ara">
+<meta name="twitter:description" content="Check which platforms Ara has been tested on, where model data goes, and how to verify your Linux or Windows download.">
+<meta name="twitter:image" content="https://ara-ai-dev.github.io/ara-site/assets/og-en.png">
 <meta name="color-scheme" content="dark light">
 <meta name="theme-color" content="#0B0906" media="(prefers-color-scheme: dark)">
 <meta name="theme-color" content="#F5F0E6" media="(prefers-color-scheme: light)">
-<link rel="icon" href="assets/icon.svg" type="image/svg+xml">
-<link rel="stylesheet" href="assets/fonts.css">
-<link rel="stylesheet" href="assets/styles.css">
+<script type="application/ld+json">
+{
+ "@context": "https://schema.org",
+ "@graph": [
+  {
+   "@type": "WebPage",
+   "@id": "https://ara-ai-dev.github.io/ara-site/limits.html",
+   "url": "https://ara-ai-dev.github.io/ara-site/limits.html",
+   "name": "Limits, privacy and downloads | Ara",
+   "description": "Check which platforms Ara has been tested on, where model data goes, and how to verify your Linux or Windows download.",
+   "inLanguage": "en",
+   "isPartOf": {
+    "@id": "https://ara-ai-dev.github.io/ara-site/#site"
+   },
+   "about": {
+    "@id": "https://ara-ai-dev.github.io/ara-site/#app"
+   },
+   "publisher": {
+    "@id": "https://ara-ai-dev.github.io/ara-site/#org"
+   }
+  },
+  {
+   "@type": "BreadcrumbList",
+   "itemListElement": [
+    {
+     "@type": "ListItem",
+     "position": 1,
+     "name": "Ara",
+     "item": "https://ara-ai-dev.github.io/ara-site/"
+    },
+    {
+     "@type": "ListItem",
+     "position": 2,
+     "name": "Limits & data",
+     "item": "https://ara-ai-dev.github.io/ara-site/limits.html"
+    }
+   ]
+  }
+ ]
+}
+</script>
 <script>
-/* Language before the first paint: the stored choice, else the browser's own
-   preference list, else English. Nothing here uses the network. */
+/* The language before the first paint. A page that exists in one language
+   locks it; the rest follow ?lang=, then the reader's stored choice, then the
+   browser's list, then English. Nothing here uses the network. */
 (function () {
   var known = { ar: "ar", tr: "tr", zh: "zh", ru: "ru", es: "es", en: "en" };
+  var lock = document.documentElement.getAttribute("data-lang-lock");
   var lang = null;
-  try { lang = localStorage.getItem("ara:lang"); } catch (e) {}
-  var q = null;
-  try { q = new URLSearchParams(location.search).get("lang"); } catch (e) {}
-  if (q && known[q]) lang = q;
-  if (!lang || !known[lang]) {
-    var list = navigator.languages || [navigator.language || "en"];
-    lang = "en";
-    for (var i = 0; i < list.length; i++) {
-      var code = String(list[i] || "").toLowerCase().split("-")[0];
-      if (known[code]) { lang = known[code]; break; }
+  if (!lock) {
+    try { lang = localStorage.getItem("ara:lang"); } catch (e) {}
+    var q = null;
+    try { q = new URLSearchParams(location.search).get("lang"); } catch (e) {}
+    if (q && known[q]) lang = q;
+    if (!lang || !known[lang]) {
+      var list = navigator.languages || [navigator.language || "en"];
+      lang = "en";
+      for (var i = 0; i < list.length; i++) {
+        var code = String(list[i] || "").toLowerCase().split("-")[0];
+        if (known[code]) { lang = known[code]; break; }
+      }
     }
+  } else {
+    lang = known[lock] ? lock : "en";
   }
   var el = document.documentElement;
   el.lang = lang;
   el.dir = lang === "ar" ? "rtl" : "ltr";
 })();
+window.ARA_ROUTES = {"en":{"index":"./","limits":"limits.html"},"ar":{"index":"ar/","limits":"ar/limits.html"},"tr":{"index":"tr/","limits":"tr/limits.html"},"zh":{"index":"zh/","limits":"zh/limits.html"},"ru":{"index":"ru/","limits":"ru/limits.html"},"es":{"index":"es/","limits":"es/limits.html"}};
 </script>
-<script src="assets/i18n.js"></script>
-<script>
-/* the language is set before the first paint, so an Arabic reader never sees a
-   flash of the English page turned the wrong way round */
-var _l = araPickLang();
-document.documentElement.lang = _l.lang;
-document.documentElement.dir = _l.dir;
-</script>
+<!-- /seo:head -->
+<link rel="icon" href="assets/icon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="assets/fonts.css">
+<link rel="stylesheet" href="assets/styles.css">
 </head>
 <body>
 
 <header class="site-head">
   <div class="bar">
     <a class="brand" href="index.html" data-i18n-aria="brand.aria">
-      <span class="word" data-i18n="brand.name"></span>
+      <span class="word" data-i18n="brand.name">Ara</span>
     </a>
     <div class="head-tools">
       <div class="lang-menu" data-lang-menu>
-        <button class="lang-btn" type="button" data-lang-btn aria-haspopup="listbox" aria-expanded="false" data-i18n-aria="lang.label">
+        <button class="lang-btn" type="button" data-lang-btn aria-haspopup="listbox" aria-expanded="false" data-i18n-aria="lang.label" aria-label="Language">
           <span data-lang-code></span>
           <svg class="chev" viewBox="0 0 12 12" aria-hidden="true"><path d="M2.5 4.5 6 8l3.5-3.5" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"/></svg>
         </button>
@@ -73,83 +138,82 @@ document.documentElement.dir = _l.dir;
 
 <main id="top">
   <section class="wrap page-head">
-    <h1 data-i18n="lim.h1"></h1>
-    <p class="lede" data-i18n="lim.lede"></p>
+    <h1 data-i18n="lim.h1">Limits & data</h1>
+    <p class="lede" data-i18n="lim.lede">What Ara has proven and what it has not, where your data goes, and what the files are.</p>
   </section>
 
   <section class="wrap section">
-    <h2 data-i18n="lim.h2"></h2>
+    <h2 data-i18n="lim.h2">Limits</h2>
     <ul class="limits">
-      <li data-i18n="lim.1"></li>
-      <li data-i18n="lim.2"></li>
-      <li data-i18n="lim.3"></li>
-      <li data-i18n="lim.4"></li>
-      <li data-i18n="lim.5"></li>
-      <li data-i18n="lim.6"></li>
+      <li data-i18n="lim.1">It is version 0.1.28. Young software: expect rough edges and read the log when something surprises you.</li>
+      <li data-i18n="lim.2">A Linux x86_64 build is published. The Windows x86_64 download has only been checked under Wine, not on native Windows.</li>
+      <li data-i18n="lim.3">No model is included. Quality and speed are the model's, not Ara's, and this page publishes no benchmarks.</li>
+      <li data-i18n="lim.4">The Telegram Mini App needs a public tunnel. Ara can install cloudflared for you, but it shows you the exact file and checksum first and installs nothing without your say-so.</li>
+      <li data-i18n="lim.5">The audit log is a local record. It shows what happened on your machine and whether the file changed afterwards; it is not a notarised proof for anyone else.</li>
+      <li data-i18n="lim.6">Permissions are Ara's own policy, and every decision it makes lands in the log you can read.</li>
     </ul>
   </section>
 
   <section class="wrap section">
-    <h2 data-i18n="data.h2"></h2>
+    <h2 data-i18n="data.h2">Where your data goes</h2>
     <div class="cards two">
       <article class="card">
-        <h3 data-i18n="data.localh"></h3>
-        <p data-i18n="data.localp"></p>
+        <h3 data-i18n="data.localh">The build you can download today</h3>
+        <p data-i18n="data.localp">Ara can run the model on your machine and writes its audit log locally. Setup, update checks and network tools can use the network.</p>
       </article>
       <article class="card">
-        <p class="tag" data-i18n="data.cloudtag"></p>
-        <h3 data-i18n="data.cloudh"></h3>
-        <p data-i18n="data.cloudp"></p>
+        <h3 data-i18n="data.cloudh">Optional cloud mode</h3>
+        <p data-i18n="data.cloudp">If you choose a hosted model, Ara sends prompts and context to the provider you configure.</p>
       </article>
     </div>
-    <p class="note" data-i18n="data.pagep"></p>
+    <p class="note" data-i18n="data.pagep">This page itself: no analytics, no cookies, no requests to a third party.</p>
   </section>
 
   <section class="wrap section">
-    <h2 data-i18n="dl.h2"></h2>
+    <h2 data-i18n="dl.h2">The files</h2>
     <div class="cards two">
       <article class="card dl-card">
-        <h3 data-i18n="dl.linux"></h3>
+        <h3 data-i18n="dl.linux">Linux · x86_64</h3>
         <p class="file"><code class="mono" dir="ltr" data-asset-name="linux"></code></p>
         <span data-asset-slot="linux"></span>
-        <p class="dl-wait" data-asset-wait="linux" data-i18n="dl.wait"></p>
+        <p class="dl-wait" data-asset-wait="linux" data-i18n="dl.wait">This file is not published yet. It goes here, with its checksum, when it is.</p>
         <div class="code small" data-code="linux-verify"></div>
         <div class="code small" data-code="linux-run"></div>
-        <p class="hint" data-i18n="dl.linuxnote"></p>
+        <p class="hint" data-i18n="dl.linuxnote">A .tar.gz: one file inside, ara. ELF 64-bit x86-64.</p>
       </article>
 
       <article class="card dl-card">
-        <h3 data-i18n="dl.windows"></h3>
+        <h3 data-i18n="dl.windows">Windows · x86_64</h3>
         <p class="file"><code class="mono" dir="ltr" data-asset-name="windows"></code></p>
         <span data-asset-slot="windows"></span>
-        <p class="dl-wait" data-asset-wait="windows" data-i18n="dl.wait"></p>
+        <p class="dl-wait" data-asset-wait="windows" data-i18n="dl.wait">This file is not published yet. It goes here, with its checksum, when it is.</p>
         <div class="code small" data-code="win-verify"></div>
         <div class="code small" data-code="win-run"></div>
-        <p class="hint warn" data-i18n="dl.winwarn"></p>
+        <p class="hint warn" data-i18n="dl.winwarn">PE32+ console, x86-64. Built from the same source as the Linux file, with the mingw-w64 linker. Verified: the file reports PE32+ x86-64 and imports only Windows system libraries; it starts under Wine 9.0 and prints its version, the same build identity as the Linux file. Not verified: it has not been run on a real Windows machine. There is no installer; unpack the zip and run ara.exe from a terminal.</p>
       </article>
     </div>
-    <p class="note" data-i18n="dl.note"></p>
+    <p class="note" data-i18n="dl.note">Every release is built from the same source and published as a plain file, not an installer. No build step, no package manager, nothing added to your system.</p>
   </section>
 
   <section class="wrap section">
-    <h2 data-i18n="try.h2"></h2>
-    <p data-i18n="try.s3p"></p>
-    <p data-i18n="try.s3p2"></p>
-    <p class="note" data-i18n="try.more"></p>
-    <p class="note" data-i18n="try.models"></p>
+    <h2 data-i18n="try.h2">What happens on the first run</h2>
+    <p data-i18n="try.s3p">Ara finds nothing configured, so it sets up what it needs itself: it downloads a pinned llama.cpp build and checks its published checksum before unpacking anything, then downloads the largest model that fits this machine comfortably rather than the largest that barely fits, works out the context window it can afford, starts it, writes its profile, and opens a chat.</p>
+    <p data-i18n="try.s3p2">If a runner is already answering on your machine (Ollama, LM Studio, vLLM or llama-server), it uses that instead of installing a second one. If no model fits, or the download fails, it says what happened and offers the two ways forward: a local runner you install, or a hosted provider with a key.</p>
+    <p class="note" data-i18n="try.more">The file is named by platform; the program inside is <code>ara</code>. Run it under the downloaded name, or move it to <code>~/.local/bin/ara</code> to call it as <code>ara</code>. <code>doctor</code> checks the setup, <code>--help</code> lists the commands, and <code>version</code> prints the version and the commit it was built from.</p>
+    <p class="note" data-i18n="try.models">Ara does not ship a model. It works with a model on your machine, and any OpenAI-compatible endpoint works too if you would rather use a remote one.</p>
   </section>
 
   <section class="wrap section">
-    <h2 data-i18n="about.made"></h2>
+    <h2 data-i18n="about.made">Who made it</h2>
     <p class="who"><span class="who-name" data-author-name dir="auto"></span></p>
   </section>
 </main>
 
 <footer class="site-foot">
   <div class="wrap foot-inner">
-    <p class="foot-links"><span data-i18n="brand.name"></span><span class="sep" aria-hidden="true">·</span><span data-i18n="foot.lic"></span><span class="sep" aria-hidden="true">·</span><a data-contact-link data-i18n="foot.contact"></a><span class="sep" aria-hidden="true">·</span><a href="limits.html" data-i18n="nav.limits"></a></p>
-    <p class="fine foot-credit" data-i18n="foot.credit"></p>
-    <p class="fine foot-copy" data-i18n="foot.copy"></p>
+    <p class="foot-links"><span data-i18n="brand.name">Ara</span><span class="sep" aria-hidden="true">·</span><span data-i18n="foot.lic">MIT OR Apache-2.0</span><span class="sep" aria-hidden="true">·</span><a data-contact-link data-i18n="foot.contact">Contact</a><span class="sep" aria-hidden="true">·</span><a href="limits.html" data-i18n="nav.limits">Limits & data</a></p>
+    <p class="fine foot-credit" data-i18n="foot.credit">Alaa Mahmoud Elbadwy</p>
+    <p class="fine foot-copy" data-i18n="foot.copy">Copyright (c) 2026 <bdi>Alaa Mahmoud Elbadwy</bdi></p>
   </div>
 </footer>
 

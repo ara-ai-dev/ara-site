@@ -1,0 +1,326 @@
+<!doctype html>
+<html lang="tr" dir="ltr" data-page="index" data-lang-lock="tr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<script src="../assets/i18n.js"></script>
+<script src="../assets/seo-i18n.js"></script>
+<!-- seo:head -->
+<title>Ara: Ollama ve LM Studio için yerel yapay zekâ ajanı</title>
+<meta name="description" content="Ara ile yerel modelleri terminalde veya tarayıcıda kullanın. Ollama ya da LM Studio’yu bağlayın, araç izinlerini ve denetim kaydını inceleyin.">
+<meta name="robots" content="index,follow,max-image-preview:large,max-snippet:-1">
+<meta name="author" content="إبراهيم زين الصابرين · علاء محمود البدوي">
+<link rel="canonical" href="https://ara-ai-dev.github.io/ara-site/tr/">
+<link rel="alternate" hreflang="en" href="https://ara-ai-dev.github.io/ara-site/">
+<link rel="alternate" hreflang="ar" href="https://ara-ai-dev.github.io/ara-site/ar/">
+<link rel="alternate" hreflang="tr" href="https://ara-ai-dev.github.io/ara-site/tr/">
+<link rel="alternate" hreflang="zh" href="https://ara-ai-dev.github.io/ara-site/zh/">
+<link rel="alternate" hreflang="ru" href="https://ara-ai-dev.github.io/ara-site/ru/">
+<link rel="alternate" hreflang="es" href="https://ara-ai-dev.github.io/ara-site/es/">
+<link rel="alternate" hreflang="x-default" href="https://ara-ai-dev.github.io/ara-site/">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Ara">
+<meta property="og:title" content="Ara: Ollama ve LM Studio için yerel yapay zekâ ajanı">
+<meta property="og:description" content="Ara ile yerel modelleri terminalde veya tarayıcıda kullanın. Ollama ya da LM Studio’yu bağlayın, araç izinlerini ve denetim kaydını inceleyin.">
+<meta property="og:url" content="https://ara-ai-dev.github.io/ara-site/tr/">
+<meta property="og:image" content="https://ara-ai-dev.github.io/ara-site/assets/og-tr.png">
+<meta property="og:image:type" content="image/png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Ara: Ollama ve LM Studio için yerel yapay zekâ ajanı">
+<meta property="og:locale" content="tr_TR">
+<meta property="og:locale:alternate" content="en_US">
+<meta property="og:locale:alternate" content="ar_AR">
+<meta property="og:locale:alternate" content="zh_CN">
+<meta property="og:locale:alternate" content="ru_RU">
+<meta property="og:locale:alternate" content="es_ES">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Ara: Ollama ve LM Studio için yerel yapay zekâ ajanı">
+<meta name="twitter:description" content="Ara ile yerel modelleri terminalde veya tarayıcıda kullanın. Ollama ya da LM Studio’yu bağlayın, araç izinlerini ve denetim kaydını inceleyin.">
+<meta name="twitter:image" content="https://ara-ai-dev.github.io/ara-site/assets/og-tr.png">
+<meta name="color-scheme" content="dark light">
+<meta name="theme-color" content="#0B0906" media="(prefers-color-scheme: dark)">
+<meta name="theme-color" content="#F5F0E6" media="(prefers-color-scheme: light)">
+<script type="application/ld+json">
+{
+ "@context": "https://schema.org",
+ "@graph": [
+  {
+   "@type": "Organization",
+   "@id": "https://ara-ai-dev.github.io/ara-site/#org",
+   "name": "Ara",
+   "url": "https://ara-ai-dev.github.io/ara-site/",
+   "logo": "https://ara-ai-dev.github.io/ara-site/assets/icon.svg"
+  },
+  {
+   "@type": "WebSite",
+   "@id": "https://ara-ai-dev.github.io/ara-site/#site",
+   "url": "https://ara-ai-dev.github.io/ara-site/",
+   "name": "Ara",
+   "inLanguage": [
+    "en",
+    "ar",
+    "tr",
+    "zh",
+    "ru",
+    "es"
+   ],
+   "publisher": {
+    "@id": "https://ara-ai-dev.github.io/ara-site/#org"
+   }
+  },
+  {
+   "@type": "SoftwareApplication",
+   "@id": "https://ara-ai-dev.github.io/ara-site/#app",
+   "name": "Ara",
+   "url": "https://ara-ai-dev.github.io/ara-site/",
+   "description": "Ara ile yerel modelleri terminalde veya tarayıcıda kullanın. Ollama ya da LM Studio’yu bağlayın, araç izinlerini ve denetim kaydını inceleyin.",
+   "applicationCategory": "DeveloperApplication",
+   "applicationSubCategory": "AI agent",
+   "operatingSystem": "Linux x86_64",
+   "softwareVersion": "0.1.28",
+   "downloadUrl": "https://ara-ai-dev.github.io/ara-site/dl/ara-v0.1.28-linux-x86_64.tar.gz",
+   "softwareHelp": "https://ara-ai-dev.github.io/ara-site/limits.html",
+   "isAccessibleForFree": true,
+   "offers": {
+    "@type": "Offer",
+    "price": "0",
+    "priceCurrency": "USD"
+   },
+   "inLanguage": [
+    "en",
+    "ar",
+    "tr",
+    "zh",
+    "ru",
+    "es"
+   ],
+   "screenshot": "https://ara-ai-dev.github.io/ara-site/assets/shot-0.1.20-en.png",
+   "publisher": {
+    "@id": "https://ara-ai-dev.github.io/ara-site/#org"
+   },
+   "featureList": [
+    "Kendi modelinizle çalışır",
+    "Arapça ve beş dil daha"
+   ]
+  }
+ ]
+}
+</script>
+<script>
+/* The language before the first paint. A page that exists in one language
+   locks it; the rest follow ?lang=, then the reader's stored choice, then the
+   browser's list, then English. Nothing here uses the network. */
+(function () {
+  var known = { ar: "ar", tr: "tr", zh: "zh", ru: "ru", es: "es", en: "en" };
+  var lock = document.documentElement.getAttribute("data-lang-lock");
+  var lang = null;
+  if (!lock) {
+    try { lang = localStorage.getItem("ara:lang"); } catch (e) {}
+    var q = null;
+    try { q = new URLSearchParams(location.search).get("lang"); } catch (e) {}
+    if (q && known[q]) lang = q;
+    if (!lang || !known[lang]) {
+      var list = navigator.languages || [navigator.language || "en"];
+      lang = "en";
+      for (var i = 0; i < list.length; i++) {
+        var code = String(list[i] || "").toLowerCase().split("-")[0];
+        if (known[code]) { lang = known[code]; break; }
+      }
+    }
+  } else {
+    lang = known[lock] ? lock : "en";
+  }
+  var el = document.documentElement;
+  el.lang = lang;
+  el.dir = lang === "ar" ? "rtl" : "ltr";
+})();
+window.ARA_ROUTES = {"en":{"index":"../","limits":"../limits.html"},"ar":{"index":"../ar/","limits":"../ar/limits.html"},"tr":{"index":"../tr/","limits":"../tr/limits.html"},"zh":{"index":"../zh/","limits":"../zh/limits.html"},"ru":{"index":"../ru/","limits":"../ru/limits.html"},"es":{"index":"../es/","limits":"../es/limits.html"}};
+</script>
+<!-- /seo:head -->
+<link rel="icon" href="../assets/icon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="../assets/fonts.css">
+<link rel="stylesheet" href="../assets/styles.css">
+</head>
+<body>
+
+<header class="site-head">
+  <div class="bar">
+    <a class="brand" href="./" data-i18n-aria="brand.aria">
+      <span class="word" data-i18n="brand.name">Ara</span>
+    </a>
+    <div class="head-tools">
+      <div class="lang-menu" data-lang-menu>
+        <button class="lang-btn" type="button" data-lang-btn aria-haspopup="listbox" aria-expanded="false" data-i18n-aria="lang.label" aria-label="Dil">
+          <span data-lang-code></span>
+          <svg class="chev" viewBox="0 0 12 12" aria-hidden="true"><path d="M2.5 4.5 6 8l3.5-3.5" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"/></svg>
+        </button>
+        <ul class="lang-list" data-lang-list role="listbox" hidden></ul>
+      </div>
+    </div>
+  </div>
+</header>
+
+<main id="top">
+  <section class="hero wrap">
+    <h1 class="rise" style="--d:0ms" data-i18n="hero.h1">Terminalinizde yerel yapay zekâ ajanı</h1>
+    <p class="lede rise" style="--d:70ms" data-i18n="hero.lede">Makinenizde çalışır, iş yapmadan önce sorar ve her araç kararını hash zinciriyle kaydeder.</p>
+    <div class="acts rise" style="--d:140ms">
+      <button type="button" class="btn p" data-demo-jump data-i18n="hero.see">Nasıl çalıştığını gör</button>
+      <a class="btn g" href="limits.html" data-i18n="hero.limits">Sınırlar ve veriler</a>
+    </div>
+    <div class="cmd rise" style="--d:210ms">
+      <span class="lbl sc" data-i18n="cmd.label">Terminal</span>
+      <div class="box"><code data-i18n="cmd.install">curl -fsSL https://ara-ai-dev.github.io/ara-site/dl/install.sh | sh</code></div>
+      <p class="hint"><span data-i18n="cmd.install.note">Kısa bir shell betiği; çalıştırmadan önce okumanız için:</span> <a href="../dl/install.sh" data-i18n="cmd.install.read">install.sh</a></p>
+      <p class="hint" data-i18n="rel.line">Ya da elle: güncel dosyayı indirin, bu klasörde açın ve çalıştırın.</p>
+      <div class="box"><code data-code="hero"></code></div>
+    </div>
+    <div class="demo rise" style="--d:280ms" data-demo aria-hidden="true">
+      <div class="dbar">
+        <span class="dots"><i></i><i></i><i></i></span>
+        <span class="t sc" data-i18n="demo.name">ara</span>
+        <span class="r">zsh</span>
+      </div>
+      <div class="demo-body">
+        <p class="demo-line you"><span class="pr">›</span><span data-demo-you></span></p>
+        <p class="demo-line ara" data-demo-a1></p>
+        <p class="demo-line ara" data-demo-a2></p>
+        <div class="demo-perm" data-demo-perm><p class="q"><span data-demo-perm-text></span></p><span class="demo-key" data-demo-allow></span></div>
+        <p class="demo-line ok"><span class="tick" aria-hidden="true">✓</span><span data-demo-ok></span></p>
+      </div>
+    </div>
+  </section>
+
+  <div class="wrap shot">
+    <div class="matte">
+      <img alt="Ara'nın ilk açılıştaki penceresi: sohbet paneli, Eklentiler dahil panel listesi ve mesaj yazma alanı." data-shot data-i18n-alt="shot.alt" decoding="async">
+    </div>
+    <p class="cap" data-shot-cap><i aria-hidden="true"></i><span data-i18n="shot.cap">Yayımlanan sürüm, ilk kez açıldığında: sohbet, sunduğu paneller ve mesaj yazma alanı.</span></p>
+    <p class="cap" data-shot-note hidden><span data-i18n="shot.none">Bu sayfadaki görüntü İngilizce arayüze ait. Bu dilde bir görüntü hazır olduğunda eklenecek.</span></p>
+  </div>
+
+
+
+  <section class="sec" id="caps">
+    <div class="wrap">
+      <div class="sec-head"><span class="label sc" data-i18n="caps.label">İçinde ne var</span></div>
+      <h2 class="sec-lead" data-i18n="caps.h2">Ara ile yerel modeller</h2>
+      <div class="cards three">
+        <article class="card"><h3 data-i18n="cap1.t">Kendi modelinizle çalışır</h3><p data-i18n="cap1.p">Ara, makinenizdeki bir modelle Ollama, LM Studio, vLLM veya llama-server üzerinden çalışır; uzak bir model isterseniz OpenAI uyumlu herhangi bir uç noktayla da. Model paketle gelmez; ilk çalıştırma makineye uyanı bulur ve neyi ölçtüğünü söyler.</p></article>
+        <article class="card"><h3 data-i18n="cap4.t">Terminal, tarayıcı, Telegram</h3><p data-i18n="cap4.p">Tek ikili dosya: terminal arayüzü, belirteçli ve yalnızca yerel arayüzde bir web arayüzü ve Mini App'li bir Telegram botu. Mini App genel bir tünel ister; Ara tüneli ancak dosyayı ve sağlama toplamını gösterdikten sonra kurar.</p></article>
+        <article class="card"><h3 data-i18n="cap5.t">Arapça ve beş dil daha</h3><p data-i18n="cap5.p">Arayüz Arapça olarak sağdan sola düzenle, ayrıca Türkçe, Çince, Rusça ve İspanyolca çevrilmiştir. Kaynak İngilizcedir.</p></article>
+      </div>
+    </div>
+  </section>
+
+  <section class="sec">
+    <div class="wrap">
+      <div class="sec-head"><h2 class="label sc" data-i18n="how.label">Nasıl çalışır</h2></div>
+      <div class="cards three">
+        <article class="card" data-reveal="0">
+          <h3 data-i18n="card1.t">Makinenizde çalışır</h3>
+          <p data-i18n="card1.p">Model ve kayıt diskinde kalır.</p>
+        </article>
+        <article class="card" data-reveal="1">
+          <h3 data-i18n="card2.t">İş yapmadan önce sorar</h3>
+          <p data-i18n="card2.p">Her araç çağrısı görebildiğiniz bir politikadan geçer.</p>
+        </article>
+        <article class="card" data-reveal="2">
+          <h3 data-i18n="card3.t">Araç kararlarının hash zincirli kaydı</h3>
+          <p data-i18n="card3.p">Her adım kendinden öncekinin özetini taşır.</p>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <section class="sec" id="download">
+    <div class="wrap">
+      <div class="sec-head"><h2 class="label sc" data-i18n="dl.label">İndir</h2></div>
+      <p class="dl-state" data-i18n="dl.state">v0.1.28 çıktı. Linux ve Windows dosyaları hazır; macOS dosyası henüz yayımlanmadı.</p>
+      <p class="dl-what" data-i18n="dl.what">Ara modeli cihazınızda çalıştırabilir ve denetim kaydını yerel olarak tutar. Kurulum, güncelleme kontrolleri ve ağ araçları ağ bağlantısı kullanabilir.</p>
+      <p class="dl-what" data-i18n="dl.install">Kurulum yalnızca Linux x86_64 içindir. Hiçbir şeyi açmadan önce dosyayı yayımlanan sha256 özetiyle karşılaştırır, <bdi dir="ltr">~/.local</bdi> içine kurar ve gerekiyorsa <bdi dir="ltr">PATH</bdi> satırını yazdırır. İlk çalıştırmada Ara tek bir soru sorar: kendi API anahtarınızla barındırılan bir model, ya da bu makineye indirilecek bir model; indirmeye başlamadan önce onayınızı bekler.</p>
+      <p class="dl-made" data-i18n="dl.made">Bu sürüm CI hattında değil, bir geliştirme makinesinde derlendi ve doğrulandı; hat projenin hesabında takılı. Onun yerine kontrol edilenler: test paketinin tamamının yerelde çalıştırılması, bu makinede bellek bant genişliğinin ölçülmesi ve tavanın ondan yazılması, ikili dosyanın yoğun bir modelde ve bir uzman karışımı dosyasında çalıştırılması, ve bu dosyanın bu sayfadan geri indirilip özetinin karşılaştırılması, açılması ve yeniden çalıştırılması.</p>
+      <div class="dl-what dl-steps" data-i18n="dl.winsteps"><ol><li>ara-v0.1.28-windows-x86_64.zip ve .sha256 dosyasını bu sayfadan indirin.</li><li>Doğrulayın: <code>Get-FileHash .\ara-v0.1.28-windows-x86_64.zip -Algorithm SHA256</code> ve yayımlanan özetle karşılaştırın.</li><li>Açın: sağ tık, Extract All ya da <code>Expand-Archive .\ara-v0.1.28-windows-x86_64.zip -DestinationPath ara</code></li><li>O klasörde Terminal veya PowerShell açıp <code>.\ara.exe</code> çalıştırın. İlk çalıştırma kısa bir kurulumdan geçer: sağlayıcı anahtarı ya da yerel model.</li><li>Windows, exe imzalı olmadığı için büyük olasılıkla "Windows protected your PC" der. More info, ardından Run anyway.</li><li>İsteğe bağlı: ara her yerden çalışsın diye o klasörü PATH'e ekleyin.</li></ol></div>
+      <div class="dl-row" data-dl-row></div>
+      <div class="dl-hash" data-dl-hash></div>
+      <div class="dl-prev" data-dl-prev hidden></div>
+    </div>
+  </section>
+
+  <section class="sec" id="serve">
+    <div class="wrap">
+      <div class="sec-head"><h2 class="label sc" data-i18n="sv.label">ara serve</h2></div>
+      <div class="cards">
+        <article class="card">
+          <div class="upd-head">
+            <h3 data-i18n="sv.t">Onay kartı ve gerçek oturumlardan altı konu daha</h3>
+            <span class="upd-tag pending" data-i18n="sv.tag">0.1.28 içinde</span>
+          </div>
+          <p data-i18n="sv.p1">Tarayıcıdaki bir oturum kabuk komutu istedi ve kimsenin vermediği bir ret aldı. Kartın penceresi 120 saniyeydi, oysa model ilk simgeye 154 saniyede ulaştı; soru, sayfa ondan vazgeçtikten sonra ortaya çıktı. Zaman aşımı ile Reddet'e basmak ağda aynı olaydı ve başarısız tur sayfaya yalnızca "Error" olarak ulaşıyordu. Pencere artık on beş dakika, süresi dolan soru yeniden denemeyle birlikte zaman aşımı olarak çiziliyor, başarısız tur kendi nedenini yeniden denemeyle gösteriyor.</p>
+          <p data-i18n="sv.p2">Model listesi, saniyede 4.79 simge üreten dört çekirdekli bir makinede qwen2.5:7b için "sığar, hızlı olur" diyordu. "Hızlı" artık bu makinede ölçülen bellek bant genişliğinin üretimi saniyede 8 simgeye çıkarmasını gerektiriyor ve ölçüm olmadan hiç söylenmiyor. Uyum kararı kurulu belleğe göre veriliyor, böylece aynı makine yüke göre iki farklı yanıt vermiyor.</p>
+          <p data-i18n="sv.p3">Gerçek bir Ollama dosyası katman sayısını qwen2.block_count olarak yazar; planlayıcı yalnızca iki başka adı biliyordu ve içinde bu sayı olan dosyayı reddediyordu. Artık son eki okuyor. Yerel model okuma zaman aşımından önce en az 1200 saniye alıyor ve zaman aşımı, bağlantı koptu demek yerine modelin hâlâ istemi okuduğunu söylüyor. Uyum cümlesindeki virgül artık dile ait. Bir kusur, web yolunda iç içe parantezli araç çıktısı, yeniden üretilemedi ve sürüm notlarında böyle yazıldı.</p>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <section class="sec" id="updates">
+    <div class="wrap">
+      <div class="sec-head"><h2 class="label sc" data-i18n="up.label">Güncellemeler</h2></div>
+      <div class="cards two">
+        <article class="card">
+          <div class="upd-head">
+            <h3 data-i18n="up.1.t">Onay kartı tur hâlâ sürerken çiziliyor</h3>
+            <span class="upd-tag" data-i18n="up.1.tag">0.1.28</span>
+          </div>
+          <p data-i18n="up.1.p1">Dört çekirdekte bir 7B modeliyle model bir araç çağrısı üretti ve sunucu bekleyen soruyu hemen yanıtladı, altmış saniye sonra sayfa hâlâ "düşünüyor…" diyordu: anket ilk boş yanıttan sonra durmuştu, bu yüzden yavaş bir model kartını hiç göremedi ve onaylanması gereken araç hiç çalışmadı. Dizi artık tura ait: mesaj gönderilince başlıyor, tek bir yanıt ne derse desin sormaya devam ediyor ve tur bitince duruyor. Bu derlemede ölçüldü: kart t=10 s'de İzin Ver ve Reddet ile görünüyor; önceki sürüm hiçbir şey göstermiyordu.</p>
+          <p data-i18n="up.1.p2">Bir tur, model ne kadar sürerse sürsün sunucunun durum kilidini tutuyor ve durum yolu o kilidi alıyordu; tur sırasında yenilenen sayfa bekliyordu. Artık 400 ms bekleyip {"busy": true} yanıtı veriyor ve sayfa yeniden soruyor: tur sırasında 0.40 s'de 200; önceki sürüm altı saniye sonra hâlâ yanıt vermemişti. Ayrıca sayfa artık verdiğiniz bir ad üzerinde sunulabiliyor: ara ui --bind, --public-origin ve --allow-host alıyor. Varsayılan hâlâ yalnızca geri döngü ve yabancı kaynak, belirteç olsa bile reddediliyor; adlandırılmış bir genel kaynak sunuluyor ve şerit, bağlantı noktası geri döngü dışına yanıt verdiğinde bunu söylüyor.</p>
+          <p data-i18n="up.1.p3">Yerel model artık okuma zaman aşımından önce en az 1200 saniye alıyor ve bu zaman aşımı, bağlantı koptu demek yerine modelin hâlâ istemi okuduğunu söylüyor. Uyum cümlesindeki virgül artık dile ait. Bir kusur, web yolunda iç içe parantezli araç çıktısı, yeniden üretilemedi; sürüm notları bunu ve sayıların neredeyse kesin olarak ne olduğunu yazıyor.</p>
+        </article>
+        <article class="card">
+          <div class="upd-head">
+            <h3 data-i18n="up.2.t">Güvenlik açığı keşfi</h3>
+            <span class="upd-tag pending" data-i18n="up.2.tag">Henüz yayımlanmadı</span>
+          </div>
+          <p data-i18n="up.2.p1">Ara, bulgu listesi yerine bir karar defteri tutacak. Kurduğu her hipotez dört durumdan birinde olacak: eyleme geç, topla, bekle ya da sana yükselt.</p>
+          <p data-i18n="up.2.p2">Güven, modelin kendisi hakkında iddia ettiğinden değil, gerçekten yürütülen şeyden gelecek.</p>
+          <p data-i18n="up.2.p3">Ayrı bir geçiş onu öldürmeyi deneyip başarısız olmadan hiçbir şeye sonuç denmeyecek.</p>
+          <p data-i18n="up.2.p4">Bu çalışma tasarım aşamasında. İndirmede yok.</p>
+        </article>
+      </div>
+    </div>
+  </section>
+
+
+  <section class="sec" id="faq">
+    <div class="wrap">
+      <div class="sec-head"><span class="label sc" data-i18n="faq.label">Sorular</span></div>
+      <h2 class="sec-lead" data-i18n="faq.h2">Çalıştırmadan önce sorulanlar</h2>
+      <div class="cards two">
+        <article class="card"><h3 data-i18n="faq.q2">Hangi modellerle çalışır?</h3><p data-i18n="faq.a2">Makinenizde çalışan bir modelle (Ollama, LM Studio, vLLM, llama-server) veya OpenAI uyumlu herhangi bir uç noktayla. Ara model içermez ve ölçüm yayımlamaz: kalite ve hız modelin, Ara'nın değil.</p></article>
+        <article class="card"><h3 data-i18n="faq.q3">Windows'ta çalışır mı?</h3><p data-i18n="faq.a3">Windows x86_64 için bir zip yayımlandı; aynı kaynaktan mingw-w64 ile derlendi. Wine altında denetlendi, gerçek bir Windows makinesinde henüz çalıştırılmadı, kod imzası yok ve kurulum dosyası yok: zipi açıp ara.exe çalıştırın.</p></article>
+      </div>
+    </div>
+  </section>
+
+  <section class="sec">
+    <div class="wrap limits-row">
+      <p data-i18n="lim.lede">Ara'nın neyi kanıtladığı, neyi kanıtlamadığı, verinizin nereye gittiği ve dosyaların ne olduğu.</p>
+      <a class="btn g" href="limits.html" data-i18n="hero.limits">Sınırlar ve veriler</a>
+    </div>
+  </section>
+</main>
+
+<footer class="site-foot">
+  <div class="wrap foot-inner">
+    <p class="foot-links"><span data-i18n="brand.name">Ara</span><span class="sep" aria-hidden="true">·</span><span data-i18n="foot.lic">MIT OR Apache-2.0</span><span class="sep" aria-hidden="true">·</span><a data-contact-link data-i18n="foot.contact">İletişim</a><span class="sep" aria-hidden="true">·</span><a href="./#updates" data-i18n="nav.updates">Güncellemeler</a><span class="sep" aria-hidden="true">·</span><a href="limits.html" data-i18n="nav.limits">Sınırlar ve veriler</a></p>
+    <p class="fine foot-credit" data-i18n="foot.credit">Alaa Mahmoud Elbadwy</p>
+    <p class="fine foot-copy" data-i18n="foot.copy">Telif (c) 2026 <bdi>Alaa Mahmoud Elbadwy</bdi></p>
+  </div>
+</footer>
+
+<script src="../assets/data.js"></script>
+<script src="../assets/app.js"></script>
+</body>
+</html>

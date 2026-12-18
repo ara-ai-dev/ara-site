@@ -79,8 +79,8 @@
    "applicationCategory": "DeveloperApplication",
    "applicationSubCategory": "AI agent",
    "operatingSystem": "Linux x86_64",
-   "softwareVersion": "0.1.30",
-   "downloadUrl": "https://ara-ai-dev.github.io/ara-site/dl/ara-v0.1.30-linux-x86_64.tar.gz",
+   "softwareVersion": "0.1.31",
+   "downloadUrl": "https://ara-ai-dev.github.io/ara-site/dl/ara-v0.1.31-linux-x86_64.tar.gz",
    "softwareHelp": "https://ara-ai-dev.github.io/ara-site/limits.html",
    "isAccessibleForFree": true,
    "offers": {
@@ -238,11 +238,11 @@ window.ARA_ROUTES = {"en":{"index":"../","limits":"../limits.html"},"ar":{"index
   <section class="sec" id="download">
     <div class="wrap">
       <div class="sec-head"><h2 class="label sc" data-i18n="dl.label">Descargar</h2></div>
-      <p class="dl-state" data-i18n="dl.state">La v0.1.30 ya está disponible. El archivo para Linux está listo. Esta versión aún no tiene archivo para Windows, y el de macOS no se ha publicado.</p>
+      <p class="dl-state" data-i18n="dl.state">La v0.1.31 ya está disponible. Los archivos para Linux y Windows están listos; el de macOS no se ha publicado.</p>
       <p class="dl-what" data-i18n="dl.what">Ara puede ejecutar el modelo en tu equipo y guarda el registro de auditoría localmente. La configuración, las actualizaciones y las herramientas de red pueden usar Internet.</p>
       <p class="dl-what" data-i18n="dl.install">El instalador es solo para Linux x86_64. Comprueba el archivo contra su suma publicada antes de descomprimir nada, lo instala en <bdi dir="ltr">~/.local</bdi> y escribe la línea de <bdi dir="ltr">PATH</bdi> si hace falta. En el primer arranque Ara hace una sola pregunta: tu propia clave de API para un modelo alojado, o un modelo descargado en esta máquina, y espera tu sí antes de descargar nada.</p>
       <p class="dl-made" data-i18n="dl.made">Esta versión se construyó y verificó en una máquina de desarrollo, no con el conducto de CI, que está bloqueado en la cuenta del proyecto. Lo que se comprobó en su lugar: la suite completa ejecutada en local, el ancho de banda de memoria medido en esta máquina y el techo impreso a partir de él, el binario ejecutado con un modelo denso y con un archivo de mezcla de expertos, y este mismo archivo descargado desde esta página, con su hash comparado, descomprimido y ejecutado de nuevo.</p>
-      <div class="dl-what dl-steps" data-i18n="dl.winsteps"><ol><li>Esta versión aún no tiene archivo para Windows. Cuando se publique, estará aquí con su suma.</li><li>Para comprobar un archivo que ya tengas: <code>Get-FileHash .\\ara-windows-x86_64.zip -Algorithm SHA256</code> y compara con la suma publicada.</li><li>Descomprímelo: clic derecho, Extract All, o <code>Expand-Archive .\\ara-windows-x86_64.zip -DestinationPath ara</code></li><li>Abre Terminal o PowerShell en esa carpeta y ejecuta <code>.\\ara.exe</code>. La primera ejecución recorre una configuración breve: una clave de proveedor, o un modelo local.</li><li>Windows probablemente dirá \"Windows protected your PC\" porque el exe no está firmado. More info y luego Run anyway.</li></ol></div>
+      <div class="dl-what dl-steps" data-i18n="dl.winsteps"><ol><li>Descarga ara-v0.1.31-windows-x86_64.zip y su .sha256 de esta página.</li><li>Compruébalo: <code>Get-FileHash .\\ara-v0.1.31-windows-x86_64.zip -Algorithm SHA256</code>, y compara con el hash publicado.</li><li>Descomprímelo: clic derecho, Extract All, o <code>Expand-Archive .\\ara-v0.1.31-windows-x86_64.zip -DestinationPath ara</code></li><li>Abre Terminal o PowerShell en esa carpeta y ejecuta <code>.\\ara.exe</code>. La primera ejecución recorre la configuración: una clave de proveedor, o un modelo local.</li><li>Windows probablemente dirá \"Windows protected your PC\" porque el exe no está firmado. More info y luego Run anyway.</li><li>Opcional: añade esa carpeta al PATH para ejecutar ara desde cualquier sitio.</li></ol></div>
       <div class="dl-row" data-dl-row></div>
       <div class="dl-hash" data-dl-hash></div>
       <div class="dl-prev" data-dl-prev hidden></div>
@@ -256,7 +256,7 @@ window.ARA_ROUTES = {"en":{"index":"../","limits":"../limits.html"},"ar":{"index
         <article class="card">
           <div class="upd-head">
             <h3 data-i18n="sv.t">La tarjeta de aprobación, y seis temas más de sesiones reales</h3>
-            <span class="upd-tag pending" data-i18n="sv.tag">Incluido en 0.1.30</span>
+            <span class="upd-tag pending" data-i18n="sv.tag">Incluido en 0.1.31</span>
           </div>
           <p data-i18n="sv.p1">Una sesión en el navegador pidió un comando de shell y recibió una negativa que nadie dio. La tarjeta tenía una ventana de 120 segundos mientras el modelo tardaba 154 en su primer token, así que la pregunta aparecía cuando la página ya la había abandonado; el tiempo agotado y un clic en Deny eran el mismo evento en la red; y un turno fallido respondía con un "Error" a secas. Ahora la ventana es de quince minutos, una pregunta agotada se dibuja como tiempo agotado con reintento, y un turno fallido muestra su motivo con reintento.</p>
           <p data-i18n="sv.p2">La lista de modelos decía de qwen2.5:7b «cabe, será rápido» en una máquina de cuatro núcleos donde generaba 4,79 tokens por segundo. «Rápido» ahora exige que el ancho de banda de memoria medido en esta máquina sitúe la generación en 8 tokens por segundo o más, y nunca se afirma sin una medición. El veredicto de encaje se calcula sobre la memoria instalada, así que la misma máquina ya no responde dos veces según lo que tenga cargado.</p>
@@ -273,7 +273,7 @@ window.ARA_ROUTES = {"en":{"index":"../","limits":"../limits.html"},"ar":{"index
         <article class="card">
           <div class="upd-head">
             <h3 data-i18n="up.1.t">La tarjeta de aprobación se dibuja mientras el turno sigue en marcha</h3>
-            <span class="upd-tag" data-i18n="up.1.tag">0.1.30</span>
+            <span class="upd-tag" data-i18n="up.1.tag">0.1.31</span>
           </div>
           <p data-i18n="up.1.p1">Con un modelo 7B en cuatro núcleos, el modelo produjo una llamada a herramienta y el servidor respondió con la pregunta pendiente al instante, y sesenta segundos después la página seguía diciendo «pensando…»: el sondeo se había detenido tras su primera respuesta vacía, así que un modelo lento nunca recibía su tarjeta y la herramienta que la persona debía aprobar nunca se ejecutaba. Ahora la serie pertenece al turno: empieza al enviar el mensaje, sigue preguntando diga lo que diga una respuesta suelta, y se detiene cuando el turno termina. Medido en esta versión: la tarjeta aparece en t=10 s con Permitir y Denegar, donde la versión anterior no mostraba nada.</p>
           <p data-i18n="up.1.p2">Un turno mantiene el bloqueo de estado del servidor mientras el modelo tarda, y la ruta de estado tomaba ese bloqueo, así que una página recargada durante un turno esperaba. Ahora espera 400 ms y responde {"busy": true}, y la página vuelve a preguntar: 200 en 0,40 s durante un turno, donde la versión anterior seguía sin responder a los seis segundos. Aparte, la página ya puede servirse en un nombre que usted indique: ara ui acepta --bind, --public-origin y --allow-host. El valor por defecto sigue siendo solo loopback, y un origen ajeno sigue rechazándose incluso con el token; un origen público con nombre sí se sirve, y la banda lo dice cuando el puerto responde más allá de loopback.</p>

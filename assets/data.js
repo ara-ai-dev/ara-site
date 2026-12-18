@@ -16,12 +16,12 @@ window.ARA = {
   // nothing on the page is clickable that goes nowhere.
   published: true,
 
-  version: "0.1.30",     // the software version; Cargo.toml says the same
+  version: "0.1.31",     // the software version; Cargo.toml says the same
   // Empty until the release job has produced the file. Fill both from that
   // artifact's own `ara version` output and from nothing else.
   // Both read off the published file itself: `tar xzf`, then `./ara version`.
-  commit: "6e5d19068f45",
-  versionLine: "ara 0.1.30 (6e5d19068f45)",
+  commit: "66d1a7d1fbe1",
+  versionLine: "ara 0.1.31 (66d1a7d1fbe1)",
 
   // Where the published files live: a plain file host, no account needed.
   releaseBase: "https://ara-ai-dev.github.io/ara-site/dl/",
@@ -59,12 +59,12 @@ window.ARA = {
   // exact file that is published, never before.
   assets: {
     linux: {
-      name: "ara-v0.1.30-linux-x86_64.tar.gz",
+      name: "ara-v0.1.31-linux-x86_64.tar.gz",
       arch: "x86_64",
       format: "ELF 64-bit x86-64",
       proven: true,        // built and run on this platform
-      size: 2986324,       // bytes, from the published file
-      sha256: "2fb7819bdf1009ee2847f0170d250ff325bc1d7c0a892ea533ed9fa64aa78698",
+      size: 2991939,       // bytes, from the published file
+      sha256: "6bdf41aebdcb562ef57dcc461d95a6310dfff2af961a757c83f5232858a77881",
       sumFile: true,       // a .sha256 file sits beside it on the host
       note: "dl.linuxnote"
     },
@@ -82,20 +82,14 @@ window.ARA = {
       note: ""
     },
     windows: {
-      /* the same source as the Linux file, cross-built with mingw-w64. It starts
-         under Wine 9.0 and prints the same build identity; it has not been run
-         on a real Windows machine, and the note says exactly that. */
-      /* No Windows file is published for this version: the machine that cut
-         0.1.30 has no mingw cross toolchain. The button stays disabled and the
-         page says so, which is what 0.1.21 did for the same reason. */
-      name: "",
-      arch: "",
-      format: "",
+      name: "ara-v0.1.31-windows-x86_64.zip",
+      arch: "x86_64",
+      format: "PE32+ console, x86-64",
       proven: false,
-      size: 0,
-      sha256: "",
-      sumFile: false,
-      note: ""
+      size: 3764224,
+      sha256: "4b96f35df5d04333c5caed2532ce97810870099503b1e05031fa8e44caffd954",
+      sumFile: true,
+      note: "dl.winwarn"
     }
   },
 
@@ -103,17 +97,12 @@ window.ARA = {
   // its files and their hashes. It moves with each release: when 0.1.8 ships,
   // this becomes 0.1.7. Read every value off the file that is in dl/.
   previous: {
-    version: "0.1.28",
+    version: "0.1.30",
     assets: {
       linux: {
-        name: "ara-v0.1.28-linux-x86_64.tar.gz",
-        size: 3660602,
-        sha256: "a2a00a21c8ff2fbfc9e5b5f6cb79989279012b67971f2a5272bc7fdc79d651d5"
-      },
-      windows: {
-        name: "ara-v0.1.28-windows-x86_64.zip",
-        size: 4919789,
-        sha256: "2c4b5fb943bf64f8f952d152c3ead9d59e902cb313cb998db6d3f6b545f05493"
+        name: "ara-v0.1.30-linux-x86_64.tar.gz",
+        size: 2986324,
+        sha256: "2fb7819bdf1009ee2847f0170d250ff325bc1d7c0a892ea533ed9fa64aa78698"
       }
     }
   }

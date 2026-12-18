@@ -79,8 +79,8 @@
    "applicationCategory": "DeveloperApplication",
    "applicationSubCategory": "AI agent",
    "operatingSystem": "Linux x86_64",
-   "softwareVersion": "0.1.30",
-   "downloadUrl": "https://ara-ai-dev.github.io/ara-site/dl/ara-v0.1.30-linux-x86_64.tar.gz",
+   "softwareVersion": "0.1.31",
+   "downloadUrl": "https://ara-ai-dev.github.io/ara-site/dl/ara-v0.1.31-linux-x86_64.tar.gz",
    "softwareHelp": "https://ara-ai-dev.github.io/ara-site/limits.html",
    "isAccessibleForFree": true,
    "offers": {
@@ -238,11 +238,11 @@ window.ARA_ROUTES = {"en":{"index":"./","limits":"limits.html"},"ar":{"index":"a
   <section class="sec" id="download">
     <div class="wrap">
       <div class="sec-head"><h2 class="label sc" data-i18n="dl.label">Download</h2></div>
-      <p class="dl-state" data-i18n="dl.state">v0.1.30 is out. The Linux file is ready. This version has no Windows file yet, and the macOS file is not published.</p>
+      <p class="dl-state" data-i18n="dl.state">v0.1.31 is out. The Linux and Windows files are ready; the macOS file is not published yet.</p>
       <p class="dl-what" data-i18n="dl.what">Ara can run the model on your machine and writes its audit log locally. Setup, update checks and network tools can use the network.</p>
       <p class="dl-what" data-i18n="dl.install">The installer is for Linux x86_64 only. It checks the file against its published checksum before it unpacks anything, installs into <bdi dir="ltr">~/.local</bdi>, and prints the PATH line if it needs one. On first run Ara asks one question: your own API key for a hosted model, or a model downloaded onto this machine, and it waits for your yes before it fetches anything.</p>
       <p class="dl-made" data-i18n="dl.made">This release was built and verified on a development machine, not by the CI pipeline, which is blocked on the project's account. What was checked instead: the full test suite run locally, the memory bandwidth measured on this machine and the ceiling printed from it, the binary run against a dense model and a mixture-of-experts file, and this file downloaded back from this page, its hash compared, unpacked and run again.</p>
-      <div class="dl-what dl-steps" data-i18n="dl.winsteps"><ol><li>This version has no Windows file yet. When one is published it sits here, with its checksum.</li><li>To check a file you already have: <code>Get-FileHash .\\ara-windows-x86_64.zip -Algorithm SHA256</code> and compare with the published hash.</li><li>Unpack it: right-click, Extract All, or <code>Expand-Archive .\\ara-windows-x86_64.zip -DestinationPath ara</code></li><li>Open Terminal or PowerShell in that folder and run <code>.\\ara.exe</code>. First run walks through setup: a provider key, or a local model.</li><li>Windows will probably say \"Windows protected your PC\" because the exe is not code-signed. More info, then Run anyway.</li></ol></div>
+      <div class="dl-what dl-steps" data-i18n="dl.winsteps"><ol><li>Download ara-v0.1.31-windows-x86_64.zip and its .sha256 from this page.</li><li>Check it: <code>Get-FileHash .\\ara-v0.1.31-windows-x86_64.zip -Algorithm SHA256</code>, and compare with the published hash.</li><li>Unpack it: right-click, Extract All, or <code>Expand-Archive .\\ara-v0.1.31-windows-x86_64.zip -DestinationPath ara</code></li><li>Open Terminal or PowerShell in that folder and run <code>.\\ara.exe</code>. First run walks through setup: a provider key, or a local model.</li><li>Windows will probably say \"Windows protected your PC\" because the exe is not code-signed. More info, then Run anyway.</li><li>Optional: add that folder to PATH to run ara from anywhere.</li></ol></div>
       <div class="dl-row" data-dl-row></div>
       <div class="dl-hash" data-dl-hash></div>
       <div class="dl-prev" data-dl-prev hidden></div>
@@ -256,7 +256,7 @@ window.ARA_ROUTES = {"en":{"index":"./","limits":"limits.html"},"ar":{"index":"a
         <article class="card">
           <div class="upd-head">
             <h3 data-i18n="sv.t">The approval card, and six more from real sessions</h3>
-            <span class="upd-tag pending" data-i18n="sv.tag">In 0.1.30</span>
+            <span class="upd-tag pending" data-i18n="sv.tag">In 0.1.31</span>
           </div>
           <p data-i18n="sv.p1">A session in the browser asked for a shell command and got a denial nobody made. The question had a 120-second window while the model took 154 seconds to its first token, so the card was raised after the page had given up on it; a timeout and a click on Deny were the same event on the wire; and a failed turn answered with a bare "Error". The window is now fifteen minutes, a question that timed out is drawn as a timeout with a retry, and a failed turn shows its own reason with a retry.</p>
           <p data-i18n="sv.p2">The model list called qwen2.5:7b "fits, will be fast" on a four-core machine where it generated 4.79 tokens a second. "Fast" now needs the memory bandwidth measured on this machine to put generation at 8 tokens a second or more, and it is never claimed without a measurement. The fit verdict is judged against installed memory, so the same machine no longer answers twice depending on what is loaded.</p>
@@ -273,7 +273,7 @@ window.ARA_ROUTES = {"en":{"index":"./","limits":"limits.html"},"ar":{"index":"a
         <article class="card">
           <div class="upd-head">
             <h3 data-i18n="up.1.t">The approval card is drawn while the turn is still running</h3>
-            <span class="upd-tag" data-i18n="up.1.tag">0.1.30</span>
+            <span class="upd-tag" data-i18n="up.1.tag">0.1.31</span>
           </div>
           <p data-i18n="up.1.p1">With a 7B model on four cores, the model produced a tool call and the server answered with the pending question at once, and sixty seconds later the page still said "thinking…": the poll had stopped after its first empty answer, so a slow model never got its card, and the tool the person was meant to approve never ran. The series now belongs to the turn: it starts when the message is sent, keeps asking whatever an individual answer says, and stops when the turn ends. Measured on this build: the card is up at t=10 s with Allow and Deny, where the previous release showed nothing.</p>
           <p data-i18n="up.1.p2">A turn holds the server's state lock for as long as the model takes, and the state route took that lock, so a page that reloaded during a turn waited on it. It now waits 400 ms and answers {"busy": true} instead, and the page asks again: 200 in 0.40 s during a turn, where the previous release had still not answered after six seconds. Separately, the page can now be served on a name you give it: ara ui takes --bind, --public-origin and --allow-host. The default is still loopback only, and a foreign origin is still refused even with the token; a named public origin is served, and the banner says when the port answers beyond loopback.</p>

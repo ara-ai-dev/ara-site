@@ -40,8 +40,8 @@
 <meta name="twitter:description" content="Ara ile yerel modelleri terminalde veya tarayıcıda kullanın. Ollama ya da LM Studio’yu bağlayın, araç izinlerini ve denetim kaydını inceleyin.">
 <meta name="twitter:image" content="https://ara-ai-dev.github.io/ara-site/assets/og-tr.png">
 <meta name="color-scheme" content="dark light">
-<meta name="theme-color" content="#0B0906" media="(prefers-color-scheme: dark)">
-<meta name="theme-color" content="#F5F0E6" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#080B0D" media="(prefers-color-scheme: dark)">
+<meta name="theme-color" content="#F4F7F7" media="(prefers-color-scheme: light)">
 <script type="application/ld+json">
 {
  "@context": "https://schema.org",
@@ -96,7 +96,7 @@
     "ru",
     "es"
    ],
-   "screenshot": "https://ara-ai-dev.github.io/ara-site/assets/shot-0.1.20-en.png",
+   "screenshot": "https://ara-ai-dev.github.io/ara-site/assets/shot-0.1.32-home-en.png",
    "publisher": {
     "@id": "https://ara-ai-dev.github.io/ara-site/#org"
    },
@@ -148,7 +148,8 @@ window.ARA_ROUTES = {"en":{"index":"../","limits":"../limits.html"},"ar":{"index
 <header class="site-head">
   <div class="bar">
     <a class="brand" href="./" data-i18n-aria="brand.aria">
-      <span class="word" data-i18n="brand.name">Ara</span>
+      <span class="word"><span data-i18n="brand.name">Ara</span><span class="dot" aria-hidden="true">.</span></span>
+      <span class="brandtag" data-i18n="brand.tag">Yerel yapay zekâ asistanı</span>
     </a>
     <div class="head-tools">
       <div class="lang-menu" data-lang-menu>
@@ -164,8 +165,8 @@ window.ARA_ROUTES = {"en":{"index":"../","limits":"../limits.html"},"ar":{"index
 
 <main id="top">
   <section class="hero wrap">
-    <h1 class="rise" style="--d:0ms" data-i18n="hero.h1">Terminalinizde yerel yapay zekâ ajanı</h1>
-    <p class="lede rise" style="--d:70ms" data-i18n="hero.lede">Makinenizde çalışır, iş yapmadan önce sorar ve her araç kararını hash zinciriyle kaydeder.</p>
+    <h1 class="rise" style="--d:0ms" data-i18n="hero.h1">Makineniz için yerel yapay zekâ ajanı</h1>
+    <p class="lede rise" style="--d:70ms" data-i18n="hero.lede">Kendi diskinizdeki bir model üzerinde bir pencere, bir terminal ve bir Telegram botu. Harekete geçmeden önce sorar ve her karar denetleyebileceğiniz bir kayda yazılır.</p>
     <div class="acts rise" style="--d:140ms">
       <button type="button" class="btn p" data-demo-jump data-i18n="hero.see">Nasıl çalıştığını gör</button>
       <a class="btn g" href="limits.html" data-i18n="hero.limits">Sınırlar ve veriler</a>
@@ -193,15 +194,48 @@ window.ARA_ROUTES = {"en":{"index":"../","limits":"../limits.html"},"ar":{"index
     </div>
   </section>
 
-  <div class="wrap shot">
+  <div class="wrap-wide shot">
     <div class="matte">
-      <img alt="Ara'nın ilk açılıştaki penceresi: sohbet paneli, Eklentiler dahil panel listesi ve mesaj yazma alanı." data-shot data-i18n-alt="shot.alt" decoding="async">
+      <img alt="Ara penceresi: yüzeylerin rayı, çalışma zamanı kartı ve denetim kaydından gelen yürütme çizelgesi." data-shot="home" data-i18n-alt="shot.alt" decoding="async">
     </div>
-    <p class="cap" data-shot-cap><i aria-hidden="true"></i><span data-i18n="shot.cap">Yayımlanan sürüm, ilk kez açıldığında: sohbet, sunduğu paneller ve mesaj yazma alanı.</span></p>
+    <p class="cap" data-shot-cap><i aria-hidden="true"></i><span data-i18n="shot.cap">Bu makinedeki uygulama: yüzeylerin rayı, çalışma zamanı kartı ve denetim kaydından okunan yürütme çizelgesi.</span></p>
     <p class="cap" data-shot-note hidden><span data-i18n="shot.none">Bu sayfadaki görüntü İngilizce arayüze ait. Bu dilde bir görüntü hazır olduğunda eklenecek.</span></p>
   </div>
 
-
+  <section class="sec" id="inside">
+    <div class="wrap">
+      <div class="sec-head"><span class="label sc" data-i18n="inside.label">Uygulamanın içinde</span></div>
+      <h2 class="sec-lead" data-i18n="inside.h2">Tek rayda her yüzey, makinenin durumu göz önünde.</h2>
+      <div class="features">
+        <article class="feature" data-reveal="0">
+          <div class="ftxt">
+            <span class="sc" data-i18n="perm.label">İzinler</span>
+            <h3 data-i18n="perm.t">Önce sorar, cevap yazılır</h3>
+            <p data-i18n="perm.p1">Okuma ve arama çalışır. Yazma, kabuk komutları, taramalar, MCP sunucuları ve eklentiler önce sorulur; soru aracı, dosyaları ve komuttaki sunucuları adıyla söyler.</p>
+            <p data-i18n="perm.p2">On beş dakika cevapsız kalmak izin değil reddir. Her cevap, her yüklemede doğrulanan karma zincirli bir kayda girer; değişen satır görünür.</p>
+          </div>
+          <div class="frame"><img alt="İzinler sayfası: yürürlükteki politika, zincirin durumu ve karar kaydı." data-shot="permissions" data-i18n-alt="perm.alt" loading="lazy" decoding="async"></div>
+        </article>
+        <article class="feature" data-reveal="1">
+          <div class="ftxt">
+            <span class="sc" data-i18n="addons.label">Eklentiler</span>
+            <h3 data-i18n="addons.t">İmzalı ve çitle çevrili bir mağaza</h3>
+            <p data-i18n="addons.p1">Tek imzalı katalog. Ara, içinden bir şey göstermeden önce imzayı doğrular ve her paket kurulmadan önce neye dokunabileceğini bildirir.</p>
+            <p data-i18n="addons.p2">Bu sınırı çekirdek tutar, Linux üzerinde Landlock; yani fazlasına uzanan eklentiyi sözüne güvenmek yerine sistem reddeder.</p>
+          </div>
+          <div class="frame"><img alt="Eklentiler sayfası: imzalı katalog ve her birinin bildirdiği izinlerle iki paket." data-shot="addons" data-i18n-alt="addons.alt" loading="lazy" decoding="async"></div>
+        </article>
+        <article class="feature" data-reveal="2">
+          <div class="ftxt">
+            <span class="sc" data-i18n="tools.label">Araçlar</span>
+            <h3 data-i18n="tools.t">Her araç ve sınıfının politikası</h3>
+            <p data-i18n="tools.p1">Bütün liste tek yerde: Ara’nın çağırabildiği her araç, sınıfı ve onu kapatan anahtar. Burada hiçbir şey tek başına bir izni genişletmez.</p>
+          </div>
+          <div class="frame"><img alt="Araçlar sayfası: Ara’nın çağırabildiği her araç, sınıfı ve o sınıfın politikası." data-shot="tools" data-i18n-alt="tools.alt" loading="lazy" decoding="async"></div>
+        </article>
+      </div>
+    </div>
+  </section>
 
   <section class="sec" id="caps">
     <div class="wrap">
@@ -211,26 +245,6 @@ window.ARA_ROUTES = {"en":{"index":"../","limits":"../limits.html"},"ar":{"index
         <article class="card"><h3 data-i18n="cap1.t">Kendi modelinizle çalışır</h3><p data-i18n="cap1.p">Ara, makinenizdeki bir modelle Ollama, LM Studio, vLLM veya llama-server üzerinden çalışır; uzak bir model isterseniz OpenAI uyumlu herhangi bir uç noktayla da. Model paketle gelmez; ilk çalıştırma makineye uyanı bulur ve neyi ölçtüğünü söyler.</p></article>
         <article class="card"><h3 data-i18n="cap4.t">Terminal, tarayıcı, Telegram</h3><p data-i18n="cap4.p">Tek ikili dosya: terminal arayüzü, belirteçli ve yalnızca yerel arayüzde bir web arayüzü ve Mini App'li bir Telegram botu. Mini App genel bir tünel ister; Ara tüneli ancak dosyayı ve sağlama toplamını gösterdikten sonra kurar.</p></article>
         <article class="card"><h3 data-i18n="cap5.t">Arapça ve beş dil daha</h3><p data-i18n="cap5.p">Arayüz Arapça olarak sağdan sola düzenle, ayrıca Türkçe, Çince, Rusça ve İspanyolca çevrilmiştir. Kaynak İngilizcedir.</p></article>
-      </div>
-    </div>
-  </section>
-
-  <section class="sec">
-    <div class="wrap">
-      <div class="sec-head"><h2 class="label sc" data-i18n="how.label">Nasıl çalışır</h2></div>
-      <div class="cards three">
-        <article class="card" data-reveal="0">
-          <h3 data-i18n="card1.t">Makinenizde çalışır</h3>
-          <p data-i18n="card1.p">Model ve kayıt diskinde kalır.</p>
-        </article>
-        <article class="card" data-reveal="1">
-          <h3 data-i18n="card2.t">İş yapmadan önce sorar</h3>
-          <p data-i18n="card2.p">Her araç çağrısı görebildiğiniz bir politikadan geçer.</p>
-        </article>
-        <article class="card" data-reveal="2">
-          <h3 data-i18n="card3.t">Araç kararlarının hash zincirli kaydı</h3>
-          <p data-i18n="card3.p">Her adım kendinden öncekinin özetini taşır.</p>
-        </article>
       </div>
     </div>
   </section>

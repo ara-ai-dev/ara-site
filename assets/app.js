@@ -606,45 +606,64 @@
     }
   }
 
-  /* ---------- the capture ---------- */
-  /* One rule: a capture is shown only on the page of its own language. There is
-     no falling back to another language's frame and no cropping a wide one into
-     a phone shape, because a screenshot cut mid-sentence reads as broken, not as
-     minimal. No file for this language, or no phone file on a phone: the slot
-     and its caption are simply not there. The paths live in data.js. */
+  /* ---------- the captures ---------- */
+  /* One rule: a page shows the captures of its own language where they exist.
+     Where a language has none, the English frame stands in and the note under
+     the section says which interface is in the picture; a language with no
+     frame at all closes the slot rather than leaving a broken image. Nothing is
+     ever cropped into a shape it was not photographed in. Paths live in
+     data.js. */
   var PHONE = "(max-width:639px)";
 
-  function shotFor(lang) {
-    var map = D.shots || {};
-    return map[lang] || "";
+  /* A language page lives one folder down (/ar/, /tr/ …), so the paths in
+     data.js — written once, from the site root — need that step in front of
+     them. The rule reads the address rather than a second copy of the list. */
+  var DIR = location.pathname.replace(/[^/]*$/, "");
+  var BASE = /(^|\/)(ar|tr|zh|ru|es)\/$/.test(DIR) ? "../" : "";
+  function withBase(src) {
+    if (!src) return src;
+    if (/^([a-z]+:|\/|\.\.\/)/i.test(src)) return src;
+    return BASE + src;
+  }
+
+  function shotFor(lang, key) {
+    var byLang = D.shots || {};
+    var pack = byLang[lang] || null;
+    if (pack && pack[key]) return pack[key];
+    var en = byLang.en || {};
+    return en[key] || "";
   }
 
   function shotForPhone(lang) {
     var map = D.shotsPhone || {};
-    return map[lang] || "";
+    return map[lang] || map.en || "";
   }
 
+  /* the hero window is the only one that changes with the breakpoint; the three
+     frames inside the app are always the wide capture */
   function setShot() {
-    var img = $("[data-shot]");
-    if (!img) return;
-    var wrap = img.closest ? img.closest(".shot") : null;
-    var cap = $("[data-shot-cap]");
     var phone = !!(window.matchMedia && window.matchMedia(PHONE).matches);
-    var src = phone ? shotForPhone(state.lang) : shotFor(state.lang);
-
+    var borrowed = false;
+    $$("[data-shot]").forEach(function (img) {
+      var key = img.getAttribute("data-shot") || "home";
+      var pack = (D.shots || {})[state.lang] || {};
+      var own = key === "home" && phone ? shotForPhone(state.lang) : (pack[key] || "");
+      var src = withBase(own || (key === "home" && phone ? shotForPhone("en") : shotFor(state.lang, key)));
+      if (!own && src) borrowed = true;
+      var box = img.closest ? (img.closest(".shot") || img.closest(".feature")) : null;
+      if (!src) {
+        // nothing to show is not the same as nothing to say
+        if (box) box.hidden = true;
+        return;
+      }
+      if (box) box.hidden = false;
+      if (img.getAttribute("src") !== src) img.src = src;
+    });
+    var cap = $("[data-shot-cap]");
     var note = $("[data-shot-note]");
-    if (!src) {
-      // Nothing to show is not the same as nothing to say: the slot explains
-      // itself rather than leaving a reader wondering what is missing.
-      if (wrap) wrap.hidden = true;
-      if (cap) cap.hidden = true;
-      if (note) note.hidden = false;
-      return;
-    }
-    if (note) note.hidden = true;
-    if (wrap) wrap.hidden = false;
-    if (cap) cap.hidden = false;
-    if (img.getAttribute("src") !== src) img.src = src;
+    var hero = $(".shot");
+    if (cap) cap.hidden = !hero || hero.hidden;
+    if (note) note.hidden = !borrowed;
   }
 
   function shotBreakpoint() {
@@ -658,13 +677,13 @@
   /* a capture that fails to load closes the slot: a broken image, or another
      language's frame in its place, is worse than no frame at all */
   function shotFallback() {
-    var img = $("[data-shot]");
-    if (!img) return;
-    img.addEventListener("error", function () {
-      var wrap = img.closest ? img.closest(".shot") : null;
-      var cap = $("[data-shot-cap]");
-      if (wrap) wrap.hidden = true;
-      if (cap) cap.hidden = true;
+    $$("[data-shot]").forEach(function (img) {
+      img.addEventListener("error", function () {
+        var box = img.closest ? (img.closest(".shot") || img.closest(".feature")) : null;
+        if (box) box.hidden = true;
+        var cap = $("[data-shot-cap]");
+        if (cap && box && box.classList.contains("shot")) cap.hidden = true;
+      });
     });
   }
 

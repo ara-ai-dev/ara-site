@@ -40,8 +40,8 @@
 <meta name="twitter:description" content="Usa Ara con modelos locales desde el terminal o el navegador. Conecta Ollama o LM Studio y revisa los permisos y el registro de auditoría.">
 <meta name="twitter:image" content="https://ara-ai-dev.github.io/ara-site/assets/og-es.png">
 <meta name="color-scheme" content="dark light">
-<meta name="theme-color" content="#0B0906" media="(prefers-color-scheme: dark)">
-<meta name="theme-color" content="#F5F0E6" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#080B0D" media="(prefers-color-scheme: dark)">
+<meta name="theme-color" content="#F4F7F7" media="(prefers-color-scheme: light)">
 <script type="application/ld+json">
 {
  "@context": "https://schema.org",
@@ -96,7 +96,7 @@
     "ru",
     "es"
    ],
-   "screenshot": "https://ara-ai-dev.github.io/ara-site/assets/shot-0.1.20-en.png",
+   "screenshot": "https://ara-ai-dev.github.io/ara-site/assets/shot-0.1.32-home-en.png",
    "publisher": {
     "@id": "https://ara-ai-dev.github.io/ara-site/#org"
    },
@@ -148,7 +148,8 @@ window.ARA_ROUTES = {"en":{"index":"../","limits":"../limits.html"},"ar":{"index
 <header class="site-head">
   <div class="bar">
     <a class="brand" href="./" data-i18n-aria="brand.aria">
-      <span class="word" data-i18n="brand.name">Ara</span>
+      <span class="word"><span data-i18n="brand.name">Ara</span><span class="dot" aria-hidden="true">.</span></span>
+      <span class="brandtag" data-i18n="brand.tag">Asistente de IA local</span>
     </a>
     <div class="head-tools">
       <div class="lang-menu" data-lang-menu>
@@ -164,8 +165,8 @@ window.ARA_ROUTES = {"en":{"index":"../","limits":"../limits.html"},"ar":{"index
 
 <main id="top">
   <section class="hero wrap">
-    <h1 class="rise" style="--d:0ms" data-i18n="hero.h1">Un agente de IA local en tu terminal</h1>
-    <p class="lede rise" style="--d:70ms" data-i18n="hero.lede">Se ejecuta en tu máquina, pregunta antes de actuar y guarda un registro encadenado por hash de cada decisión de herramienta.</p>
+    <h1 class="rise" style="--d:0ms" data-i18n="hero.h1">Un agente de IA local para tu máquina</h1>
+    <p class="lede rise" style="--d:70ms" data-i18n="hero.lede">Una ventana, una terminal y un bot de Telegram sobre un modelo en tu disco. Pregunta antes de actuar, y cada decisión queda en un registro que puedes comprobar.</p>
     <div class="acts rise" style="--d:140ms">
       <button type="button" class="btn p" data-demo-jump data-i18n="hero.see">Mira cómo funciona</button>
       <a class="btn g" href="limits.html" data-i18n="hero.limits">Límites y datos</a>
@@ -193,15 +194,48 @@ window.ARA_ROUTES = {"en":{"index":"../","limits":"../limits.html"},"ar":{"index
     </div>
   </section>
 
-  <div class="wrap shot">
+  <div class="wrap-wide shot">
     <div class="matte">
-      <img alt="La ventana de Ara en el primer arranque: el panel de conversación, la lista de paneles que ofrece y el cuadro de escritura del mensaje." data-shot data-i18n-alt="shot.alt" decoding="async">
+      <img alt="La ventana de Ara: el raíl de superficies, la tarjeta del entorno y la línea de ejecución del registro de auditoría." data-shot="home" data-i18n-alt="shot.alt" decoding="async">
     </div>
-    <p class="cap" data-shot-cap><i aria-hidden="true"></i><span data-i18n="shot.cap">La versión publicada, abierta por primera vez: la conversación, los paneles que ofrece y el cuadro de escritura.</span></p>
+    <p class="cap" data-shot-cap><i aria-hidden="true"></i><span data-i18n="shot.cap">La aplicación en esta máquina: el raíl de superficies, la tarjeta del entorno y la línea de ejecución leída del registro de auditoría.</span></p>
     <p class="cap" data-shot-note hidden><span data-i18n="shot.none">La captura de esta página es de la interfaz en inglés. Habrá una captura en este idioma cuando exista.</span></p>
   </div>
 
-
+  <section class="sec" id="inside">
+    <div class="wrap">
+      <div class="sec-head"><span class="label sc" data-i18n="inside.label">Dentro de la aplicación</span></div>
+      <h2 class="sec-lead" data-i18n="inside.h2">Un solo raíl para todas las superficies, y el estado de la máquina a la vista.</h2>
+      <div class="features">
+        <article class="feature" data-reveal="0">
+          <div class="ftxt">
+            <span class="sc" data-i18n="perm.label">Permisos</span>
+            <h3 data-i18n="perm.t">Pregunta primero, y la respuesta queda escrita</h3>
+            <p data-i18n="perm.p1">Leer y buscar se ejecutan. Escribir, comandos de shell, escaneos, servidores MCP y extensiones se preguntan antes, y la pregunta nombra la herramienta, los archivos y los hosts del comando.</p>
+            <p data-i18n="perm.p2">Quince minutos sin respuesta es una negativa, nunca un permiso. Cada respuesta entra en un registro encadenado por hash que se verifica en cada carga, así que una línea cambiada se ve.</p>
+          </div>
+          <div class="frame"><img alt="La página de permisos: la política vigente, el estado de la cadena y el registro de decisiones." data-shot="permissions" data-i18n-alt="perm.alt" loading="lazy" decoding="async"></div>
+        </article>
+        <article class="feature" data-reveal="1">
+          <div class="ftxt">
+            <span class="sc" data-i18n="addons.label">Extensiones</span>
+            <h3 data-i18n="addons.t">Una tienda con firma y con valla</h3>
+            <p data-i18n="addons.p1">Un catálogo firmado. Ara verifica la firma antes de mostrar nada de él, y cada paquete declara qué puede tocar antes de instalarlo.</p>
+            <p data-i18n="addons.p2">Esa línea la sostiene el núcleo, Landlock en Linux, así que una extensión que va más allá recibe una negativa del sistema en vez de que se confíe en su promesa.</p>
+          </div>
+          <div class="frame"><img alt="La página de extensiones: el catálogo firmado y dos paquetes con los permisos que declaran." data-shot="addons" data-i18n-alt="addons.alt" loading="lazy" decoding="async"></div>
+        </article>
+        <article class="feature" data-reveal="2">
+          <div class="ftxt">
+            <span class="sc" data-i18n="tools.label">Herramientas</span>
+            <h3 data-i18n="tools.t">Cada herramienta, y la política de su clase</h3>
+            <p data-i18n="tools.p1">La lista completa en un solo lugar: cada herramienta que Ara puede llamar, su clase y el interruptor que la apaga. Nada aquí amplía un permiso por sí solo.</p>
+          </div>
+          <div class="frame"><img alt="La página de herramientas: cada herramienta que Ara puede llamar, su clase y la política de esa clase." data-shot="tools" data-i18n-alt="tools.alt" loading="lazy" decoding="async"></div>
+        </article>
+      </div>
+    </div>
+  </section>
 
   <section class="sec" id="caps">
     <div class="wrap">
@@ -211,26 +245,6 @@ window.ARA_ROUTES = {"en":{"index":"../","limits":"../limits.html"},"ar":{"index
         <article class="card"><h3 data-i18n="cap1.t">Funciona con tu propio modelo</h3><p data-i18n="cap1.p">Ara trabaja con un modelo en tu máquina mediante Ollama, LM Studio, vLLM o llama-server, o con cualquier endpoint compatible con OpenAI si prefieres uno remoto. No incluye ningún modelo; la primera ejecución encuentra el que encaja y dice qué midió.</p></article>
         <article class="card"><h3 data-i18n="cap4.t">Terminal, navegador, Telegram</h3><p data-i18n="cap4.p">Un solo binario: interfaz de terminal, interfaz web local en loopback con un token, y un bot de Telegram con Mini App. La Mini App necesita un túnel público, y Ara lo prepara solo después de mostrarte el archivo y su suma de comprobación.</p></article>
         <article class="card"><h3 data-i18n="cap5.t">Árabe y cinco más</h3><p data-i18n="cap5.p">La interfaz está traducida al árabe con diseño de derecha a izquierda, además de turco, chino, ruso y español. El inglés es el original.</p></article>
-      </div>
-    </div>
-  </section>
-
-  <section class="sec">
-    <div class="wrap">
-      <div class="sec-head"><h2 class="label sc" data-i18n="how.label">Cómo funciona</h2></div>
-      <div class="cards three">
-        <article class="card" data-reveal="0">
-          <h3 data-i18n="card1.t">Se ejecuta en tu máquina</h3>
-          <p data-i18n="card1.p">El modelo y el registro se quedan en tu disco.</p>
-        </article>
-        <article class="card" data-reveal="1">
-          <h3 data-i18n="card2.t">Pregunta antes de actuar</h3>
-          <p data-i18n="card2.p">Cada llamada a una herramienta pasa por una política que puedes ver.</p>
-        </article>
-        <article class="card" data-reveal="2">
-          <h3 data-i18n="card3.t">Un registro encadenado por hash de cada decisión</h3>
-          <p data-i18n="card3.p">Cada paso lleva el hash del anterior.</p>
-        </article>
       </div>
     </div>
   </section>

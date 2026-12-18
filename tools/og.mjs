@@ -33,29 +33,28 @@ const cards = LANGS.map((lang) => {
 <link rel="stylesheet" href="file://${ROOT}/assets/fonts.css">
 <style>
   *{box-sizing:border-box;margin:0}
-  body{width:1200px;height:630px;background:#0B0906;color:#F2ECDF;
+  body{width:1200px;height:630px;background:#080B0D;color:#E9F2F4;
        font-family:var(--sans,system-ui,sans-serif);position:relative;overflow:hidden}
   .grain{position:absolute;inset:0;opacity:.5;
-    background-image:radial-gradient(circle at 78% 18%,rgba(51,182,166,.16),transparent 55%)}
+    background-image:radial-gradient(circle at 78% 18%,rgba(47,227,196,.16),transparent 55%)}
   .pad{position:absolute;inset:0;padding:74px 84px 138px;display:flex;flex-direction:column}
-  .mark{font-family:var(--serif,Georgia,serif);font-size:34px;letter-spacing:.01em}
-  .mark i{display:inline-block;width:12px;height:12px;background:#33B6A6;border-radius:3px;
-          margin-inline-end:14px;vertical-align:middle}
+  .mark{font-family:var(--sans,system-ui,sans-serif);font-weight:700;font-size:34px;letter-spacing:-.02em}
+  .mark i{color:#2FE3C4;font-style:normal}
   h1{margin-top:auto;font-size:64px;line-height:1.24;font-weight:600;max-width:900px;
      letter-spacing:-.01em}
-  p{margin-top:22px;color:#BDB3A1;font-size:24px;line-height:1.55;max-width:820px}
+  p{margin-top:22px;color:#94A7AE;font-size:24px;line-height:1.55;max-width:820px}
   .cmd{margin-top:34px;display:inline-flex;align-items:center;gap:14px;
-       border:1px solid #2C261C;background:#17140E;border-radius:8px;
-       padding:16px 22px;font-family:var(--mono,monospace);font-size:20px;color:#F2ECDF;
+       border:1px solid #1B272C;background:#0D1215;border-radius:8px;
+       padding:16px 22px;font-family:var(--mono,monospace);font-size:20px;color:#E9F2F4;
        direction:ltr;unicode-bidi:isolate}
-  .cmd b{color:#33B6A6;font-weight:600}
+  .cmd b{color:#2FE3C4;font-weight:600}
   .foot{position:absolute;inset-inline:84px;bottom:52px;display:flex;justify-content:space-between;
-        color:#8F8574;font-size:17px;font-family:var(--mono,monospace)}
+        color:#7C9099;font-size:17px;font-family:var(--mono,monospace)}
 </style></head>
 <body>
   <div class="grain"></div>
   <div class="pad">
-    <div class="mark"><i></i>Ara.</div>
+    <div class="mark">Ara<i>.</i></div>
     <h1>${h1}</h1>
     <p>${lede}</p>
   </div>

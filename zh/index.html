@@ -40,8 +40,8 @@
 <meta name="twitter:description" content="在终端或浏览器中使用 Ara 运行本地模型。连接 Ollama 或 LM Studio，审批工具操作并查看本地审计日志。">
 <meta name="twitter:image" content="https://ara-ai-dev.github.io/ara-site/assets/og-zh.png">
 <meta name="color-scheme" content="dark light">
-<meta name="theme-color" content="#0B0906" media="(prefers-color-scheme: dark)">
-<meta name="theme-color" content="#F5F0E6" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#080B0D" media="(prefers-color-scheme: dark)">
+<meta name="theme-color" content="#F4F7F7" media="(prefers-color-scheme: light)">
 <script type="application/ld+json">
 {
  "@context": "https://schema.org",
@@ -96,7 +96,7 @@
     "ru",
     "es"
    ],
-   "screenshot": "https://ara-ai-dev.github.io/ara-site/assets/shot-0.1.20-en.png",
+   "screenshot": "https://ara-ai-dev.github.io/ara-site/assets/shot-0.1.32-home-en.png",
    "publisher": {
     "@id": "https://ara-ai-dev.github.io/ara-site/#org"
    },
@@ -148,7 +148,8 @@ window.ARA_ROUTES = {"en":{"index":"../","limits":"../limits.html"},"ar":{"index
 <header class="site-head">
   <div class="bar">
     <a class="brand" href="./" data-i18n-aria="brand.aria">
-      <span class="word" data-i18n="brand.name">Ara</span>
+      <span class="word"><span data-i18n="brand.name">Ara</span><span class="dot" aria-hidden="true">.</span></span>
+      <span class="brandtag" data-i18n="brand.tag">本地 AI 助手</span>
     </a>
     <div class="head-tools">
       <div class="lang-menu" data-lang-menu>
@@ -164,8 +165,8 @@ window.ARA_ROUTES = {"en":{"index":"../","limits":"../limits.html"},"ar":{"index
 
 <main id="top">
   <section class="hero wrap">
-    <h1 class="rise" style="--d:0ms" data-i18n="hero.h1">终端里的本地 AI 智能体</h1>
-    <p class="lede rise" style="--d:70ms" data-i18n="hero.lede">它在你自己的机器上运行，动手前先问你，并用哈希链记录每一次工具决定。</p>
+    <h1 class="rise" style="--d:0ms" data-i18n="hero.h1">面向你自己机器的本地 AI 智能体</h1>
+    <p class="lede rise" style="--d:70ms" data-i18n="hero.lede">一个窗口、一个终端和一个 Telegram 机器人，共用你磁盘上的模型。它在动手之前先问你，每个决定都写进你可以核对的记录。</p>
     <div class="acts rise" style="--d:140ms">
       <button type="button" class="btn p" data-demo-jump data-i18n="hero.see">看看它怎么工作</button>
       <a class="btn g" href="limits.html" data-i18n="hero.limits">边界与数据</a>
@@ -193,15 +194,48 @@ window.ARA_ROUTES = {"en":{"index":"../","limits":"../limits.html"},"ar":{"index
     </div>
   </section>
 
-  <div class="wrap shot">
+  <div class="wrap-wide shot">
     <div class="matte">
-      <img alt="Ara 首次运行时的窗口：对话面板、包含扩展的面板列表，以及消息输入框。" data-shot data-i18n-alt="shot.alt" decoding="async">
+      <img alt="Ara 窗口：侧栏、运行时卡片，以及审计日志里的执行时间线。" data-shot="home" data-i18n-alt="shot.alt" decoding="async">
     </div>
-    <p class="cap" data-shot-cap><i aria-hidden="true"></i><span data-i18n="shot.cap">发布的版本，第一次打开时：对话、它提供的面板，以及消息输入框。</span></p>
+    <p class="cap" data-shot-cap><i aria-hidden="true"></i><span data-i18n="shot.cap">这台机器上的应用：侧栏、运行时卡片，以及从审计日志读出的执行时间线。</span></p>
     <p class="cap" data-shot-note hidden><span data-i18n="shot.none">本页的截图是英文界面。等有中文界面的截图时再补上。</span></p>
   </div>
 
-
+  <section class="sec" id="inside">
+    <div class="wrap">
+      <div class="sec-head"><span class="label sc" data-i18n="inside.label">应用内部</span></div>
+      <h2 class="sec-lead" data-i18n="inside.h2">一条侧栏容纳所有界面，机器的状态一目了然。</h2>
+      <div class="features">
+        <article class="feature" data-reveal="0">
+          <div class="ftxt">
+            <span class="sc" data-i18n="perm.label">权限</span>
+            <h3 data-i18n="perm.t">先问，然后把答案写下来</h3>
+            <p data-i18n="perm.p1">读取和搜索直接运行。写入、shell 命令、扫描、MCP 服务器和扩展会先询问，问题里写明工具、文件以及命令中的主机。</p>
+            <p data-i18n="perm.p2">十五分钟没有回答就是拒绝，绝不是允许。每个回答都进入哈希链式记录，每次加载都会校验，改过的行会露出来。</p>
+          </div>
+          <div class="frame"><img alt="权限页面：生效中的策略、链条状态，以及决定记录。" data-shot="permissions" data-i18n-alt="perm.alt" loading="lazy" decoding="async"></div>
+        </article>
+        <article class="feature" data-reveal="1">
+          <div class="ftxt">
+            <span class="sc" data-i18n="addons.label">扩展</span>
+            <h3 data-i18n="addons.t">有签名也有围栏的商店</h3>
+            <p data-i18n="addons.p1">一份带签名的目录。Ara 在显示其中任何内容前先校验签名，每个软件包在安装前说明它能接触什么。</p>
+            <p data-i18n="addons.p2">这条界线由内核守住（Linux 上是 Landlock），越界的扩展会被系统拒绝，而不是相信它的承诺。</p>
+          </div>
+          <div class="frame"><img alt="扩展页面：带签名的目录，以及两个各自声明权限的软件包。" data-shot="addons" data-i18n-alt="addons.alt" loading="lazy" decoding="async"></div>
+        </article>
+        <article class="feature" data-reveal="2">
+          <div class="ftxt">
+            <span class="sc" data-i18n="tools.label">工具</span>
+            <h3 data-i18n="tools.t">每个工具，以及它所属类别的策略</h3>
+            <p data-i18n="tools.p1">整份列表在一处：Ara 能调用的每个工具、它所属的类别，以及关掉它的开关。这里没有任何一项会自行扩大权限。</p>
+          </div>
+          <div class="frame"><img alt="工具页面：Ara 能调用的每个工具、它的类别，以及该类别的策略。" data-shot="tools" data-i18n-alt="tools.alt" loading="lazy" decoding="async"></div>
+        </article>
+      </div>
+    </div>
+  </section>
 
   <section class="sec" id="caps">
     <div class="wrap">
@@ -211,26 +245,6 @@ window.ARA_ROUTES = {"en":{"index":"../","limits":"../limits.html"},"ar":{"index
         <article class="card"><h3 data-i18n="cap1.t">用你自己的模型</h3><p data-i18n="cap1.p">Ara 通过 Ollama、LM Studio、vLLM 或 llama-server 使用你机器上的模型；想用远程模型，任何兼容 OpenAI 的端点也可以。它不附带模型；首次运行会找出适合这台机器的模型，并说明它测到了什么。</p></article>
         <article class="card"><h3 data-i18n="cap4.t">终端、浏览器、Telegram</h3><p data-i18n="cap4.p">同一个二进制文件：终端界面、只监听本机并带令牌的网页界面，以及带 Mini App 的 Telegram 机器人。Mini App 需要公网隧道，Ara 会先把文件和校验和给你看，然后才配置。</p></article>
         <article class="card"><h3 data-i18n="cap5.t">阿拉伯语，另加五种语言</h3><p data-i18n="cap5.p">界面已翻译成阿拉伯语（从右到左排版），另有土耳其语、中文、俄语和西班牙语。英语是原文。</p></article>
-      </div>
-    </div>
-  </section>
-
-  <section class="sec">
-    <div class="wrap">
-      <div class="sec-head"><h2 class="label sc" data-i18n="how.label">如何运作</h2></div>
-      <div class="cards three">
-        <article class="card" data-reveal="0">
-          <h3 data-i18n="card1.t">在你的机器上运行</h3>
-          <p data-i18n="card1.p">模型和日志都留在你的磁盘上。</p>
-        </article>
-        <article class="card" data-reveal="1">
-          <h3 data-i18n="card2.t">动手前先问你</h3>
-          <p data-i18n="card2.p">每次工具调用都要经过你能看到的策略。</p>
-        </article>
-        <article class="card" data-reveal="2">
-          <h3 data-i18n="card3.t">工具决定的哈希链日志</h3>
-          <p data-i18n="card3.p">每一步都带上一步的哈希。</p>
-        </article>
       </div>
     </div>
   </section>

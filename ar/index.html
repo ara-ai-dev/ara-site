@@ -40,8 +40,8 @@
 <meta name="twitter:description" content="شغّل آرا مع نماذج محلية من الطرفية أو المتصفح. اربط Ollama أو LM Studio وراجع طلبات الموافقة وسجل التدقيق المحلي.">
 <meta name="twitter:image" content="https://ara-ai-dev.github.io/ara-site/assets/og-ar.png">
 <meta name="color-scheme" content="dark light">
-<meta name="theme-color" content="#0B0906" media="(prefers-color-scheme: dark)">
-<meta name="theme-color" content="#F5F0E6" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#080B0D" media="(prefers-color-scheme: dark)">
+<meta name="theme-color" content="#F4F7F7" media="(prefers-color-scheme: light)">
 <script type="application/ld+json">
 {
  "@context": "https://schema.org",
@@ -96,7 +96,7 @@
     "ru",
     "es"
    ],
-   "screenshot": "https://ara-ai-dev.github.io/ara-site/assets/shot-0.1.20-en.png",
+   "screenshot": "https://ara-ai-dev.github.io/ara-site/assets/shot-0.1.32-home-en.png",
    "publisher": {
     "@id": "https://ara-ai-dev.github.io/ara-site/#org"
    },
@@ -148,7 +148,8 @@ window.ARA_ROUTES = {"en":{"index":"../","limits":"../limits.html"},"ar":{"index
 <header class="site-head">
   <div class="bar">
     <a class="brand" href="./" data-i18n-aria="brand.aria">
-      <span class="word" data-i18n="brand.name">Ara</span>
+      <span class="word"><span data-i18n="brand.name">Ara</span><span class="dot" aria-hidden="true">.</span></span>
+      <span class="brandtag" data-i18n="brand.tag">مساعد ذكاء اصطناعي محلي</span>
     </a>
     <div class="head-tools">
       <div class="lang-menu" data-lang-menu>
@@ -164,8 +165,8 @@ window.ARA_ROUTES = {"en":{"index":"../","limits":"../limits.html"},"ar":{"index
 
 <main id="top">
   <section class="hero wrap">
-    <h1 class="rise" style="--d:0ms" data-i18n="hero.h1">وكيل ذكاء اصطناعي محلي للطرفية</h1>
-    <p class="lede rise" style="--d:70ms" data-i18n="hero.lede">يعمل على جهازك، ويسأل قبل أن ينفّذ، ويحفظ سجلًا بالهاش لكل قرار أداة.</p>
+    <h1 class="rise" style="--d:0ms" data-i18n="hero.h1">وكيل ذكاء اصطناعي محلي لجهازك</h1>
+    <p class="lede rise" style="--d:70ms" data-i18n="hero.lede">نافذة وطرفية وبوت تيليجرام فوق نموذج على قرصك. يسأل قبل أن ينفّذ، وكل قرار يُكتب في سجل تستطيع التحقق منه.</p>
     <div class="acts rise" style="--d:140ms">
       <button type="button" class="btn p" data-demo-jump data-i18n="hero.see">شاهد كيف يعمل</button>
       <a class="btn g" href="limits.html" data-i18n="hero.limits">الحدود والبيانات</a>
@@ -193,15 +194,48 @@ window.ARA_ROUTES = {"en":{"index":"../","limits":"../limits.html"},"ar":{"index
     </div>
   </section>
 
-  <div class="wrap shot">
+  <div class="wrap-wide shot">
     <div class="matte">
-      <img alt="نافذة آرا عند التشغيل الأول: لوحة المحادثة، وقائمة الأقسام ومنها الإضافات، ومربع كتابة الرسائل." data-shot data-i18n-alt="shot.alt" decoding="async">
+      <img alt="نافذة آرا: شريط الأسطح، وبطاقة التشغيل، وخط التنفيذ من سجل التدقيق." data-shot="home" data-i18n-alt="shot.alt" decoding="async">
     </div>
-    <p class="cap" data-shot-cap><i aria-hidden="true"></i><span data-i18n="shot.cap">البناء المنشور، مفتوحًا للمرة الأولى: المحادثة، والأقسام التي يعرضها، ومربع كتابة الرسائل.</span></p>
+    <p class="cap" data-shot-cap><i aria-hidden="true"></i><span data-i18n="shot.cap">التطبيق على هذا الجهاز: شريط الأسطح، وبطاقة التشغيل، وخط التنفيذ مقروءًا من سجل التدقيق.</span></p>
     <p class="cap" data-shot-note hidden><span data-i18n="shot.none">الصورة على هذه الصفحة للواجهة الإنجليزية. وسيأتي تصوير بالعربية عندما يتوفر.</span></p>
   </div>
 
-
+  <section class="sec" id="inside">
+    <div class="wrap">
+      <div class="sec-head"><span class="label sc" data-i18n="inside.label">داخل التطبيق</span></div>
+      <h2 class="sec-lead" data-i18n="inside.h2">شريط واحد لكل الأسطح، وحالة الجهاز في مرأى منك.</h2>
+      <div class="features">
+        <article class="feature" data-reveal="0">
+          <div class="ftxt">
+            <span class="sc" data-i18n="perm.label">الصلاحيات</span>
+            <h3 data-i18n="perm.t">يسأل أولًا، والجواب يُكتب</h3>
+            <p data-i18n="perm.p1">القراءة والبحث يعملان. الكتابة وأوامر الشل والفحص وخوادم MCP والإضافات تُسأل أولًا، والسؤال يسمّي الأداة والملفات والمضيفات في الأمر.</p>
+            <p data-i18n="perm.p2">خمس عشرة دقيقة بلا جواب رفضٌ لا موافقة. وكل جواب يدخل سجلًا متسلسلًا بالتجزئة يُفحص عند كل تحميل، فيظهر أي سطر تغيّر.</p>
+          </div>
+          <div class="frame"><img alt="صفحة الصلاحيات: السياسة النافذة، وحالة السلسلة، وسجل القرارات." data-shot="permissions" data-i18n-alt="perm.alt" loading="lazy" decoding="async"></div>
+        </article>
+        <article class="feature" data-reveal="1">
+          <div class="ftxt">
+            <span class="sc" data-i18n="addons.label">الإضافات</span>
+            <h3 data-i18n="addons.t">متجر بتوقيع وسياج</h3>
+            <p data-i18n="addons.p1">فهرس واحد موقّع. يتحقق آرا من التوقيع قبل أن يعرض منه شيئًا، وكل حزمة تعلن ما تستطيع لمسه قبل التثبيت.</p>
+            <p data-i18n="addons.p2">والنواة تمسك هذا الحد، Landlock على لينكس، فالإضافة التي تتجاوز ما أعلنته يرفضها النظام بدل أن يُوثق بوعده.</p>
+          </div>
+          <div class="frame"><img alt="صفحة الإضافات: الفهرس الموقّع، وحزمتان مع الأذونات التي تعلنها كل منهما." data-shot="addons" data-i18n-alt="addons.alt" loading="lazy" decoding="async"></div>
+        </article>
+        <article class="feature" data-reveal="2">
+          <div class="ftxt">
+            <span class="sc" data-i18n="tools.label">الأدوات</span>
+            <h3 data-i18n="tools.t">كل أداة، وسياسة فئتها</h3>
+            <p data-i18n="tools.p1">القائمة كلها في مكان واحد: كل أداة يستطيع آرا استدعاءها، وفئتها، والزر الذي يوقفها. ولا شيء هنا يوسّع صلاحية بنفسه.</p>
+          </div>
+          <div class="frame"><img alt="صفحة الأدوات: كل أداة يستطيع آرا استدعاءها، وفئتها، وسياسة تلك الفئة." data-shot="tools" data-i18n-alt="tools.alt" loading="lazy" decoding="async"></div>
+        </article>
+      </div>
+    </div>
+  </section>
 
   <section class="sec" id="caps">
     <div class="wrap">
@@ -211,26 +245,6 @@ window.ARA_ROUTES = {"en":{"index":"../","limits":"../limits.html"},"ar":{"index
         <article class="card"><h3 data-i18n="cap1.t">يعمل مع نموذجك المحلي</h3><p data-i18n="cap1.p">يعمل آرا مع نموذج على جهازك عبر Ollama أو LM Studio أو vLLM أو llama-server، أو مع أي نقطة نهاية متوافقة مع OpenAI إن فضّلت نموذجًا بعيدًا. لا يأتي بنموذج معه؛ التشغيل الأول يجد ما يناسب الجهاز ويقول ما قاسه.</p></article>
         <article class="card"><h3 data-i18n="cap4.t">طرفية ومتصفح وتيليجرام</h3><p data-i18n="cap4.p">ملف واحد: واجهة طرفية، وواجهة ويب محلية على loopback مع رمز، وبوت تيليجرام مع Mini App. التطبيق المصغّر يحتاج نفقًا عامًا، وآرا يجهّزه بعد أن يعرض عليك الملف وبصمته فقط.</p></article>
         <article class="card"><h3 data-i18n="cap5.t">العربية وخمس لغات</h3><p data-i18n="cap5.p">الواجهة مترجمة إلى العربية بتخطيط من اليمين إلى اليسار، ومعها التركية والصينية والروسية والإسبانية. الإنجليزية هي الأصل، والعربية مكتوبة بالفصحى.</p></article>
-      </div>
-    </div>
-  </section>
-
-  <section class="sec">
-    <div class="wrap">
-      <div class="sec-head"><h2 class="label sc" data-i18n="how.label">كيف يعمل</h2></div>
-      <div class="cards three">
-        <article class="card" data-reveal="0">
-          <h3 data-i18n="card1.t">يعمل على جهازك</h3>
-          <p data-i18n="card1.p">النموذج والسجل على قرصك.</p>
-        </article>
-        <article class="card" data-reveal="1">
-          <h3 data-i18n="card2.t">يسأل قبل أن ينفّذ</h3>
-          <p data-i18n="card2.p">كل استدعاء أداة يمرّ على سياسة تراها.</p>
-        </article>
-        <article class="card" data-reveal="2">
-          <h3 data-i18n="card3.t">سجل متسلسل بالهاش لكل قرار أداة</h3>
-          <p data-i18n="card3.p">كل خطوة تحمل بصمة التي قبلها.</p>
-        </article>
       </div>
     </div>
   </section>

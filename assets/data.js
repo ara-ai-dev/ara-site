@@ -36,12 +36,29 @@ window.ARA = {
      page, `ara ui`, photographed at 1440. It is the English interface, so it
      fills the English page only - the rule is that a capture is shown on the
      page of its own language, never translated by cropping or swapping. */
+  /* The captures are the shipped 0.1.32 binary: run from the tarball on this
+     page, `ara ui`, photographed at 1440 (and at 390 for the phone file). Four
+     places in the app, one file each. A page shows its own language's captures
+     where they exist and the English ones otherwise, with the note that says
+     so: a capture is never translated by cropping or by swapping a label. */
   shots: {
-    en: "assets/shot-0.1.20-en.png"
+    en: {
+      home: "assets/shot-0.1.32-home-en.png",
+      permissions: "assets/shot-0.1.32-permissions-en.png",
+      addons: "assets/shot-0.1.32-addons-en.png",
+      tools: "assets/shot-0.1.32-tools-en.png"
+    },
+    ar: {
+      home: "assets/shot-0.1.32-home-ar.png",
+      permissions: "assets/shot-0.1.32-permissions-ar.png",
+      addons: "assets/shot-0.1.32-addons-ar.png",
+      tools: "assets/shot-0.1.32-tools-ar.png"
+    }
   },
   /* the same window at 390, its own file and its own ratio */
   shotsPhone: {
-    en: "assets/shot-0.1.20-phone-en.png"
+    en: "assets/shot-0.1.32-home-phone-en.png",
+    ar: "assets/shot-0.1.32-home-phone-ar.png"
   },
 
   // Contact. The address is held as two parts and joined in the browser, so the

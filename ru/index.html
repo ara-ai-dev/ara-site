@@ -40,8 +40,8 @@
 <meta name="twitter:description" content="Запускайте Ara с локальными моделями в терминале или браузере. Подключайте Ollama или LM Studio, проверяйте запросы и журнал аудита.">
 <meta name="twitter:image" content="https://ara-ai-dev.github.io/ara-site/assets/og-ru.png">
 <meta name="color-scheme" content="dark light">
-<meta name="theme-color" content="#0B0906" media="(prefers-color-scheme: dark)">
-<meta name="theme-color" content="#F5F0E6" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#080B0D" media="(prefers-color-scheme: dark)">
+<meta name="theme-color" content="#F4F7F7" media="(prefers-color-scheme: light)">
 <script type="application/ld+json">
 {
  "@context": "https://schema.org",
@@ -96,7 +96,7 @@
     "ru",
     "es"
    ],
-   "screenshot": "https://ara-ai-dev.github.io/ara-site/assets/shot-0.1.20-en.png",
+   "screenshot": "https://ara-ai-dev.github.io/ara-site/assets/shot-0.1.32-home-en.png",
    "publisher": {
     "@id": "https://ara-ai-dev.github.io/ara-site/#org"
    },
@@ -148,7 +148,8 @@ window.ARA_ROUTES = {"en":{"index":"../","limits":"../limits.html"},"ar":{"index
 <header class="site-head">
   <div class="bar">
     <a class="brand" href="./" data-i18n-aria="brand.aria">
-      <span class="word" data-i18n="brand.name">Ara</span>
+      <span class="word"><span data-i18n="brand.name">Ara</span><span class="dot" aria-hidden="true">.</span></span>
+      <span class="brandtag" data-i18n="brand.tag">Локальный ИИ-ассистент</span>
     </a>
     <div class="head-tools">
       <div class="lang-menu" data-lang-menu>
@@ -164,8 +165,8 @@ window.ARA_ROUTES = {"en":{"index":"../","limits":"../limits.html"},"ar":{"index
 
 <main id="top">
   <section class="hero wrap">
-    <h1 class="rise" style="--d:0ms" data-i18n="hero.h1">Локальный ИИ-агент в вашем терминале</h1>
-    <p class="lede rise" style="--d:70ms" data-i18n="hero.lede">Работает на вашей машине, спрашивает перед действием и ведёт журнал каждого решения инструмента в хеш-цепочке.</p>
+    <h1 class="rise" style="--d:0ms" data-i18n="hero.h1">Локальный ИИ-агент для вашей машины</h1>
+    <p class="lede rise" style="--d:70ms" data-i18n="hero.lede">Окно, терминал и бот в Telegram поверх модели на вашем диске. Он спрашивает перед действием, и каждое решение попадает в запись, которую можно проверить.</p>
     <div class="acts rise" style="--d:140ms">
       <button type="button" class="btn p" data-demo-jump data-i18n="hero.see">Посмотреть, как это работает</button>
       <a class="btn g" href="limits.html" data-i18n="hero.limits">Границы и данные</a>
@@ -193,15 +194,48 @@ window.ARA_ROUTES = {"en":{"index":"../","limits":"../limits.html"},"ar":{"index
     </div>
   </section>
 
-  <div class="wrap shot">
+  <div class="wrap-wide shot">
     <div class="matte">
-      <img alt="Окно Ara при первом запуске: панель разговора, список панелей, включая «Расширения», и поле ввода сообщения." data-shot data-i18n-alt="shot.alt" decoding="async">
+      <img alt="Окно Ara: панель экранов, карточка среды выполнения и лента выполнения из журнала аудита." data-shot="home" data-i18n-alt="shot.alt" decoding="async">
     </div>
-    <p class="cap" data-shot-cap><i aria-hidden="true"></i><span data-i18n="shot.cap">Опубликованная сборка при первом запуске: разговор, предлагаемые панели и поле ввода сообщения.</span></p>
+    <p class="cap" data-shot-cap><i aria-hidden="true"></i><span data-i18n="shot.cap">Приложение на этой машине: панель экранов, карточка среды выполнения и лента выполнения, прочитанная из журнала аудита.</span></p>
     <p class="cap" data-shot-note hidden><span data-i18n="shot.none">Снимок на этой странице — английский интерфейс. Снимок на этом языке появится, когда он будет.</span></p>
   </div>
 
-
+  <section class="sec" id="inside">
+    <div class="wrap">
+      <div class="sec-head"><span class="label sc" data-i18n="inside.label">Внутри приложения</span></div>
+      <h2 class="sec-lead" data-i18n="inside.h2">Одна панель для всех экранов, состояние машины на виду.</h2>
+      <div class="features">
+        <article class="feature" data-reveal="0">
+          <div class="ftxt">
+            <span class="sc" data-i18n="perm.label">Разрешения</span>
+            <h3 data-i18n="perm.t">Сначала спрашивает, потом записывает ответ</h3>
+            <p data-i18n="perm.p1">Чтение и поиск выполняются. Запись, команды оболочки, сканирование, серверы MCP и расширения сначала спрашивают: в вопросе названы инструмент, файлы и хосты из команды.</p>
+            <p data-i18n="perm.p2">Пятнадцать минут без ответа — это отказ, а не разрешение. Каждый ответ попадает в запись с хеш-цепочкой, которая проверяется при каждой загрузке, поэтому изменённая строка видна.</p>
+          </div>
+          <div class="frame"><img alt="Страница разрешений: действующая политика, состояние цепочки и журнал решений." data-shot="permissions" data-i18n-alt="perm.alt" loading="lazy" decoding="async"></div>
+        </article>
+        <article class="feature" data-reveal="1">
+          <div class="ftxt">
+            <span class="sc" data-i18n="addons.label">Расширения</span>
+            <h3 data-i18n="addons.t">Магазин с подписью и оградой</h3>
+            <p data-i18n="addons.p1">Один подписанный каталог. Ara проверяет подпись, прежде чем что-то из него показать, и каждый пакет объявляет, к чему имеет доступ, ещё до установки.</p>
+            <p data-i18n="addons.p2">Эту границу держит ядро — Landlock в Linux, — поэтому расширение, зашедшее дальше, получает отказ от системы, а не кредит доверия.</p>
+          </div>
+          <div class="frame"><img alt="Страница расширений: подписанный каталог и два пакета с объявленными разрешениями." data-shot="addons" data-i18n-alt="addons.alt" loading="lazy" decoding="async"></div>
+        </article>
+        <article class="feature" data-reveal="2">
+          <div class="ftxt">
+            <span class="sc" data-i18n="tools.label">Инструменты</span>
+            <h3 data-i18n="tools.t">Каждый инструмент и политика его класса</h3>
+            <p data-i18n="tools.p1">Весь список в одном месте: каждый инструмент, который может вызвать Ara, его класс и переключатель, который его отключает. Ничто здесь само по себе не расширяет разрешения.</p>
+          </div>
+          <div class="frame"><img alt="Страница инструментов: каждый инструмент, который может вызвать Ara, его класс и политика этого класса." data-shot="tools" data-i18n-alt="tools.alt" loading="lazy" decoding="async"></div>
+        </article>
+      </div>
+    </div>
+  </section>
 
   <section class="sec" id="caps">
     <div class="wrap">
@@ -211,26 +245,6 @@ window.ARA_ROUTES = {"en":{"index":"../","limits":"../limits.html"},"ar":{"index
         <article class="card"><h3 data-i18n="cap1.t">Работает на вашей модели</h3><p data-i18n="cap1.p">Ara работает с моделью на вашей машине через Ollama, LM Studio, vLLM или llama-server, либо с любой совместимой с OpenAI точкой входа, если вы предпочитаете удалённую модель. Модель не входит в комплект: первый запуск находит подходящую и сообщает, что он измерил.</p></article>
         <article class="card"><h3 data-i18n="cap4.t">Терминал, браузер, Telegram</h3><p data-i18n="cap4.p">Один файл: интерфейс в терминале, локальный веб-интерфейс на loopback с токеном и бот Telegram с Mini App. Для Mini App нужен публичный туннель, и Ara настраивает его, только показав вам файл и его контрольную сумму.</p></article>
         <article class="card"><h3 data-i18n="cap5.t">Арабский и ещё пять</h3><p data-i18n="cap5.p">Интерфейс переведён на арабский с раскладкой справа налево, а также на турецкий, китайский, русский и испанский. Исходный язык — английский.</p></article>
-      </div>
-    </div>
-  </section>
-
-  <section class="sec">
-    <div class="wrap">
-      <div class="sec-head"><h2 class="label sc" data-i18n="how.label">Как это работает</h2></div>
-      <div class="cards three">
-        <article class="card" data-reveal="0">
-          <h3 data-i18n="card1.t">Работает на вашей машине</h3>
-          <p data-i18n="card1.p">Модель и журнал остаются на вашем диске.</p>
-        </article>
-        <article class="card" data-reveal="1">
-          <h3 data-i18n="card2.t">Спрашивает перед действием</h3>
-          <p data-i18n="card2.p">Каждый вызов инструмента проходит через политику, которую вы видите.</p>
-        </article>
-        <article class="card" data-reveal="2">
-          <h3 data-i18n="card3.t">Журнал решений инструментов в хеш-цепочке</h3>
-          <p data-i18n="card3.p">Каждый шаг несёт хеш предыдущего.</p>
-        </article>
       </div>
     </div>
   </section>

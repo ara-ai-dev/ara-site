@@ -40,8 +40,8 @@
 <meta name="twitter:description" content="Run Ara with local models in your terminal or browser. Connect Ollama or LM Studio, review tool approvals, and check a local audit log.">
 <meta name="twitter:image" content="https://ara-ai-dev.github.io/ara-site/assets/og-en.png">
 <meta name="color-scheme" content="dark light">
-<meta name="theme-color" content="#0B0906" media="(prefers-color-scheme: dark)">
-<meta name="theme-color" content="#F5F0E6" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#080B0D" media="(prefers-color-scheme: dark)">
+<meta name="theme-color" content="#F4F7F7" media="(prefers-color-scheme: light)">
 <script type="application/ld+json">
 {
  "@context": "https://schema.org",
@@ -96,7 +96,7 @@
     "ru",
     "es"
    ],
-   "screenshot": "https://ara-ai-dev.github.io/ara-site/assets/shot-0.1.20-en.png",
+   "screenshot": "https://ara-ai-dev.github.io/ara-site/assets/shot-0.1.32-home-en.png",
    "publisher": {
     "@id": "https://ara-ai-dev.github.io/ara-site/#org"
    },
@@ -148,7 +148,8 @@ window.ARA_ROUTES = {"en":{"index":"./","limits":"limits.html"},"ar":{"index":"a
 <header class="site-head">
   <div class="bar">
     <a class="brand" href="index.html" data-i18n-aria="brand.aria">
-      <span class="word" data-i18n="brand.name">Ara</span>
+      <span class="word"><span data-i18n="brand.name">Ara</span><span class="dot" aria-hidden="true">.</span></span>
+      <span class="brandtag" data-i18n="brand.tag">Local AI Assistant</span>
     </a>
     <div class="head-tools">
       <div class="lang-menu" data-lang-menu>
@@ -164,8 +165,8 @@ window.ARA_ROUTES = {"en":{"index":"./","limits":"limits.html"},"ar":{"index":"a
 
 <main id="top">
   <section class="hero wrap">
-    <h1 class="rise" style="--d:0ms" data-i18n="hero.h1">Local AI agent for your terminal</h1>
-    <p class="lede rise" style="--d:70ms" data-i18n="hero.lede">It runs on your machine, asks before it acts, and keeps a hash-chained log of every tool decision.</p>
+    <h1 class="rise" style="--d:0ms" data-i18n="hero.h1">Local AI agent for your machine</h1>
+    <p class="lede rise" style="--d:70ms" data-i18n="hero.lede">A window, a terminal and a Telegram bot over a model on your own disk. It asks before it acts, and every decision goes into a record you can check.</p>
     <div class="acts rise" style="--d:140ms">
       <button type="button" class="btn p" data-demo-jump data-i18n="hero.see">See how it works</button>
       <a class="btn g" href="limits.html" data-i18n="hero.limits">Limits & data</a>
@@ -193,15 +194,48 @@ window.ARA_ROUTES = {"en":{"index":"./","limits":"limits.html"},"ar":{"index":"a
     </div>
   </section>
 
-  <div class="wrap shot">
+  <div class="wrap-wide shot">
     <div class="matte">
-      <img alt="Ara's window at first run: the conversation pane, the list of panes including Add-ons, and the message composer." data-shot data-i18n-alt="shot.alt" decoding="async">
+      <img alt="The Ara window: a rail of surfaces, the runtime card, and the execution timeline from the audit log." data-shot="home" data-i18n-alt="shot.alt" decoding="async">
     </div>
-    <p class="cap" data-shot-cap><i aria-hidden="true"></i><span data-i18n="shot.cap">The shipped build, opened for the first time: the conversation, the panes it offers, and the composer.</span></p>
+    <p class="cap" data-shot-cap><i aria-hidden="true"></i><span data-i18n="shot.cap">The app on this machine: the rail of surfaces, the runtime card, and the execution timeline read from the audit log.</span></p>
     <p class="cap" data-shot-note hidden><span data-i18n="shot.none">The capture on this page is of the English interface. A capture in this language follows when one exists.</span></p>
   </div>
 
-
+  <section class="sec" id="inside">
+    <div class="wrap">
+      <div class="sec-head"><span class="label sc" data-i18n="inside.label">Inside the app</span></div>
+      <h2 class="sec-lead" data-i18n="inside.h2">One rail for every surface, and the state of the machine in view.</h2>
+      <div class="features">
+        <article class="feature" data-reveal="0">
+          <div class="ftxt">
+            <span class="sc" data-i18n="perm.label">Permissions</span>
+            <h3 data-i18n="perm.t">It asks first, and the answer is written down</h3>
+            <p data-i18n="perm.p1">Reading and searching run. Writing, shell commands, scans, MCP servers and add-ons ask first, and the question names the tool, the files and the hosts in the command.</p>
+            <p data-i18n="perm.p2">Fifteen minutes with no answer is a denial, never an allow. Every answer goes into a hash-chained record that is checked on each load, so a changed line shows.</p>
+          </div>
+          <div class="frame"><img alt="The Permissions page: the policy in force, the state of the chain, and the decision record." data-shot="permissions" data-i18n-alt="perm.alt" loading="lazy" decoding="async"></div>
+        </article>
+        <article class="feature" data-reveal="1">
+          <div class="ftxt">
+            <span class="sc" data-i18n="addons.label">Add-ons</span>
+            <h3 data-i18n="addons.t">A store with a signature and a fence</h3>
+            <p data-i18n="addons.p1">One signed catalogue. Ara verifies the signature before it shows anything from it, and each package declares what it may touch before you install it.</p>
+            <p data-i18n="addons.p2">The kernel holds that line, Landlock on Linux, so an add-on that reaches further is refused by the system rather than trusted to keep a promise.</p>
+          </div>
+          <div class="frame"><img alt="The Add-ons page: the signed catalogue, and two packages with the permissions each declares." data-shot="addons" data-i18n-alt="addons.alt" loading="lazy" decoding="async"></div>
+        </article>
+        <article class="feature" data-reveal="2">
+          <div class="ftxt">
+            <span class="sc" data-i18n="tools.label">Tools</span>
+            <h3 data-i18n="tools.t">Every tool, and the policy for its class</h3>
+            <p data-i18n="tools.p1">The whole list in one place: every tool Ara can call, the class it belongs to, and the switch that turns it off. Nothing here widens a permission by itself.</p>
+          </div>
+          <div class="frame"><img alt="The Tools page: every tool Ara can call, its class, and the policy for that class." data-shot="tools" data-i18n-alt="tools.alt" loading="lazy" decoding="async"></div>
+        </article>
+      </div>
+    </div>
+  </section>
 
   <section class="sec" id="caps">
     <div class="wrap">
@@ -211,26 +245,6 @@ window.ARA_ROUTES = {"en":{"index":"./","limits":"limits.html"},"ar":{"index":"a
         <article class="card"><h3 data-i18n="cap1.t">Runs on your own model</h3><p data-i18n="cap1.p">Ara works with a model on your machine through Ollama, LM Studio, vLLM or llama-server, or with any OpenAI-compatible endpoint if you would rather use a remote one. No model is bundled; the first run finds what fits and says what it measured.</p></article>
         <article class="card"><h3 data-i18n="cap4.t">Terminal, browser, Telegram</h3><p data-i18n="cap4.p">One binary: a terminal interface, a local web UI on loopback with a token, and a Telegram bot with a Mini App. The Mini App needs a public tunnel, which Ara sets up only after showing you the file and its checksum.</p></article>
         <article class="card"><h3 data-i18n="cap5.t">Arabic, and five more</h3><p data-i18n="cap5.p">The interface is translated into Arabic with a right-to-left layout, plus Turkish, Chinese, Russian and Spanish. English is the source, and the Arabic is written in Modern Standard Arabic.</p></article>
-      </div>
-    </div>
-  </section>
-
-  <section class="sec">
-    <div class="wrap">
-      <div class="sec-head"><h2 class="label sc" data-i18n="how.label">How it works</h2></div>
-      <div class="cards three">
-        <article class="card" data-reveal="0">
-          <h3 data-i18n="card1.t">Runs on your machine</h3>
-          <p data-i18n="card1.p">The model and the log stay on your disk.</p>
-        </article>
-        <article class="card" data-reveal="1">
-          <h3 data-i18n="card2.t">Asks before it acts</h3>
-          <p data-i18n="card2.p">Every tool call goes through a policy you can see.</p>
-        </article>
-        <article class="card" data-reveal="2">
-          <h3 data-i18n="card3.t">A hash-chained log of tool decisions</h3>
-          <p data-i18n="card3.p">Every step carries the hash of the one before it.</p>
-        </article>
       </div>
     </div>
   </section>

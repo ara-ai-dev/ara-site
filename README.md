@@ -7,7 +7,7 @@ analytics, no third-party requests. Open `index.html` and it works.
 
     index.html          the main page
     limits.html         limits, data, files, first run, credit
-    assets/styles.css   all styling, dark like the product
+    assets/styles.css   all styling, on the app's own tokens
     assets/app.js       language, copy, release facts, motion
     assets/i18n.js      every string on both pages, in six languages
     assets/data.js      release facts: version, files, contact, credit
@@ -48,20 +48,24 @@ finished exchange and nothing else moves.
   limits page answer with a tick for a moment.
 - One slow drifting glow behind the hero: a transform on a gradient, no canvas.
 
-## The screenshot
+## The captures
 
-`index.html` carries `assets/shots/app.png`, a real capture of the running app
-at 1600x882, inside `.shot-frame`: 12px corners like the demo window, one 1px
-border at the same weight, no shadow, no window chrome, never drawn above its
-native 1600px. The frame keeps the image's own ratio, so the layout is settled
-before anyone loads it.
+`index.html` shows four places in the app, each a real capture of the running
+binary: the window (Home), Permissions, Add-ons and Tools. They are 0.1.32 run
+from the tarball on this page, `ara ui`, photographed at 1440x760; the phone
+file is the same window at 390x844. Nothing is redrawn, mocked or cropped into a
+shape it was not photographed in.
 
-The frame starts right after the caption that closes the command block, and its
-top edge lands above the fold at 1440, 1280 and 390. That is deliberate: the
-product is the reason to keep reading.
+A page shows the captures of its own language where they exist (`en`, `ar`) and
+the English ones otherwise, with the note under the window that says which
+interface is in the picture. The paths live in `assets/data.js`; a language page
+lives one folder down, so `assets/app.js` puts that step in front of the paths it
+reads from there. Alt text lives in the translation table as `shot.alt` and
+`perm.alt` / `addons.alt` / `tools.alt`.
 
-Do not replace it with a mock, a redrawn interface, or a screenshot of anything
-other than the app itself. Alt text lives in the translation table as `shot.alt`.
+The window sits in the wide column (`--col-wide`), the prose in `--col`: the
+product is wider than the words about it, and the frames inside the page take
+the prose column so no section has a second left edge.
 
 ## Release facts
 

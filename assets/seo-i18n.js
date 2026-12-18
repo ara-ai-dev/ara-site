@@ -23,7 +23,7 @@ window.ARA_SEO_I18N = {
       "data.cloudp": "If you choose a hosted model, Ara sends prompts and context to the provider you configure.",
       "lim.2": "A Linux x86_64 build is published. The Windows x86_64 download has only been checked under Wine, not on native Windows.",
       "data.cloudtag": "",
-      "hero.h1": "Local AI agent for your terminal",
+      "hero.h1": "Local AI agent for your machine",
 
       "caps.label": "What is in it",
       "caps.h2": "Run local models with Ara",
@@ -58,7 +58,7 @@ window.ARA_SEO_I18N = {
       "data.cloudp": "إذا اخترت نموذجًا مستضافًا، يرسل آرا المطالبات والسياق إلى المزوّد الذي تضبطه.",
       "lim.2": "تتوفر نسخة لينكس x86_64. اختُبر ملف ويندوز x86_64 تحت Wine فقط، وليس على ويندوز مباشرة.",
       "data.cloudtag": "",
-      "hero.h1": "وكيل ذكاء اصطناعي محلي للطرفية",
+      "hero.h1": "وكيل ذكاء اصطناعي محلي لجهازك",
 
       "caps.label": "المزايا",
       "caps.h2": "تشغيل النماذج المحلية مع آرا",
@@ -93,7 +93,7 @@ window.ARA_SEO_I18N = {
       "data.cloudp": "Barındırılan bir model seçerseniz Ara, istemleri ve bağlamı ayarladığınız sağlayıcıya gönderir.",
       "lim.2": "Linux x86_64 sürümü yayımlandı. Windows x86_64 dosyası yalnızca Wine altında kontrol edildi, doğrudan Windows üzerinde denenmedi.",
       "data.cloudtag": "",
-      "hero.h1": "Terminalinizde yerel yapay zekâ ajanı",
+      "hero.h1": "Makineniz için yerel yapay zekâ ajanı",
 
       "caps.label": "İçinde ne var",
       "caps.h2": "Ara ile yerel modeller",
@@ -128,7 +128,7 @@ window.ARA_SEO_I18N = {
       "data.cloudp": "如果选择托管模型，Ara 会将提示和上下文发送给你配置的提供商。",
       "lim.2": "已发布 Linux x86_64 版本。Windows x86_64 文件仅在 Wine 下检查过，未在原生 Windows 上验证。",
       "data.cloudtag": "",
-      "hero.h1": "终端里的本地 AI 智能体",
+      "hero.h1": "面向你自己机器的本地 AI 智能体",
 
       "caps.label": "包含什么",
       "caps.h2": "在 Ara 中使用本地模型",
@@ -163,7 +163,7 @@ window.ARA_SEO_I18N = {
       "data.cloudp": "Если вы выберете удалённую модель, Ara отправит запросы и контекст выбранному провайдеру.",
       "lim.2": "Доступна сборка Linux x86_64. Файл Windows x86_64 проверен только в Wine, не в самой Windows.",
       "data.cloudtag": "",
-      "hero.h1": "Локальный ИИ-агент в вашем терминале",
+      "hero.h1": "Локальный ИИ-агент для вашей машины",
 
       "caps.label": "Что внутри",
       "caps.h2": "Локальные модели в Ara",
@@ -198,7 +198,7 @@ window.ARA_SEO_I18N = {
       "data.cloudp": "Si eliges un modelo alojado, Ara envía las solicitudes y el contexto al proveedor que configures.",
       "lim.2": "Hay una versión de Linux x86_64. La descarga de Windows x86_64 se ha comprobado solo en Wine, no en Windows nativo.",
       "data.cloudtag": "",
-      "hero.h1": "Un agente de IA local en tu terminal",
+      "hero.h1": "Un agente de IA local para tu máquina",
 
       "caps.label": "Qué incluye",
       "caps.h2": "Modelos locales con Ara",

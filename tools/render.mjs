@@ -201,7 +201,7 @@ function jsonld(lang, page) {
       isAccessibleForFree: true,
       offers: { "@type": "Offer", price: "0", priceCurrency: "USD" },
       inLanguage: LANGS,
-      screenshot: `${ORIGIN}/assets/shot-0.1.20-en.png`,
+      screenshot: `${ORIGIN}/assets/shot-0.1.32-home-en.png`,
       publisher: { "@id": `${ORIGIN}/#org` },
       featureList: [
         (I18N[lang].t["cap2.t"] || "").replace(/<[^>]+>/g, ""),
@@ -266,8 +266,8 @@ ${alts}
 <meta name="twitter:description" content="${esc(desc)}">
 <meta name="twitter:image" content="${image}">
 <meta name="color-scheme" content="dark light">
-<meta name="theme-color" content="#0B0906" media="(prefers-color-scheme: dark)">
-<meta name="theme-color" content="#F5F0E6" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#080B0D" media="(prefers-color-scheme: dark)">
+<meta name="theme-color" content="#F4F7F7" media="(prefers-color-scheme: light)">
 <script type="application/ld+json">
 ${ld}
 </script>

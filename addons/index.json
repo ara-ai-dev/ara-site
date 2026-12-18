@@ -1,6 +1,6 @@
 {
   "schema": 1,
-  "updated": "2026-12-18T19:37:15Z",
+  "updated": "2026-12-18T19:38:41Z",
   "addons": [
     {
       "id": "notes",
@@ -26,15 +26,15 @@
           "os": "linux",
           "arch": "x86_64",
           "url": "https://ara-ai-dev.github.io/ara-site/addons/dl/notes-1.1.0.tar.gz",
-          "sha256": "f3f3090bae2009f9b0100c6dc06f4e437f05120c3b120e8ee29ab38ea00cf62d",
-          "size": 2102
+          "sha256": "753a3fa169bf99c104a4d523876bf5eb79f8ac914a5690765a1c15de777fe39a",
+          "size": 2104
         },
         {
           "os": "linux",
           "arch": "aarch64",
           "url": "https://ara-ai-dev.github.io/ara-site/addons/dl/notes-1.1.0.tar.gz",
-          "sha256": "f3f3090bae2009f9b0100c6dc06f4e437f05120c3b120e8ee29ab38ea00cf62d",
-          "size": 2102
+          "sha256": "753a3fa169bf99c104a4d523876bf5eb79f8ac914a5690765a1c15de777fe39a",
+          "size": 2104
         }
       ]
     },
@@ -60,15 +60,15 @@
           "os": "linux",
           "arch": "x86_64",
           "url": "https://ara-ai-dev.github.io/ara-site/addons/dl/webread-1.1.1.tar.gz",
-          "sha256": "5b1d3827495397baadba8945af8586c21dd4d22b6fd611f7870b81671b6b8f80",
-          "size": 1995
+          "sha256": "a6ce0fe11d38925741b306e2f433c89d687f1acb71e9ee0820a475fb00a213a5",
+          "size": 1992
         },
         {
           "os": "linux",
           "arch": "aarch64",
           "url": "https://ara-ai-dev.github.io/ara-site/addons/dl/webread-1.1.1.tar.gz",
-          "sha256": "5b1d3827495397baadba8945af8586c21dd4d22b6fd611f7870b81671b6b8f80",
-          "size": 1995
+          "sha256": "a6ce0fe11d38925741b306e2f433c89d687f1acb71e9ee0820a475fb00a213a5",
+          "size": 1992
         }
       ]
     }

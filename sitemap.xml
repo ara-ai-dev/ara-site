@@ -121,4 +121,8 @@
     <xhtml:link rel="alternate" hreflang="es" href="https://ara-ai-dev.github.io/ara-site/es/limits.html"/>
     <xhtml:link rel="alternate" hreflang="x-default" href="https://ara-ai-dev.github.io/ara-site/limits.html"/>
   </url>
+  <url><loc>https://ara-ai-dev.github.io/ara-site/guides/ollama.html</loc></url>
+  <url><loc>https://ara-ai-dev.github.io/ara-site/ar/guides/ollama.html</loc></url>
+  <url><loc>https://ara-ai-dev.github.io/ara-site/guides/approvals.html</loc></url>
+  <url><loc>https://ara-ai-dev.github.io/ara-site/ar/guides/approvals.html</loc></url>
 </urlset>

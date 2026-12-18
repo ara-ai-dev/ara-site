@@ -15,6 +15,9 @@ window.ARA_SEO_I18N = {
     meta: {"title": "Ara Local AI Agent for Ollama and LM Studio", "desc": "Run Ara with local models in your terminal or browser. Connect Ollama or LM Studio, review tool approvals, and check a local audit log."},
     limitsMeta: {"title": "Limits, privacy and downloads | Ara", "desc": "Check which platforms Ara has been tested on, where model data goes, and how to verify your Linux or Windows download."},
     t: {
+      "guides.title": "Guides",
+      "guides.ollama": "Run Ara locally with Ollama",
+      "guides.approvals": "Review tool approvals and the audit log",
       "dl.what": "Ara can run the model on your machine and writes its audit log locally. Setup, update checks and network tools can use the network.",
       "data.localp": "Ara can run the model on your machine and writes its audit log locally. Setup, update checks and network tools can use the network.",
       "data.cloudp": "If you choose a hosted model, Ara sends prompts and context to the provider you configure.",
@@ -47,6 +50,9 @@ window.ARA_SEO_I18N = {
     meta: {"title": "آرا | وكيل ذكاء اصطناعي محلي يدعم Ollama وLM Studio", "desc": "شغّل آرا مع نماذج محلية من الطرفية أو المتصفح. اربط Ollama أو LM Studio وراجع طلبات الموافقة وسجل التدقيق المحلي."},
     limitsMeta: {"title": "الحدود والخصوصية والتنزيل | آرا", "desc": "تعرّف على المنصات التي اختُبر عليها آرا، وأين تذهب بيانات النموذج، وكيف تتحقق من ملفات تنزيل لينكس وويندوز."},
     t: {
+      "guides.title": "أدلة الاستخدام",
+      "guides.ollama": "تشغيل آرا محليًا مع Ollama (بالإنجليزية)",
+      "guides.approvals": "مراجعة الموافقات وسجل التدقيق (بالإنجليزية)",
       "dl.what": "يمكن لآرا تشغيل النموذج على جهازك، ويكتب سجل التدقيق محليًا. قد يستخدم الإعداد والتحقق من التحديثات وأدوات الشبكة اتصالًا بالإنترنت.",
       "data.localp": "يمكن لآرا تشغيل النموذج على جهازك، ويكتب سجل التدقيق محليًا. قد يستخدم الإعداد والتحقق من التحديثات وأدوات الشبكة اتصالًا بالإنترنت.",
       "data.cloudp": "إذا اخترت نموذجًا مستضافًا، يرسل آرا المطالبات والسياق إلى المزوّد الذي تضبطه.",
@@ -79,6 +85,9 @@ window.ARA_SEO_I18N = {
     meta: {"title": "Ara: Ollama ve LM Studio için yerel yapay zekâ ajanı", "desc": "Ara ile yerel modelleri terminalde veya tarayıcıda kullanın. Ollama ya da LM Studio’yu bağlayın, araç izinlerini ve denetim kaydını inceleyin."},
     limitsMeta: {"title": "Sınırlar, gizlilik ve indirmeler | Ara", "desc": "Ara’nın hangi platformlarda denendiğini, model verilerinin nereye gittiğini ve Linux ile Windows indirmelerini nasıl doğrulayacağınızı öğrenin."},
     t: {
+      "guides.title": "Kılavuzlar",
+      "guides.ollama": "Ara’yı Ollama ile çalıştırın (İngilizce)",
+      "guides.approvals": "Araç izinleri ve denetim kaydı (İngilizce)",
       "dl.what": "Ara modeli cihazınızda çalıştırabilir ve denetim kaydını yerel olarak tutar. Kurulum, güncelleme kontrolleri ve ağ araçları ağ bağlantısı kullanabilir.",
       "data.localp": "Ara modeli cihazınızda çalıştırabilir ve denetim kaydını yerel olarak tutar. Kurulum, güncelleme kontrolleri ve ağ araçları ağ bağlantısı kullanabilir.",
       "data.cloudp": "Barındırılan bir model seçerseniz Ara, istemleri ve bağlamı ayarladığınız sağlayıcıya gönderir.",
@@ -111,6 +120,9 @@ window.ARA_SEO_I18N = {
     meta: {"title": "Ara 本地 AI 智能体：支持 Ollama 和 LM Studio", "desc": "在终端或浏览器中使用 Ara 运行本地模型。连接 Ollama 或 LM Studio，审批工具操作并查看本地审计日志。"},
     limitsMeta: {"title": "限制、隐私与下载 | Ara", "desc": "了解 Ara 已测试的平台、模型数据的去向，以及如何校验 Linux 和 Windows 下载文件。"},
     t: {
+      "guides.title": "使用指南",
+      "guides.ollama": "通过 Ollama 在本地运行 Ara（英文）",
+      "guides.approvals": "查看工具审批和审计日志（英文）",
       "dl.what": "Ara 可以在本机运行模型，并在本地保存审计日志。设置、更新检查和网络工具可能会使用网络。",
       "data.localp": "Ara 可以在本机运行模型，并在本地保存审计日志。设置、更新检查和网络工具可能会使用网络。",
       "data.cloudp": "如果选择托管模型，Ara 会将提示和上下文发送给你配置的提供商。",
@@ -143,6 +155,9 @@ window.ARA_SEO_I18N = {
     meta: {"title": "Ara: локальный ИИ-агент для Ollama и LM Studio", "desc": "Запускайте Ara с локальными моделями в терминале или браузере. Подключайте Ollama или LM Studio, проверяйте запросы и журнал аудита."},
     limitsMeta: {"title": "Ограничения, данные и загрузка | Ara", "desc": "Проверенные платформы, обработка данных модели и проверка файлов для Linux и Windows."},
     t: {
+      "guides.title": "Руководства",
+      "guides.ollama": "Запустите Ara с Ollama (на английском)",
+      "guides.approvals": "Разрешения и журнал аудита (на английском)",
       "dl.what": "Ara может запускать модель на вашем компьютере и хранит журнал аудита локально. Настройка, проверка обновлений и сетевые инструменты могут использовать сеть.",
       "data.localp": "Ara может запускать модель на вашем компьютере и хранит журнал аудита локально. Настройка, проверка обновлений и сетевые инструменты могут использовать сеть.",
       "data.cloudp": "Если вы выберете удалённую модель, Ara отправит запросы и контекст выбранному провайдеру.",
@@ -175,6 +190,9 @@ window.ARA_SEO_I18N = {
     meta: {"title": "Ara, agente de IA local para Ollama y LM Studio", "desc": "Usa Ara con modelos locales desde el terminal o el navegador. Conecta Ollama o LM Studio y revisa los permisos y el registro de auditoría."},
     limitsMeta: {"title": "Límites, privacidad y descargas | Ara", "desc": "Consulta las plataformas probadas, dónde van los datos del modelo y cómo verificar las descargas de Linux y Windows."},
     t: {
+      "guides.title": "Guías",
+      "guides.ollama": "Ejecutar Ara con Ollama (inglés)",
+      "guides.approvals": "Revisar permisos y registro (inglés)",
       "dl.what": "Ara puede ejecutar el modelo en tu equipo y guarda el registro de auditoría localmente. La configuración, las actualizaciones y las herramientas de red pueden usar Internet.",
       "data.localp": "Ara puede ejecutar el modelo en tu equipo y guarda el registro de auditoría localmente. La configuración, las actualizaciones y las herramientas de red pueden usar Internet.",
       "data.cloudp": "Si eliges un modelo alojado, Ara envía las solicitudes y el contexto al proveedor que configures.",

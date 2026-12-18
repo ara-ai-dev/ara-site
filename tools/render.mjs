@@ -349,6 +349,11 @@ ${alts}
   </url>`);
     }
   }
+  for (const slug of ["ollama", "approvals"]) {
+    for (const prefix of ["", "ar/"]) {
+      urls.push(`  <url><loc>${ORIGIN}/${prefix}guides/${slug}.html</loc></url>`);
+    }
+  }
   const xml = `<?xml version="1.0" encoding="UTF-8"?>
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9"
         xmlns:xhtml="http://www.w3.org/1999/xhtml">

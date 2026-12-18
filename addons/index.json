@@ -1,6 +1,6 @@
 {
   "schema": 1,
-  "updated": "2026-12-18T19:38:41Z",
+  "updated": "2026-12-18T19:39:53Z",
   "addons": [
     {
       "id": "notes",
@@ -44,7 +44,7 @@
       "summary": "Fetch one web page and return its readable text.",
       "description": "One tool: webread_fetch takes a URL and returns the page title and text. It asks for the network and nothing else. If you refuse the network, it still installs, and the call fails with EACCES from the kernel rather than quietly reaching the internet.",
       "author": "Ara project",
-      "version": "1.1.1",
+      "version": "1.1.2",
       "homepage": "https://github.com/ara-ai-dev/ara",
       "license": "MIT",
       "permissions": {
@@ -59,16 +59,16 @@
         {
           "os": "linux",
           "arch": "x86_64",
-          "url": "https://ara-ai-dev.github.io/ara-site/addons/dl/webread-1.1.1.tar.gz",
-          "sha256": "a6ce0fe11d38925741b306e2f433c89d687f1acb71e9ee0820a475fb00a213a5",
-          "size": 1992
+          "url": "https://ara-ai-dev.github.io/ara-site/addons/dl/webread-1.1.2.tar.gz",
+          "sha256": "f8533e8c88d02e1f4ad51a48cbfa732e52f5570cae25ac0ca51057173ac0f58b",
+          "size": 2120
         },
         {
           "os": "linux",
           "arch": "aarch64",
-          "url": "https://ara-ai-dev.github.io/ara-site/addons/dl/webread-1.1.1.tar.gz",
-          "sha256": "a6ce0fe11d38925741b306e2f433c89d687f1acb71e9ee0820a475fb00a213a5",
-          "size": 1992
+          "url": "https://ara-ai-dev.github.io/ara-site/addons/dl/webread-1.1.2.tar.gz",
+          "sha256": "f8533e8c88d02e1f4ad51a48cbfa732e52f5570cae25ac0ca51057173ac0f58b",
+          "size": 2120
         }
       ]
     }

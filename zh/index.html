@@ -76,8 +76,8 @@
    "applicationCategory": "DeveloperApplication",
    "applicationSubCategory": "AI agent",
    "operatingSystem": "Linux x86_64",
-   "softwareVersion": "0.1.39",
-   "downloadUrl": "https://ara-ai-dev.github.io/ara-site/dl/ara-v0.1.39-linux-x86_64.tar.gz",
+   "softwareVersion": "0.1.40",
+   "downloadUrl": "https://ara-ai-dev.github.io/ara-site/dl/ara-v0.1.40-linux-x86_64.tar.gz",
    "softwareHelp": "https://ara-ai-dev.github.io/ara-site/limits.html",
    "isAccessibleForFree": true,
    "offers": {
@@ -248,11 +248,11 @@ window.ARA_ROUTES = {"en":{"index":"../","limits":"../limits.html"},"ar":{"index
   <section class="sec" id="download">
     <div class="wrap">
       <div class="sec-head"><h2 class="label sc" data-i18n="dl.label">下载</h2></div>
-      <p class="dl-state" data-i18n="dl.state">v0.1.39 已发布。Linux 与 Windows 文件可以下载；macOS 文件尚未发布。</p>
+      <p class="dl-state" data-i18n="dl.state">v0.1.40 已发布。Linux 与 Windows 文件可以下载；macOS 文件尚未发布。</p>
       <p class="dl-what" data-i18n="dl.what">Ara 可以在本机运行模型，并在本地保存审计日志。设置、更新检查和网络工具可能会使用网络。</p>
       <p class="dl-what" data-i18n="dl.install">安装脚本只适用于 Linux x86_64。它在解压前先核对文件的 sha256 校验和，装到 <bdi dir="ltr">~/.local</bdi>，需要时打印 <bdi dir="ltr">PATH</bdi> 那一行。首次运行时 Ara 只问一个问题：用你自己的 API key 接托管模型，还是下载一个本地模型放到这台机器上；下载之前它会等你同意。</p>
       <p class="dl-made" data-i18n="dl.made">本版本在开发机上构建和验证，而不是由 CI 流水线完成，因为流水线卡在项目账号上。替代的检查是：在本地运行完整测试套件，测量这台机器的内存带宽并据此打印上限，用稠密模型和混合专家文件运行可执行文件，以及把本文件从本页下载回来、比对哈希、解包并再次运行。</p>
-      <div class="dl-what dl-steps" data-i18n="dl.winsteps"><ol><li>从本页下载 ara-v0.1.39-windows-x86_64.zip 及其 .sha256 文件。</li><li>校验：<code>Get-FileHash .\\\\ara-v0.1.39-windows-x86_64.zip -Algorithm SHA256</code>，与公布的哈希比对。</li><li>解压：右键 Extract All，或 <code>Expand-Archive .\\\\ara-v0.1.39-windows-x86_64.zip -DestinationPath ara</code></li><li>在该文件夹打开 Terminal 或 PowerShell，运行 <code>.\\\\ara.exe</code>。首次运行会走一遍设置：提供方密钥，或本地模型。</li><li>由于 exe 未签名，Windows 多半会提示 \\\"Windows protected your PC\\\"。选择 More info，再选 Run anyway。</li><li>可选：把该文件夹加入 PATH，以便在任何位置运行 ara。</li></ol></div>
+      <div class="dl-what dl-steps" data-i18n="dl.winsteps"><ol><li>从本页下载 ara-v0.1.40-windows-x86_64.zip 及其 .sha256 文件。</li><li>校验：<code>Get-FileHash .\\\\\\\\ara-v0.1.40-windows-x86_64.zip -Algorithm SHA256</code>，与公布的哈希比对。</li><li>解压：右键 Extract All，或 <code>Expand-Archive .\\\\\\\\ara-v0.1.40-windows-x86_64.zip -DestinationPath ara</code></li><li>在该文件夹打开 Terminal 或 PowerShell，运行 <code>.\\\\\\\\ara.exe</code>。首次运行会走一遍设置：提供方密钥，或本地模型。</li><li>由于 exe 未签名，Windows 多半会提示 \\\\\\\"Windows protected your PC\\\\\\\"。选择 More info，再选 Run anyway。</li><li>可选：把该文件夹加入 PATH，以便在任何位置运行 ara。</li></ol></div>
       <div class="dl-row" data-dl-row></div>
       <div class="dl-hash" data-dl-hash></div>
       <div class="dl-prev" data-dl-prev hidden></div>
@@ -266,7 +266,7 @@ window.ARA_ROUTES = {"en":{"index":"../","limits":"../limits.html"},"ar":{"index
         <article class="card">
           <div class="upd-head">
             <h3 data-i18n="sv.t">状态指示、运行卡片，以及可读的一次运行</h3>
-            <span class="upd-tag pending" data-i18n="sv.tag">已包含在 0.1.39</span>
+            <span class="upd-tag pending" data-i18n="sv.tag">已包含在 0.1.40</span>
           </div>
           <p data-i18n="sv.p1">只要存在配置，指示就写着就绪，哪怕没有任何东西在监听。现在它读取运行探测：仅当已选模型且运行有回应时才为绿色，没有回应时为琥珀色，未知之前保持中性。</p>
           <p data-i18n="sv.p2">首页先说明对话在哪里运行：运行类型、地址、本地或远程、当前模型、上下文窗口、显卡、可用内存，以及该运行是否真的有回应。</p>
@@ -282,12 +282,12 @@ window.ARA_ROUTES = {"en":{"index":"../","limits":"../limits.html"},"ar":{"index
       <div class="cards two">
         <article class="card">
           <div class="upd-head">
-            <h3 data-i18n="up.1.t">取消一轮，并看见它在等什么</h3>
-            <span class="upd-tag" data-i18n="up.1.tag">0.1.39</span>
+            <h3 data-i18n="up.1.t">一次安全版本：用证据代替猜测</h3>
+            <span class="upd-tag" data-i18n="up.1.tag">0.1.40</span>
           </div>
-          <p data-i18n="up.1.p1">现在可以从页面上取消一轮，运行过程中页面会说明 Ara 在等什么：模型、某个工具，或者你对权限问题的回答。不再是一个什么都能代表转圈。</p>
-          <p data-i18n="up.1.p2">0.1.38 的安全说明仍然有效：一个未认证的请求就能让本地界面停止，那里已修复；如果你在开着公网访问的情况下运行 0.1.37，请更新。</p>
-          <p data-i18n="up.1.p3">这一版还有：帮助在每个子命令上都能回答，硬件那一行只说它真正能判断的事，不再夸大。</p>
+          <p data-i18n="up.1.p1">Ara 过去靠推断判断命令注入：这个输入看起来可能到达 shell，所以大概是可利用的。这种猜测在真正重要的地方已经没有了。Ara 现在能证明命令注入：它发出请求，并显示本该无法执行的命令把输出返回来了。</p>
+          <p data-i18n="up.1.p2">每个网站都可以发送一个响应头，告诉浏览器它允许加载什么。很多网站发来的响应头看起来在保护，实际上几乎允许一切。Ara 过去只注意到存在策略，别的什么也不说。现在它会读这条策略并说出它真正允许什么，于是只是看起来锁住的站点会被报告为开放。</p>
+          <p data-i18n="up.1.p3">同一方向上还有两处较小的改动。报告里的覆盖范围那一行现在按真正测绘到的内容计算，而不是按扫描打算覆盖的范围。排序也不会再把某一类缺陷放在列表最前面，如果目标根本不可能有这类缺陷。</p>
         </article>
         <article class="card">
           <div class="upd-head">

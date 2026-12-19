@@ -16,12 +16,12 @@ window.ARA = {
   // nothing on the page is clickable that goes nowhere.
   published: true,
 
-  version: "0.1.39",     // the software version; Cargo.toml says the same
+  version: "0.1.40",     // the software version; Cargo.toml says the same
   // Empty until the release job has produced the file. Fill both from that
   // artifact's own `ara version` output and from nothing else.
   // Both read off the published file itself: `tar xzf`, then `./ara version`.
-  commit: "af7fcf4b08bf",
-  versionLine: "ara 0.1.39 (af7fcf4b08bf)",
+  commit: "b2695761b351",
+  versionLine: "ara 0.1.40 (b2695761b351)",
 
   // Where the published files live: a plain file host, no account needed.
   releaseBase: "https://ara-ai-dev.github.io/ara-site/dl/",
@@ -38,7 +38,7 @@ window.ARA = {
      page of its own language, never translated by cropping or swapping. */
   /* The captures are the shipped binary: run from the tarball on this page,
      `ara ui`, photographed at 1440 (and at 390 for the phone file). Four places
-     in the app, one file each. All of them are 0.1.39, shot from the served
+     in the app, one file each. All of them are 0.1.40, shot from the served
      tarball of that release in one session, English and Arabic. The name
      carries the version so the next person can tell at a glance whether the
      page is current. A page shows its own language's captures where they
@@ -46,22 +46,22 @@ window.ARA = {
      is never translated by cropping or by swapping a label. */
   shots: {
     en: {
-      home: "assets/shot-0.1.39-home-en.png",
-      permissions: "assets/shot-0.1.39-permissions-en.png",
-      addons: "assets/shot-0.1.39-addons-en.png",
-      tools: "assets/shot-0.1.39-tools-en.png"
+      home: "assets/shot-0.1.40-home-en.png",
+      permissions: "assets/shot-0.1.40-permissions-en.png",
+      addons: "assets/shot-0.1.40-addons-en.png",
+      tools: "assets/shot-0.1.40-tools-en.png"
     },
     ar: {
-      home: "assets/shot-0.1.39-home-ar.png",
-      permissions: "assets/shot-0.1.39-permissions-ar.png",
-      addons: "assets/shot-0.1.39-addons-ar.png",
-      tools: "assets/shot-0.1.39-tools-ar.png"
+      home: "assets/shot-0.1.40-home-ar.png",
+      permissions: "assets/shot-0.1.40-permissions-ar.png",
+      addons: "assets/shot-0.1.40-addons-ar.png",
+      tools: "assets/shot-0.1.40-tools-ar.png"
     }
   },
   /* the same window at 390, its own file and its own ratio */
   shotsPhone: {
-    en: "assets/shot-0.1.39-home-phone-en.png",
-    ar: "assets/shot-0.1.39-home-phone-ar.png"
+    en: "assets/shot-0.1.40-home-phone-en.png",
+    ar: "assets/shot-0.1.40-home-phone-ar.png"
   },
 
   // Contact. The address is held as two parts and joined in the browser, so the
@@ -79,12 +79,12 @@ window.ARA = {
   // exact file that is published, never before.
   assets: {
     linux: {
-      name: "ara-v0.1.39-linux-x86_64.tar.gz",
+      name: "ara-v0.1.40-linux-x86_64.tar.gz",
       arch: "x86_64",
       format: "ELF 64-bit x86-64",
       proven: true,        // built and run on this platform
-      size: 4314748,       // bytes, from the published file
-      sha256: "d1b7d57140da48d4cc3964ace28d4cc913c981a4419f0e6cd6dd285b950cfbaf",
+      size: 4282214,       // bytes, from the published file
+      sha256: "333aa81e4e1ff1542295a10bbd69b180a67a4551994fbb835641eefc85e9e5d7",
       sumFile: true,       // a .sha256 file sits beside it on the host
       note: "dl.linuxnote"
     },
@@ -102,12 +102,12 @@ window.ARA = {
       note: ""
     },
     windows: {
-      name: "ara-v0.1.39-windows-x86_64.zip",
+      name: "ara-v0.1.40-windows-x86_64.zip",
       arch: "x86_64",
       format: "PE32+ console, x86-64",
       proven: false,
-      size: 5044663,
-      sha256: "dcb7d7bdbadeb4babe31a6808c1a7168e73227bc223c1f5bc760019e054203c3",
+      size: 5018065,
+      sha256: "98cd001f807b3aca0122a503b9a59fc0392377f2e2990d08869c2f32abd0a992",
       sumFile: true,
       note: "dl.winwarn"
     }
@@ -117,17 +117,17 @@ window.ARA = {
   // its files and their hashes. It moves with each release: when 0.1.8 ships,
   // this becomes 0.1.7. Read every value off the file that is in dl/.
   previous: {
-    version: "0.1.38",
+    version: "0.1.39",
     assets: {
       linux: {
-        name: "ara-v0.1.38-linux-x86_64.tar.gz",
-        size: 4302613,
-        sha256: "f4eb447a0cd592d8b533df41a696ffdc085c3ad4416fd7c8205514b7ac96901a"
+        name: "ara-v0.1.39-linux-x86_64.tar.gz",
+        size: 4314748,
+        sha256: "d1b7d57140da48d4cc3964ace28d4cc913c981a4419f0e6cd6dd285b950cfbaf"
       },
       windows: {
-        name: "ara-v0.1.38-windows-x86_64.zip",
-        size: 5048301,
-        sha256: "0dc73fbbbaec0efff99799368ea6f26457a7a767c6d5ebb8a03d2fa1b6e34b43"
+        name: "ara-v0.1.39-windows-x86_64.zip",
+        size: 5044663,
+        sha256: "dcb7d7bdbadeb4babe31a6808c1a7168e73227bc223c1f5bc760019e054203c3"
       }
     }
   }

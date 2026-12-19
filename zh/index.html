@@ -102,7 +102,9 @@
    },
    "featureList": [
     "用你自己的模型",
-    "阿拉伯语，另加五种语言"
+    "终端、浏览器、Telegram",
+    "阿拉伯语，另加五种语言",
+    "只碰你写下的"
    ]
   }
  ]
@@ -147,7 +149,7 @@ window.ARA_ROUTES = {"en":{"index":"../","limits":"../limits.html"},"ar":{"index
 
 <header class="site-head">
   <div class="bar">
-    <a class="brand" href="./" data-i18n-aria="brand.aria">
+    <a class="brand" href="./" data-i18n-aria="brand.aria" aria-label="Ara，首页">
       <span class="word"><span data-i18n="brand.name">Ara</span><span class="dot" aria-hidden="true">.</span></span>
       <span class="brandtag" data-i18n="brand.tag">本地 AI 助手</span>
     </a>
@@ -202,6 +204,20 @@ window.ARA_ROUTES = {"en":{"index":"../","limits":"../limits.html"},"ar":{"index
     <p class="cap" data-shot-note hidden><span data-i18n="shot.none">本页的截图是英文界面。等有中文界面的截图时再补上。</span></p>
   </div>
 
+  <section class="sec" id="firstrun">
+    <div class="wrap">
+      <div class="sec-head"><span class="label sc" data-i18n="first.label">首次运行</span></div>
+      <h2 class="sec-lead" data-i18n="first.h2">安装，然后一个按钮。</h2>
+      <p class="note" data-i18n="first.lede">首次运行不问任何技术问题。它读取这台机器，做出决定，并说明决定了什么。</p>
+      <ol class="steps">
+        <li><span class="n" aria-hidden="true">1</span><h3 data-i18n="first.s1.t">安装</h3><p data-i18n="first.s1.p">一条命令解开一个可执行文件。不需要管理员权限，不需要包管理器，不向系统添加任何东西。</p></li>
+        <li><span class="n" aria-hidden="true">2</span><h3 data-i18n="first.s2.t">一个按钮</h3><p data-i18n="first.s2.p">Ara 读取内存和可用空间，挑出合适的那个模型，并显示它的大小和下载需要几分钟。不问模型名，不问接口地址，不用配置文件。</p></li>
+        <li><span class="n" aria-hidden="true">3</span><h3 data-i18n="first.s3.t">第一个回答</h3><p data-i18n="first.s3.p">它下载运行时和模型，逐一核对已发布的校验和，在自有端口上启动服务器，然后打开对话。</p></li>
+      </ol>
+      <p class="note" data-i18n="first.alt">如果这里已有在应答的运行器（Ollama、LM Studio、vLLM、llama-server），就用它，不再装第二个。装不下模型的机器会被告知两个数字，而不是被提供一个注定失败的下载。</p>
+    </div>
+  </section>
+
   <section class="sec" id="inside">
     <div class="wrap">
       <div class="sec-head"><span class="label sc" data-i18n="inside.label">应用内部</span></div>
@@ -254,7 +270,7 @@ window.ARA_ROUTES = {"en":{"index":"../","limits":"../limits.html"},"ar":{"index
       <div class="sec-head"><h2 class="label sc" data-i18n="dl.label">下载</h2></div>
       <p class="dl-state" data-i18n="dl.state">v0.1.43 已发布。Linux 与 Windows 文件可以下载；macOS 文件尚未发布。</p>
       <p class="dl-what" data-i18n="dl.what">Ara 可以在本机运行模型，并在本地保存审计日志。设置、更新检查和网络工具可能会使用网络。</p>
-      <p class="dl-what" data-i18n="dl.install">安装脚本只适用于 Linux x86_64。它在解压前先核对文件的 sha256 校验和，装到 <bdi dir="ltr">~/.local</bdi>，需要时打印 <bdi dir="ltr">PATH</bdi> 那一行。首次运行时 Ara 只问一个问题：用你自己的 API key 接托管模型，还是下载一个本地模型放到这台机器上；下载之前它会等你同意。</p>
+      <p class="dl-what" data-i18n="dl.install">安装程序仅适用于 Linux x86_64。它在解开任何东西之前先用已发布的校验和核对文件，安装到 <bdi dir="ltr">~/.local</bdi>，需要时打印 PATH 那一行。首次运行不问任何技术问题：它读取机器，说出合适的那个模型及其大小和需要几分钟，你按下按钮它就安装。</p>
       <p class="dl-made" data-i18n="dl.made">本版本在开发机上构建和验证，而不是由 CI 流水线完成，因为流水线卡在项目账号上。替代的检查是：在本地运行完整测试套件，测量这台机器的内存带宽并据此打印上限，用稠密模型和混合专家文件运行可执行文件，以及把本文件从本页下载回来、比对哈希、解包并再次运行。</p>
       <div class="dl-what dl-steps" data-i18n="dl.winsteps"><ol><li>从本页下载 ara-v0.1.43-windows-x86_64.zip 及其 .sha256 文件。</li><li>校验：<code>Get-FileHash .\ara-v0.1.43-windows-x86_64.zip -Algorithm SHA256</code>，与公布的哈希比对。</li><li>解压：右键 Extract All，或 <code>Expand-Archive .\ara-v0.1.43-windows-x86_64.zip -DestinationPath ara</code></li><li>在该文件夹打开 Terminal 或 PowerShell，运行 <code>.\ara.exe</code>。首次运行会走一遍设置：提供方密钥，或本地模型。</li><li>由于 exe 未签名，Windows 多半会提示 "Windows protected your PC"。选择 More info，再选 Run anyway。</li><li>可选：把该文件夹加入 PATH，以便在任何位置运行 ara。</li></ol></div>
       <div class="dl-row" data-dl-row></div>
@@ -263,19 +279,14 @@ window.ARA_ROUTES = {"en":{"index":"../","limits":"../limits.html"},"ar":{"index
     </div>
   </section>
 
-  <section class="sec" id="serve">
+  <section class="sec" id="security">
     <div class="wrap">
-      <div class="sec-head"><h2 class="label sc" data-i18n="sv.label">ara serve</h2></div>
-      <div class="cards">
-        <article class="card">
-          <div class="upd-head">
-            <h3 data-i18n="sv.t">状态指示、运行卡片，以及可读的一次运行</h3>
-            <span class="upd-tag pending" data-i18n="sv.tag">此版本已包含</span>
-          </div>
-          <p data-i18n="sv.p1">只要存在配置，指示就写着就绪，哪怕没有任何东西在监听。现在它读取运行探测：仅当已选模型且运行有回应时才为绿色，没有回应时为琥珀色，未知之前保持中性。</p>
-          <p data-i18n="sv.p2">首页先说明对话在哪里运行：运行类型、地址、本地或远程、当前模型、上下文窗口、显卡、可用内存，以及该运行是否真的有回应。</p>
-          <p data-i18n="sv.p3">上一次运行有了形状，而不只是文字：来自审计日志的执行时间线，只读、已批准或已拒绝，回答单独放在结果卡片里。</p>
-        </article>
+      <div class="sec-head"><span class="label sc" data-i18n="sec.label">安全</span></div>
+      <h2 class="sec-lead" data-i18n="sec.h2">你写下的范围，以及压在它上面的天花板。</h2>
+      <div class="cards three">
+        <article class="card"><h3 data-i18n="sec.c1.t">只碰你写下的</h3><p data-i18n="sec.c1.p">范围文件列出主机、路径、请求上限和授权依据。检查在任何套接字打开之前运行：文件之外的目标被拒绝，拒绝写入日志，没有任何开关能扩大该文件。范围之内有什么，从不交给模型决定。</p></article>
+        <article class="card"><h3 data-i18n="sec.c2.t">多少、多快、什么形态</h3><p data-i18n="sec.c2.p">影响半径调控器为整轮留一份请求预算，为每个目标再留一份；遇到 429 或 5xx 时按服务器自己给的 Retry-After 等待；并拒绝那些会锁账号或触发防火墙的形态：同一账号反复登录失败，以及任何改变状态的提交。两者都需要有人对照他读过的范围版本写下授权。</p></article>
+        <article class="card"><h3 data-i18n="sec.c3.t">会察觉自己被改动的记录</h3><p data-i18n="sec.c3.p">每个决定在工具运行之前写入，与前一条链在一起，并在每次加载时核对。被调控器叫停的一轮会以“已停止”并附原因打印出来，因此它永远不会被读成一轮测过却没发现问题的运行。</p></article>
       </div>
     </div>
   </section>
@@ -286,13 +297,12 @@ window.ARA_ROUTES = {"en":{"index":"../","limits":"../limits.html"},"ar":{"index
       <div class="cards two">
         <article class="card">
           <div class="upd-head">
-            <h3 data-i18n="up.1.t">0.1.43 - 看见它看见的，先看计划</h3>
+            <h3 data-i18n="up.1.t">0.1.43 - 首次运行替你决定</h3>
             <span class="upd-tag" data-i18n="up.1.tag">0.1.43</span>
           </div>
-          <p data-i18n="up.1.p1">Ara 现在能读你给它的图片。粘贴一张截图或附上一张照片，它会按图里真正的内容来做：一条报错、一个页面、一张表格的照片，审批流程和其他任何操作一样。如果指向的模型看不见图片，它会直说并拒绝，不会假装看过。不会有任何内容被发到它原本不去的地方。</p>
-          <p data-i18n="up.1.p2">计划模式会在任何东西运行之前先列出步骤。你可以读、改或拒绝。批准一份计划不授予任何权限：每条命令仍然各自询问，这正是重点。</p>
-          <p data-i18n="up.1.p3">界面已完整翻译成六种语言；附加组件目录则用它作者书写的语言来描述。另有十一种已声明、在翻译完成之前仍说英语：选择器只列出这六种，应用会说明哪些还在等待，而不是假装。</p>
-          <p data-i18n="up.1.p4">这个版本还修好了一个可能让一轮永远挂着的界面，以及两个因为错误原因而通过的测试。</p>
+          <p data-i18n="up.1.p1">首次运行现在是一张卡片，而不是安装向导。它读取这台机器，说出合适的那个模型及其大小和需要几分钟，你按下按钮它就安装；在临界处它会说出最小的模型和两个数字，而不是提供一个会失败的下载。</p>
+          <p data-i18n="up.1.p2">授权现在能到达它所属的那一轮。在此版本之前，你已授权的项目仍然会被拒绝写入，因为那一轮启动时根本没有授权。现在授权会被带到它指明的范围版本，而扩大范围仍然会让它失效。</p>
+          <p data-i18n="up.1.p3">此版本还包括：图像输入、计划模式，以及完整的六语言界面。</p>
         </article>
         <article class="card">
           <div class="upd-head">
@@ -343,8 +353,8 @@ window.ARA_ROUTES = {"en":{"index":"../","limits":"../limits.html"},"ar":{"index
 <footer class="site-foot">
   <div class="wrap foot-inner">
     <p class="foot-links"><span data-i18n="brand.name">Ara</span><span class="sep" aria-hidden="true">·</span><span data-i18n="foot.lic">MIT OR Apache-2.0</span><span class="sep" aria-hidden="true">·</span><a data-contact-link data-i18n="foot.contact">联系</a><span class="sep" aria-hidden="true">·</span><a href="./#updates" data-i18n="nav.updates">更新</a><span class="sep" aria-hidden="true">·</span><a href="limits.html" data-i18n="nav.limits">边界与数据</a></p>
-    <p class="fine foot-credit" data-i18n="foot.credit">Alaa Mahmoud Elbadwy</p>
-    <p class="fine foot-copy" data-i18n="foot.copy">版权所有 (c) 2026 <bdi>Alaa Mahmoud Elbadwy</bdi></p>
+    <p class="fine foot-credit" data-i18n="foot.credit">إبراهيم زين الصابرين · علاء محمود البدوي</p>
+    <p class="fine foot-copy" data-i18n="foot.copy">版权所有 (c) 2026 <bdi>إبراهيم زين الصابرين · علاء محمود البدوي</bdi></p>
   </div>
 </footer>
 

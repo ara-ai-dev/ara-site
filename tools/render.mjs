@@ -300,10 +300,10 @@ function jsonld(lang, page) {
       screenshot: `${ORIGIN}/assets/shot-home-${lang === "ar" ? "ar" : "en"}.png`,
       publisher: { "@id": `${ORIGIN}/#org` },
       featureList: [
-        (I18N[lang].t["cap2.t"] || "").replace(/<[^>]+>/g, ""),
-        (I18N[lang].t["cap3.t"] || "").replace(/<[^>]+>/g, ""),
         (I18N[lang].t["cap1.t"] || "").replace(/<[^>]+>/g, ""),
-        (I18N[lang].t["cap5.t"] || "").replace(/<[^>]+>/g, "")
+        (I18N[lang].t["cap4.t"] || "").replace(/<[^>]+>/g, ""),
+        (I18N[lang].t["cap5.t"] || "").replace(/<[^>]+>/g, ""),
+        (I18N[lang].t["sec.c1.t"] || "").replace(/<[^>]+>/g, "")
       ].filter(Boolean)
     }
   ];

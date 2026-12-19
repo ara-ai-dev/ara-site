@@ -102,7 +102,9 @@
    },
    "featureList": [
     "Funciona con tu propio modelo",
-    "Árabe y cinco más"
+    "Terminal, navegador, Telegram",
+    "Árabe y cinco más",
+    "Solo lo que escribiste"
    ]
   }
  ]
@@ -147,7 +149,7 @@ window.ARA_ROUTES = {"en":{"index":"../","limits":"../limits.html"},"ar":{"index
 
 <header class="site-head">
   <div class="bar">
-    <a class="brand" href="./" data-i18n-aria="brand.aria">
+    <a class="brand" href="./" data-i18n-aria="brand.aria" aria-label="Ara, inicio">
       <span class="word"><span data-i18n="brand.name">Ara</span><span class="dot" aria-hidden="true">.</span></span>
       <span class="brandtag" data-i18n="brand.tag">Asistente de IA local</span>
     </a>
@@ -202,6 +204,20 @@ window.ARA_ROUTES = {"en":{"index":"../","limits":"../limits.html"},"ar":{"index
     <p class="cap" data-shot-note hidden><span data-i18n="shot.none">La captura de esta página es de la interfaz en inglés. Habrá una captura en este idioma cuando exista.</span></p>
   </div>
 
+  <section class="sec" id="firstrun">
+    <div class="wrap">
+      <div class="sec-head"><span class="label sc" data-i18n="first.label">Primer arranque</span></div>
+      <h2 class="sec-lead" data-i18n="first.h2">Instalar, y luego un botón.</h2>
+      <p class="note" data-i18n="first.lede">El primer arranque no hace ninguna pregunta técnica. Lee esta máquina, decide y dice qué decidió.</p>
+      <ol class="steps">
+        <li><span class="n" aria-hidden="true">1</span><h3 data-i18n="first.s1.t">Instalar</h3><p data-i18n="first.s1.p">Un comando descomprime un solo binario. Sin permisos de administrador, sin gestor de paquetes, sin añadir nada al sistema.</p></li>
+        <li><span class="n" aria-hidden="true">2</span><h3 data-i18n="first.s2.t">Un botón</h3><p data-i18n="first.s2.p">Ara lee la memoria y el espacio libre, elige el único modelo que encaja y muestra su tamaño y cuántos minutos tarda la descarga. Sin nombre de modelo, sin punto de acceso, sin archivo de configuración.</p></li>
+        <li><span class="n" aria-hidden="true">3</span><h3 data-i18n="first.s3.t">La primera respuesta</h3><p data-i18n="first.s3.p">Descarga el entorno y el modelo, comprueba cada uno con su suma publicada, arranca el servidor en un puerto propio y abre el chat.</p></li>
+      </ol>
+      <p class="note" data-i18n="first.alt">Si aquí ya responde un entorno (Ollama, LM Studio, vLLM, llama-server), se usa ese en lugar de instalar un segundo. A una máquina que no admite un modelo se le dice con los dos números, en lugar de ofrecerle una descarga que fallaría.</p>
+    </div>
+  </section>
+
   <section class="sec" id="inside">
     <div class="wrap">
       <div class="sec-head"><span class="label sc" data-i18n="inside.label">Dentro de la aplicación</span></div>
@@ -254,7 +270,7 @@ window.ARA_ROUTES = {"en":{"index":"../","limits":"../limits.html"},"ar":{"index
       <div class="sec-head"><h2 class="label sc" data-i18n="dl.label">Descargar</h2></div>
       <p class="dl-state" data-i18n="dl.state">La v0.1.43 ya está disponible. Los archivos para Linux y Windows están listos; el archivo para macOS no se publica todavía.</p>
       <p class="dl-what" data-i18n="dl.what">Ara puede ejecutar el modelo en tu equipo y guarda el registro de auditoría localmente. La configuración, las actualizaciones y las herramientas de red pueden usar Internet.</p>
-      <p class="dl-what" data-i18n="dl.install">El instalador es solo para Linux x86_64. Comprueba el archivo contra su suma publicada antes de descomprimir nada, lo instala en <bdi dir="ltr">~/.local</bdi> y escribe la línea de <bdi dir="ltr">PATH</bdi> si hace falta. En el primer arranque Ara hace una sola pregunta: tu propia clave de API para un modelo alojado, o un modelo descargado en esta máquina, y espera tu sí antes de descargar nada.</p>
+      <p class="dl-what" data-i18n="dl.install">El instalador es solo para Linux x86_64. Comprueba el archivo contra su suma publicada antes de descomprimir nada, instala en <bdi dir="ltr">~/.local</bdi> e imprime la línea de PATH si la necesita. El primer arranque no hace ninguna pregunta técnica: lee la máquina, nombra el único modelo que encaja con su tamaño y los minutos que tardará, y lo instala cuando pulsas el botón.</p>
       <p class="dl-made" data-i18n="dl.made">Esta versión se construyó y verificó en una máquina de desarrollo, no con el conducto de CI, que está bloqueado en la cuenta del proyecto. Lo que se comprobó en su lugar: la suite completa ejecutada en local, el ancho de banda de memoria medido en esta máquina y el techo impreso a partir de él, el binario ejecutado con un modelo denso y con un archivo de mezcla de expertos, y este mismo archivo descargado desde esta página, con su hash comparado, descomprimido y ejecutado de nuevo.</p>
       <div class="dl-what dl-steps" data-i18n="dl.winsteps"><ol><li>Descarga ara-v0.1.43-windows-x86_64.zip y su .sha256 de esta página.</li><li>Compruébalo: <code>Get-FileHash .\ara-v0.1.43-windows-x86_64.zip -Algorithm SHA256</code>, y compara con el hash publicado.</li><li>Descomprímelo: clic derecho, Extract All, o <code>Expand-Archive .\ara-v0.1.43-windows-x86_64.zip -DestinationPath ara</code></li><li>Abre Terminal o PowerShell en esa carpeta y ejecuta <code>.\ara.exe</code>. La primera ejecución recorre la configuración: una clave de proveedor, o un modelo local.</li><li>Windows probablemente dirá "Windows protected your PC" porque el exe no está firmado. More info y luego Run anyway.</li><li>Opcional: añade esa carpeta al PATH para ejecutar ara desde cualquier sitio.</li></ol></div>
       <div class="dl-row" data-dl-row></div>
@@ -263,19 +279,14 @@ window.ARA_ROUTES = {"en":{"index":"../","limits":"../limits.html"},"ar":{"index
     </div>
   </section>
 
-  <section class="sec" id="serve">
+  <section class="sec" id="security">
     <div class="wrap">
-      <div class="sec-head"><h2 class="label sc" data-i18n="sv.label">ara serve</h2></div>
-      <div class="cards">
-        <article class="card">
-          <div class="upd-head">
-            <h3 data-i18n="sv.t">El indicador, la tarjeta de ejecución y un turno que se puede leer</h3>
-            <span class="upd-tag pending" data-i18n="sv.tag">En esta versión</span>
-          </div>
-          <p data-i18n="sv.p1">El indicador decía listo siempre que existiera un perfil, aunque no escuchara nada. Ahora lee la sonda del runtime: verde solo cuando hay modelo elegido y el runtime responde, ámbar cuando no responde nada, neutro antes de saberlo.</p>
-          <p data-i18n="sv.p2">Inicio abre con dónde corre la conversación: tipo de runtime, dirección, local o remoto, modelo activo, ventana de contexto, GPU, memoria disponible y si ese runtime responde de verdad.</p>
-          <p data-i18n="sv.p3">El último turno tiene forma, no solo texto: la línea de tiempo de la ejecución desde el registro, solo lectura, aprobado o denegado, y la respuesta en su propia tarjeta de resultado.</p>
-        </article>
+      <div class="sec-head"><span class="label sc" data-i18n="sec.label">Seguridad</span></div>
+      <h2 class="sec-lead" data-i18n="sec.h2">Un alcance que tú escribiste, y un techo encima.</h2>
+      <div class="cards three">
+        <article class="card"><h3 data-i18n="sec.c1.t">Solo lo que escribiste</h3><p data-i18n="sec.c1.p">El archivo de alcance enumera los hosts, las rutas, un límite de peticiones y la referencia del encargo. La comprobación corre antes de abrir un socket: un objetivo fuera del archivo se rechaza, el rechazo se escribe en el registro y ninguna opción amplía el archivo. El modelo nunca decide qué está dentro del alcance.</p></article>
+        <article class="card"><h3 data-i18n="sec.c2.t">Cuánto, a qué velocidad, con qué formas</h3><p data-i18n="sec.c2.p">El gobernador del radio de impacto guarda un presupuesto de peticiones para la ejecución y otro por cada objetivo, espera tras un 429 o un 5xx usando el Retry-After del propio servidor y rechaza las formas que bloquean cuentas o disparan un cortafuegos: inicios de sesión fallidos repetidos para una cuenta y cualquier envío que cambie el estado. Ambas necesitan una autorización que una persona escribió contra la revisión del alcance que leyó.</p></article>
+        <article class="card"><h3 data-i18n="sec.c3.t">Un registro que nota sus propias ediciones</h3><p data-i18n="sec.c3.p">Cada decisión se escribe antes de que la herramienta se ejecute, encadenada a la anterior y comprobada en cada carga. Una ejecución que el gobernador detuvo se imprime como detenida, con el motivo, así que nunca se lee como una ejecución que probó y no encontró nada.</p></article>
       </div>
     </div>
   </section>
@@ -286,13 +297,12 @@ window.ARA_ROUTES = {"en":{"index":"../","limits":"../limits.html"},"ar":{"index
       <div class="cards two">
         <article class="card">
           <div class="upd-head">
-            <h3 data-i18n="up.1.t">0.1.43 - ver lo que ve, y ver el plan primero</h3>
+            <h3 data-i18n="up.1.t">0.1.43 - el primer arranque decide por ti</h3>
             <span class="upd-tag" data-i18n="up.1.tag">0.1.43</span>
           </div>
-          <p data-i18n="up.1.p1">Ara ya puede leer una imagen que le des. Pega una captura o adjunta una foto y trabaja con lo que hay de verdad en ella: un mensaje de error, una página, la foto de un formulario, con las mismas aprobaciones que cualquier otra acción. Y si el modelo al que lo diriges no puede ver, lo dice y se niega en lugar de fingir. Nada se envía a un sitio al que no fuera ya.</p>
-          <p data-i18n="up.1.p2">El modo plan muestra los pasos antes de que se ejecute nada. Léelos, cámbialos o recházalos. Aprobar un plan no concede nada: cada comando sigue preguntando por su cuenta, y de eso se trata.</p>
-          <p data-i18n="up.1.p3">La interfaz está traducida por completo en seis idiomas, y el catálogo de complementos se describe en el idioma en que lo escribió su autor. Otros once están declarados y siguen hablando inglés hasta que se traduzcan: el selector solo lista los seis, y la app dice cuáles están pendientes en lugar de fingir.</p>
-          <p data-i18n="up.1.p4">Esta compilación también corrige una pantalla que podía dejar un turno abierto para siempre, y dos pruebas que pasaban por la razón equivocada.</p>
+          <p data-i18n="up.1.p1">El primer arranque es ahora una tarjeta, no un asistente de configuración. Lee esta máquina, nombra el único modelo que encaja con su tamaño y los minutos que tardará, y lo instala cuando pulsas el botón; al límite nombra el modelo más pequeño y los dos números en lugar de ofrecer una descarga que fallaría.</p>
+          <p data-i18n="up.1.p2">Una autorización llega ahora a la ejecución para la que se escribió. Antes de esta compilación, un proyecto que habías autorizado seguía recibiendo rechazos en sus escrituras, porque la ejecución empezaba sin autorización alguna. Ahora se traslada a la revisión del alcance que nombra, y ampliar el alcance sigue anulándola.</p>
+          <p data-i18n="up.1.p3">También en esta compilación: entrada de imágenes, modo plan y la interfaz completa en seis idiomas.</p>
         </article>
         <article class="card">
           <div class="upd-head">
@@ -343,8 +353,8 @@ window.ARA_ROUTES = {"en":{"index":"../","limits":"../limits.html"},"ar":{"index
 <footer class="site-foot">
   <div class="wrap foot-inner">
     <p class="foot-links"><span data-i18n="brand.name">Ara</span><span class="sep" aria-hidden="true">·</span><span data-i18n="foot.lic">MIT OR Apache-2.0</span><span class="sep" aria-hidden="true">·</span><a data-contact-link data-i18n="foot.contact">Contacto</a><span class="sep" aria-hidden="true">·</span><a href="./#updates" data-i18n="nav.updates">Actualizaciones</a><span class="sep" aria-hidden="true">·</span><a href="limits.html" data-i18n="nav.limits">Límites y datos</a></p>
-    <p class="fine foot-credit" data-i18n="foot.credit">Alaa Mahmoud Elbadwy</p>
-    <p class="fine foot-copy" data-i18n="foot.copy">Copyright (c) 2026 <bdi>Alaa Mahmoud Elbadwy</bdi></p>
+    <p class="fine foot-credit" data-i18n="foot.credit">إبراهيم زين الصابرين · علاء محمود البدوي</p>
+    <p class="fine foot-copy" data-i18n="foot.copy">Copyright (c) 2026 <bdi>إبراهيم زين الصابرين · علاء محمود البدوي</bdi></p>
   </div>
 </footer>
 

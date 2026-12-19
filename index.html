@@ -102,7 +102,9 @@
    },
    "featureList": [
     "Runs on your own model",
-    "Arabic, and five more"
+    "Terminal, browser, Telegram",
+    "Arabic, and five more",
+    "Only what you wrote down"
    ]
   }
  ]
@@ -147,7 +149,7 @@ window.ARA_ROUTES = {"en":{"index":"./","limits":"limits.html"},"ar":{"index":"a
 
 <header class="site-head">
   <div class="bar">
-    <a class="brand" href="index.html" data-i18n-aria="brand.aria">
+    <a class="brand" href="index.html" data-i18n-aria="brand.aria" aria-label="Ara, home">
       <span class="word"><span data-i18n="brand.name">Ara</span><span class="dot" aria-hidden="true">.</span></span>
       <span class="brandtag" data-i18n="brand.tag">Local AI Assistant</span>
     </a>
@@ -202,6 +204,20 @@ window.ARA_ROUTES = {"en":{"index":"./","limits":"limits.html"},"ar":{"index":"a
     <p class="cap" data-shot-note hidden><span data-i18n="shot.none">The capture on this page is of the English interface. A capture in this language follows when one exists.</span></p>
   </div>
 
+  <section class="sec" id="firstrun">
+    <div class="wrap">
+      <div class="sec-head"><span class="label sc" data-i18n="first.label">First run</span></div>
+      <h2 class="sec-lead" data-i18n="first.h2">Install, then one button.</h2>
+      <p class="note" data-i18n="first.lede">The first run asks nothing technical. It reads this machine, decides, and says what it decided.</p>
+      <ol class="steps">
+        <li><span class="n" aria-hidden="true">1</span><h3 data-i18n="first.s1.t">Install</h3><p data-i18n="first.s1.p">One command unpacks a single binary. No admin rights, no package manager, nothing added to the system.</p></li>
+        <li><span class="n" aria-hidden="true">2</span><h3 data-i18n="first.s2.t">One button</h3><p data-i18n="first.s2.p">Ara reads the memory and the free space, picks the one model that fits, and shows its size and how many minutes the download takes. No model name, no endpoint, no config file.</p></li>
+        <li><span class="n" aria-hidden="true">3</span><h3 data-i18n="first.s3.t">The first answer</h3><p data-i18n="first.s3.p">It fetches the runtime and the model, checks each against its published checksum, starts the server on a port of its own and opens the chat.</p></li>
+      </ol>
+      <p class="note" data-i18n="first.alt">A runner already answering here (Ollama, LM Studio, vLLM, llama-server) is used instead of installing a second one. A machine that cannot hold a model is told so with both numbers, not offered a download that would fail.</p>
+    </div>
+  </section>
+
   <section class="sec" id="inside">
     <div class="wrap">
       <div class="sec-head"><span class="label sc" data-i18n="inside.label">Inside the app</span></div>
@@ -254,7 +270,7 @@ window.ARA_ROUTES = {"en":{"index":"./","limits":"limits.html"},"ar":{"index":"a
       <div class="sec-head"><h2 class="label sc" data-i18n="dl.label">Download</h2></div>
       <p class="dl-state" data-i18n="dl.state">v0.1.43 is out. The Linux and Windows files are ready; the macOS file is not published yet.</p>
       <p class="dl-what" data-i18n="dl.what">Ara can run the model on your machine and writes its audit log locally. Setup, update checks and network tools can use the network.</p>
-      <p class="dl-what" data-i18n="dl.install">The installer is for Linux x86_64 only. It checks the file against its published checksum before it unpacks anything, installs into <bdi dir="ltr">~/.local</bdi>, and prints the PATH line if it needs one. On first run Ara asks one question: your own API key for a hosted model, or a model downloaded onto this machine, and it waits for your yes before it fetches anything.</p>
+      <p class="dl-what" data-i18n="dl.install">The installer is for Linux x86_64 only. It checks the file against its published checksum before it unpacks anything, installs into <bdi dir="ltr">~/.local</bdi>, and prints the PATH line if it needs one. The first run asks nothing technical: it reads the machine, names the one model that fits with its size and the minutes it will take, and installs it when you press the button.</p>
       <p class="dl-made" data-i18n="dl.made">This release was built and verified on a development machine, not by the CI pipeline, which is blocked on the project's account. What was checked instead: the full test suite run locally, the memory bandwidth measured on this machine and the ceiling printed from it, the binary run against a dense model and a mixture-of-experts file, and this file downloaded back from this page, its hash compared, unpacked and run again.</p>
       <div class="dl-what dl-steps" data-i18n="dl.winsteps"><ol><li>Download ara-v0.1.43-windows-x86_64.zip and its .sha256 from this page.</li><li>Check it: <code>Get-FileHash .\ara-v0.1.43-windows-x86_64.zip -Algorithm SHA256</code>, and compare with the published hash.</li><li>Unpack it: right-click, Extract All, or <code>Expand-Archive .\ara-v0.1.43-windows-x86_64.zip -DestinationPath ara</code></li><li>Open Terminal or PowerShell in that folder and run <code>.\ara.exe</code>. First run walks through setup: a provider key, or a local model.</li><li>Windows will probably say "Windows protected your PC" because the exe is not code-signed. More info, then Run anyway.</li><li>Optional: add that folder to PATH to run ara from anywhere.</li></ol></div>
       <div class="dl-row" data-dl-row></div>
@@ -263,19 +279,14 @@ window.ARA_ROUTES = {"en":{"index":"./","limits":"limits.html"},"ar":{"index":"a
     </div>
   </section>
 
-  <section class="sec" id="serve">
+  <section class="sec" id="security">
     <div class="wrap">
-      <div class="sec-head"><h2 class="label sc" data-i18n="sv.label">ara serve</h2></div>
-      <div class="cards">
-        <article class="card">
-          <div class="upd-head">
-            <h3 data-i18n="sv.t">The pill, the runtime card, and a run you can read</h3>
-            <span class="upd-tag pending" data-i18n="sv.tag">In this build</span>
-          </div>
-          <p data-i18n="sv.p1">The status pill used to say ready whenever a profile existed, even when nothing was listening. It reads the runtime probe now: green only when a model is chosen and the runtime answers, amber when nothing does, neutral before it knows.</p>
-          <p data-i18n="sv.p2">Home opens with where the conversation runs: runtime kind, address, local or remote, active model, context window, GPU, available memory, and whether that runtime actually answers.</p>
-          <p data-i18n="sv.p3">The last run is a shape, not a transcript: the execution timeline from the audit log, read-only, approved or denied, and the answer kept as a result card of its own.</p>
-        </article>
+      <div class="sec-head"><span class="label sc" data-i18n="sec.label">Security</span></div>
+      <h2 class="sec-lead" data-i18n="sec.h2">A scope you wrote down, and a ceiling on top of it.</h2>
+      <div class="cards three">
+        <article class="card"><h3 data-i18n="sec.c1.t">Only what you wrote down</h3><p data-i18n="sec.c1.p">A scope file lists the hosts, the paths, a request cap and the engagement reference. The check runs before a socket opens: a target outside the file is refused, the refusal is written to the log, and no flag widens the file. The model never decides what is in scope.</p></article>
+        <article class="card"><h3 data-i18n="sec.c2.t">How much, how fast, in which shapes</h3><p data-i18n="sec.c2.p">The blast-radius governor holds a request budget for the run and a separate one for each target, waits out a 429 or a 5xx using the server's own Retry-After, and refuses the shapes that lock accounts or trip a firewall: repeated failed sign-ins for one account, and any submission that changes state. Both need an authorisation a person wrote against the scope revision they read.</p></article>
+        <article class="card"><h3 data-i18n="sec.c3.t">A record that notices its own edits</h3><p data-i18n="sec.c3.p">Every decision is written before the tool runs, chained to the one before it, and checked on each load. A run the governor stopped is printed as stopped, with the reason, so it never reads as a run that tested and found nothing.</p></article>
       </div>
     </div>
   </section>
@@ -286,13 +297,12 @@ window.ARA_ROUTES = {"en":{"index":"./","limits":"limits.html"},"ar":{"index":"a
       <div class="cards two">
         <article class="card">
           <div class="upd-head">
-            <h3 data-i18n="up.1.t">0.1.43 - see what it sees, and see the plan first</h3>
+            <h3 data-i18n="up.1.t">0.1.43 - the first run decides for you</h3>
             <span class="upd-tag" data-i18n="up.1.tag">0.1.43</span>
           </div>
-          <p data-i18n="up.1.p1">Ara can now read an image you hand it. Paste a screenshot or attach a picture and it works from what is actually in it - an error message, a page, a photo of a form - with the same approvals as any other action. If the model you point it at cannot see, it says so and refuses rather than pretending. Nothing is sent anywhere it was not already going.</p>
-          <p data-i18n="up.1.p2">Plan mode shows the steps before anything runs. Read them, change them or decline them. Approving a plan grants nothing: each command still asks on its own, which is the point.</p>
-          <p data-i18n="up.1.p3">The interface is translated in six languages, in full, with the add-on catalogue described in the language its author wrote it in. Eleven more languages are declared and still speak English until they are translated - the picker lists only the six, and the app says which are pending rather than pretending.</p>
-          <p data-i18n="up.1.p4">This build also fixes a screen that could hold a turn open forever, and two tests that passed for the wrong reason.</p>
+          <p data-i18n="up.1.p1">The first run is a card, not a setup wizard. It reads this machine, names the one model that fits with its size and the minutes it will take, and installs it when you press the button; at the edge it names the smallest model and both numbers instead of offering a download that would fail.</p>
+          <p data-i18n="up.1.p2">An authorisation now reaches the run it was written for. Before this build a project you had authorised still had its writes refused, because the run started with no authorisation at all. It is carried to the scope revision it names, and widening the scope still voids it.</p>
+          <p data-i18n="up.1.p3">Also in this build: image input, plan mode, and the interface in six languages, in full.</p>
         </article>
         <article class="card">
           <div class="upd-head">
@@ -343,8 +353,8 @@ window.ARA_ROUTES = {"en":{"index":"./","limits":"limits.html"},"ar":{"index":"a
 <footer class="site-foot">
   <div class="wrap foot-inner">
     <p class="foot-links"><span data-i18n="brand.name">Ara</span><span class="sep" aria-hidden="true">·</span><span data-i18n="foot.lic">MIT OR Apache-2.0</span><span class="sep" aria-hidden="true">·</span><a data-contact-link data-i18n="foot.contact">Contact</a><span class="sep" aria-hidden="true">·</span><a href="index.html#updates" data-i18n="nav.updates">Updates</a><span class="sep" aria-hidden="true">·</span><a href="limits.html" data-i18n="nav.limits">Limits & data</a></p>
-    <p class="fine foot-credit" data-i18n="foot.credit">Alaa Mahmoud Elbadwy</p>
-    <p class="fine foot-copy" data-i18n="foot.copy">Copyright (c) 2026 <bdi>Alaa Mahmoud Elbadwy</bdi></p>
+    <p class="fine foot-credit" data-i18n="foot.credit">إبراهيم زين الصابرين · علاء محمود البدوي</p>
+    <p class="fine foot-copy" data-i18n="foot.copy">Copyright (c) 2026 <bdi>إبراهيم زين الصابرين · علاء محمود البدوي</bdi></p>
   </div>
 </footer>
 

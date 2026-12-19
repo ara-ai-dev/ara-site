@@ -102,7 +102,9 @@
    },
    "featureList": [
     "يعمل مع نموذجك المحلي",
-    "العربية وخمس لغات"
+    "طرفية ومتصفح وتيليجرام",
+    "العربية وخمس لغات",
+    "لا يلمس إلا ما كتبته"
    ]
   }
  ]
@@ -147,7 +149,7 @@ window.ARA_ROUTES = {"en":{"index":"../","limits":"../limits.html"},"ar":{"index
 
 <header class="site-head">
   <div class="bar">
-    <a class="brand" href="./" data-i18n-aria="brand.aria">
+    <a class="brand" href="./" data-i18n-aria="brand.aria" aria-label="آرا، الصفحة الرئيسية">
       <span class="word"><span data-i18n="brand.name">Ara</span><span class="dot" aria-hidden="true">.</span></span>
       <span class="brandtag" data-i18n="brand.tag">مساعد ذكاء اصطناعي محلي</span>
     </a>
@@ -202,6 +204,20 @@ window.ARA_ROUTES = {"en":{"index":"../","limits":"../limits.html"},"ar":{"index
     <p class="cap" data-shot-note hidden><span data-i18n="shot.none">الصورة على هذه الصفحة للواجهة الإنجليزية. وسيأتي تصوير بالعربية عندما يتوفر.</span></p>
   </div>
 
+  <section class="sec" id="firstrun">
+    <div class="wrap">
+      <div class="sec-head"><span class="label sc" data-i18n="first.label">أول تشغيل</span></div>
+      <h2 class="sec-lead" data-i18n="first.h2">ثبّت، ثم زر واحد.</h2>
+      <p class="note" data-i18n="first.lede">أول تشغيل لا يسأل سؤالًا تقنيًا. يقرأ هذا الجهاز، ويقرّر، ويقول ما قرّره.</p>
+      <ol class="steps">
+        <li><span class="n" aria-hidden="true">1</span><h3 data-i18n="first.s1.t">ثبّت</h3><p data-i18n="first.s1.p">أمر واحد يفكّ ملفًا تنفيذيًا واحدًا. بلا صلاحيات مدير، وبلا مدير حزم، وبلا شيء يُضاف إلى النظام.</p></li>
+        <li><span class="n" aria-hidden="true">2</span><h3 data-i18n="first.s2.t">زر واحد</h3><p data-i18n="first.s2.p">يقرأ آرا الذاكرة والمساحة الحرة، ويختار النموذج الوحيد الذي يناسب، ويعرض حجمه وعدد دقائق التنزيل. بلا اسم نموذج، وبلا عنوان، وبلا ملف إعداد.</p></li>
+        <li><span class="n" aria-hidden="true">3</span><h3 data-i18n="first.s3.t">أول جواب</h3><p data-i18n="first.s3.p">ينزّل محرّك التشغيل والنموذج، ويتحقّق من كل منهما مقابل بصمته المنشورة، ويشغّل الخادم على منفذ خاص به، ويفتح المحادثة.</p></li>
+      </ol>
+      <p class="note" data-i18n="first.alt">وإن كان على الجهاز مشغّل يستجيب أصلًا (Ollama أو LM Studio أو vLLM أو llama-server) يُستخدم هو بدل تنزيل ثانٍ. والجهاز الذي لا يتّسع لنموذج يُقال له ذلك بالرقمين، ولا يُعرض عليه تنزيل سيفشل.</p>
+    </div>
+  </section>
+
   <section class="sec" id="inside">
     <div class="wrap">
       <div class="sec-head"><span class="label sc" data-i18n="inside.label">داخل التطبيق</span></div>
@@ -254,7 +270,7 @@ window.ARA_ROUTES = {"en":{"index":"../","limits":"../limits.html"},"ar":{"index
       <div class="sec-head"><h2 class="label sc" data-i18n="dl.label">التنزيل</h2></div>
       <p class="dl-state" data-i18n="dl.state">صدر الإصدار v0.1.43. ملفّا لينكس وويندوز جاهزان للتنزيل، ولم تُنشر نسخة macOS بعد.</p>
       <p class="dl-what" data-i18n="dl.what">يمكن لآرا تشغيل النموذج على جهازك، ويكتب سجل التدقيق محليًا. قد يستخدم الإعداد والتحقق من التحديثات وأدوات الشبكة اتصالًا بالإنترنت.</p>
-      <p class="dl-what" data-i18n="dl.install">المثبّت للينكس x86_64 وحده. يتحقق من الملف مقابل بصمته المنشورة قبل أن يفكّ أي شيء، ويثبّت في <bdi dir="ltr">~/.local</bdi>، ويطبع سطر <bdi dir="ltr">PATH</bdi> إن احتاج إليه. وعند أول تشغيل يسأل آرا سؤالًا واحدًا: مفتاح API خاص بك لنموذج مستضاف، أو نموذج يُنزَّل على هذا الجهاز، وينتظر موافقتك قبل أن ينزّل أي شيء.</p>
+      <p class="dl-what" data-i18n="dl.install">المثبّت للينكس x86_64 وحده. يتحقق من الملف مقابل بصمته المنشورة قبل أن يفكّ أي شيء، ويثبّت في <bdi dir="ltr">~/.local</bdi>، ويطبع سطر <bdi dir="ltr">PATH</bdi> إن احتاج إليه. وأول تشغيل لا يسأل سؤالًا تقنيًا: يقرأ الجهاز، ويسمّي النموذج الوحيد الذي يناسب مع حجمه ودقائق تنزيله، ويثبّته حين تضغط الزر.</p>
       <p class="dl-made" data-i18n="dl.made">بُني هذا الإصدار وتحقّق على آلة تطوير، لا بخط الإصدار المتوقف على حساب المشروع. وما جرى التحقق منه بدلاً منه: مجموعة الاختبارات كاملة محلياً، وقياس نطاق ذاكرة هذه الآلة وطباعة السقف منه، وتشغيل الملف على نموذج كثيف وعلى ملف خليط خبراء، وهذا الملف نفسه يُنزَّل من هذه الصفحة ويُقارَن تجزئته ويُفكّ ويُشغَّل مرة أخرى.</p>
       <div class="dl-what dl-steps" data-i18n="dl.winsteps"><ol><li>نزّل ara-v0.1.43-windows-x86_64.zip وملف .sha256 المرافق له من هذه الصفحة.</li><li>تحقق منه: <code>Get-FileHash .\ara-v0.1.43-windows-x86_64.zip -Algorithm SHA256</code>، وقارن الناتج بالبصمة المنشورة.</li><li>فُكّ ضغطه: انقر بالزر الأيمن ثم Extract All، أو <code>Expand-Archive .\ara-v0.1.43-windows-x86_64.zip -DestinationPath ara</code></li><li>افتح Terminal أو PowerShell في ذلك المجلد وشغّل <code>.\ara.exe</code>. يمرّ التشغيل الأول بإعداد قصير: مفتاح مزوّد، أو نموذج محلي.</li><li>سيرجّح ويندوز أن يظهر «Windows protected your PC» لأن الملف غير موقّع. اختر More info ثم Run anyway.</li><li>اختياريًا: أضف ذلك المجلد إلى PATH لتشغيل ara من أي مكان.</li></ol></div>
       <div class="dl-row" data-dl-row></div>
@@ -263,19 +279,14 @@ window.ARA_ROUTES = {"en":{"index":"../","limits":"../limits.html"},"ar":{"index
     </div>
   </section>
 
-  <section class="sec" id="serve">
+  <section class="sec" id="security">
     <div class="wrap">
-      <div class="sec-head"><h2 class="label sc" data-i18n="sv.label">ara serve</h2></div>
-      <div class="cards">
-        <article class="card">
-          <div class="upd-head">
-            <h3 data-i18n="sv.t">المؤشر، وبطاقة التشغيل، وجولة يمكن قراءتها</h3>
-            <span class="upd-tag pending" data-i18n="sv.tag">في هذا البناء</span>
-          </div>
-          <p data-i18n="sv.p1">كان المؤشر يقول جاهز متى وُجد ملف تعريف، حتى لو لم يكن هناك ما يسمع. صار يقرأ فحص التشغيل: أخضر فقط حين يُختار نموذج ويستجيب التشغيل، وكهرماني حين لا يستجيب شيء، ومحايد قبل أن يعرف.</p>
-          <p data-i18n="sv.p2">تبدأ الرئيسية بمكان تشغيل المحادثة: نوع التشغيل، والعنوان، ومحلي أو بعيد، والنموذج النشط، ونافذة السياق، وكارت الرسوميات، والذاكرة المتاحة، وهل يستجيب ذلك التشغيل فعلًا.</p>
-          <p data-i18n="sv.p3">آخر جولة صارت شكلًا لا نصًا: خط زمني للتنفيذ من سجل التدقيق، قراءة فقط أو موافَق عليه أو مرفوض، والجواب في بطاقة نتيجة مستقلة.</p>
-        </article>
+      <div class="sec-head"><span class="label sc" data-i18n="sec.label">الأمان</span></div>
+      <h2 class="sec-lead" data-i18n="sec.h2">نطاق كتبته أنت، وسقف فوقه.</h2>
+      <div class="cards three">
+        <article class="card"><h3 data-i18n="sec.c1.t">لا يلمس إلا ما كتبته</h3><p data-i18n="sec.c1.p">ملف النطاق يعدّد المضيفات والمسارات وحدًّا لعدد الطلبات ومرجع التكليف. والفحص يجري قبل أن يُفتح أي اتصال: الهدف خارج الملف يُرفض، ويُكتب الرفض في السجل، ولا يوجد مفتاح يوسّع الملف. والنموذج لا يقرّر ما هو داخل النطاق.</p></article>
+        <article class="card"><h3 data-i18n="sec.c2.t">كم، وبأي سرعة، وبأي أشكال</h3><p data-i18n="sec.c2.p">حاكم نطاق الأثر يمسك ميزانية طلبات للجولة وأخرى لكل هدف على حدة، وينتظر بعد 429 أو 5xx بحسب Retry-After الذي يرسله الخادم نفسه، ويرفض الأشكال التي تقفل الحسابات أو تُشعل جدار حماية: محاولات دخول فاشلة متكررة لحساب واحد، وأي إرسال يغيّر الحالة. وكلاهما يحتاج تصريحًا كتبه إنسان مقابل نسخة النطاق التي قرأها.</p></article>
+        <article class="card"><h3 data-i18n="sec.c3.t">سجل يلاحظ تعديل نفسه</h3><p data-i18n="sec.c3.p">كل قرار يُكتب قبل أن تعمل الأداة، ومتسلسلًا مع الذي قبله، ويُفحص عند كل تحميل. والجولة التي أوقفها الحاكم تُطبع موقوفة، ومعها السبب، فلا تُقرأ أبدًا كجولة فحصت ولم تجد شيئًا.</p></article>
       </div>
     </div>
   </section>
@@ -286,13 +297,12 @@ window.ARA_ROUTES = {"en":{"index":"../","limits":"../limits.html"},"ar":{"index
       <div class="cards two">
         <article class="card">
           <div class="upd-head">
-            <h3 data-i18n="up.1.t">0.1.43: أرى ما تراه، وأعرض الخطة أولًا</h3>
+            <h3 data-i18n="up.1.t">0.1.43: التشغيل الأول يقرّر عنك</h3>
             <span class="upd-tag" data-i18n="up.1.tag">0.1.43</span>
           </div>
-          <p data-i18n="up.1.p1">صار آرا يقرأ صورة تعطيه إياها. الصق لقطة شاشة أو أرفق صورة، وسيعمل على ما فيها فعلًا: رسالة خطأ، أو صفحة، أو صورة نموذج، وبالموافقات نفسها التي تحكم أي إجراء آخر. وإن كان النموذج الذي توجّهه إليه لا يرى الصور، يقول ذلك ويرفض، ولا يتظاهر بأنه رآها. ولا يُرسل شيء إلى مكان لم يكن يُرسل إليه من قبل.</p>
-          <p data-i18n="up.1.p2">وضع الخطة يعرض الخطوات قبل أن يعمل شيء. اقرأها، أو غيّرها، أو ارفضها. والموافقة على خطة لا تمنح شيئًا: كل أمر يسأل عن نفسه، وهذا هو المقصود.</p>
-          <p data-i18n="up.1.p3">الواجهة مترجمة إلى ست لغات بالكامل، وكتالوج الإضافات موصوف باللغة التي كتبه بها صاحبه. وهناك إحدى عشرة لغة معلنة وما زالت تتكلم الإنجليزية حتى تُترجم: القائمة تعرض الست فقط، والتطبيق يقول أيها قيد الانتظار بدل أن يتظاهر.</p>
-          <p data-i18n="up.1.p4">يصلح هذا البناء أيضًا شاشة كانت تستطيع إبقاء الدور مفتوحًا إلى ما لا نهاية، واختبارين نجحا للسبب الخطأ.</p>
+          <p data-i18n="up.1.p1">أول تشغيل صار بطاقة لا معالج إعداد. يقرأ هذا الجهاز، ويسمّي النموذج الوحيد الذي يناسب مع حجمه ودقائق تنزيله، ويثبّته حين تضغط الزر؛ وعلى الحدّ يسمّي أصغر نموذج والرقمين معًا بدل أن يعرض تنزيلًا سيفشل.</p>
+          <p data-i18n="up.1.p2">صار التصريح يصل إلى الجولة التي كُتب لها. قبل هذا البناء كان المشروع الذي صرّحت له يظل يرفض كتاباته، لأن الجولة تبدأ بلا تصريح أصلًا. وصار يُنقل إلى نسخة النطاق التي يسمّيها، وتوسيع النطاق بعده يُبطله كما كان.</p>
+          <p data-i18n="up.1.p3">وفي هذا البناء أيضًا: قراءة الصور، ووضع الخطة، والواجهة بست لغات كاملة.</p>
         </article>
         <article class="card">
           <div class="upd-head">
@@ -344,7 +354,7 @@ window.ARA_ROUTES = {"en":{"index":"../","limits":"../limits.html"},"ar":{"index
   <div class="wrap foot-inner">
     <p class="foot-links"><span data-i18n="brand.name">Ara</span><span class="sep" aria-hidden="true">·</span><span data-i18n="foot.lic">مزدوج: <bdi dir="ltr">MIT</bdi> أو <bdi dir="ltr">Apache-2.0</bdi></span><span class="sep" aria-hidden="true">·</span><a data-contact-link data-i18n="foot.contact">تواصل</a><span class="sep" aria-hidden="true">·</span><a href="./#updates" data-i18n="nav.updates">التحديثات</a><span class="sep" aria-hidden="true">·</span><a href="limits.html" data-i18n="nav.limits">الحدود والبيانات</a></p>
     <p class="fine foot-credit" data-i18n="foot.credit">إبراهيم زين الصابرين · علاء محمود البدوي</p>
-    <p class="fine foot-copy" data-i18n="foot.copy">حقوق النشر (c) 2026 <bdi>علاء محمود البدوي</bdi></p>
+    <p class="fine foot-copy" data-i18n="foot.copy">حقوق النشر (c) 2026 <bdi>إبراهيم زين الصابرين · علاء محمود البدوي</bdi></p>
   </div>
 </footer>
 

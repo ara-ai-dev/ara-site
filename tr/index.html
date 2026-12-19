@@ -102,7 +102,9 @@
    },
    "featureList": [
     "Kendi modelinizle çalışır",
-    "Arapça ve beş dil daha"
+    "Terminal, tarayıcı, Telegram",
+    "Arapça ve beş dil daha",
+    "Yalnızca yazdığınıza dokunur"
    ]
   }
  ]
@@ -147,7 +149,7 @@ window.ARA_ROUTES = {"en":{"index":"../","limits":"../limits.html"},"ar":{"index
 
 <header class="site-head">
   <div class="bar">
-    <a class="brand" href="./" data-i18n-aria="brand.aria">
+    <a class="brand" href="./" data-i18n-aria="brand.aria" aria-label="Ara, ana sayfa">
       <span class="word"><span data-i18n="brand.name">Ara</span><span class="dot" aria-hidden="true">.</span></span>
       <span class="brandtag" data-i18n="brand.tag">Yerel yapay zekâ asistanı</span>
     </a>
@@ -202,6 +204,20 @@ window.ARA_ROUTES = {"en":{"index":"../","limits":"../limits.html"},"ar":{"index
     <p class="cap" data-shot-note hidden><span data-i18n="shot.none">Bu sayfadaki görüntü İngilizce arayüze ait. Bu dilde bir görüntü hazır olduğunda eklenecek.</span></p>
   </div>
 
+  <section class="sec" id="firstrun">
+    <div class="wrap">
+      <div class="sec-head"><span class="label sc" data-i18n="first.label">İlk çalıştırma</span></div>
+      <h2 class="sec-lead" data-i18n="first.h2">Kurun, sonra tek düğme.</h2>
+      <p class="note" data-i18n="first.lede">İlk çalıştırma teknik hiçbir şey sormaz. Bu makineyi okur, karar verir ve neye karar verdiğini söyler.</p>
+      <ol class="steps">
+        <li><span class="n" aria-hidden="true">1</span><h3 data-i18n="first.s1.t">Kurun</h3><p data-i18n="first.s1.p">Tek komut tek bir ikili dosyayı açar. Yönetici hakkı yok, paket yöneticisi yok, sisteme eklenen bir şey yok.</p></li>
+        <li><span class="n" aria-hidden="true">2</span><h3 data-i18n="first.s2.t">Tek düğme</h3><p data-i18n="first.s2.p">Ara belleği ve boş alanı okur, sığan tek modeli seçer, boyutunu ve indirmenin kaç dakika süreceğini gösterir. Model adı yok, uç nokta yok, yapılandırma dosyası yok.</p></li>
+        <li><span class="n" aria-hidden="true">3</span><h3 data-i18n="first.s3.t">İlk yanıt</h3><p data-i18n="first.s3.p">Çalışma ortamını ve modeli indirir, her birini yayımlanmış sağlama toplamıyla denetler, sunucuyu kendi portunda başlatır ve sohbeti açar.</p></li>
+      </ol>
+      <p class="note" data-i18n="first.alt">Burada zaten yanıt veren bir çalıştırıcı (Ollama, LM Studio, vLLM, llama-server) varsa ikincisi kurulmaz, o kullanılır. Bir modeli taşıyamayan makineye iki sayı birlikte söylenir; başarısız olacak bir indirme önerilmez.</p>
+    </div>
+  </section>
+
   <section class="sec" id="inside">
     <div class="wrap">
       <div class="sec-head"><span class="label sc" data-i18n="inside.label">Uygulamanın içinde</span></div>
@@ -254,7 +270,7 @@ window.ARA_ROUTES = {"en":{"index":"../","limits":"../limits.html"},"ar":{"index
       <div class="sec-head"><h2 class="label sc" data-i18n="dl.label">İndir</h2></div>
       <p class="dl-state" data-i18n="dl.state">v0.1.43 çıktı. Linux ve Windows dosyaları hazır; macOS dosyası henüz yayımlanmadı.</p>
       <p class="dl-what" data-i18n="dl.what">Ara modeli cihazınızda çalıştırabilir ve denetim kaydını yerel olarak tutar. Kurulum, güncelleme kontrolleri ve ağ araçları ağ bağlantısı kullanabilir.</p>
-      <p class="dl-what" data-i18n="dl.install">Kurulum yalnızca Linux x86_64 içindir. Hiçbir şeyi açmadan önce dosyayı yayımlanan sha256 özetiyle karşılaştırır, <bdi dir="ltr">~/.local</bdi> içine kurar ve gerekiyorsa <bdi dir="ltr">PATH</bdi> satırını yazdırır. İlk çalıştırmada Ara tek bir soru sorar: kendi API anahtarınızla barındırılan bir model, ya da bu makineye indirilecek bir model; indirmeye başlamadan önce onayınızı bekler.</p>
+      <p class="dl-what" data-i18n="dl.install">Kurulum yalnızca Linux x86_64 içindir. Herhangi bir şeyi açmadan önce dosyayı yayımlanmış sağlama toplamıyla denetler, <bdi dir="ltr">~/.local</bdi> içine kurar ve gerekirse PATH satırını yazdırır. İlk çalıştırma teknik hiçbir şey sormaz: makineyi okur, sığan tek modeli boyutu ve sürecek dakikalarla adlandırır ve düğmeye bastığınızda kurar.</p>
       <p class="dl-made" data-i18n="dl.made">Bu sürüm CI hattında değil, bir geliştirme makinesinde derlendi ve doğrulandı; hat projenin hesabında takılı. Onun yerine kontrol edilenler: test paketinin tamamının yerelde çalıştırılması, bu makinede bellek bant genişliğinin ölçülmesi ve tavanın ondan yazılması, ikili dosyanın yoğun bir modelde ve bir uzman karışımı dosyasında çalıştırılması, ve bu dosyanın bu sayfadan geri indirilip özetinin karşılaştırılması, açılması ve yeniden çalıştırılması.</p>
       <div class="dl-what dl-steps" data-i18n="dl.winsteps"><ol><li>ara-v0.1.43-windows-x86_64.zip ve .sha256 dosyasını bu sayfadan indirin.</li><li>Doğrulayın: <code>Get-FileHash .\ara-v0.1.43-windows-x86_64.zip -Algorithm SHA256</code> ve yayımlanan özetle karşılaştırın.</li><li>Açın: sağ tık, Extract All, ya da <code>Expand-Archive .\ara-v0.1.43-windows-x86_64.zip -DestinationPath ara</code></li><li>O klasörde Terminal veya PowerShell açın ve <code>.\ara.exe</code> çalıştırın. İlk çalıştırma kısa bir kurulum yapar: sağlayıcı anahtarı ya da yerel model.</li><li>Windows, exe imzasız olduğu için büyük olasılıkla "Windows protected your PC" der. More info, sonra Run anyway.</li><li>İsteğe bağlı: ara'yı her yerden çalıştırmak için o klasörü PATH'e ekleyin.</li></ol></div>
       <div class="dl-row" data-dl-row></div>
@@ -263,19 +279,14 @@ window.ARA_ROUTES = {"en":{"index":"../","limits":"../limits.html"},"ar":{"index
     </div>
   </section>
 
-  <section class="sec" id="serve">
+  <section class="sec" id="security">
     <div class="wrap">
-      <div class="sec-head"><h2 class="label sc" data-i18n="sv.label">ara serve</h2></div>
-      <div class="cards">
-        <article class="card">
-          <div class="upd-head">
-            <h3 data-i18n="sv.t">Gösterge, çalışma kartı ve okunabilen bir tur</h3>
-            <span class="upd-tag pending" data-i18n="sv.tag">Bu derlemede</span>
-          </div>
-          <p data-i18n="sv.p1">Gösterge, bir profil olduğunda, hiçbir şey dinlemiyor olsa bile hazır diyordu. Artık çalışma sondasını okuyor: yalnızca model seçili ve çalışma yanıt veriyorsa yeşil, hiçbir şey yanıt vermiyorsa amber, bilmeden önce nötr.</p>
-          <p data-i18n="sv.p2">Ana sayfa konuşmanın nerede çalıştığıyla açılıyor: çalışma türü, adres, yerel ya da uzak, etkin model, bağlam penceresi, GPU, kullanılabilir bellek ve o çalışmanın gerçekten yanıt verip vermediği.</p>
-          <p data-i18n="sv.p3">Son tur artık bir metin değil bir şekil: denetim kaydından yürütme zaman çizelgesi, salt okunur, onaylanmış ya da reddedilmiş, ve yanıt kendi sonuç kartında.</p>
-        </article>
+      <div class="sec-head"><span class="label sc" data-i18n="sec.label">Güvenlik</span></div>
+      <h2 class="sec-lead" data-i18n="sec.h2">Sizin yazdığınız bir kapsam ve üstünde bir tavan.</h2>
+      <div class="cards three">
+        <article class="card"><h3 data-i18n="sec.c1.t">Yalnızca yazdığınıza dokunur</h3><p data-i18n="sec.c1.p">Kapsam dosyası ana makineleri, yolları, istek sınırını ve yetkilendirme referansını listeler. Denetim bir soket açılmadan önce çalışır: dosyanın dışındaki hedef reddedilir, ret kayda yazılır ve dosyayı genişleten bir bayrak yoktur. Kapsamda ne olduğuna model karar vermez.</p></article>
+        <article class="card"><h3 data-i18n="sec.c2.t">Ne kadar, ne hızda, hangi biçimlerde</h3><p data-i18n="sec.c2.p">Etki yarıçapı yöneticisi koşu için bir istek bütçesi, her hedef için ayrı bir bütçe tutar; 429 veya 5xx yanıtından sonra sunucunun kendi Retry-After değeriyle bekler; hesap kilitleyen ya da güvenlik duvarını tetikleyen biçimleri reddeder: bir hesap için tekrarlanan başarısız oturum açmalar ve durumu değiştiren her gönderim. İkisi de bir insanın okuduğu kapsam sürümüne karşı yazdığı yetkilendirmeyi gerektirir.</p></article>
+        <article class="card"><h3 data-i18n="sec.c3.t">Kendi düzenlemesini fark eden bir kayıt</h3><p data-i18n="sec.c3.p">Her karar araç çalışmadan önce yazılır, kendinden öncekine zincirlenir ve her yüklemede denetlenir. Yöneticinin durdurduğu koşu, gerekçesiyle birlikte durdurulmuş olarak basılır; böylece hiçbir zaman test edip bir şey bulamamış bir koşu gibi okunmaz.</p></article>
       </div>
     </div>
   </section>
@@ -286,13 +297,12 @@ window.ARA_ROUTES = {"en":{"index":"../","limits":"../limits.html"},"ar":{"index
       <div class="cards two">
         <article class="card">
           <div class="upd-head">
-            <h3 data-i18n="up.1.t">0.1.43 - ne gördüğünü gör, planı önce gör</h3>
+            <h3 data-i18n="up.1.t">0.1.43 - ilk çalıştırma sizin yerinize karar veriyor</h3>
             <span class="upd-tag" data-i18n="up.1.tag">0.1.43</span>
           </div>
-          <p data-i18n="up.1.p1">Ara artık verdiğiniz bir görseli okuyabiliyor. Bir ekran görüntüsü yapıştırın ya da bir fotoğraf ekleyin; içinde gerçekten ne varsa onunla çalışır: bir hata mesajı, bir sayfa, bir formun fotoğrafı. Onaylar da her eylemdekiyle aynı. Yönelttiğiniz model görselleri göremiyorsa bunu söyler ve reddeder, görmüş gibi yapmaz. Hiçbir şey, zaten gitmediği bir yere gönderilmiyor.</p>
-          <p data-i18n="up.1.p2">Plan modu, hiçbir şey çalışmadan adımları gösterir. Okuyun, değiştirin ya da reddedin. Bir planı onaylamak hiçbir şey vermez: her komut yine kendi başına sorar, asıl mesele de bu.</p>
-          <p data-i18n="up.1.p3">Arayüz altı dilde tam olarak çevrildi; eklenti kataloğu ise yazarının yazdığı dilde anlatılıyor. On bir dil daha bildirildi ve çevrilene kadar İngilizce konuşuyor: seçici yalnızca altısını listeler ve uygulama hangilerinin beklemede olduğunu söyler, numara yapmaz.</p>
-          <p data-i18n="up.1.p4">Bu derleme ayrıca bir turu sonsuza kadar açık tutabilen bir ekranı ve yanlış nedenle geçen iki testi düzeltiyor.</p>
+          <p data-i18n="up.1.p1">İlk çalıştırma artık bir kurulum sihirbazı değil, bir kart. Bu makineyi okur, sığan tek modeli boyutu ve sürecek dakikalarla adlandırır ve düğmeye bastığınızda kurar; sınırdayken en küçük modeli ve iki sayıyı birlikte söyler, başarısız olacak bir indirme önermez.</p>
+          <p data-i18n="up.1.p2">Yetkilendirme artık yazıldığı koşuya ulaşıyor. Bu sürümden önce yetki verdiğiniz bir projenin yazmaları yine de reddediliyordu, çünkü koşu hiç yetkilendirme olmadan başlıyordu. Artık adlandırdığı kapsam sürümüne taşınıyor ve kapsamı genişletmek onu yine geçersiz kılıyor.</p>
+          <p data-i18n="up.1.p3">Bu sürümde ayrıca: görsel girdi, plan modu ve altı dilde eksiksiz arayüz.</p>
         </article>
         <article class="card">
           <div class="upd-head">
@@ -343,8 +353,8 @@ window.ARA_ROUTES = {"en":{"index":"../","limits":"../limits.html"},"ar":{"index
 <footer class="site-foot">
   <div class="wrap foot-inner">
     <p class="foot-links"><span data-i18n="brand.name">Ara</span><span class="sep" aria-hidden="true">·</span><span data-i18n="foot.lic">MIT OR Apache-2.0</span><span class="sep" aria-hidden="true">·</span><a data-contact-link data-i18n="foot.contact">İletişim</a><span class="sep" aria-hidden="true">·</span><a href="./#updates" data-i18n="nav.updates">Güncellemeler</a><span class="sep" aria-hidden="true">·</span><a href="limits.html" data-i18n="nav.limits">Sınırlar ve veriler</a></p>
-    <p class="fine foot-credit" data-i18n="foot.credit">Alaa Mahmoud Elbadwy</p>
-    <p class="fine foot-copy" data-i18n="foot.copy">Telif (c) 2026 <bdi>Alaa Mahmoud Elbadwy</bdi></p>
+    <p class="fine foot-credit" data-i18n="foot.credit">إبراهيم زين الصابرين · علاء محمود البدوي</p>
+    <p class="fine foot-copy" data-i18n="foot.copy">Telif hakkı (c) 2026 <bdi>إبراهيم زين الصابرين · علاء محمود البدوي</bdi></p>
   </div>
 </footer>
 

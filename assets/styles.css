@@ -415,6 +415,17 @@ html[dir="rtl"] .dl-meta{text-align:right}
 .card p{color:var(--mute);font-size:15px;line-height:1.9}
 .card p+p{margin-top:10px}
 
+/* ---------- the first run: three steps, in the order they happen ---------- */
+.steps{list-style:none;margin:clamp(18px,2.4vw,26px) 0 0;padding:0;display:grid;
+  gap:clamp(20px,3vw,34px);grid-template-columns:minmax(0,1fr)}
+@media (min-width:720px){.steps{grid-template-columns:repeat(3,minmax(0,1fr))}}
+.steps li{min-width:0;border-top:1px solid var(--rule);padding-top:16px}
+.steps .n{display:block;font-family:var(--mono);font-size:var(--fs-3);color:var(--accent);
+  letter-spacing:.1em;margin-bottom:9px;direction:ltr;unicode-bidi:isolate}
+html[dir="rtl"] .steps .n{text-align:right}
+.steps h3{font-size:17px;font-weight:600;line-height:1.5;margin-bottom:8px}
+.steps p{color:var(--mute);font-size:15px;line-height:1.9}
+
 /* a home-page section that needs a sentence, not only a label */
 .sec-lead{font-size:22px;font-weight:600;line-height:1.5;margin-bottom:14px;text-wrap:balance}
 html[dir="ltr"] .sec-lead{line-height:1.3}

@@ -369,10 +369,53 @@ ${urls.join("\n")}
   return urls.length;
 }
 
+/* ---------- the pages are checked before anyone sees them ----------
+
+   An unclosed <div> is invisible to a person reading the markup and invisible
+   in a diff; the browser closes it somewhere later and the page looks almost
+   right. That happened once here, and the live site carried it until someone
+   looked at a screenshot. So every generated page is counted before this
+   script says it is done: the container tags must open and close the same
+   number of times, and a mismatch is a failed render, not a warning. */
+
+const CHECKED = ["div", "section", "article", "figure"];
+
+function unbalanced(html) {
+  /* scripts and styles are not markup a browser balances: a string in them
+     that looks like a tag would make this count say the wrong thing */
+  const markup = html
+    .replace(/<script\b[^>]*>[\s\S]*?<\/script>/gi, "")
+    .replace(/<style\b[^>]*>[\s\S]*?<\/style>/gi, "")
+    .replace(/<!--[\s\S]*?-->/g, "");
+  const wrong = [];
+  for (const tag of CHECKED) {
+    const open = (markup.match(new RegExp("<" + tag + "\\b", "gi")) || []).length;
+    const close = (markup.match(new RegExp("<\\/" + tag + "\\s*>", "gi")) || []).length;
+    if (open !== close) wrong.push(`${tag} ${open} open, ${close} closed`);
+  }
+  return wrong;
+}
+
+function checkPages(files) {
+  let bad = 0;
+  for (const file of files) {
+    const html = fs.readFileSync(path.join(ROOT, file), "utf8");
+    const wrong = unbalanced(html);
+    if (!wrong.length) continue;
+    bad += 1;
+    console.error(`render: ${file} does not balance: ${wrong.join("; ")}`);
+  }
+  if (bad) {
+    console.error(`render: ${bad} page(s) unbalanced - nothing was published from this run`);
+    process.exit(1);
+  }
+}
+
 const written = [];
 for (const page of Object.keys(PAGES)) {
   for (const lang of LANGS) written.push(renderPage(page, lang));
 }
+checkPages(written);
 const n = sitemap();
 console.log(`wrote ${written.length} pages and ${n} sitemap entries`);
 for (const w of written) console.log("  " + w);

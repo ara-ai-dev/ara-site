@@ -21,7 +21,7 @@ English is the source. `assets/i18n.js` holds English, Arabic, Turkish, Chinese
 (Simplified), Russian and Spanish. Each language carries its own `name`, its
 `dir`, its page title and description, and a `t` table keyed by the same ids.
 
-- Elements use `data-i18n="key"`. Run `node tools/render.mjs` (Node 22) after editing pages or changing `assets/i18n.js`, `assets/seo-i18n.js`, or `assets/data.js`. Commit the generated HTML and `sitemap.xml`. Run `node tools/og.mjs` (Chrome required) and commit changed preview images after editing the main headline or lede.
+- Elements use `data-i18n="key"`. Run `node tools/render.mjs` (Node 22) after editing pages or changing `assets/i18n.js`, `assets/seo-i18n.js`, or `assets/data.js`. It also checks every generated page before it finishes: `div`, `section`, `article` and `figure` must open and close the same number of times, and a mismatch exits non-zero, so a page with an unclosed wrapper never reaches the site. Commit the generated HTML and `sitemap.xml`. Run `node tools/og.mjs` (Chrome required) and commit changed preview images after editing the main headline or lede.
 - The choice is remembered in `localStorage` under `ara:lang`.
 - `?lang=tr` overrides it for one visit without changing what the reader keeps.
 - With nothing stored, the first match in `navigator.languages` wins; anything

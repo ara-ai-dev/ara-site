@@ -147,7 +147,7 @@ window.ARA_ROUTES = {"en":{"index":"../","limits":"../limits.html"},"ar":{"index
   <section class="wrap section">
     <h2 data-i18n="lim.h2">边界</h2>
     <ul class="limits">
-      <li data-i18n="lim.1">版本 0.1.37。年轻的软件：请预期毛边，遇到意外时读日志。</li>
+      <li data-i18n="lim.1">版本 0.1.38。年轻的软件：请预期毛边，遇到意外时读日志。</li>
       <li data-i18n="lim.2">已发布 Linux x86_64 版本。Windows x86_64 文件仅在 Wine 下检查过，未在原生 Windows 上验证。</li>
       <li data-i18n="lim.3">不包含模型。质量与速度取决于模型，而不是 Ara；本页不发布任何基准测试。</li>
       <li data-i18n="lim.4">Telegram 小程序需要一条公网隧道。Ara 可以替你安装 cloudflared，但它会先给你看确切的文件和校验和，未经你同意不安装任何东西。</li>
@@ -191,7 +191,7 @@ window.ARA_ROUTES = {"en":{"index":"../","limits":"../limits.html"},"ar":{"index
         <p class="dl-wait" data-asset-wait="windows" data-i18n="dl.wait">此文件尚未发布。发布后会连同校验和显示在这里。</p>
         <div class="code small" data-code="win-verify"></div>
         <div class="code small" data-code="win-run"></div>
-        <p class="hint warn" data-i18n="dl.winwarn">在 Linux 上用 mingw-w64 交叉编译。未在 Windows 上运行，也未在 Wine 下运行：这次构建只证明代码能为 Windows 编译，别的什么也不证明。</p>
+        <p class="hint warn" data-i18n="dl.winwarn">在 Linux 上用 mingw-w64 交叉编译，并在 Wine 下运行过。Wine 不是 Windows：这里没有任何东西能证明它在真实的 Windows 机器上能运行。图标和版本资源都在 exe 内部，已通过读取文件的资源目录核实。</p>
       </article>
     </div>
     <p class="note" data-i18n="dl.note">每个版本都由同一份源码构建，作为单个文件发布，而不是安装程序。没有构建步骤，没有包管理器，不会向你的系统添加任何东西。</p>

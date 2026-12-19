@@ -8,7 +8,7 @@
 # is the same as running it once.
 set -eu
 
-VERSION="0.1.36"
+VERSION="0.1.38"
 BASE="${ARA_BASE_URL:-https://ara-ai-dev.github.io/ara-site/dl}"
 PREFIX="${ARA_PREFIX:-$HOME/.local}"
 OPT_DIR="$PREFIX/opt/ara"
@@ -94,11 +94,29 @@ tar -xzf "$tmp/$name" -C "$OPT_DIR" || die "the archive did not unpack"
 chmod 755 "$OPT_DIR/ara"
 ln -sf "$OPT_DIR/ara" "$BIN_DIR/ara"
 
+# The menu entry and the icons, in the places a desktop reads. A machine with no
+# applications directory still gets a working binary; it just has no menu entry.
+APP_DIR="$PREFIX/share/applications"
+ICON_DIR="$PREFIX/share/icons/hicolor"
+if [ -f "$OPT_DIR/ara.desktop" ]; then
+  mkdir -p "$APP_DIR"
+  cp "$OPT_DIR/ara.desktop" "$APP_DIR/ara.desktop"
+  for png in "$OPT_DIR"/icons/ara-*.png; do
+    [ -e "$png" ] || continue
+    size="$(basename "$png" .png)"; size="${size#ara-}"
+    mkdir -p "$ICON_DIR/${size}x${size}/apps"
+    cp "$png" "$ICON_DIR/${size}x${size}/apps/ara.png"
+  done
+  command -v update-desktop-database >/dev/null 2>&1 && update-desktop-database "$APP_DIR" >/dev/null 2>&1 || true
+  command -v gtk-update-icon-cache >/dev/null 2>&1 && gtk-update-icon-cache -q -t "$ICON_DIR" >/dev/null 2>&1 || true
+fi
+
 say ""
 say "installed"
 say "  binary  $OPT_DIR/ara"
 say "  on PATH $BIN_DIR/ara"
 say "  version $("$BIN_DIR/ara" --version 2>/dev/null || echo '?')"
+[ -f "$APP_DIR/ara.desktop" ] && say "  menu    $APP_DIR/ara.desktop"
 
 case ":$PATH:" in
   *":$BIN_DIR:"*) ;;

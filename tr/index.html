@@ -79,8 +79,8 @@
    "applicationCategory": "DeveloperApplication",
    "applicationSubCategory": "AI agent",
    "operatingSystem": "Linux x86_64",
-   "softwareVersion": "0.1.37",
-   "downloadUrl": "https://ara-ai-dev.github.io/ara-site/dl/ara-v0.1.37-linux-x86_64.tar.gz",
+   "softwareVersion": "0.1.38",
+   "downloadUrl": "https://ara-ai-dev.github.io/ara-site/dl/ara-v0.1.38-linux-x86_64.tar.gz",
    "softwareHelp": "https://ara-ai-dev.github.io/ara-site/limits.html",
    "isAccessibleForFree": true,
    "offers": {
@@ -252,11 +252,11 @@ window.ARA_ROUTES = {"en":{"index":"../","limits":"../limits.html"},"ar":{"index
   <section class="sec" id="download">
     <div class="wrap">
       <div class="sec-head"><h2 class="label sc" data-i18n="dl.label">İndir</h2></div>
-      <p class="dl-state" data-i18n="dl.state">v0.1.37 çıktı. Linux ve Windows dosyaları hazır; macOS dosyası henüz yayımlanmadı.</p>
+      <p class="dl-state" data-i18n="dl.state">v0.1.38 çıktı. Linux ve Windows dosyaları hazır; macOS dosyası henüz yayımlanmadı.</p>
       <p class="dl-what" data-i18n="dl.what">Ara modeli cihazınızda çalıştırabilir ve denetim kaydını yerel olarak tutar. Kurulum, güncelleme kontrolleri ve ağ araçları ağ bağlantısı kullanabilir.</p>
       <p class="dl-what" data-i18n="dl.install">Kurulum yalnızca Linux x86_64 içindir. Hiçbir şeyi açmadan önce dosyayı yayımlanan sha256 özetiyle karşılaştırır, <bdi dir="ltr">~/.local</bdi> içine kurar ve gerekiyorsa <bdi dir="ltr">PATH</bdi> satırını yazdırır. İlk çalıştırmada Ara tek bir soru sorar: kendi API anahtarınızla barındırılan bir model, ya da bu makineye indirilecek bir model; indirmeye başlamadan önce onayınızı bekler.</p>
       <p class="dl-made" data-i18n="dl.made">Bu sürüm CI hattında değil, bir geliştirme makinesinde derlendi ve doğrulandı; hat projenin hesabında takılı. Onun yerine kontrol edilenler: test paketinin tamamının yerelde çalıştırılması, bu makinede bellek bant genişliğinin ölçülmesi ve tavanın ondan yazılması, ikili dosyanın yoğun bir modelde ve bir uzman karışımı dosyasında çalıştırılması, ve bu dosyanın bu sayfadan geri indirilip özetinin karşılaştırılması, açılması ve yeniden çalıştırılması.</p>
-      <div class="dl-what dl-steps" data-i18n="dl.winsteps"><ol><li>ara-v0.1.37-windows-x86_64.zip ve .sha256 dosyasını bu sayfadan indirin.</li><li>Doğrulayın: <code>Get-FileHash .\ara-v0.1.37-windows-x86_64.zip -Algorithm SHA256</code> ve yayımlanan özetle karşılaştırın.</li><li>Açın: sağ tık, Extract All, ya da <code>Expand-Archive .\ara-v0.1.37-windows-x86_64.zip -DestinationPath ara</code></li><li>O klasörde Terminal veya PowerShell açın ve <code>.\ara.exe</code> çalıştırın. İlk çalıştırma kısa bir kurulum yapar: sağlayıcı anahtarı ya da yerel model.</li><li>Windows, exe imzasız olduğu için büyük olasılıkla "Windows protected your PC" der. More info, sonra Run anyway.</li><li>İsteğe bağlı: ara'yı her yerden çalıştırmak için o klasörü PATH'e ekleyin.</li></ol></div>
+      <div class="dl-what dl-steps" data-i18n="dl.winsteps"><ol><li>ara-v0.1.38-windows-x86_64.zip ve .sha256 dosyasını bu sayfadan indirin.</li><li>Doğrulayın: <code>Get-FileHash .\\ara-v0.1.38-windows-x86_64.zip -Algorithm SHA256</code> ve yayımlanan özetle karşılaştırın.</li><li>Açın: sağ tık, Extract All, ya da <code>Expand-Archive .\\ara-v0.1.38-windows-x86_64.zip -DestinationPath ara</code></li><li>O klasörde Terminal veya PowerShell açın ve <code>.\\ara.exe</code> çalıştırın. İlk çalıştırma kısa bir kurulum yapar: sağlayıcı anahtarı ya da yerel model.</li><li>Windows, exe imzasız olduğu için büyük olasılıkla \"Windows protected your PC\" der. More info, sonra Run anyway.</li><li>İsteğe bağlı: ara'yı her yerden çalıştırmak için o klasörü PATH'e ekleyin.</li></ol></div>
       <div class="dl-row" data-dl-row></div>
       <div class="dl-hash" data-dl-hash></div>
       <div class="dl-prev" data-dl-prev hidden></div>
@@ -270,7 +270,7 @@ window.ARA_ROUTES = {"en":{"index":"../","limits":"../limits.html"},"ar":{"index
         <article class="card">
           <div class="upd-head">
             <h3 data-i18n="sv.t">Gösterge, çalışma kartı ve okunabilen bir tur</h3>
-            <span class="upd-tag pending" data-i18n="sv.tag">0.1.37 içinde</span>
+            <span class="upd-tag pending" data-i18n="sv.tag">0.1.38 içinde</span>
           </div>
           <p data-i18n="sv.p1">Gösterge, bir profil olduğunda, hiçbir şey dinlemiyor olsa bile hazır diyordu. Artık çalışma sondasını okuyor: yalnızca model seçili ve çalışma yanıt veriyorsa yeşil, hiçbir şey yanıt vermiyorsa amber, bilmeden önce nötr.</p>
           <p data-i18n="sv.p2">Ana sayfa konuşmanın nerede çalıştığıyla açılıyor: çalışma türü, adres, yerel ya da uzak, etkin model, bağlam penceresi, GPU, kullanılabilir bellek ve o çalışmanın gerçekten yanıt verip vermediği.</p>
@@ -286,12 +286,12 @@ window.ARA_ROUTES = {"en":{"index":"../","limits":"../limits.html"},"ar":{"index
       <div class="cards two">
         <article class="card">
           <div class="upd-head">
-            <h3 data-i18n="up.1.t">İki iddia düzeltildi, adres tek yönde okunuyor</h3>
-            <span class="upd-tag" data-i18n="up.1.tag">0.1.37</span>
+            <h3 data-i18n="up.1.t">Bir güvenlik düzeltmesi, geri alma ve derin araştırma</h3>
+            <span class="upd-tag" data-i18n="up.1.tag">0.1.38</span>
           </div>
-          <p data-i18n="up.1.p1">Kabuk satırı artık kendini sistemi değiştiren tek araç diye tanımlamıyor; aynı tabloda hemen üstünde write_file duruyor.</p>
-          <p data-i18n="up.1.p2">Ana sayfa artık bu makineden hiçbir şeyin çıkmadığını söylemiyor; üründe Bağlantılar ve web sayfası getiren bir araç var.</p>
-          <p data-i18n="up.1.p3">Çalışma zamanı satırındaki adres kendi satırında duruyor; böylece sağdan sola okunan bir sayfa adresi tek yönde, çevresindeki sözleri öbür yönde okur.</p>
+          <p data-i18n="up.1.p1">Kimliği doğrulanmamış tek bir istek yerel arayüzü durdurabiliyordu: gövde, token kontrol edilmeden önce ayrılıyordu ve tünel açıkken bu istek her yerden gelebilir. Burada düzeltildi. 0.1.37'yi genel erişim açıkken çalıştırıyorsanız güncelleyin.</p>
+          <p data-i18n="up.1.p2">Geri alma: her yazma, çalışmadan önce yerine geçtiği baytları saklıyor; ara undo değişikliği ona izin veren aynı kapıdan geri alıyor ve onay kartı önünüzdeki çağrının geri alınıp alınamayacağını söylüyor. Terminalin bu kapının etrafında kurulmuş yeni bir arayüzü var.</p>
+          <p data-i18n="up.1.p3">Derin araştırma alıntılarını okuduğu sayfalarla karşılaştırıyor, avcı kayıtlarını tutuyor, gizlilik çipi cümlesini dokunuşla açıyor ve uygulama artık uygulama gibi görünüyor: simge Windows exe'sinin içinde, Linux'ta menü girdisi ve simgeler, Mac'te paket betiği.</p>
         </article>
         <article class="card">
           <div class="upd-head">

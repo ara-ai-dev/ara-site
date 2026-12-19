@@ -16,12 +16,12 @@ window.ARA = {
   // nothing on the page is clickable that goes nowhere.
   published: true,
 
-  version: "0.1.32",     // the software version; Cargo.toml says the same
+  version: "0.1.34",     // the software version; Cargo.toml says the same
   // Empty until the release job has produced the file. Fill both from that
   // artifact's own `ara version` output and from nothing else.
   // Both read off the published file itself: `tar xzf`, then `./ara version`.
-  commit: "45036fbbeb15",
-  versionLine: "ara 0.1.32 (45036fbbeb15)",
+  commit: "0215c145fffa",
+  versionLine: "ara 0.1.34 (0215c145fffa)",
 
   // Where the published files live: a plain file host, no account needed.
   releaseBase: "https://ara-ai-dev.github.io/ara-site/dl/",
@@ -76,12 +76,12 @@ window.ARA = {
   // exact file that is published, never before.
   assets: {
     linux: {
-      name: "ara-v0.1.32-linux-x86_64.tar.gz",
+      name: "ara-v0.1.34-linux-x86_64.tar.gz",
       arch: "x86_64",
       format: "ELF 64-bit x86-64",
       proven: true,        // built and run on this platform
-      size: 3200266,       // bytes, from the published file
-      sha256: "9919dd5718e0827fbf43bff2bcfe521bd13b989cf44bd97d75ea4f12a9cf101d",
+      size: 3795768,       // bytes, from the published file
+      sha256: "eed8e74a2981415705e5093d8f60c3c71173c3d7f276f8d5597bcde5302b1e93",
       sumFile: true,       // a .sha256 file sits beside it on the host
       note: "dl.linuxnote"
     },
@@ -99,12 +99,12 @@ window.ARA = {
       note: ""
     },
     windows: {
-      name: "ara-v0.1.32-windows-x86_64.zip",
+      name: "ara-v0.1.34-windows-x86_64.zip",
       arch: "x86_64",
       format: "PE32+ console, x86-64",
       proven: false,
-      size: 3928428,
-      sha256: "167c3c24b400c957298a14bcc5212574f5d2dfc921063a0a2240c9f366ec7bbf",
+      size: 4558167,
+      sha256: "697077719fcbf0b1e902bc7052b04238de997594c2037da0c06366712fad78cc",
       sumFile: true,
       note: "dl.winwarn"
     }
@@ -114,17 +114,17 @@ window.ARA = {
   // its files and their hashes. It moves with each release: when 0.1.8 ships,
   // this becomes 0.1.7. Read every value off the file that is in dl/.
   previous: {
-    version: "0.1.31",
+    version: "0.1.32",
     assets: {
       linux: {
-        name: "ara-v0.1.31-linux-x86_64.tar.gz",
-        size: 2991939,
-        sha256: "6bdf41aebdcb562ef57dcc461d95a6310dfff2af961a757c83f5232858a77881"
+        name: "ara-v0.1.32-linux-x86_64.tar.gz",
+        size: 3200266,
+        sha256: "9919dd5718e0827fbf43bff2bcfe521bd13b989cf44bd97d75ea4f12a9cf101d"
       },
       windows: {
-        name: "ara-v0.1.31-windows-x86_64.zip",
-        size: 3764224,
-        sha256: "4b96f35df5d04333c5caed2532ce97810870099503b1e05031fa8e44caffd954"
+        name: "ara-v0.1.32-windows-x86_64.zip",
+        size: 3928428,
+        sha256: "167c3c24b400c957298a14bcc5212574f5d2dfc921063a0a2240c9f366ec7bbf"
       }
     }
   }

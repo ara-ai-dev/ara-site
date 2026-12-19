@@ -147,7 +147,7 @@ window.ARA_ROUTES = {"en":{"index":"./","limits":"limits.html"},"ar":{"index":"a
   <section class="wrap section">
     <h2 data-i18n="lim.h2">Limits</h2>
     <ul class="limits">
-      <li data-i18n="lim.1">It is version 0.1.32. Young software: expect rough edges and read the log when something surprises you.</li>
+      <li data-i18n="lim.1">It is version 0.1.34. Young software: expect rough edges and read the log when something surprises you.</li>
       <li data-i18n="lim.2">A Linux x86_64 build is published. The Windows x86_64 download has only been checked under Wine, not on native Windows.</li>
       <li data-i18n="lim.3">No model is included. Quality and speed are the model's, not Ara's, and this page publishes no benchmarks.</li>
       <li data-i18n="lim.4">The Telegram Mini App needs a public tunnel. Ara can install cloudflared for you, but it shows you the exact file and checksum first and installs nothing without your say-so.</li>
@@ -191,7 +191,7 @@ window.ARA_ROUTES = {"en":{"index":"./","limits":"limits.html"},"ar":{"index":"a
         <p class="dl-wait" data-asset-wait="windows" data-i18n="dl.wait">This file is not published yet. It goes here, with its checksum, when it is.</p>
         <div class="code small" data-code="win-verify"></div>
         <div class="code small" data-code="win-run"></div>
-        <p class="hint warn" data-i18n="dl.winwarn">Cross-built on Linux with llvm-mingw, then run under Wine 9.0 on Ubuntu 24.04, which is not Windows: ara --version printed ara 0.1.32 (45036fbbeb15), --help, policy, hardware, models local, tools, doctor and audit all ran, and a one-shot agent turn with a local Ollama model wrote a file and left a verified audit chain. Not yet started on a real Windows machine. Two limits stay open and are said here rather than found later: the full-screen console interface still in development is not part of this download, and its Windows console code has been compiled but has never executed on a real Windows console - that interface has never run on Windows at all.</p>
+        <p class="hint warn" data-i18n="dl.winwarn">Cross-built on Linux with mingw-w64. It has not been run on Windows, and it has not been run under Wine either: this build proves the tree compiles for Windows and nothing more.</p>
       </article>
     </div>
     <p class="note" data-i18n="dl.note">Every release is built from the same source and published as a plain file, not an installer. No build step, no package manager, nothing added to your system.</p>

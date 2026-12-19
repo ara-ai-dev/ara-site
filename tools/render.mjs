@@ -201,7 +201,12 @@ function jsonld(lang, page) {
       isAccessibleForFree: true,
       offers: { "@type": "Offer", price: "0", priceCurrency: "USD" },
       inLanguage: LANGS,
-      screenshot: `${ORIGIN}/assets/shot-0.1.37-home-en.png`,
+      // A stable path, not a dated one: structured data is read by machines that
+      // keep what they were given, so a version in the filename turns into a
+      // promise nobody remembers to keep. Each release overwrites
+      // assets/shot-home-<lang>.png with that release's frame; the dated files
+      // stay as history and the page's own frames still use them.
+      screenshot: `${ORIGIN}/assets/shot-home-${lang === "ar" ? "ar" : "en"}.png`,
       publisher: { "@id": `${ORIGIN}/#org` },
       featureList: [
         (I18N[lang].t["cap2.t"] || "").replace(/<[^>]+>/g, ""),

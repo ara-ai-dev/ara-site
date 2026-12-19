@@ -59,6 +59,13 @@ boundary so no line is half-visible; the phone file is the same window at
 390x844. Nothing is redrawn, mocked or cropped into a shape it was not
 photographed in.
 
+The structured data and the link preview do not use those dated files. They
+point at `assets/shot-home-en.png` and `assets/shot-home-ar.png`, which are
+stable names overwritten on every release with that release's Home frame:
+a search engine keeps what it indexed, so a version in the path it reads is a
+promise we would have to remember, and we did not remember for three releases.
+Nothing machine-readable points at a dated file.
+
 A page shows the captures of its own language where they exist (`en`, `ar`) and
 the English ones otherwise, with the note under the window that says which
 interface is in the picture. The paths live in `assets/data.js`; a language page

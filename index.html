@@ -76,8 +76,8 @@
    "applicationCategory": "DeveloperApplication",
    "applicationSubCategory": "AI agent",
    "operatingSystem": "Linux x86_64",
-   "softwareVersion": "0.1.38",
-   "downloadUrl": "https://ara-ai-dev.github.io/ara-site/dl/ara-v0.1.38-linux-x86_64.tar.gz",
+   "softwareVersion": "0.1.39",
+   "downloadUrl": "https://ara-ai-dev.github.io/ara-site/dl/ara-v0.1.39-linux-x86_64.tar.gz",
    "softwareHelp": "https://ara-ai-dev.github.io/ara-site/limits.html",
    "isAccessibleForFree": true,
    "offers": {
@@ -248,11 +248,11 @@ window.ARA_ROUTES = {"en":{"index":"./","limits":"limits.html"},"ar":{"index":"a
   <section class="sec" id="download">
     <div class="wrap">
       <div class="sec-head"><h2 class="label sc" data-i18n="dl.label">Download</h2></div>
-      <p class="dl-state" data-i18n="dl.state">v0.1.38 is out. The Linux and Windows files are ready; the macOS file is not published yet.</p>
+      <p class="dl-state" data-i18n="dl.state">v0.1.39 is out. The Linux and Windows files are ready; the macOS file is not published yet.</p>
       <p class="dl-what" data-i18n="dl.what">Ara can run the model on your machine and writes its audit log locally. Setup, update checks and network tools can use the network.</p>
       <p class="dl-what" data-i18n="dl.install">The installer is for Linux x86_64 only. It checks the file against its published checksum before it unpacks anything, installs into <bdi dir="ltr">~/.local</bdi>, and prints the PATH line if it needs one. On first run Ara asks one question: your own API key for a hosted model, or a model downloaded onto this machine, and it waits for your yes before it fetches anything.</p>
       <p class="dl-made" data-i18n="dl.made">This release was built and verified on a development machine, not by the CI pipeline, which is blocked on the project's account. What was checked instead: the full test suite run locally, the memory bandwidth measured on this machine and the ceiling printed from it, the binary run against a dense model and a mixture-of-experts file, and this file downloaded back from this page, its hash compared, unpacked and run again.</p>
-      <div class="dl-what dl-steps" data-i18n="dl.winsteps"><ol><li>Download ara-v0.1.38-windows-x86_64.zip and its .sha256 from this page.</li><li>Check it: <code>Get-FileHash .\\ara-v0.1.38-windows-x86_64.zip -Algorithm SHA256</code>, and compare with the published hash.</li><li>Unpack it: right-click, Extract All, or <code>Expand-Archive .\\ara-v0.1.38-windows-x86_64.zip -DestinationPath ara</code></li><li>Open Terminal or PowerShell in that folder and run <code>.\\ara.exe</code>. First run walks through setup: a provider key, or a local model.</li><li>Windows will probably say \"Windows protected your PC\" because the exe is not code-signed. More info, then Run anyway.</li><li>Optional: add that folder to PATH to run ara from anywhere.</li></ol></div>
+      <div class="dl-what dl-steps" data-i18n="dl.winsteps"><ol><li>Download ara-v0.1.39-windows-x86_64.zip and its .sha256 from this page.</li><li>Check it: <code>Get-FileHash .\\\\ara-v0.1.39-windows-x86_64.zip -Algorithm SHA256</code>, and compare with the published hash.</li><li>Unpack it: right-click, Extract All, or <code>Expand-Archive .\\\\ara-v0.1.39-windows-x86_64.zip -DestinationPath ara</code></li><li>Open Terminal or PowerShell in that folder and run <code>.\\\\ara.exe</code>. First run walks through setup: a provider key, or a local model.</li><li>Windows will probably say \\\"Windows protected your PC\\\" because the exe is not code-signed. More info, then Run anyway.</li><li>Optional: add that folder to PATH to run ara from anywhere.</li></ol></div>
       <div class="dl-row" data-dl-row></div>
       <div class="dl-hash" data-dl-hash></div>
       <div class="dl-prev" data-dl-prev hidden></div>
@@ -266,7 +266,7 @@ window.ARA_ROUTES = {"en":{"index":"./","limits":"limits.html"},"ar":{"index":"a
         <article class="card">
           <div class="upd-head">
             <h3 data-i18n="sv.t">The pill, the runtime card, and a run you can read</h3>
-            <span class="upd-tag pending" data-i18n="sv.tag">In 0.1.38</span>
+            <span class="upd-tag pending" data-i18n="sv.tag">In 0.1.39</span>
           </div>
           <p data-i18n="sv.p1">The status pill used to say ready whenever a profile existed, even when nothing was listening. It reads the runtime probe now: green only when a model is chosen and the runtime answers, amber when nothing does, neutral before it knows.</p>
           <p data-i18n="sv.p2">Home opens with where the conversation runs: runtime kind, address, local or remote, active model, context window, GPU, available memory, and whether that runtime actually answers.</p>
@@ -282,12 +282,12 @@ window.ARA_ROUTES = {"en":{"index":"./","limits":"limits.html"},"ar":{"index":"a
       <div class="cards two">
         <article class="card">
           <div class="upd-head">
-            <h3 data-i18n="up.1.t">A security fix, undo, and deep research</h3>
-            <span class="upd-tag" data-i18n="up.1.tag">0.1.38</span>
+            <h3 data-i18n="up.1.t">Cancel a turn, and see what it is waiting on</h3>
+            <span class="upd-tag" data-i18n="up.1.tag">0.1.39</span>
           </div>
-          <p data-i18n="up.1.p1">A single unauthenticated request could stop the local UI: the body was allocated before the token was checked, and with the tunnel on that request can come from anywhere. It is fixed here. If you run 0.1.37 with public access switched on, update.</p>
-          <p data-i18n="up.1.p2">Undo: every write keeps the bytes it replaced before it runs, ara undo takes the change back through the same gate that allowed it, and the approval card says whether the call in front of you can be taken back. The terminal has a new interface built around that gate.</p>
-          <p data-i18n="up.1.p3">Deep research checks its quotes against the pages it read, the hunter keeps its receipts, the privacy chip opens its sentence with a press, and the app looks like one: the icon inside the Windows exe, a Linux menu entry and icons, a Mac bundle script.</p>
+          <p data-i18n="up.1.p1">A turn can be cancelled now, from the page, and while it runs the page says what Ara is waiting on: the model, a tool, or your answer to a permission question. No spinner that could mean anything.</p>
+          <p data-i18n="up.1.p2">The security line from 0.1.38 stands: one unauthenticated request could stop the local UI, it is fixed there, and if you are running 0.1.37 with public access switched on, update.</p>
+          <p data-i18n="up.1.p3">Also here: help answers on every subcommand, and the hardware line says what it can actually judge instead of overstating it.</p>
         </article>
         <article class="card">
           <div class="upd-head">

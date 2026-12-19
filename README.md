@@ -51,10 +51,13 @@ finished exchange and nothing else moves.
 ## The captures
 
 `index.html` shows four places in the app, each a real capture of the running
-binary: the window (Home), Permissions, Add-ons and Tools. They are 0.1.32 run
-from the tarball on this page, `ara ui`, photographed at 1440x760; the phone
-file is the same window at 390x844. Nothing is redrawn, mocked or cropped into a
-shape it was not photographed in.
+binary: the window (Home), Permissions, Add-ons and Tools. Home and Tools are
+0.1.37, the release that corrected two sentences; Permissions and Add-ons are
+0.1.32, which is what they were shot from and what they still show. Each is a
+run of that tarball, `ara ui`, photographed at 1440 and cropped on a row
+boundary so no line is half-visible; the phone file is the same window at
+390x844. Nothing is redrawn, mocked or cropped into a shape it was not
+photographed in.
 
 A page shows the captures of its own language where they exist (`en`, `ar`) and
 the English ones otherwise, with the note under the window that says which

@@ -662,12 +662,26 @@
       }
       if (box) box.hidden = false;
       if (img.getAttribute("src") !== src) img.src = src;
+      /* a capture is cropped where its last row ends, so each file has its own
+         height: reserve the shared ratio first, then show the frame unstretched */
+      ownRatio(img);
     });
     var cap = $("[data-shot-cap]");
     var note = $("[data-shot-note]");
     var hero = $(".shot");
     if (cap) cap.hidden = !hero || hero.hidden;
     if (note) note.hidden = !borrowed;
+  }
+
+  function ownRatio(img) {
+    var set = function () {
+      if (img.naturalWidth) img.style.aspectRatio = img.naturalWidth + " / " + img.naturalHeight;
+    };
+    if (img.complete && img.naturalWidth) set();
+    else if (!img.getAttribute("data-ratio-bound")) {
+      img.setAttribute("data-ratio-bound", "1");
+      img.addEventListener("load", set);
+    }
   }
 
   function shotBreakpoint() {

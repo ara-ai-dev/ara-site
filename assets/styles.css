@@ -111,7 +111,7 @@
   --gutter:24px;
   --bar-pad:56px;
   --slot-peek:112px;                 /* how much of the capture shows in the first screen */
-  --shot-ratio:1440 / 760;           /* the capture's own ratio: the only place it is set */
+  --shot-ratio:1440 / 760;           /* space reserved before a capture loads; once it loads, app.js gives the frame its own ratio, because a crop ends on a row boundary and every page's last row sits at a different height */
 }
 
 /* Light: the same page in daylight, and the visitor's system decides which one

@@ -201,7 +201,7 @@ function jsonld(lang, page) {
       isAccessibleForFree: true,
       offers: { "@type": "Offer", price: "0", priceCurrency: "USD" },
       inLanguage: LANGS,
-      screenshot: `${ORIGIN}/assets/shot-0.1.32-home-en.png`,
+      screenshot: `${ORIGIN}/assets/shot-0.1.37-home-en.png`,
       publisher: { "@id": `${ORIGIN}/#org` },
       featureList: [
         (I18N[lang].t["cap2.t"] || "").replace(/<[^>]+>/g, ""),

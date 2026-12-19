@@ -19,6 +19,7 @@
    Nothing else reads this file. The served site needs no build step and no
    runtime: it is the same HTML it was before, with the strings in it. */
 
+import crypto from "node:crypto";
 import fs from "node:fs";
 import path from "node:path";
 import vm from "node:vm";
@@ -54,6 +55,95 @@ function loadTables() {
 }
 
 const { I18N, DATA } = loadTables();
+
+/* ---------- the page must offer the release that is actually on disk --------
+
+   The version is written by hand in four places: assets/data.js, the download
+   line in assets/i18n.js (once per language), dl/manifest.json, and
+   dl/install.sh. Nothing used to compare them, so a release pass that updated
+   three of the four left a page offering one version while the installer
+   pinned another, and no one noticed until a reader followed it by hand. The
+   realistic failure is the six download lines, because English is the one
+   everybody reads.
+
+   So the render step refuses to publish a page that disagrees with the files
+   beside it: every version must match, every artifact named in data.js must
+   exist in dl/ at that size and sha256, and the manifest must say the same.
+   A check someone has to remember to run is a check that will not run on the
+   night it matters, which is why it lives here. */
+
+const DL = path.join(ROOT, "dl");
+
+function sha256Of(file) {
+  return crypto.createHash("sha256").update(fs.readFileSync(file)).digest("hex");
+}
+
+function checkRelease() {
+  const wrong = [];
+  const say = (where, what) => wrong.push(`${where}: ${what}`);
+
+  const pin = (fs.readFileSync(path.join(DL, "install.sh"), "utf8").match(/^VERSION="([^"]+)"/m) || [])[1];
+  if (!pin) say("dl/install.sh", 'no VERSION="..." line to compare against');
+
+  const manifest = JSON.parse(fs.readFileSync(path.join(DL, "manifest.json"), "utf8"));
+  const arts = manifest.artifacts || [];
+  if (!arts.length) say("dl/manifest.json", "lists no artifacts");
+
+  const version = DATA.version || "";
+  if (!version) say("assets/data.js", "no version");
+
+  if (pin && version && pin !== version) {
+    say("dl/install.sh", `VERSION="${pin}" but assets/data.js says ${version}`);
+  }
+  for (const a of arts) {
+    if (version && a.version !== version) {
+      say("dl/manifest.json", `${a.os} says ${a.version} but assets/data.js says ${version}`);
+    }
+  }
+
+  /* the download line, in every language the page offers */
+  for (const lang of Object.keys(I18N)) {
+    const pack = I18N[lang] && I18N[lang].t ? I18N[lang].t : {};
+    const line = pack["dl.state"];
+    if (!line) { say(`assets/i18n.js [${lang}]`, "dl.state is missing"); continue; }
+    const found = String(line).match(/v?(\d+\.\d+\.\d+)/);
+    if (!found) { say(`assets/i18n.js [${lang}]`, `dl.state names no version: ${line}`); continue; }
+    if (version && found[1] !== version) {
+      say(`assets/i18n.js [${lang}]`, `dl.state says ${found[1]} but assets/data.js says ${version}`);
+    }
+  }
+
+  /* the files themselves, not just the numbers about them */
+  for (const [os, a] of Object.entries(DATA.assets || {})) {
+    if (!a || !a.name) continue;   // macOS is declared and not published
+    const file = path.join(DL, a.name);
+    if (!fs.existsSync(file)) {
+      say(`dl/${a.name}`, `named in assets/data.js for ${os} but not present in dl/`);
+      continue;
+    }
+    const size = fs.statSync(file).size;
+    if (a.size && size !== a.size) say(`dl/${a.name}`, `${size} bytes on disk, ${a.size} in assets/data.js`);
+    const sum = sha256Of(file);
+    if (a.sha256 && sum !== a.sha256) {
+      say(`dl/${a.name}`, `sha256 ${sum} on disk, ${a.sha256} in assets/data.js`);
+    }
+    const entry = arts.find((x) => x.os === os);
+    if (!entry) { say("dl/manifest.json", `no ${os} artifact while assets/data.js names one`); continue; }
+    if (entry.sha256 !== a.sha256) say("dl/manifest.json", `${os} sha256 ${entry.sha256}, assets/data.js ${a.sha256}`);
+    if (entry.bytes !== a.size) say("dl/manifest.json", `${os} ${entry.bytes} bytes, assets/data.js ${a.size}`);
+    if (entry.url && !entry.url.endsWith("/" + a.name)) {
+      say("dl/manifest.json", `${os} url does not point at ${a.name}`);
+    }
+  }
+
+  if (!wrong.length) return;
+  console.error("render: the page and the release on disk disagree:");
+  for (const w of wrong) console.error("  " + w);
+  console.error("render: nothing was published from this run");
+  process.exit(1);
+}
+
+checkRelease();
 const AUTHOR = DATA.authorName || "";
 const VERSION = DATA.version || "";
 

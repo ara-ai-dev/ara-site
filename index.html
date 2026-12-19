@@ -79,8 +79,8 @@
    "applicationCategory": "DeveloperApplication",
    "applicationSubCategory": "AI agent",
    "operatingSystem": "Linux x86_64",
-   "softwareVersion": "0.1.41",
-   "downloadUrl": "https://ara-ai-dev.github.io/ara-site/dl/ara-v0.1.41-linux-x86_64.tar.gz",
+   "softwareVersion": "0.1.43",
+   "downloadUrl": "https://ara-ai-dev.github.io/ara-site/dl/ara-v0.1.43-linux-x86_64.tar.gz",
    "softwareHelp": "https://ara-ai-dev.github.io/ara-site/limits.html",
    "isAccessibleForFree": true,
    "offers": {
@@ -252,11 +252,11 @@ window.ARA_ROUTES = {"en":{"index":"./","limits":"limits.html"},"ar":{"index":"a
   <section class="sec" id="download">
     <div class="wrap">
       <div class="sec-head"><h2 class="label sc" data-i18n="dl.label">Download</h2></div>
-      <p class="dl-state" data-i18n="dl.state">v0.1.41 is out. The Linux and Windows files are ready; the macOS file is not published yet.</p>
+      <p class="dl-state" data-i18n="dl.state">v0.1.43 is out. The Linux and Windows files are ready; the macOS file is not published yet.</p>
       <p class="dl-what" data-i18n="dl.what">Ara can run the model on your machine and writes its audit log locally. Setup, update checks and network tools can use the network.</p>
       <p class="dl-what" data-i18n="dl.install">The installer is for Linux x86_64 only. It checks the file against its published checksum before it unpacks anything, installs into <bdi dir="ltr">~/.local</bdi>, and prints the PATH line if it needs one. On first run Ara asks one question: your own API key for a hosted model, or a model downloaded onto this machine, and it waits for your yes before it fetches anything.</p>
       <p class="dl-made" data-i18n="dl.made">This release was built and verified on a development machine, not by the CI pipeline, which is blocked on the project's account. What was checked instead: the full test suite run locally, the memory bandwidth measured on this machine and the ceiling printed from it, the binary run against a dense model and a mixture-of-experts file, and this file downloaded back from this page, its hash compared, unpacked and run again.</p>
-      <div class="dl-what dl-steps" data-i18n="dl.winsteps"><ol><li>Download ara-v0.1.41-windows-x86_64.zip and its .sha256 from this page.</li><li>Check it: <code>Get-FileHash .\\\\\\\\\\\\\\\\ara-v0.1.41-windows-x86_64.zip -Algorithm SHA256</code>, and compare with the published hash.</li><li>Unpack it: right-click, Extract All, or <code>Expand-Archive .\\\\\\\\\\\\\\\\ara-v0.1.41-windows-x86_64.zip -DestinationPath ara</code></li><li>Open Terminal or PowerShell in that folder and run <code>.\\\\\\\\\\\\\\\\ara.exe</code>. First run walks through setup: a provider key, or a local model.</li><li>Windows will probably say \\\\\\\\\\\\\\\"Windows protected your PC\\\\\\\\\\\\\\\" because the exe is not code-signed. More info, then Run anyway.</li><li>Optional: add that folder to PATH to run ara from anywhere.</li></ol></div>
+      <div class="dl-what dl-steps" data-i18n="dl.winsteps"><ol><li>Download ara-v0.1.43-windows-x86_64.zip and its .sha256 from this page.</li><li>Check it: <code>Get-FileHash .\\\\\\\\\\\\\\\\ara-v0.1.43-windows-x86_64.zip -Algorithm SHA256</code>, and compare with the published hash.</li><li>Unpack it: right-click, Extract All, or <code>Expand-Archive .\\\\\\\\\\\\\\\\ara-v0.1.43-windows-x86_64.zip -DestinationPath ara</code></li><li>Open Terminal or PowerShell in that folder and run <code>.\\\\\\\\\\\\\\\\ara.exe</code>. First run walks through setup: a provider key, or a local model.</li><li>Windows will probably say \\\\\\\\\\\\\\\"Windows protected your PC\\\\\\\\\\\\\\\" because the exe is not code-signed. More info, then Run anyway.</li><li>Optional: add that folder to PATH to run ara from anywhere.</li></ol></div>
       <div class="dl-row" data-dl-row></div>
       <div class="dl-hash" data-dl-hash></div>
       <div class="dl-prev" data-dl-prev hidden></div>
@@ -270,7 +270,7 @@ window.ARA_ROUTES = {"en":{"index":"./","limits":"limits.html"},"ar":{"index":"a
         <article class="card">
           <div class="upd-head">
             <h3 data-i18n="sv.t">The pill, the runtime card, and a run you can read</h3>
-            <span class="upd-tag pending" data-i18n="sv.tag">In 0.1.41</span>
+            <span class="upd-tag pending" data-i18n="sv.tag">In this build</span>
           </div>
           <p data-i18n="sv.p1">The status pill used to say ready whenever a profile existed, even when nothing was listening. It reads the runtime probe now: green only when a model is chosen and the runtime answers, amber when nothing does, neutral before it knows.</p>
           <p data-i18n="sv.p2">Home opens with where the conversation runs: runtime kind, address, local or remote, active model, context window, GPU, available memory, and whether that runtime actually answers.</p>
@@ -286,8 +286,8 @@ window.ARA_ROUTES = {"en":{"index":"./","limits":"limits.html"},"ar":{"index":"a
       <div class="cards two">
         <article class="card">
           <div class="upd-head">
-            <h3 data-i18n="up.1.t">0.1.41 - see what it sees, and see the plan first</h3>
-            <span class="upd-tag" data-i18n="up.1.tag">0.1.41</span>
+            <h3 data-i18n="up.1.t">0.1.43 - see what it sees, and see the plan first</h3>
+            <span class="upd-tag" data-i18n="up.1.tag">0.1.43</span>
           </div>
           <p data-i18n="up.1.p1">Ara can now read an image you hand it. Paste a screenshot or attach a picture and it works from what is actually in it - an error message, a page, a photo of a form - with the same approvals as any other action. If the model you point it at cannot see, it says so and refuses rather than pretending. Nothing is sent anywhere it was not already going.</p>
           <p data-i18n="up.1.p2">Plan mode shows the steps before anything runs. Read them, change them or decline them. Approving a plan grants nothing: each command still asks on its own, which is the point.</p>
@@ -308,7 +308,7 @@ window.ARA_ROUTES = {"en":{"index":"./","limits":"limits.html"},"ar":{"index":"a
     </div>
     <div class="wrap-wide shot updshot">
       <div class="frame"><img alt="The chat with a screenshot of a broken page attached, and Ara's answer quoting what the page says." data-shot="image" data-i18n-alt="up.1.imgalt" loading="lazy" decoding="async"></div>
-      <p class="cap"><i aria-hidden="true"></i><span data-i18n="up.1.imgcap">0.1.41 reading a screenshot of a broken page: the picture goes with the message, and the answer quotes what the page says.</span></p>
+      <p class="cap"><i aria-hidden="true"></i><span data-i18n="up.1.imgcap">Ara reading a screenshot of a broken page: the picture goes with the message, and the answer quotes what the page says.</span></p>
     </div>
   </section>
 

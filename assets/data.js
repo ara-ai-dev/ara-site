@@ -16,12 +16,12 @@ window.ARA = {
   // nothing on the page is clickable that goes nowhere.
   published: true,
 
-  version: "0.1.42",     // the software version; Cargo.toml says the same
+  version: "0.1.43",     // the software version; Cargo.toml says the same
   // Empty until the release job has produced the file. Fill both from that
   // artifact's own `ara version` output and from nothing else.
   // Both read off the published file itself: `tar xzf`, then `./ara version`.
-  commit: "bc752f5b56b5",
-  versionLine: "ara 0.1.42 (bc752f5b56b5)",
+  commit: "42cec54d127c",
+  versionLine: "ara 0.1.43 (42cec54d127c)",
 
   // Where the published files live: a plain file host, no account needed.
   releaseBase: "https://ara-ai-dev.github.io/ara-site/dl/",
@@ -80,12 +80,12 @@ window.ARA = {
   // exact file that is published, never before.
   assets: {
     linux: {
-      name: "ara-v0.1.42-linux-x86_64.tar.gz",
+      name: "ara-v0.1.43-linux-x86_64.tar.gz",
       arch: "x86_64",
       format: "ELF 64-bit x86-64",
       proven: true,        // built and run on this platform
-      size: 4422004,       // bytes, from the published file
-      sha256: "d2bbf1fda785d749f3daa13a2bf90ccaa9915eedc2127902fd2213a0289b79f8",
+      size: 4426172,       // bytes, from the published file
+      sha256: "a915df413c3582e51ee28a97658b58ef77eabe35974cd1fcf729d726cfe5a764",
       sumFile: true,       // a .sha256 file sits beside it on the host
       note: "dl.linuxnote"
     },
@@ -103,12 +103,12 @@ window.ARA = {
       note: ""
     },
     windows: {
-      name: "ara-v0.1.42-windows-x86_64.zip",
+      name: "ara-v0.1.43-windows-x86_64.zip",
       arch: "x86_64",
       format: "PE32+ console, x86-64",
       proven: false,
-      size: 4323467,
-      sha256: "54dd70a2cadd18d96ab07014cd6a50dfaabc0f2925bf64c1bb7eaa6efd3a8062",
+      size: 4308550,
+      sha256: "198359f739eec2e80671642c5845c7d3f094ea899510183b96d5aa78f362363d",
       sumFile: true,
       note: "dl.winwarn"
     }

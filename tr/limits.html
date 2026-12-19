@@ -148,7 +148,7 @@ window.ARA_ROUTES = {"en":{"index":"../","limits":"../limits.html"},"ar":{"index
     <h2 data-i18n="lim.h2">Sınırlar</h2>
     <ul class="limits">
       <li data-i18n="lim.1">Sürüm 0.1.41. Genç yazılım: pürüzleri bekleyin ve bir şey sizi şaşırttığında kaydı okuyun.</li>
-      <li data-i18n="lim.2">Linux x86_64 sürümü yayımlandı. Windows x86_64 dosyası yalnızca Wine altında kontrol edildi, doğrudan Windows üzerinde denenmedi.</li>
+      <li data-i18n="lim.2">Linux x86_64 sürümü yayımlandı. Windows x86_64 dosyası mingw-w64 ile çapraz derlendi ve hiç çalıştırılmadı: ne doğrudan Windows üzerinde ne Wine altında.</li>
       <li data-i18n="lim.3">Model içermez. Kalite ve hız modele aittir, Ara'ya değil; bu sayfa hiçbir ölçüm yayımlamaz.</li>
       <li data-i18n="lim.4">Telegram Mini App genel bir tünel gerektirir. Ara sizin için cloudflared kurabilir, ama önce dosyayı ve özetini gösterir ve izniniz olmadan hiçbir şey kurmaz.</li>
       <li data-i18n="lim.5">Denetim kaydı yerel bir kayıttır: makinenizde ne olduğunu ve dosyanın sonradan değişip değişmediğini gösterir; başkası için onaylı bir kanıt değildir.</li>
@@ -191,7 +191,7 @@ window.ARA_ROUTES = {"en":{"index":"../","limits":"../limits.html"},"ar":{"index
         <p class="dl-wait" data-asset-wait="windows" data-i18n="dl.wait">Bu dosya henüz yayımlanmadı. Yayımlandığında özetiyle birlikte burada olacak.</p>
         <div class="code small" data-code="win-verify"></div>
         <div class="code small" data-code="win-run"></div>
-        <p class="hint warn" data-i18n="dl.winwarn">Linux üzerinde mingw-w64 ile çapraz derlendi ve Wine altında çalıştırıldı. Wine, Windows değildir: buradaki hiçbir şey gerçek bir Windows makinesinde çalıştığını kanıtlamaz. Simgesi ve sürüm kaynağı exe'nin içinde; dosyanın kaynak dizini okunarak doğrulandı.</p>
+        <p class="hint warn" data-i18n="dl.winwarn">Linux üzerinde mingw-w64 ile çapraz derlendi. Simgesi exe'nin içinde, dosyanın kaynak dizini okunarak doğrulandı, sürüm metni de ikili dosyanın içinde. Bu derleme hiç çalıştırılmadı: ne Windows'ta ne Wine altında. Önceki derlemeler - 0.1.32, 0.1.37 ve 0.1.40 - Wine altında çalıştırıldı; Wine da Windows değildir, yani burada hiçbir şey gerçek bir Windows makinesinde çalıştığını kanıtlamaz.</p>
       </article>
     </div>
     <p class="note" data-i18n="dl.note">Her sürüm aynı kaynaktan derlenir ve kurulum programı değil, düz bir dosya olarak yayımlanır. Derleme adımı yok, paket yöneticisi yok, sisteminize eklenen bir şey yok.</p>

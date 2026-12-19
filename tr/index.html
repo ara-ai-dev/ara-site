@@ -79,8 +79,8 @@
    "applicationCategory": "DeveloperApplication",
    "applicationSubCategory": "AI agent",
    "operatingSystem": "Linux x86_64",
-   "softwareVersion": "0.3.0",
-   "downloadUrl": "https://ara-ai-dev.github.io/ara-site/dl/ara-v0.3.0-linux-x86_64.tar.gz",
+   "softwareVersion": "0.3.1",
+   "downloadUrl": "https://ara-ai-dev.github.io/ara-site/dl/ara-v0.3.1-linux-x86_64.tar.gz",
    "softwareHelp": "https://ara-ai-dev.github.io/ara-site/limits.html",
    "isAccessibleForFree": true,
    "offers": {
@@ -268,11 +268,11 @@ window.ARA_ROUTES = {"en":{"index":"../","limits":"../limits.html"},"ar":{"index
   <section class="sec" id="download">
     <div class="wrap">
       <div class="sec-head"><h2 class="label sc" data-i18n="dl.label">İndir</h2></div>
-      <p class="dl-state" data-i18n="dl.state">v0.3.0 çıktı. Linux ve Windows dosyaları hazır; macOS dosyası henüz yayımlanmadı.</p>
+      <p class="dl-state" data-i18n="dl.state">v0.3.1 çıktı. Linux ve Windows dosyaları hazır; macOS dosyası henüz yayımlanmadı.</p>
       <p class="dl-what" data-i18n="dl.what">Ara modeli cihazınızda çalıştırabilir ve denetim kaydını yerel olarak tutar. Kurulum, güncelleme kontrolleri ve ağ araçları ağ bağlantısı kullanabilir.</p>
       <p class="dl-what" data-i18n="dl.install">Kurulum yalnızca Linux x86_64 içindir. Herhangi bir şeyi açmadan önce dosyayı yayımlanmış sağlama toplamıyla denetler, <bdi dir="ltr">~/.local</bdi> içine kurar ve gerekirse PATH satırını yazdırır. İlk çalıştırma teknik hiçbir şey sormaz: makineyi okur, sığan tek modeli boyutu ve sürecek dakikalarla adlandırır ve düğmeye bastığınızda kurar.</p>
       <p class="dl-made" data-i18n="dl.made">Bu sürüm CI hattında değil, bir geliştirme makinesinde derlendi ve doğrulandı; hat projenin hesabında takılı. Onun yerine kontrol edilenler: test paketinin tamamının yerelde çalıştırılması, bu makinede bellek bant genişliğinin ölçülmesi ve tavanın ondan yazılması, ikili dosyanın yoğun bir modelde ve bir uzman karışımı dosyasında çalıştırılması, ve bu dosyanın bu sayfadan geri indirilip özetinin karşılaştırılması, açılması ve yeniden çalıştırılması.</p>
-      <div class="dl-what dl-steps" data-i18n="dl.winsteps"><ol><li>ara-v0.3.0-windows-x86_64.zip ve .sha256 dosyasını bu sayfadan indirin.</li><li>Doğrulayın: <code>Get-FileHash .\ara-v0.3.0-windows-x86_64.zip -Algorithm SHA256</code> ve yayımlanan özetle karşılaştırın.</li><li>Açın: sağ tık, Extract All, ya da <code>Expand-Archive .\ara-v0.3.0-windows-x86_64.zip -DestinationPath ara</code></li><li>O klasörde Terminal veya PowerShell açın ve <code>.\ara.exe</code> çalıştırın. İlk çalıştırma makineyi okur ve sığan tek modeli tek düğmeyle önerir.</li><li>Windows, exe imzasız olduğu için büyük olasılıkla "Windows protected your PC" der. More info, sonra Run anyway.</li><li>İsteğe bağlı: ara'yı her yerden çalıştırmak için o klasörü PATH'e ekleyin.</li></ol></div>
+      <div class="dl-what dl-steps" data-i18n="dl.winsteps"><ol><li>ara-v0.3.1-windows-x86_64.zip ve .sha256 dosyasını bu sayfadan indirin.</li><li>Doğrulayın: <code>Get-FileHash .\ara-v0.3.1-windows-x86_64.zip -Algorithm SHA256</code> ve yayımlanan özetle karşılaştırın.</li><li>Açın: sağ tık, Extract All, ya da <code>Expand-Archive .\ara-v0.3.1-windows-x86_64.zip -DestinationPath ara</code></li><li>O klasörde Terminal veya PowerShell açın ve <code>.\ara.exe</code> çalıştırın. İlk çalıştırma makineyi okur ve sığan tek modeli tek düğmeyle önerir.</li><li>Windows, exe imzasız olduğu için büyük olasılıkla "Windows protected your PC" der. More info, sonra Run anyway.</li><li>İsteğe bağlı: ara'yı her yerden çalıştırmak için o klasörü PATH'e ekleyin.</li></ol></div>
       <div class="dl-row" data-dl-row></div>
       <div class="dl-hash" data-dl-hash></div>
       <div class="dl-prev" data-dl-prev hidden></div>
@@ -297,12 +297,12 @@ window.ARA_ROUTES = {"en":{"index":"../","limits":"../limits.html"},"ar":{"index
       <div class="cards two">
         <article class="card">
           <div class="upd-head">
-            <h3 data-i18n="up.1.t">0.3.0 - ne karar verdiğini hatırlıyor ve nerede söylendiğini gösteriyor</h3>
-            <span class="upd-tag" data-i18n="up.1.tag">0.3.0</span>
+            <h3 data-i18n="up.1.t">0.3.1 - rapor neyi kanıtladığını ve neyi hiç test etmediğini söylüyor</h3>
+            <span class="upd-tag" data-i18n="up.1.tag">0.3.1</span>
           </div>
-          <p data-i18n="up.1.p1">Artık her konuşma, olurken makinenizdeki bir SQLite dosyasına yazılıyor. Hiçbir şey yüklenmiyor, hesap yok, arşiv sizin: okur, düzeltir ya da silersiniz.</p>
-          <p data-i18n="up.1.p2">Yanıtlamadan önce Ara bu arşivi arar ve en fazla dört eşleşen satır alır: oturum, tur ve geldikleri tarihle birlikte. Arşivin tamamı asla verilmez. Eşleşme yoksa, yarım hatırladığı bir şeyin kendinden emin bir özetinden yanıtlamak yerine bunu söylemesi istenir.</p>
-          <p data-i18n="up.1.p3">Her satır kimin söylediğini söyler: siz, Ara ya da bir araç sonucu. Ara'nın vardığı bir sonuç, sizin kabul ettiğiniz bir şey değil, kendi çıkarımı olarak işaretlenir. Geçmiş, söylendiği projede kalır; projeler arası geçiş istenmeli.</p>
+          <p data-i18n="up.1.p1">Bir şeyi kanıtlayan bir çalıştırma artık kendi bulgularının üstünde "test edilen koşullarda savunmasız değil" yazmıyor. İddia satırı bulguları izliyor: kaç tane, en ağırı hangi düzeyde. Hiçbir şeye güvenli demeyi reddeden dikkatli cümle ise yerinde kalıyor: hiçbir şey bulmayan çalıştırmada.</p>
+          <p data-i18n="up.1.p2">Tarayıcı yardımı artık sahip olduğu her eylemi listeliyor - çalışma tezgahının kendi listesi, hunt ve govern dahil - sekizini saklayan iki satır yerine. Bilinmeyen bir komut da listeyi yazıyor ve neyi anlamadığını söylüyor.</p>
+          <p data-i18n="up.1.p3">Artık tarayıcının ne yaptığını, neyi reddettiğini ve neyi kapsamadığını söyleyen bir sayfa var: sunucu tarafı şablon enjeksiyonu, zamana dayalı kör SQL enjeksiyonu, yol aşımı ve yerleştirebileceği bir işaret olmadan SSRF. Rapor aynı kapsanmayan listeyi her çalıştırmada yazıyor; ikisi de tek listeden okuyor.</p>
         </article>
         <article class="card">
           <div class="upd-head">

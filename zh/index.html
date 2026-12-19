@@ -79,8 +79,8 @@
    "applicationCategory": "DeveloperApplication",
    "applicationSubCategory": "AI agent",
    "operatingSystem": "Linux x86_64",
-   "softwareVersion": "0.3.0",
-   "downloadUrl": "https://ara-ai-dev.github.io/ara-site/dl/ara-v0.3.0-linux-x86_64.tar.gz",
+   "softwareVersion": "0.3.1",
+   "downloadUrl": "https://ara-ai-dev.github.io/ara-site/dl/ara-v0.3.1-linux-x86_64.tar.gz",
    "softwareHelp": "https://ara-ai-dev.github.io/ara-site/limits.html",
    "isAccessibleForFree": true,
    "offers": {
@@ -268,11 +268,11 @@ window.ARA_ROUTES = {"en":{"index":"../","limits":"../limits.html"},"ar":{"index
   <section class="sec" id="download">
     <div class="wrap">
       <div class="sec-head"><h2 class="label sc" data-i18n="dl.label">下载</h2></div>
-      <p class="dl-state" data-i18n="dl.state">v0.3.0 已发布。Linux 与 Windows 文件可以下载；macOS 文件尚未发布。</p>
+      <p class="dl-state" data-i18n="dl.state">v0.3.1 已发布。Linux 与 Windows 文件可以下载；macOS 文件尚未发布。</p>
       <p class="dl-what" data-i18n="dl.what">Ara 可以在本机运行模型，并在本地保存审计日志。设置、更新检查和网络工具可能会使用网络。</p>
       <p class="dl-what" data-i18n="dl.install">安装程序仅适用于 Linux x86_64。它在解开任何东西之前先用已发布的校验和核对文件，安装到 <bdi dir="ltr">~/.local</bdi>，需要时打印 PATH 那一行。首次运行不问任何技术问题：它读取机器，说出合适的那个模型及其大小和需要几分钟，你按下按钮它就安装。</p>
       <p class="dl-made" data-i18n="dl.made">本版本在开发机上构建和验证，而不是由 CI 流水线完成，因为流水线卡在项目账号上。替代的检查是：在本地运行完整测试套件，测量这台机器的内存带宽并据此打印上限，用稠密模型和混合专家文件运行可执行文件，以及把本文件从本页下载回来、比对哈希、解包并再次运行。</p>
-      <div class="dl-what dl-steps" data-i18n="dl.winsteps"><ol><li>从本页下载 ara-v0.3.0-windows-x86_64.zip 及其 .sha256 文件。</li><li>校验：<code>Get-FileHash .\ara-v0.3.0-windows-x86_64.zip -Algorithm SHA256</code>，与公布的哈希比对。</li><li>解压：右键 Extract All，或 <code>Expand-Archive .\ara-v0.3.0-windows-x86_64.zip -DestinationPath ara</code></li><li>在该文件夹打开 Terminal 或 PowerShell，运行 <code>.\ara.exe</code>。首次运行会读取这台机器，用一个按钮提供合适的那个模型。</li><li>由于 exe 未签名，Windows 多半会提示 "Windows protected your PC"。选择 More info，再选 Run anyway。</li><li>可选：把该文件夹加入 PATH，以便在任何位置运行 ara。</li></ol></div>
+      <div class="dl-what dl-steps" data-i18n="dl.winsteps"><ol><li>从本页下载 ara-v0.3.1-windows-x86_64.zip 及其 .sha256 文件。</li><li>校验：<code>Get-FileHash .\ara-v0.3.1-windows-x86_64.zip -Algorithm SHA256</code>，与公布的哈希比对。</li><li>解压：右键 Extract All，或 <code>Expand-Archive .\ara-v0.3.1-windows-x86_64.zip -DestinationPath ara</code></li><li>在该文件夹打开 Terminal 或 PowerShell，运行 <code>.\ara.exe</code>。首次运行会读取这台机器，用一个按钮提供合适的那个模型。</li><li>由于 exe 未签名，Windows 多半会提示 "Windows protected your PC"。选择 More info，再选 Run anyway。</li><li>可选：把该文件夹加入 PATH，以便在任何位置运行 ara。</li></ol></div>
       <div class="dl-row" data-dl-row></div>
       <div class="dl-hash" data-dl-hash></div>
       <div class="dl-prev" data-dl-prev hidden></div>
@@ -297,12 +297,12 @@ window.ARA_ROUTES = {"en":{"index":"../","limits":"../limits.html"},"ar":{"index
       <div class="cards two">
         <article class="card">
           <div class="upd-head">
-            <h3 data-i18n="up.1.t">0.3.0 - 它记得你定过什么，并告诉你出处在哪</h3>
-            <span class="upd-tag" data-i18n="up.1.tag">0.3.0</span>
+            <h3 data-i18n="up.1.t">0.3.1 - 报告说明它证明了什么，以及它从未测试什么</h3>
+            <span class="upd-tag" data-i18n="up.1.tag">0.3.1</span>
           </div>
-          <p data-i18n="up.1.p1">现在每段对话在发生时就被写入本机的 SQLite 文件。不上传任何内容，没有账号，档案归你：可以读、可以改、可以删。</p>
-          <p data-i18n="up.1.p2">回答之前，Ara 会检索这份档案，最多拿到四行匹配的内容，并带上会话、轮次和日期。整份档案永远不会被塞进去。没有匹配时，它被告知要直说，而不是用一段自信的、只记得一半的总结来回答。</p>
-          <p data-i18n="up.1.p3">每一行都注明是谁说的：你、Ara，还是一次工具结果。Ara 自己得出的结论会标为它的推断，而不是你同意过的事。历史留在它被说出的项目里，跨项目必须明确要求。</p>
+          <p data-i18n="up.1.p1">证明了问题的运行，不再在自己的发现之上打印“在所测条件下不存在漏洞”。结论行现在跟着发现走：有几项，最严重的是哪一级。而那句拒绝称任何东西为安全的谨慎话，留在它该在的地方：什么都没找到的运行。</p>
+          <p data-i18n="up.1.p2">扫描器帮助现在列出它拥有的每一个动作——工作台自己的那份清单，包含 hunt 与 govern——而不是藏起其中八项的两行提示。未知命令也会打印这份清单，并说明没看懂什么。</p>
+          <p data-i18n="up.1.p3">现在有一页文档，说明扫描器做什么、拒绝做什么、以及不覆盖什么：服务端模板注入、基于时间的盲 SQL 注入、路径穿越，以及没有可植入标记的 SSRF。报告每次运行都打印这份未覆盖清单，两者读的是同一份列表。</p>
         </article>
         <article class="card">
           <div class="upd-head">

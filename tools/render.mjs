@@ -25,7 +25,7 @@ import vm from "node:vm";
 
 const ROOT = path.resolve(import.meta.dirname, "..");
 const ORIGIN = "https://ara-ai-dev.github.io/ara-site";
-const LANGS = ["en", "ar", "tr", "zh", "ru", "es"];
+const LANGS = ["en", "ar", "tr", "zh", "ru"];
 const LOCALE = { en: "en_US", ar: "ar_AR", tr: "tr_TR", zh: "zh_CN", ru: "ru_RU", es: "es_ES" };
 const PAGES = {
   index: { file: "index.html", path: (l) => (l === "en" ? "/" : `/${l}/`) },
@@ -281,7 +281,7 @@ ${ld}
    locks it; the rest follow ?lang=, then the reader's stored choice, then the
    browser's list, then English. Nothing here uses the network. */
 (function () {
-  var known = { ar: "ar", tr: "tr", zh: "zh", ru: "ru", es: "es", en: "en" };
+  var known = { ar: "ar", tr: "tr", zh: "zh", ru: "ru", en: "en" };
   var lock = document.documentElement.getAttribute("data-lang-lock");
   var lang = null;
   if (!lock) {

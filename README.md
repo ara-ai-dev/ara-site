@@ -1,6 +1,6 @@
 # ara-site
 
-The Ara product site: two static pages in six languages, no server-side build, no
+The Ara product site: two static pages in five languages, no server-side build, no
 analytics, no third-party requests. Open `index.html` and it works.
 
 ## Files
@@ -9,7 +9,7 @@ analytics, no third-party requests. Open `index.html` and it works.
     limits.html         limits, data, files, first run, credit
     assets/styles.css   all styling, on the app's own tokens
     assets/app.js       language, copy, release facts, motion
-    assets/i18n.js      every string on both pages, in six languages
+    assets/i18n.js      every string on both pages, in five languages
     assets/data.js      release facts: version, files, contact, credit
     assets/icon.svg     favicon and brand mark
     CNAME.sample        copy to CNAME when a custom domain is ready

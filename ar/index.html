@@ -79,8 +79,8 @@
    "applicationCategory": "DeveloperApplication",
    "applicationSubCategory": "AI agent",
    "operatingSystem": "Linux x86_64",
-   "softwareVersion": "0.1.41",
-   "downloadUrl": "https://ara-ai-dev.github.io/ara-site/dl/ara-v0.1.41-linux-x86_64.tar.gz",
+   "softwareVersion": "0.1.43",
+   "downloadUrl": "https://ara-ai-dev.github.io/ara-site/dl/ara-v0.1.43-linux-x86_64.tar.gz",
    "softwareHelp": "https://ara-ai-dev.github.io/ara-site/limits.html",
    "isAccessibleForFree": true,
    "offers": {
@@ -252,11 +252,11 @@ window.ARA_ROUTES = {"en":{"index":"../","limits":"../limits.html"},"ar":{"index
   <section class="sec" id="download">
     <div class="wrap">
       <div class="sec-head"><h2 class="label sc" data-i18n="dl.label">التنزيل</h2></div>
-      <p class="dl-state" data-i18n="dl.state">صدر الإصدار v0.1.41. ملفّا لينكس وويندوز جاهزان للتنزيل، ولم تُنشر نسخة macOS بعد.</p>
+      <p class="dl-state" data-i18n="dl.state">صدر الإصدار v0.1.43. ملفّا لينكس وويندوز جاهزان للتنزيل، ولم تُنشر نسخة macOS بعد.</p>
       <p class="dl-what" data-i18n="dl.what">يمكن لآرا تشغيل النموذج على جهازك، ويكتب سجل التدقيق محليًا. قد يستخدم الإعداد والتحقق من التحديثات وأدوات الشبكة اتصالًا بالإنترنت.</p>
       <p class="dl-what" data-i18n="dl.install">المثبّت للينكس x86_64 وحده. يتحقق من الملف مقابل بصمته المنشورة قبل أن يفكّ أي شيء، ويثبّت في <bdi dir="ltr">~/.local</bdi>، ويطبع سطر <bdi dir="ltr">PATH</bdi> إن احتاج إليه. وعند أول تشغيل يسأل آرا سؤالًا واحدًا: مفتاح API خاص بك لنموذج مستضاف، أو نموذج يُنزَّل على هذا الجهاز، وينتظر موافقتك قبل أن ينزّل أي شيء.</p>
       <p class="dl-made" data-i18n="dl.made">بُني هذا الإصدار وتحقّق على آلة تطوير، لا بخط الإصدار المتوقف على حساب المشروع. وما جرى التحقق منه بدلاً منه: مجموعة الاختبارات كاملة محلياً، وقياس نطاق ذاكرة هذه الآلة وطباعة السقف منه، وتشغيل الملف على نموذج كثيف وعلى ملف خليط خبراء، وهذا الملف نفسه يُنزَّل من هذه الصفحة ويُقارَن تجزئته ويُفكّ ويُشغَّل مرة أخرى.</p>
-      <div class="dl-what dl-steps" data-i18n="dl.winsteps"><ol><li>نزّل ara-v0.1.41-windows-x86_64.zip وملف .sha256 المرافق له من هذه الصفحة.</li><li>تحقق منه: <code>Get-FileHash .\\\\\\\\\\\\\\\\ara-v0.1.41-windows-x86_64.zip -Algorithm SHA256</code>، وقارن الناتج بالبصمة المنشورة.</li><li>فُكّ ضغطه: انقر بالزر الأيمن ثم Extract All، أو <code>Expand-Archive .\\\\\\\\\\\\\\\\ara-v0.1.41-windows-x86_64.zip -DestinationPath ara</code></li><li>افتح Terminal أو PowerShell في ذلك المجلد وشغّل <code>.\\\\\\\\\\\\\\\\ara.exe</code>. يمرّ التشغيل الأول بإعداد قصير: مفتاح مزوّد، أو نموذج محلي.</li><li>سيرجّح ويندوز أن يظهر «Windows protected your PC» لأن الملف غير موقّع. اختر More info ثم Run anyway.</li><li>اختياريًا: أضف ذلك المجلد إلى PATH لتشغيل ara من أي مكان.</li></ol></div>
+      <div class="dl-what dl-steps" data-i18n="dl.winsteps"><ol><li>نزّل ara-v0.1.43-windows-x86_64.zip وملف .sha256 المرافق له من هذه الصفحة.</li><li>تحقق منه: <code>Get-FileHash .\\\\\\\\\\\\\\\\ara-v0.1.43-windows-x86_64.zip -Algorithm SHA256</code>، وقارن الناتج بالبصمة المنشورة.</li><li>فُكّ ضغطه: انقر بالزر الأيمن ثم Extract All، أو <code>Expand-Archive .\\\\\\\\\\\\\\\\ara-v0.1.43-windows-x86_64.zip -DestinationPath ara</code></li><li>افتح Terminal أو PowerShell في ذلك المجلد وشغّل <code>.\\\\\\\\\\\\\\\\ara.exe</code>. يمرّ التشغيل الأول بإعداد قصير: مفتاح مزوّد، أو نموذج محلي.</li><li>سيرجّح ويندوز أن يظهر «Windows protected your PC» لأن الملف غير موقّع. اختر More info ثم Run anyway.</li><li>اختياريًا: أضف ذلك المجلد إلى PATH لتشغيل ara من أي مكان.</li></ol></div>
       <div class="dl-row" data-dl-row></div>
       <div class="dl-hash" data-dl-hash></div>
       <div class="dl-prev" data-dl-prev hidden></div>
@@ -270,7 +270,7 @@ window.ARA_ROUTES = {"en":{"index":"../","limits":"../limits.html"},"ar":{"index
         <article class="card">
           <div class="upd-head">
             <h3 data-i18n="sv.t">المؤشر، وبطاقة التشغيل، وجولة يمكن قراءتها</h3>
-            <span class="upd-tag pending" data-i18n="sv.tag">في 0.1.41</span>
+            <span class="upd-tag pending" data-i18n="sv.tag">في هذا البناء</span>
           </div>
           <p data-i18n="sv.p1">كان المؤشر يقول جاهز متى وُجد ملف تعريف، حتى لو لم يكن هناك ما يسمع. صار يقرأ فحص التشغيل: أخضر فقط حين يُختار نموذج ويستجيب التشغيل، وكهرماني حين لا يستجيب شيء، ومحايد قبل أن يعرف.</p>
           <p data-i18n="sv.p2">تبدأ الرئيسية بمكان تشغيل المحادثة: نوع التشغيل، والعنوان، ومحلي أو بعيد، والنموذج النشط، ونافذة السياق، وكارت الرسوميات، والذاكرة المتاحة، وهل يستجيب ذلك التشغيل فعلًا.</p>
@@ -286,8 +286,8 @@ window.ARA_ROUTES = {"en":{"index":"../","limits":"../limits.html"},"ar":{"index
       <div class="cards two">
         <article class="card">
           <div class="upd-head">
-            <h3 data-i18n="up.1.t">0.1.41: أرى ما تراه، وأعرض الخطة أولًا</h3>
-            <span class="upd-tag" data-i18n="up.1.tag">0.1.41</span>
+            <h3 data-i18n="up.1.t">0.1.43: أرى ما تراه، وأعرض الخطة أولًا</h3>
+            <span class="upd-tag" data-i18n="up.1.tag">0.1.43</span>
           </div>
           <p data-i18n="up.1.p1">صار آرا يقرأ صورة تعطيه إياها. الصق لقطة شاشة أو أرفق صورة، وسيعمل على ما فيها فعلًا: رسالة خطأ، أو صفحة، أو صورة نموذج، وبالموافقات نفسها التي تحكم أي إجراء آخر. وإن كان النموذج الذي توجّهه إليه لا يرى الصور، يقول ذلك ويرفض، ولا يتظاهر بأنه رآها. ولا يُرسل شيء إلى مكان لم يكن يُرسل إليه من قبل.</p>
           <p data-i18n="up.1.p2">وضع الخطة يعرض الخطوات قبل أن يعمل شيء. اقرأها، أو غيّرها، أو ارفضها. والموافقة على خطة لا تمنح شيئًا: كل أمر يسأل عن نفسه، وهذا هو المقصود.</p>
@@ -308,7 +308,7 @@ window.ARA_ROUTES = {"en":{"index":"../","limits":"../limits.html"},"ar":{"index
     </div>
     <div class="wrap-wide shot updshot">
       <div class="frame"><img alt="المحادثة وفيها لقطة شاشة لصفحة معطّلة، وإجابة آرا تنقل ما تقوله الصفحة." data-shot="image" data-i18n-alt="up.1.imgalt" loading="lazy" decoding="async"></div>
-      <p class="cap"><i aria-hidden="true"></i><span data-i18n="up.1.imgcap">‏0.1.41 يقرأ لقطة شاشة لصفحة معطّلة: الصورة ترافق الرسالة، والإجابة تنقل ما تقوله الصفحة.</span></p>
+      <p class="cap"><i aria-hidden="true"></i><span data-i18n="up.1.imgcap">‏آرا يقرأ لقطة شاشة لصفحة معطّلة: الصورة ترافق الرسالة، والإجابة تنقل ما تقوله الصفحة.</span></p>
     </div>
   </section>
 

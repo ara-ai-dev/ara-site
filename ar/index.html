@@ -79,8 +79,8 @@
    "applicationCategory": "DeveloperApplication",
    "applicationSubCategory": "AI agent",
    "operatingSystem": "Linux x86_64",
-   "softwareVersion": "0.1.34",
-   "downloadUrl": "https://ara-ai-dev.github.io/ara-site/dl/ara-v0.1.34-linux-x86_64.tar.gz",
+   "softwareVersion": "0.1.35",
+   "downloadUrl": "https://ara-ai-dev.github.io/ara-site/dl/ara-v0.1.35-linux-x86_64.tar.gz",
    "softwareHelp": "https://ara-ai-dev.github.io/ara-site/limits.html",
    "isAccessibleForFree": true,
    "offers": {
@@ -252,11 +252,11 @@ window.ARA_ROUTES = {"en":{"index":"../","limits":"../limits.html"},"ar":{"index
   <section class="sec" id="download">
     <div class="wrap">
       <div class="sec-head"><h2 class="label sc" data-i18n="dl.label">التنزيل</h2></div>
-      <p class="dl-state" data-i18n="dl.state">صدر الإصدار v0.1.34. ملفّا لينكس وويندوز جاهزان للتنزيل، ولم تُنشر نسخة macOS بعد.</p>
+      <p class="dl-state" data-i18n="dl.state">صدر الإصدار v0.1.35. ملفّا لينكس وويندوز جاهزان للتنزيل، ولم تُنشر نسخة macOS بعد.</p>
       <p class="dl-what" data-i18n="dl.what">يمكن لآرا تشغيل النموذج على جهازك، ويكتب سجل التدقيق محليًا. قد يستخدم الإعداد والتحقق من التحديثات وأدوات الشبكة اتصالًا بالإنترنت.</p>
       <p class="dl-what" data-i18n="dl.install">المثبّت للينكس x86_64 وحده. يتحقق من الملف مقابل بصمته المنشورة قبل أن يفكّ أي شيء، ويثبّت في <bdi dir="ltr">~/.local</bdi>، ويطبع سطر <bdi dir="ltr">PATH</bdi> إن احتاج إليه. وعند أول تشغيل يسأل آرا سؤالًا واحدًا: مفتاح API خاص بك لنموذج مستضاف، أو نموذج يُنزَّل على هذا الجهاز، وينتظر موافقتك قبل أن ينزّل أي شيء.</p>
       <p class="dl-made" data-i18n="dl.made">بُني هذا الإصدار وتحقّق على آلة تطوير، لا بخط الإصدار المتوقف على حساب المشروع. وما جرى التحقق منه بدلاً منه: مجموعة الاختبارات كاملة محلياً، وقياس نطاق ذاكرة هذه الآلة وطباعة السقف منه، وتشغيل الملف على نموذج كثيف وعلى ملف خليط خبراء، وهذا الملف نفسه يُنزَّل من هذه الصفحة ويُقارَن تجزئته ويُفكّ ويُشغَّل مرة أخرى.</p>
-      <div class="dl-what dl-steps" data-i18n="dl.winsteps"><ol><li>نزّل ara-v0.1.34-windows-x86_64.zip وملف .sha256 المرافق له من هذه الصفحة.</li><li>تحقق منه: <code>Get-FileHash .\ara-v0.1.34-windows-x86_64.zip -Algorithm SHA256</code>، وقارن الناتج بالبصمة المنشورة.</li><li>فُكّ ضغطه: انقر بالزر الأيمن ثم Extract All، أو <code>Expand-Archive .\ara-v0.1.34-windows-x86_64.zip -DestinationPath ara</code></li><li>افتح Terminal أو PowerShell في ذلك المجلد وشغّل <code>.\ara.exe</code>. يمرّ التشغيل الأول بإعداد قصير: مفتاح مزوّد، أو نموذج محلي.</li><li>سيرجّح ويندوز أن يظهر «Windows protected your PC» لأن الملف غير موقّع. اختر More info ثم Run anyway.</li><li>اختياريًا: أضف ذلك المجلد إلى PATH لتشغيل ara من أي مكان.</li></ol></div>
+      <div class="dl-what dl-steps" data-i18n="dl.winsteps"><ol><li>نزّل ara-v0.1.35-windows-x86_64.zip وملف .sha256 المرافق له من هذه الصفحة.</li><li>تحقق منه: <code>Get-FileHash .\ara-v0.1.35-windows-x86_64.zip -Algorithm SHA256</code>، وقارن الناتج بالبصمة المنشورة.</li><li>فُكّ ضغطه: انقر بالزر الأيمن ثم Extract All، أو <code>Expand-Archive .\ara-v0.1.35-windows-x86_64.zip -DestinationPath ara</code></li><li>افتح Terminal أو PowerShell في ذلك المجلد وشغّل <code>.\ara.exe</code>. يمرّ التشغيل الأول بإعداد قصير: مفتاح مزوّد، أو نموذج محلي.</li><li>سيرجّح ويندوز أن يظهر «Windows protected your PC» لأن الملف غير موقّع. اختر More info ثم Run anyway.</li><li>اختياريًا: أضف ذلك المجلد إلى PATH لتشغيل ara من أي مكان.</li></ol></div>
       <div class="dl-row" data-dl-row></div>
       <div class="dl-hash" data-dl-hash></div>
       <div class="dl-prev" data-dl-prev hidden></div>
@@ -270,7 +270,7 @@ window.ARA_ROUTES = {"en":{"index":"../","limits":"../limits.html"},"ar":{"index
         <article class="card">
           <div class="upd-head">
             <h3 data-i18n="sv.t">المؤشر، وبطاقة التشغيل، وجولة يمكن قراءتها</h3>
-            <span class="upd-tag pending" data-i18n="sv.tag">في 0.1.34</span>
+            <span class="upd-tag pending" data-i18n="sv.tag">في 0.1.35</span>
           </div>
           <p data-i18n="sv.p1">كان المؤشر يقول جاهز متى وُجد ملف تعريف، حتى لو لم يكن هناك ما يسمع. صار يقرأ فحص التشغيل: أخضر فقط حين يُختار نموذج ويستجيب التشغيل، وكهرماني حين لا يستجيب شيء، ومحايد قبل أن يعرف.</p>
           <p data-i18n="sv.p2">تبدأ الرئيسية بمكان تشغيل المحادثة: نوع التشغيل، والعنوان، ومحلي أو بعيد، والنموذج النشط، ونافذة السياق، وكارت الرسوميات، والذاكرة المتاحة، وهل يستجيب ذلك التشغيل فعلًا.</p>
@@ -287,7 +287,7 @@ window.ARA_ROUTES = {"en":{"index":"../","limits":"../limits.html"},"ar":{"index
         <article class="card">
           <div class="upd-head">
             <h3 data-i18n="up.1.t">متجر للإضافات، وصلاحيات يحفظها النواة</h3>
-            <span class="upd-tag" data-i18n="up.1.tag">0.1.34</span>
+            <span class="upd-tag" data-i18n="up.1.tag">0.1.35</span>
           </div>
           <p data-i18n="up.1.p1">تأتي الإضافات من كتالوج موقّع في حزم مُتحقَّق من بصمتها، وتسمّي بطاقة الصلاحيات ما ستلمسه قبل التشغيل. والمنح تنفّذه النواة - Landlock على لينكس - فإن تجاوزت الإضافة ما صرّحت به جاءها الرفض من النظام، لا وعدًا من آرا. وحيث لا تستطيع النواة الحصر، يقول المتجر ذلك ويسأل سؤالًا منفصلًا.</p>
           <p data-i18n="up.1.p2">النافذة خمس عشرة دقيقة، وهو الرقم الذي وعدت به الملاحظات بعد أن ضاع سؤال بسبب رمز أول بطيء. والسكوت في نهايتها رفض، لا موافقة، والبطاقة تقول ذلك بالكلمات.</p>

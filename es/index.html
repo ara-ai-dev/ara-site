@@ -79,8 +79,8 @@
    "applicationCategory": "DeveloperApplication",
    "applicationSubCategory": "AI agent",
    "operatingSystem": "Linux x86_64",
-   "softwareVersion": "0.1.34",
-   "downloadUrl": "https://ara-ai-dev.github.io/ara-site/dl/ara-v0.1.34-linux-x86_64.tar.gz",
+   "softwareVersion": "0.1.35",
+   "downloadUrl": "https://ara-ai-dev.github.io/ara-site/dl/ara-v0.1.35-linux-x86_64.tar.gz",
    "softwareHelp": "https://ara-ai-dev.github.io/ara-site/limits.html",
    "isAccessibleForFree": true,
    "offers": {
@@ -252,11 +252,11 @@ window.ARA_ROUTES = {"en":{"index":"../","limits":"../limits.html"},"ar":{"index
   <section class="sec" id="download">
     <div class="wrap">
       <div class="sec-head"><h2 class="label sc" data-i18n="dl.label">Descargar</h2></div>
-      <p class="dl-state" data-i18n="dl.state">La v0.1.34 ya está disponible. Los archivos para Linux y Windows están listos; el de macOS no se ha publicado.</p>
+      <p class="dl-state" data-i18n="dl.state">La v0.1.35 ya está disponible. Los archivos para Linux y Windows están listos; el de macOS no se ha publicado.</p>
       <p class="dl-what" data-i18n="dl.what">Ara puede ejecutar el modelo en tu equipo y guarda el registro de auditoría localmente. La configuración, las actualizaciones y las herramientas de red pueden usar Internet.</p>
       <p class="dl-what" data-i18n="dl.install">El instalador es solo para Linux x86_64. Comprueba el archivo contra su suma publicada antes de descomprimir nada, lo instala en <bdi dir="ltr">~/.local</bdi> y escribe la línea de <bdi dir="ltr">PATH</bdi> si hace falta. En el primer arranque Ara hace una sola pregunta: tu propia clave de API para un modelo alojado, o un modelo descargado en esta máquina, y espera tu sí antes de descargar nada.</p>
       <p class="dl-made" data-i18n="dl.made">Esta versión se construyó y verificó en una máquina de desarrollo, no con el conducto de CI, que está bloqueado en la cuenta del proyecto. Lo que se comprobó en su lugar: la suite completa ejecutada en local, el ancho de banda de memoria medido en esta máquina y el techo impreso a partir de él, el binario ejecutado con un modelo denso y con un archivo de mezcla de expertos, y este mismo archivo descargado desde esta página, con su hash comparado, descomprimido y ejecutado de nuevo.</p>
-      <div class="dl-what dl-steps" data-i18n="dl.winsteps"><ol><li>Descarga ara-v0.1.34-windows-x86_64.zip y su .sha256 de esta página.</li><li>Compruébalo: <code>Get-FileHash .\ara-v0.1.34-windows-x86_64.zip -Algorithm SHA256</code>, y compara con el hash publicado.</li><li>Descomprímelo: clic derecho, Extract All, o <code>Expand-Archive .\ara-v0.1.34-windows-x86_64.zip -DestinationPath ara</code></li><li>Abre Terminal o PowerShell en esa carpeta y ejecuta <code>.\ara.exe</code>. La primera ejecución recorre la configuración: una clave de proveedor, o un modelo local.</li><li>Windows probablemente dirá "Windows protected your PC" porque el exe no está firmado. More info y luego Run anyway.</li><li>Opcional: añade esa carpeta al PATH para ejecutar ara desde cualquier sitio.</li></ol></div>
+      <div class="dl-what dl-steps" data-i18n="dl.winsteps"><ol><li>Descarga ara-v0.1.35-windows-x86_64.zip y su .sha256 de esta página.</li><li>Compruébalo: <code>Get-FileHash .\ara-v0.1.35-windows-x86_64.zip -Algorithm SHA256</code>, y compara con el hash publicado.</li><li>Descomprímelo: clic derecho, Extract All, o <code>Expand-Archive .\ara-v0.1.35-windows-x86_64.zip -DestinationPath ara</code></li><li>Abre Terminal o PowerShell en esa carpeta y ejecuta <code>.\ara.exe</code>. La primera ejecución recorre la configuración: una clave de proveedor, o un modelo local.</li><li>Windows probablemente dirá "Windows protected your PC" porque el exe no está firmado. More info y luego Run anyway.</li><li>Opcional: añade esa carpeta al PATH para ejecutar ara desde cualquier sitio.</li></ol></div>
       <div class="dl-row" data-dl-row></div>
       <div class="dl-hash" data-dl-hash></div>
       <div class="dl-prev" data-dl-prev hidden></div>
@@ -270,7 +270,7 @@ window.ARA_ROUTES = {"en":{"index":"../","limits":"../limits.html"},"ar":{"index
         <article class="card">
           <div class="upd-head">
             <h3 data-i18n="sv.t">El indicador, la tarjeta de ejecución y un turno que se puede leer</h3>
-            <span class="upd-tag pending" data-i18n="sv.tag">Incluido en 0.1.34</span>
+            <span class="upd-tag pending" data-i18n="sv.tag">Incluido en 0.1.35</span>
           </div>
           <p data-i18n="sv.p1">El indicador decía listo siempre que existiera un perfil, aunque no escuchara nada. Ahora lee la sonda del runtime: verde solo cuando hay modelo elegido y el runtime responde, ámbar cuando no responde nada, neutro antes de saberlo.</p>
           <p data-i18n="sv.p2">Inicio abre con dónde corre la conversación: tipo de runtime, dirección, local o remoto, modelo activo, ventana de contexto, GPU, memoria disponible y si ese runtime responde de verdad.</p>
@@ -287,7 +287,7 @@ window.ARA_ROUTES = {"en":{"index":"../","limits":"../limits.html"},"ar":{"index
         <article class="card">
           <div class="upd-head">
             <h3 data-i18n="up.1.t">Una tienda de extensiones y permisos que el núcleo mantiene</h3>
-            <span class="upd-tag" data-i18n="up.1.tag">0.1.34</span>
+            <span class="upd-tag" data-i18n="up.1.tag">0.1.35</span>
           </div>
           <p data-i18n="up.1.p1">Las extensiones vienen de un catálogo firmado como paquetes con suma verificada, y la tarjeta de permisos dice qué tocará antes de ejecutarse. El permiso lo aplica el núcleo -Landlock en Linux-, así que una extensión que intente más de lo declarado recibe una negativa del sistema, no una promesa de Ara. Donde el núcleo no puede confinar, la tienda lo dice y pregunta aparte.</p>
           <p data-i18n="up.1.p2">La ventana es de quince minutos, la cifra que prometieron las notas cuando un primer token lento costó una pregunta que nadie llegó a ver. El silencio al final es una negativa, nunca un permiso, y la tarjeta lo dice con palabras.</p>

@@ -49,7 +49,8 @@ window.ARA = {
       home: "assets/shot-0.1.41-home-en.png",
       permissions: "assets/shot-0.1.41-permissions-en.png",
       addons: "assets/shot-0.1.41-addons-en.png",
-      tools: "assets/shot-0.1.41-tools-en.png"
+      tools: "assets/shot-0.1.41-tools-en.png",
+      image: "assets/shot-0.1.41-image-en.png"
     },
     ar: {
       home: "assets/shot-0.1.41-home-ar.png",

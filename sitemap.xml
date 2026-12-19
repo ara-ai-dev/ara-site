@@ -8,6 +8,7 @@
     <xhtml:link rel="alternate" hreflang="tr" href="https://ara-ai-dev.github.io/ara-site/tr/"/>
     <xhtml:link rel="alternate" hreflang="zh" href="https://ara-ai-dev.github.io/ara-site/zh/"/>
     <xhtml:link rel="alternate" hreflang="ru" href="https://ara-ai-dev.github.io/ara-site/ru/"/>
+    <xhtml:link rel="alternate" hreflang="es" href="https://ara-ai-dev.github.io/ara-site/es/"/>
     <xhtml:link rel="alternate" hreflang="x-default" href="https://ara-ai-dev.github.io/ara-site/"/>
   </url>
   <url>
@@ -17,6 +18,7 @@
     <xhtml:link rel="alternate" hreflang="tr" href="https://ara-ai-dev.github.io/ara-site/tr/"/>
     <xhtml:link rel="alternate" hreflang="zh" href="https://ara-ai-dev.github.io/ara-site/zh/"/>
     <xhtml:link rel="alternate" hreflang="ru" href="https://ara-ai-dev.github.io/ara-site/ru/"/>
+    <xhtml:link rel="alternate" hreflang="es" href="https://ara-ai-dev.github.io/ara-site/es/"/>
     <xhtml:link rel="alternate" hreflang="x-default" href="https://ara-ai-dev.github.io/ara-site/"/>
   </url>
   <url>
@@ -26,6 +28,7 @@
     <xhtml:link rel="alternate" hreflang="tr" href="https://ara-ai-dev.github.io/ara-site/tr/"/>
     <xhtml:link rel="alternate" hreflang="zh" href="https://ara-ai-dev.github.io/ara-site/zh/"/>
     <xhtml:link rel="alternate" hreflang="ru" href="https://ara-ai-dev.github.io/ara-site/ru/"/>
+    <xhtml:link rel="alternate" hreflang="es" href="https://ara-ai-dev.github.io/ara-site/es/"/>
     <xhtml:link rel="alternate" hreflang="x-default" href="https://ara-ai-dev.github.io/ara-site/"/>
   </url>
   <url>
@@ -35,6 +38,7 @@
     <xhtml:link rel="alternate" hreflang="tr" href="https://ara-ai-dev.github.io/ara-site/tr/"/>
     <xhtml:link rel="alternate" hreflang="zh" href="https://ara-ai-dev.github.io/ara-site/zh/"/>
     <xhtml:link rel="alternate" hreflang="ru" href="https://ara-ai-dev.github.io/ara-site/ru/"/>
+    <xhtml:link rel="alternate" hreflang="es" href="https://ara-ai-dev.github.io/ara-site/es/"/>
     <xhtml:link rel="alternate" hreflang="x-default" href="https://ara-ai-dev.github.io/ara-site/"/>
   </url>
   <url>
@@ -44,6 +48,17 @@
     <xhtml:link rel="alternate" hreflang="tr" href="https://ara-ai-dev.github.io/ara-site/tr/"/>
     <xhtml:link rel="alternate" hreflang="zh" href="https://ara-ai-dev.github.io/ara-site/zh/"/>
     <xhtml:link rel="alternate" hreflang="ru" href="https://ara-ai-dev.github.io/ara-site/ru/"/>
+    <xhtml:link rel="alternate" hreflang="es" href="https://ara-ai-dev.github.io/ara-site/es/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://ara-ai-dev.github.io/ara-site/"/>
+  </url>
+  <url>
+    <loc>https://ara-ai-dev.github.io/ara-site/es/</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://ara-ai-dev.github.io/ara-site/"/>
+    <xhtml:link rel="alternate" hreflang="ar" href="https://ara-ai-dev.github.io/ara-site/ar/"/>
+    <xhtml:link rel="alternate" hreflang="tr" href="https://ara-ai-dev.github.io/ara-site/tr/"/>
+    <xhtml:link rel="alternate" hreflang="zh" href="https://ara-ai-dev.github.io/ara-site/zh/"/>
+    <xhtml:link rel="alternate" hreflang="ru" href="https://ara-ai-dev.github.io/ara-site/ru/"/>
+    <xhtml:link rel="alternate" hreflang="es" href="https://ara-ai-dev.github.io/ara-site/es/"/>
     <xhtml:link rel="alternate" hreflang="x-default" href="https://ara-ai-dev.github.io/ara-site/"/>
   </url>
   <url>
@@ -53,6 +68,7 @@
     <xhtml:link rel="alternate" hreflang="tr" href="https://ara-ai-dev.github.io/ara-site/tr/limits.html"/>
     <xhtml:link rel="alternate" hreflang="zh" href="https://ara-ai-dev.github.io/ara-site/zh/limits.html"/>
     <xhtml:link rel="alternate" hreflang="ru" href="https://ara-ai-dev.github.io/ara-site/ru/limits.html"/>
+    <xhtml:link rel="alternate" hreflang="es" href="https://ara-ai-dev.github.io/ara-site/es/limits.html"/>
     <xhtml:link rel="alternate" hreflang="x-default" href="https://ara-ai-dev.github.io/ara-site/limits.html"/>
   </url>
   <url>
@@ -62,6 +78,7 @@
     <xhtml:link rel="alternate" hreflang="tr" href="https://ara-ai-dev.github.io/ara-site/tr/limits.html"/>
     <xhtml:link rel="alternate" hreflang="zh" href="https://ara-ai-dev.github.io/ara-site/zh/limits.html"/>
     <xhtml:link rel="alternate" hreflang="ru" href="https://ara-ai-dev.github.io/ara-site/ru/limits.html"/>
+    <xhtml:link rel="alternate" hreflang="es" href="https://ara-ai-dev.github.io/ara-site/es/limits.html"/>
     <xhtml:link rel="alternate" hreflang="x-default" href="https://ara-ai-dev.github.io/ara-site/limits.html"/>
   </url>
   <url>
@@ -71,6 +88,7 @@
     <xhtml:link rel="alternate" hreflang="tr" href="https://ara-ai-dev.github.io/ara-site/tr/limits.html"/>
     <xhtml:link rel="alternate" hreflang="zh" href="https://ara-ai-dev.github.io/ara-site/zh/limits.html"/>
     <xhtml:link rel="alternate" hreflang="ru" href="https://ara-ai-dev.github.io/ara-site/ru/limits.html"/>
+    <xhtml:link rel="alternate" hreflang="es" href="https://ara-ai-dev.github.io/ara-site/es/limits.html"/>
     <xhtml:link rel="alternate" hreflang="x-default" href="https://ara-ai-dev.github.io/ara-site/limits.html"/>
   </url>
   <url>
@@ -80,6 +98,7 @@
     <xhtml:link rel="alternate" hreflang="tr" href="https://ara-ai-dev.github.io/ara-site/tr/limits.html"/>
     <xhtml:link rel="alternate" hreflang="zh" href="https://ara-ai-dev.github.io/ara-site/zh/limits.html"/>
     <xhtml:link rel="alternate" hreflang="ru" href="https://ara-ai-dev.github.io/ara-site/ru/limits.html"/>
+    <xhtml:link rel="alternate" hreflang="es" href="https://ara-ai-dev.github.io/ara-site/es/limits.html"/>
     <xhtml:link rel="alternate" hreflang="x-default" href="https://ara-ai-dev.github.io/ara-site/limits.html"/>
   </url>
   <url>
@@ -89,6 +108,17 @@
     <xhtml:link rel="alternate" hreflang="tr" href="https://ara-ai-dev.github.io/ara-site/tr/limits.html"/>
     <xhtml:link rel="alternate" hreflang="zh" href="https://ara-ai-dev.github.io/ara-site/zh/limits.html"/>
     <xhtml:link rel="alternate" hreflang="ru" href="https://ara-ai-dev.github.io/ara-site/ru/limits.html"/>
+    <xhtml:link rel="alternate" hreflang="es" href="https://ara-ai-dev.github.io/ara-site/es/limits.html"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://ara-ai-dev.github.io/ara-site/limits.html"/>
+  </url>
+  <url>
+    <loc>https://ara-ai-dev.github.io/ara-site/es/limits.html</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://ara-ai-dev.github.io/ara-site/limits.html"/>
+    <xhtml:link rel="alternate" hreflang="ar" href="https://ara-ai-dev.github.io/ara-site/ar/limits.html"/>
+    <xhtml:link rel="alternate" hreflang="tr" href="https://ara-ai-dev.github.io/ara-site/tr/limits.html"/>
+    <xhtml:link rel="alternate" hreflang="zh" href="https://ara-ai-dev.github.io/ara-site/zh/limits.html"/>
+    <xhtml:link rel="alternate" hreflang="ru" href="https://ara-ai-dev.github.io/ara-site/ru/limits.html"/>
+    <xhtml:link rel="alternate" hreflang="es" href="https://ara-ai-dev.github.io/ara-site/es/limits.html"/>
     <xhtml:link rel="alternate" hreflang="x-default" href="https://ara-ai-dev.github.io/ara-site/limits.html"/>
   </url>
   <url><loc>https://ara-ai-dev.github.io/ara-site/guides/ollama.html</loc></url>

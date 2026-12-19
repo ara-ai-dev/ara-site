@@ -17,6 +17,7 @@
 <link rel="alternate" hreflang="tr" href="https://ara-ai-dev.github.io/ara-site/tr/">
 <link rel="alternate" hreflang="zh" href="https://ara-ai-dev.github.io/ara-site/zh/">
 <link rel="alternate" hreflang="ru" href="https://ara-ai-dev.github.io/ara-site/ru/">
+<link rel="alternate" hreflang="es" href="https://ara-ai-dev.github.io/ara-site/es/">
 <link rel="alternate" hreflang="x-default" href="https://ara-ai-dev.github.io/ara-site/">
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="Ara">
@@ -33,6 +34,7 @@
 <meta property="og:locale:alternate" content="tr_TR">
 <meta property="og:locale:alternate" content="zh_CN">
 <meta property="og:locale:alternate" content="ru_RU">
+<meta property="og:locale:alternate" content="es_ES">
 <meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:title" content="آرا | وكيل ذكاء اصطناعي محلي يدعم Ollama وLM Studio">
 <meta name="twitter:description" content="شغّل آرا مع نماذج محلية من الطرفية أو المتصفح. اربط Ollama أو LM Studio وراجع طلبات الموافقة وسجل التدقيق المحلي.">
@@ -61,7 +63,8 @@
     "ar",
     "tr",
     "zh",
-    "ru"
+    "ru",
+    "es"
    ],
    "publisher": {
     "@id": "https://ara-ai-dev.github.io/ara-site/#org"
@@ -90,7 +93,8 @@
     "ar",
     "tr",
     "zh",
-    "ru"
+    "ru",
+    "es"
    ],
    "screenshot": "https://ara-ai-dev.github.io/ara-site/assets/shot-home-ar.png",
    "publisher": {
@@ -109,7 +113,7 @@
    locks it; the rest follow ?lang=, then the reader's stored choice, then the
    browser's list, then English. Nothing here uses the network. */
 (function () {
-  var known = { ar: "ar", tr: "tr", zh: "zh", ru: "ru", en: "en" };
+  var known = { ar: "ar", tr: "tr", zh: "zh", ru: "ru", es: "es", en: "en" };
   var lock = document.documentElement.getAttribute("data-lang-lock");
   var lang = null;
   if (!lock) {
@@ -132,7 +136,7 @@
   el.lang = lang;
   el.dir = lang === "ar" ? "rtl" : "ltr";
 })();
-window.ARA_ROUTES = {"en":{"index":"../","limits":"../limits.html"},"ar":{"index":"../ar/","limits":"../ar/limits.html"},"tr":{"index":"../tr/","limits":"../tr/limits.html"},"zh":{"index":"../zh/","limits":"../zh/limits.html"},"ru":{"index":"../ru/","limits":"../ru/limits.html"}};
+window.ARA_ROUTES = {"en":{"index":"../","limits":"../limits.html"},"ar":{"index":"../ar/","limits":"../ar/limits.html"},"tr":{"index":"../tr/","limits":"../tr/limits.html"},"zh":{"index":"../zh/","limits":"../zh/limits.html"},"ru":{"index":"../ru/","limits":"../ru/limits.html"},"es":{"index":"../es/","limits":"../es/limits.html"}};
 </script>
 <!-- /seo:head -->
 <link rel="icon" href="../assets/icon.svg" type="image/svg+xml">

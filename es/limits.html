@@ -1,0 +1,225 @@
+<!doctype html>
+<html lang="es" dir="ltr" data-page="limits" data-lang-lock="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<script src="../assets/i18n.js"></script>
+<script src="../assets/seo-i18n.js"></script>
+<!-- seo:head -->
+<title>Límites, privacidad y descargas | Ara</title>
+<meta name="description" content="Consulta las plataformas probadas, dónde van los datos del modelo y cómo verificar las descargas de Linux y Windows.">
+
+<meta name="robots" content="index,follow,max-image-preview:large,max-snippet:-1">
+<meta name="author" content="إبراهيم زين الصابرين · علاء محمود البدوي">
+<link rel="canonical" href="https://ara-ai-dev.github.io/ara-site/es/limits.html">
+<link rel="alternate" hreflang="en" href="https://ara-ai-dev.github.io/ara-site/limits.html">
+<link rel="alternate" hreflang="ar" href="https://ara-ai-dev.github.io/ara-site/ar/limits.html">
+<link rel="alternate" hreflang="tr" href="https://ara-ai-dev.github.io/ara-site/tr/limits.html">
+<link rel="alternate" hreflang="zh" href="https://ara-ai-dev.github.io/ara-site/zh/limits.html">
+<link rel="alternate" hreflang="ru" href="https://ara-ai-dev.github.io/ara-site/ru/limits.html">
+<link rel="alternate" hreflang="es" href="https://ara-ai-dev.github.io/ara-site/es/limits.html">
+<link rel="alternate" hreflang="x-default" href="https://ara-ai-dev.github.io/ara-site/limits.html">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Ara">
+<meta property="og:title" content="Límites, privacidad y descargas | Ara">
+<meta property="og:description" content="Consulta las plataformas probadas, dónde van los datos del modelo y cómo verificar las descargas de Linux y Windows.">
+<meta property="og:url" content="https://ara-ai-dev.github.io/ara-site/es/limits.html">
+<meta property="og:image" content="https://ara-ai-dev.github.io/ara-site/assets/og-es.png">
+<meta property="og:image:type" content="image/png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Límites, privacidad y descargas | Ara">
+<meta property="og:locale" content="es_ES">
+<meta property="og:locale:alternate" content="en_US">
+<meta property="og:locale:alternate" content="ar_AR">
+<meta property="og:locale:alternate" content="tr_TR">
+<meta property="og:locale:alternate" content="zh_CN">
+<meta property="og:locale:alternate" content="ru_RU">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Límites, privacidad y descargas | Ara">
+<meta name="twitter:description" content="Consulta las plataformas probadas, dónde van los datos del modelo y cómo verificar las descargas de Linux y Windows.">
+<meta name="twitter:image" content="https://ara-ai-dev.github.io/ara-site/assets/og-es.png">
+<meta name="color-scheme" content="dark light">
+<meta name="theme-color" content="#080B0D" media="(prefers-color-scheme: dark)">
+<meta name="theme-color" content="#F4F7F7" media="(prefers-color-scheme: light)">
+<script type="application/ld+json">
+{
+ "@context": "https://schema.org",
+ "@graph": [
+  {
+   "@type": "WebPage",
+   "@id": "https://ara-ai-dev.github.io/ara-site/es/limits.html",
+   "url": "https://ara-ai-dev.github.io/ara-site/es/limits.html",
+   "name": "Límites, privacidad y descargas | Ara",
+   "description": "Consulta las plataformas probadas, dónde van los datos del modelo y cómo verificar las descargas de Linux y Windows.",
+   "inLanguage": "es",
+   "isPartOf": {
+    "@id": "https://ara-ai-dev.github.io/ara-site/#site"
+   },
+   "about": {
+    "@id": "https://ara-ai-dev.github.io/ara-site/#app"
+   },
+   "publisher": {
+    "@id": "https://ara-ai-dev.github.io/ara-site/#org"
+   }
+  },
+  {
+   "@type": "BreadcrumbList",
+   "itemListElement": [
+    {
+     "@type": "ListItem",
+     "position": 1,
+     "name": "Ara",
+     "item": "https://ara-ai-dev.github.io/ara-site/"
+    },
+    {
+     "@type": "ListItem",
+     "position": 2,
+     "name": "Límites y datos",
+     "item": "https://ara-ai-dev.github.io/ara-site/es/limits.html"
+    }
+   ]
+  }
+ ]
+}
+</script>
+<script>
+/* The language before the first paint. A page that exists in one language
+   locks it; the rest follow ?lang=, then the reader's stored choice, then the
+   browser's list, then English. Nothing here uses the network. */
+(function () {
+  var known = { ar: "ar", tr: "tr", zh: "zh", ru: "ru", es: "es", en: "en" };
+  var lock = document.documentElement.getAttribute("data-lang-lock");
+  var lang = null;
+  if (!lock) {
+    try { lang = localStorage.getItem("ara:lang"); } catch (e) {}
+    var q = null;
+    try { q = new URLSearchParams(location.search).get("lang"); } catch (e) {}
+    if (q && known[q]) lang = q;
+    if (!lang || !known[lang]) {
+      var list = navigator.languages || [navigator.language || "en"];
+      lang = "en";
+      for (var i = 0; i < list.length; i++) {
+        var code = String(list[i] || "").toLowerCase().split("-")[0];
+        if (known[code]) { lang = known[code]; break; }
+      }
+    }
+  } else {
+    lang = known[lock] ? lock : "en";
+  }
+  var el = document.documentElement;
+  el.lang = lang;
+  el.dir = lang === "ar" ? "rtl" : "ltr";
+})();
+window.ARA_ROUTES = {"en":{"index":"../","limits":"../limits.html"},"ar":{"index":"../ar/","limits":"../ar/limits.html"},"tr":{"index":"../tr/","limits":"../tr/limits.html"},"zh":{"index":"../zh/","limits":"../zh/limits.html"},"ru":{"index":"../ru/","limits":"../ru/limits.html"},"es":{"index":"../es/","limits":"../es/limits.html"}};
+</script>
+<!-- /seo:head -->
+<link rel="icon" href="../assets/icon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="../assets/fonts.css">
+<link rel="stylesheet" href="../assets/styles.css">
+</head>
+<body>
+
+<header class="site-head">
+  <div class="bar">
+    <a class="brand" href="./" data-i18n-aria="brand.aria">
+      <span class="word"><span data-i18n="brand.name">Ara</span><span class="dot" aria-hidden="true">.</span></span>
+      <span class="brandtag" data-i18n="brand.tag">Asistente de IA local</span>
+    </a>
+    <div class="head-tools">
+      <div class="lang-menu" data-lang-menu>
+        <button class="lang-btn" type="button" data-lang-btn aria-haspopup="listbox" aria-expanded="false" data-i18n-aria="lang.label" aria-label="Idioma">
+          <span data-lang-code></span>
+          <svg class="chev" viewBox="0 0 12 12" aria-hidden="true"><path d="M2.5 4.5 6 8l3.5-3.5" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"/></svg>
+        </button>
+        <ul class="lang-list" data-lang-list role="listbox" hidden></ul>
+      </div>
+    </div>
+  </div>
+</header>
+
+<main id="top">
+  <section class="wrap page-head">
+    <h1 data-i18n="lim.h1">Límites y datos</h1>
+    <p class="lede" data-i18n="lim.lede">Lo que Ara ha demostrado y lo que no, adónde van tus datos y qué son los archivos.</p>
+  </section>
+
+  <section class="wrap section">
+    <h2 data-i18n="lim.h2">Límites</h2>
+    <ul class="limits">
+      <li data-i18n="lim.1">Es la versión 0.1.40. Software joven: espera asperezas y lee el registro cuando algo te sorprenda.</li>
+      <li data-i18n="lim.2">Hay una versión de Linux x86_64. La descarga de Windows x86_64 se ha comprobado solo en Wine, no en Windows nativo.</li>
+      <li data-i18n="lim.3">No incluye modelo. La calidad y la velocidad son del modelo, no de Ara, y esta página no publica ninguna medición.</li>
+      <li data-i18n="lim.4">La Mini App de Telegram necesita un túnel público. Ara puede instalar cloudflared por ti, pero antes te muestra el archivo exacto y su suma de comprobación y no instala nada sin tu permiso.</li>
+      <li data-i18n="lim.5">El registro de auditoría es local: muestra qué ocurrió en tu máquina y si el archivo cambió después; no es una prueba notarial para terceros.</li>
+      <li data-i18n="lim.6">Los permisos son la política del propio Ara, y cada decisión que toma queda en el registro que puedes leer.</li>
+    </ul>
+  </section>
+
+  <section class="wrap section">
+    <h2 data-i18n="data.h2">Adónde van tus datos</h2>
+    <div class="cards two">
+      <article class="card">
+        <h3 data-i18n="data.localh">La compilación que puedes descargar hoy</h3>
+        <p data-i18n="data.localp">Ara puede ejecutar el modelo en tu equipo y guarda el registro de auditoría localmente. La configuración, las actualizaciones y las herramientas de red pueden usar Internet.</p>
+      </article>
+      <article class="card">
+        <h3 data-i18n="data.cloudh">Modo en la nube opcional</h3>
+        <p data-i18n="data.cloudp">Si eliges un modelo alojado, Ara envía las solicitudes y el contexto al proveedor que configures.</p>
+      </article>
+    </div>
+    <p class="note" data-i18n="data.pagep">Esta página misma: sin analítica, sin cookies, sin peticiones a terceros.</p>
+  </section>
+
+  <section class="wrap section">
+    <h2 data-i18n="dl.h2">Los archivos</h2>
+    <div class="cards two">
+      <article class="card dl-card">
+        <h3 data-i18n="dl.linux">Linux · x86_64</h3>
+        <p class="file"><code class="mono" dir="ltr" data-asset-name="linux"></code></p>
+        <span data-asset-slot="linux"></span>
+        <p class="dl-wait" data-asset-wait="linux" data-i18n="dl.wait">Este archivo aún no se ha publicado. Aparecerá aquí, con su suma, cuando salga.</p>
+        <div class="code small" data-code="linux-verify"></div>
+        <div class="code small" data-code="linux-run"></div>
+        <p class="hint" data-i18n="dl.linuxnote">Un .tar.gz: dentro, un solo archivo, ara. ELF de 64 bits x86-64.</p>
+      </article>
+
+      <article class="card dl-card">
+        <h3 data-i18n="dl.windows">Windows · x86_64</h3>
+        <p class="file"><code class="mono" dir="ltr" data-asset-name="windows"></code></p>
+        <span data-asset-slot="windows"></span>
+        <p class="dl-wait" data-asset-wait="windows" data-i18n="dl.wait">Este archivo aún no se ha publicado. Aparecerá aquí, con su suma, cuando salga.</p>
+        <div class="code small" data-code="win-verify"></div>
+        <div class="code small" data-code="win-run"></div>
+        <p class="hint warn" data-i18n="dl.winwarn">Compilado de forma cruzada en Linux con mingw-w64 y ejecutado bajo Wine. Wine no es Windows: nada aquí demuestra que funcione en una máquina Windows real. Su icono y su recurso de versión están dentro del exe, comprobado leyendo el directorio de recursos del archivo.</p>
+      </article>
+    </div>
+    <p class="note" data-i18n="dl.note">Cada versión se compila desde el mismo código y se publica como un archivo suelto, no como instalador. Sin paso de compilación, sin gestor de paquetes, nada añadido a tu sistema.</p>
+  </section>
+
+  <section class="wrap section">
+    <h2 data-i18n="try.h2">Qué pasa en la primera ejecución</h2>
+    <p data-i18n="try.s3p">Ara no encuentra nada configurado, así que prepara lo que necesita: descarga una compilación fijada de llama.cpp y comprueba su suma publicada antes de descomprimir nada; luego descarga el modelo más grande que quepa con holgura en esta máquina, no el más grande que apenas entra, calcula la ventana de contexto que puede permitirse, lo arranca, escribe su perfil y abre un chat.</p>
+    <p data-i18n="try.s3p2">Si ya hay un ejecutor respondiendo en tu máquina (Ollama, LM Studio, vLLM o llama-server), lo usa en vez de instalar un segundo. Si no cabe ningún modelo, o la descarga falla, dice qué pasó y ofrece los dos caminos: un ejecutor local que instales tú, o un proveedor con clave.</p>
+    <p class="note" data-i18n="try.more">El archivo se nombra según la plataforma; el programa de dentro se llama <code>ara</code>. Ejecútalo con el nombre descargado o muévelo a <code>~/.local/bin/ara</code> para llamarlo como <code>ara</code>. <code>doctor</code> revisa la configuración, <code>--help</code> lista los comandos y <code>version</code> imprime la versión y el commit desde el que se compiló.</p>
+    <p class="note" data-i18n="try.models">Ara no incluye un modelo. Funciona con un modelo en tu máquina, y cualquier endpoint compatible con OpenAI también sirve si prefieres uno remoto.</p>
+  </section>
+
+  <section class="wrap section">
+    <h2 data-i18n="about.made">Quién lo hizo</h2>
+    <p class="who"><span class="who-name" data-author-name dir="auto"></span></p>
+  </section>
+</main>
+
+<footer class="site-foot">
+  <div class="wrap foot-inner">
+    <p class="foot-links"><span data-i18n="brand.name">Ara</span><span class="sep" aria-hidden="true">·</span><span data-i18n="foot.lic">MIT OR Apache-2.0</span><span class="sep" aria-hidden="true">·</span><a data-contact-link data-i18n="foot.contact">Contacto</a><span class="sep" aria-hidden="true">·</span><a href="limits.html" data-i18n="nav.limits">Límites y datos</a></p>
+    <p class="fine foot-credit" data-i18n="foot.credit">Alaa Mahmoud Elbadwy</p>
+    <p class="fine foot-copy" data-i18n="foot.copy">Copyright (c) 2026 <bdi>Alaa Mahmoud Elbadwy</bdi></p>
+  </div>
+</footer>
+
+<script src="../assets/data.js"></script>
+<script src="../assets/app.js"></script>
+</body>
+</html>

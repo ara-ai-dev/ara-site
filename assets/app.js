@@ -7,7 +7,7 @@
 
   var D = window.ARA || { assets: {} };
   var I18N = window.ARA_I18N || {};
-  var CODE = { en: "EN", ar: "ع", tr: "TR", zh: "中", ru: "RU" };
+  var CODE = { en: "EN", ar: "ع", tr: "TR", zh: "中", ru: "RU", es: "ES" };
   var $ = function (s, r) { return (r || document).querySelector(s); };
   var $$ = function (s, r) { return Array.prototype.slice.call((r || document).querySelectorAll(s)); };
   var reduce = window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches;

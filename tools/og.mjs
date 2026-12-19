@@ -14,7 +14,7 @@ import path from "node:path";
 import { execFileSync } from "node:child_process";
 
 const ROOT = path.resolve(import.meta.dirname, "..");
-const LANGS = ["en", "ar", "tr", "zh", "ru"];
+const LANGS = ["en", "ar", "tr", "zh", "ru", "es"];
 
 function grab(file, re) {
   const h = fs.readFileSync(path.join(ROOT, file), "utf8");

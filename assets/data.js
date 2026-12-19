@@ -28,7 +28,7 @@ window.ARA = {
 
   // The two captures, one per script. The Arabic arc is shown on the Arabic
   // page and the English arc on every other language, so the reader sees the
-  // app speaking their language. Two files, not five copies: this map is the
+  // app speaking their language. Two files, not six copies: this map is the
   // only place the paths live.
   /* one file, one ratio: the capture the page shows. It is swapped by
      replacing this file, never by editing the layout. */

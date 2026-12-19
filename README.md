@@ -89,3 +89,16 @@ artifact, never from a local build, and stays empty until that artifact exists.
 
 GitHub Pages, branch `main`, folder `/`. Push the files as they are; `.nojekyll`
 keeps the paths untouched.
+
+A release is three signed files: `dl/manifest.json` and the two archives, each
+with a `.sig` beside it, all made by the release key in the `ara` repository (see
+`docs/release-signing.md` there). Two guards cover it:
+
+- `.github/make-manifest.py <version>` writes `dl/manifest.json` and takes
+  `key_id` from `ARA_RELEASE_PUBKEY` (64 hex characters) or
+  `ARA_RELEASE_PUBKEY_FILE`. Without a key it writes nothing.
+- `.github/check-release-signatures.py` verifies the manifest and every archive
+the manifest names against that key, and requires `key_id` to be that key's id.
+Run it before the commit that publishes; it also runs on every push. It fails
+when the key is absent rather than skipping, and the workflow reads the key from
+the repository secret `ARA_RELEASE_PUBKEY`.

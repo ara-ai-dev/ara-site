@@ -15,3 +15,16 @@ jobs:
       - uses: actions/checkout@v4
       - name: data.js and dl/ must agree
         run: python3 .github/check-release-facts.py
+
+  signatures:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: the manifest and the archives it names carry a signature this key accepts
+        # The key is the repository secret ARA_RELEASE_PUBKEY: the same 64 hex
+        # characters the release build was given. The step fails when the secret
+        # is absent, on purpose - a gate that passes without its input is the
+        # defect it exists to catch. See .github/check-release-signatures.py.
+        env:
+          ARA_RELEASE_PUBKEY: ${{ secrets.ARA_RELEASE_PUBKEY }}
+        run: python3 .github/check-release-signatures.py

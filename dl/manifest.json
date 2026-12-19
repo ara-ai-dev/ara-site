@@ -1,8 +1,8 @@
 {
   "schema": 1,
   "channel": "stable",
-  "generated_at": "2026-12-19T11:13:00Z",
-  "key_id": "",
+  "generated_at": "",
+  "key_id": "a1673050fba7acb9",
   "artifacts": [
     {
       "version": "0.1.41",

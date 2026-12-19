@@ -157,8 +157,11 @@ else:
         # belongs in a document every copy of the tool reads.
         if manifest.get("generated_at") != "":
             problems.append("dl/manifest.json carries a generated_at; it must stay empty")
-        if manifest.get("key_id") != "":
-            problems.append("dl/manifest.json names a key_id, but no key is compiled into the tool yet")
+        if not manifest.get("key_id"):
+            problems.append(
+                "dl/manifest.json names no key_id, so an installed Ara cannot tell which key signed "
+                "it; .github/check-release-signatures.py is what proves the key_id matches the key"
+            )
         seen = set()
         for a in manifest.get("artifacts") or []:
             fields = ["version", "os", "arch", "url", "sha256", "bytes", "packaging", "min_from"]

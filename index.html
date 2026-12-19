@@ -286,12 +286,13 @@ window.ARA_ROUTES = {"en":{"index":"./","limits":"limits.html"},"ar":{"index":"a
       <div class="cards two">
         <article class="card">
           <div class="upd-head">
-            <h3 data-i18n="up.1.t">A security release: proof instead of a guess</h3>
-            <span class="upd-tag" data-i18n="up.1.tag">0.1.40</span>
+            <h3 data-i18n="up.1.t">0.1.41 - see what it sees, and see the plan first</h3>
+            <span class="upd-tag" data-i18n="up.1.tag">0.1.41</span>
           </div>
-          <p data-i18n="up.1.p1">Ara used to infer a command injection: this input looks like it might reach a shell, so it is probably exploitable. That guesswork is gone where it matters. Ara can now prove a command injection: it sends the request and shows the output coming back from the command it should not have been able to run.</p>
-          <p data-i18n="up.1.p2">Every site can send a header telling the browser what it is allowed to load. Plenty of sites send one that looks protective and permits almost everything. Ara used to notice that a policy existed and say nothing more about it. It now reads the policy and says what it actually permits, so a site that only looks locked down is reported as open.</p>
-          <p data-i18n="up.1.p3">Two smaller changes in the same direction. The coverage line in a report is now worked out from what was actually mapped rather than from what the scan intended to cover. And the ranking will no longer put a class of bug at the top of a list when the target cannot have that kind of bug in the first place.</p>
+          <p data-i18n="up.1.p1">Ara can now read an image you hand it. Paste a screenshot or attach a picture and it works from what is actually in it - an error message, a page, a photo of a form - with the same approvals as any other action. Nothing is sent anywhere it was not already going.</p>
+          <p data-i18n="up.1.p2">Plan mode shows the steps before anything runs. Read them, change them or decline them. Approving a plan grants nothing: each command still asks on its own, which is the point.</p>
+          <p data-i18n="up.1.p3">Spanish joins the interface, so Ara now speaks six languages. Eleven more are declared and still speak English until they are translated - the picker lists only the six, and the app says which are pending rather than pretending.</p>
+          <p data-i18n="up.1.p4">This build also fixes a screen that could hold a turn open forever, and two tests that passed for the wrong reason.</p>
         </article>
         <article class="card">
           <div class="upd-head">

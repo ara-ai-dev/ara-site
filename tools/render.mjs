@@ -26,7 +26,7 @@ import vm from "node:vm";
 const ROOT = path.resolve(import.meta.dirname, "..");
 const ORIGIN = "https://ara-ai-dev.github.io/ara-site";
 const LANGS = ["en", "ar", "tr", "zh", "ru"];
-const LOCALE = { en: "en_US", ar: "ar_AR", tr: "tr_TR", zh: "zh_CN", ru: "ru_RU", es: "es_ES" };
+const LOCALE = { en: "en_US", ar: "ar_AR", tr: "tr_TR", zh: "zh_CN", ru: "ru_RU" };
 const PAGES = {
   index: { file: "index.html", path: (l) => (l === "en" ? "/" : `/${l}/`) },
   limits: { file: "limits.html", path: (l) => (l === "en" ? "/limits.html" : `/${l}/limits.html`) }

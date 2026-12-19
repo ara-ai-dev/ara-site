@@ -79,8 +79,8 @@
    "applicationCategory": "DeveloperApplication",
    "applicationSubCategory": "AI agent",
    "operatingSystem": "Linux x86_64",
-   "softwareVersion": "0.1.40",
-   "downloadUrl": "https://ara-ai-dev.github.io/ara-site/dl/ara-v0.1.40-linux-x86_64.tar.gz",
+   "softwareVersion": "0.1.41",
+   "downloadUrl": "https://ara-ai-dev.github.io/ara-site/dl/ara-v0.1.41-linux-x86_64.tar.gz",
    "softwareHelp": "https://ara-ai-dev.github.io/ara-site/limits.html",
    "isAccessibleForFree": true,
    "offers": {
@@ -252,11 +252,11 @@ window.ARA_ROUTES = {"en":{"index":"../","limits":"../limits.html"},"ar":{"index
   <section class="sec" id="download">
     <div class="wrap">
       <div class="sec-head"><h2 class="label sc" data-i18n="dl.label">下载</h2></div>
-      <p class="dl-state" data-i18n="dl.state">v0.1.40 已发布。Linux 与 Windows 文件可以下载；macOS 文件尚未发布。</p>
+      <p class="dl-state" data-i18n="dl.state">v0.1.41 已发布。Linux 与 Windows 文件可以下载；macOS 文件尚未发布。</p>
       <p class="dl-what" data-i18n="dl.what">Ara 可以在本机运行模型，并在本地保存审计日志。设置、更新检查和网络工具可能会使用网络。</p>
       <p class="dl-what" data-i18n="dl.install">安装脚本只适用于 Linux x86_64。它在解压前先核对文件的 sha256 校验和，装到 <bdi dir="ltr">~/.local</bdi>，需要时打印 <bdi dir="ltr">PATH</bdi> 那一行。首次运行时 Ara 只问一个问题：用你自己的 API key 接托管模型，还是下载一个本地模型放到这台机器上；下载之前它会等你同意。</p>
       <p class="dl-made" data-i18n="dl.made">本版本在开发机上构建和验证，而不是由 CI 流水线完成，因为流水线卡在项目账号上。替代的检查是：在本地运行完整测试套件，测量这台机器的内存带宽并据此打印上限，用稠密模型和混合专家文件运行可执行文件，以及把本文件从本页下载回来、比对哈希、解包并再次运行。</p>
-      <div class="dl-what dl-steps" data-i18n="dl.winsteps"><ol><li>从本页下载 ara-v0.1.40-windows-x86_64.zip 及其 .sha256 文件。</li><li>校验：<code>Get-FileHash .\\\\\\\\ara-v0.1.40-windows-x86_64.zip -Algorithm SHA256</code>，与公布的哈希比对。</li><li>解压：右键 Extract All，或 <code>Expand-Archive .\\\\\\\\ara-v0.1.40-windows-x86_64.zip -DestinationPath ara</code></li><li>在该文件夹打开 Terminal 或 PowerShell，运行 <code>.\\\\\\\\ara.exe</code>。首次运行会走一遍设置：提供方密钥，或本地模型。</li><li>由于 exe 未签名，Windows 多半会提示 \\\\\\\"Windows protected your PC\\\\\\\"。选择 More info，再选 Run anyway。</li><li>可选：把该文件夹加入 PATH，以便在任何位置运行 ara。</li></ol></div>
+      <div class="dl-what dl-steps" data-i18n="dl.winsteps"><ol><li>从本页下载 ara-v0.1.41-windows-x86_64.zip 及其 .sha256 文件。</li><li>校验：<code>Get-FileHash .\\\\\\\\\\\\\\\\ara-v0.1.41-windows-x86_64.zip -Algorithm SHA256</code>，与公布的哈希比对。</li><li>解压：右键 Extract All，或 <code>Expand-Archive .\\\\\\\\\\\\\\\\ara-v0.1.41-windows-x86_64.zip -DestinationPath ara</code></li><li>在该文件夹打开 Terminal 或 PowerShell，运行 <code>.\\\\\\\\\\\\\\\\ara.exe</code>。首次运行会走一遍设置：提供方密钥，或本地模型。</li><li>由于 exe 未签名，Windows 多半会提示 \\\\\\\\\\\\\\\"Windows protected your PC\\\\\\\\\\\\\\\"。选择 More info，再选 Run anyway。</li><li>可选：把该文件夹加入 PATH，以便在任何位置运行 ara。</li></ol></div>
       <div class="dl-row" data-dl-row></div>
       <div class="dl-hash" data-dl-hash></div>
       <div class="dl-prev" data-dl-prev hidden></div>
@@ -270,7 +270,7 @@ window.ARA_ROUTES = {"en":{"index":"../","limits":"../limits.html"},"ar":{"index
         <article class="card">
           <div class="upd-head">
             <h3 data-i18n="sv.t">状态指示、运行卡片，以及可读的一次运行</h3>
-            <span class="upd-tag pending" data-i18n="sv.tag">已包含在 0.1.40</span>
+            <span class="upd-tag pending" data-i18n="sv.tag">已包含在 0.1.41</span>
           </div>
           <p data-i18n="sv.p1">只要存在配置，指示就写着就绪，哪怕没有任何东西在监听。现在它读取运行探测：仅当已选模型且运行有回应时才为绿色，没有回应时为琥珀色，未知之前保持中性。</p>
           <p data-i18n="sv.p2">首页先说明对话在哪里运行：运行类型、地址、本地或远程、当前模型、上下文窗口、显卡、可用内存，以及该运行是否真的有回应。</p>

@@ -22,6 +22,7 @@
 import fs from "node:fs";
 import path from "node:path";
 import vm from "node:vm";
+import { execFileSync } from "node:child_process";
 
 const ROOT = path.resolve(import.meta.dirname, "..");
 const ORIGIN = "https://ara-ai-dev.github.io/ara-site";
@@ -340,6 +341,27 @@ function renderPage(page, lang) {
   return out;
 }
 
+/* A page's <lastmod> is the date its served file last changed in git. The
+   date understates freshness while a change is still uncommitted, and it is
+   left out entirely when the tree has no history (a tarball, a shallow
+   checkout): a lastmod Google cannot trust is worse than none, so nothing is
+   invented here. */
+function lastmodFor(files) {
+  try {
+    const out = execFileSync("git", ["log", "-1", "--format=%cs", "--", ...files], {
+      cwd: ROOT, encoding: "utf8", stdio: ["ignore", "pipe", "ignore"]
+    }).trim();
+    return /^\d{4}-\d{2}-\d{2}$/.test(out) ? out : null;
+  } catch {
+    return null;
+  }
+}
+
+function lastmodTag(files) {
+  const date = lastmodFor(files);
+  return date ? `    <lastmod>${date}</lastmod>\n` : "";
+}
+
 function sitemap() {
   const urls = [];
   for (const page of Object.keys(PAGES)) {
@@ -347,16 +369,25 @@ function sitemap() {
       const loc = ORIGIN + PAGES[page].path(lang);
       const alts = LANGS.map((l) =>
         `    <xhtml:link rel="alternate" hreflang="${l}" href="${ORIGIN}${PAGES[page].path(l)}"/>`).join("\n");
+      const file = lang === "en" ? PAGES[page].file : `${lang}/${PAGES[page].file}`;
       urls.push(`  <url>
     <loc>${loc}</loc>
-${alts}
+${lastmodTag([file])}${alts}
     <xhtml:link rel="alternate" hreflang="x-default" href="${ORIGIN}${PAGES[page].path("en")}"/>
   </url>`);
     }
   }
+  /* The guides are written by hand in two languages, so their entries carry
+     the same three alternates their own <head> declares. */
   for (const slug of ["ollama", "approvals"]) {
     for (const prefix of ["", "ar/"]) {
-      urls.push(`  <url><loc>${ORIGIN}/${prefix}guides/${slug}.html</loc></url>`);
+      const file = `${prefix}guides/${slug}.html`;
+      urls.push(`  <url>
+    <loc>${ORIGIN}/${file}</loc>
+${lastmodTag([file])}    <xhtml:link rel="alternate" hreflang="en" href="${ORIGIN}/guides/${slug}.html"/>
+    <xhtml:link rel="alternate" hreflang="ar" href="${ORIGIN}/ar/guides/${slug}.html"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="${ORIGIN}/guides/${slug}.html"/>
+  </url>`);
     }
   }
   const xml = `<?xml version="1.0" encoding="UTF-8"?>

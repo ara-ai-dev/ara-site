@@ -79,8 +79,8 @@
    "applicationCategory": "DeveloperApplication",
    "applicationSubCategory": "AI agent",
    "operatingSystem": "Linux x86_64",
-   "softwareVersion": "0.1.43",
-   "downloadUrl": "https://ara-ai-dev.github.io/ara-site/dl/ara-v0.1.43-linux-x86_64.tar.gz",
+   "softwareVersion": "0.3.0",
+   "downloadUrl": "https://ara-ai-dev.github.io/ara-site/dl/ara-v0.3.0-linux-x86_64.tar.gz",
    "softwareHelp": "https://ara-ai-dev.github.io/ara-site/limits.html",
    "isAccessibleForFree": true,
    "offers": {
@@ -268,11 +268,11 @@ window.ARA_ROUTES = {"en":{"index":"../","limits":"../limits.html"},"ar":{"index
   <section class="sec" id="download">
     <div class="wrap">
       <div class="sec-head"><h2 class="label sc" data-i18n="dl.label">Descargar</h2></div>
-      <p class="dl-state" data-i18n="dl.state">La v0.1.43 ya está disponible. Los archivos para Linux y Windows están listos; el archivo para macOS no se publica todavía.</p>
+      <p class="dl-state" data-i18n="dl.state">La v0.3.0 ya está disponible. Los archivos para Linux y Windows están listos; el archivo para macOS no se publica todavía.</p>
       <p class="dl-what" data-i18n="dl.what">Ara puede ejecutar el modelo en tu equipo y guarda el registro de auditoría localmente. La configuración, las actualizaciones y las herramientas de red pueden usar Internet.</p>
       <p class="dl-what" data-i18n="dl.install">El instalador es solo para Linux x86_64. Comprueba el archivo contra su suma publicada antes de descomprimir nada, instala en <bdi dir="ltr">~/.local</bdi> e imprime la línea de PATH si la necesita. El primer arranque no hace ninguna pregunta técnica: lee la máquina, nombra el único modelo que encaja con su tamaño y los minutos que tardará, y lo instala cuando pulsas el botón.</p>
       <p class="dl-made" data-i18n="dl.made">Esta versión se construyó y verificó en una máquina de desarrollo, no con el conducto de CI, que está bloqueado en la cuenta del proyecto. Lo que se comprobó en su lugar: la suite completa ejecutada en local, el ancho de banda de memoria medido en esta máquina y el techo impreso a partir de él, el binario ejecutado con un modelo denso y con un archivo de mezcla de expertos, y este mismo archivo descargado desde esta página, con su hash comparado, descomprimido y ejecutado de nuevo.</p>
-      <div class="dl-what dl-steps" data-i18n="dl.winsteps"><ol><li>Descarga ara-v0.1.43-windows-x86_64.zip y su .sha256 de esta página.</li><li>Compruébalo: <code>Get-FileHash .\ara-v0.1.43-windows-x86_64.zip -Algorithm SHA256</code>, y compara con el hash publicado.</li><li>Descomprímelo: clic derecho, Extract All, o <code>Expand-Archive .\ara-v0.1.43-windows-x86_64.zip -DestinationPath ara</code></li><li>Abre Terminal o PowerShell en esa carpeta y ejecuta <code>.\ara.exe</code>. La primera ejecución lee la máquina y ofrece el único modelo que encaja, con un botón.</li><li>Windows probablemente dirá "Windows protected your PC" porque el exe no está firmado. More info y luego Run anyway.</li><li>Opcional: añade esa carpeta al PATH para ejecutar ara desde cualquier sitio.</li></ol></div>
+      <div class="dl-what dl-steps" data-i18n="dl.winsteps"><ol><li>Descarga ara-v0.3.0-windows-x86_64.zip y su .sha256 de esta página.</li><li>Compruébalo: <code>Get-FileHash .\ara-v0.3.0-windows-x86_64.zip -Algorithm SHA256</code>, y compara con el hash publicado.</li><li>Descomprímelo: clic derecho, Extract All, o <code>Expand-Archive .\ara-v0.3.0-windows-x86_64.zip -DestinationPath ara</code></li><li>Abre Terminal o PowerShell en esa carpeta y ejecuta <code>.\ara.exe</code>. La primera ejecución lee la máquina y ofrece el único modelo que encaja, con un botón.</li><li>Windows probablemente dirá "Windows protected your PC" porque el exe no está firmado. More info y luego Run anyway.</li><li>Opcional: añade esa carpeta al PATH para ejecutar ara desde cualquier sitio.</li></ol></div>
       <div class="dl-row" data-dl-row></div>
       <div class="dl-hash" data-dl-hash></div>
       <div class="dl-prev" data-dl-prev hidden></div>
@@ -297,12 +297,12 @@ window.ARA_ROUTES = {"en":{"index":"../","limits":"../limits.html"},"ar":{"index
       <div class="cards two">
         <article class="card">
           <div class="upd-head">
-            <h3 data-i18n="up.1.t">0.1.43 - el primer arranque decide por ti</h3>
-            <span class="upd-tag" data-i18n="up.1.tag">0.1.43</span>
+            <h3 data-i18n="up.1.t">0.3.0 - recuerda lo que decidió, y le muestra dónde se dijo</h3>
+            <span class="upd-tag" data-i18n="up.1.tag">0.3.0</span>
           </div>
-          <p data-i18n="up.1.p1">El primer arranque es ahora una tarjeta, no un asistente de configuración. Lee esta máquina, nombra el único modelo que encaja con su tamaño y los minutos que tardará, y lo instala cuando pulsas el botón; al límite nombra el modelo más pequeño y los dos números en lugar de ofrecer una descarga que fallaría.</p>
-          <p data-i18n="up.1.p2">Una autorización llega ahora a la ejecución para la que se escribió. Antes de esta compilación, un proyecto que habías autorizado seguía recibiendo rechazos en sus escrituras, porque la ejecución empezaba sin autorización alguna. Ahora se traslada a la revisión del alcance que nombra, y ampliar el alcance sigue anulándola.</p>
-          <p data-i18n="up.1.p3">También en esta compilación: entrada de imágenes, modo plan y la interfaz completa en seis idiomas.</p>
+          <p data-i18n="up.1.p1">Ahora cada conversación se escribe en un archivo local mientras ocurre, en un archivo SQLite en su máquina. No se sube nada, no hay cuenta, y el archivo es suyo: lo lee, lo corrige o lo borra.</p>
+          <p data-i18n="up.1.p2">Antes de responder, Ara busca en ese archivo y recibe como mucho cuatro líneas que coinciden, con la sesión, el turno y la fecha de donde salieron. Nunca recibe el archivo entero. Cuando no hay coincidencia se le dice que lo diga, en vez de responder con un resumen seguro de algo que recuerda a medias.</p>
+          <p data-i18n="up.1.p3">Cada línea dice quién lo dijo: usted, Ara o el resultado de una herramienta. Un hecho que Ara concluyó va marcado como su propia inferencia, no como algo que usted aceptó. La historia se queda en el proyecto donde se dijo, y pasar de un proyecto a otro hay que pedirlo.</p>
         </article>
         <article class="card">
           <div class="upd-head">

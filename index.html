@@ -79,8 +79,8 @@
    "applicationCategory": "DeveloperApplication",
    "applicationSubCategory": "AI agent",
    "operatingSystem": "Linux x86_64",
-   "softwareVersion": "0.1.43",
-   "downloadUrl": "https://ara-ai-dev.github.io/ara-site/dl/ara-v0.1.43-linux-x86_64.tar.gz",
+   "softwareVersion": "0.3.0",
+   "downloadUrl": "https://ara-ai-dev.github.io/ara-site/dl/ara-v0.3.0-linux-x86_64.tar.gz",
    "softwareHelp": "https://ara-ai-dev.github.io/ara-site/limits.html",
    "isAccessibleForFree": true,
    "offers": {
@@ -268,11 +268,11 @@ window.ARA_ROUTES = {"en":{"index":"./","limits":"limits.html"},"ar":{"index":"a
   <section class="sec" id="download">
     <div class="wrap">
       <div class="sec-head"><h2 class="label sc" data-i18n="dl.label">Download</h2></div>
-      <p class="dl-state" data-i18n="dl.state">v0.1.43 is out. The Linux and Windows files are ready; the macOS file is not published yet.</p>
+      <p class="dl-state" data-i18n="dl.state">v0.3.0 is out. The Linux and Windows files are ready; the macOS file is not published yet.</p>
       <p class="dl-what" data-i18n="dl.what">Ara can run the model on your machine and writes its audit log locally. Setup, update checks and network tools can use the network.</p>
       <p class="dl-what" data-i18n="dl.install">The installer is for Linux x86_64 only. It checks the file against its published checksum before it unpacks anything, installs into <bdi dir="ltr">~/.local</bdi>, and prints the PATH line if it needs one. The first run asks nothing technical: it reads the machine, names the one model that fits with its size and the minutes it will take, and installs it when you press the button.</p>
       <p class="dl-made" data-i18n="dl.made">This release was built and verified on a development machine, not by the CI pipeline, which is blocked on the project's account. What was checked instead: the full test suite run locally, the memory bandwidth measured on this machine and the ceiling printed from it, the binary run against a dense model and a mixture-of-experts file, and this file downloaded back from this page, its hash compared, unpacked and run again.</p>
-      <div class="dl-what dl-steps" data-i18n="dl.winsteps"><ol><li>Download ara-v0.1.43-windows-x86_64.zip and its .sha256 from this page.</li><li>Check it: <code>Get-FileHash .\ara-v0.1.43-windows-x86_64.zip -Algorithm SHA256</code>, and compare with the published hash.</li><li>Unpack it: right-click, Extract All, or <code>Expand-Archive .\ara-v0.1.43-windows-x86_64.zip -DestinationPath ara</code></li><li>Open Terminal or PowerShell in that folder and run <code>.\ara.exe</code>. The first run reads the machine and offers the one model that fits, with one button.</li><li>Windows will probably say "Windows protected your PC" because the exe is not code-signed. More info, then Run anyway.</li><li>Optional: add that folder to PATH to run ara from anywhere.</li></ol></div>
+      <div class="dl-what dl-steps" data-i18n="dl.winsteps"><ol><li>Download ara-v0.3.0-windows-x86_64.zip and its .sha256 from this page.</li><li>Check it: <code>Get-FileHash .\ara-v0.3.0-windows-x86_64.zip -Algorithm SHA256</code>, and compare with the published hash.</li><li>Unpack it: right-click, Extract All, or <code>Expand-Archive .\ara-v0.3.0-windows-x86_64.zip -DestinationPath ara</code></li><li>Open Terminal or PowerShell in that folder and run <code>.\ara.exe</code>. The first run reads the machine and offers the one model that fits, with one button.</li><li>Windows will probably say "Windows protected your PC" because the exe is not code-signed. More info, then Run anyway.</li><li>Optional: add that folder to PATH to run ara from anywhere.</li></ol></div>
       <div class="dl-row" data-dl-row></div>
       <div class="dl-hash" data-dl-hash></div>
       <div class="dl-prev" data-dl-prev hidden></div>
@@ -297,12 +297,12 @@ window.ARA_ROUTES = {"en":{"index":"./","limits":"limits.html"},"ar":{"index":"a
       <div class="cards two">
         <article class="card">
           <div class="upd-head">
-            <h3 data-i18n="up.1.t">0.1.43 - the first run decides for you</h3>
-            <span class="upd-tag" data-i18n="up.1.tag">0.1.43</span>
+            <h3 data-i18n="up.1.t">0.3.0 - it remembers what you decided, and shows you where</h3>
+            <span class="upd-tag" data-i18n="up.1.tag">0.3.0</span>
           </div>
-          <p data-i18n="up.1.p1">The first run is a card, not a setup wizard. It reads this machine, names the one model that fits with its size and the minutes it will take, and installs it when you press the button; at the edge it names the smallest model and both numbers instead of offering a download that would fail.</p>
-          <p data-i18n="up.1.p2">An authorisation now reaches the run it was written for. Before this build a project you had authorised still had its writes refused, because the run started with no authorisation at all. It is carried to the scope revision it names, and widening the scope still voids it.</p>
-          <p data-i18n="up.1.p3">Also in this build: image input, plan mode, and the interface in six languages, in full.</p>
+          <p data-i18n="up.1.p1">Every conversation is now written to a local archive as it happens, in a SQLite file on your machine. Nothing is uploaded, there is no account, and the archive is yours to read, correct or delete.</p>
+          <p data-i18n="up.1.p2">Before it answers, Ara searches that archive and is handed at most four matching lines with the session, the turn and the date they came from. It is never handed the whole archive. When nothing matches it is told to say so, instead of answering from a confident summary of something it half-remembers.</p>
+          <p data-i18n="up.1.p3">Every line says who said it: you, Ara, or a tool result. A fact Ara concluded is labelled as its own inference, not as something you agreed to. History stays in the project it was said in, and crossing projects has to be asked for.</p>
         </article>
         <article class="card">
           <div class="upd-head">

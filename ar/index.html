@@ -79,8 +79,8 @@
    "applicationCategory": "DeveloperApplication",
    "applicationSubCategory": "AI agent",
    "operatingSystem": "Linux x86_64",
-   "softwareVersion": "0.1.43",
-   "downloadUrl": "https://ara-ai-dev.github.io/ara-site/dl/ara-v0.1.43-linux-x86_64.tar.gz",
+   "softwareVersion": "0.3.0",
+   "downloadUrl": "https://ara-ai-dev.github.io/ara-site/dl/ara-v0.3.0-linux-x86_64.tar.gz",
    "softwareHelp": "https://ara-ai-dev.github.io/ara-site/limits.html",
    "isAccessibleForFree": true,
    "offers": {
@@ -268,11 +268,11 @@ window.ARA_ROUTES = {"en":{"index":"../","limits":"../limits.html"},"ar":{"index
   <section class="sec" id="download">
     <div class="wrap">
       <div class="sec-head"><h2 class="label sc" data-i18n="dl.label">التنزيل</h2></div>
-      <p class="dl-state" data-i18n="dl.state">صدر الإصدار v0.1.43. ملفّا لينكس وويندوز جاهزان للتنزيل، ولم تُنشر نسخة macOS بعد.</p>
+      <p class="dl-state" data-i18n="dl.state">صدر الإصدار v0.3.0. ملفّا لينكس وويندوز جاهزان للتنزيل، ولم تُنشر نسخة macOS بعد.</p>
       <p class="dl-what" data-i18n="dl.what">يمكن لآرا تشغيل النموذج على جهازك، ويكتب سجل التدقيق محليًا. قد يستخدم الإعداد والتحقق من التحديثات وأدوات الشبكة اتصالًا بالإنترنت.</p>
       <p class="dl-what" data-i18n="dl.install">المثبّت للينكس x86_64 وحده. يتحقق من الملف مقابل بصمته المنشورة قبل أن يفكّ أي شيء، ويثبّت في <bdi dir="ltr">~/.local</bdi>، ويطبع سطر <bdi dir="ltr">PATH</bdi> إن احتاج إليه. وأول تشغيل لا يسأل سؤالًا تقنيًا: يقرأ الجهاز، ويسمّي النموذج الوحيد الذي يناسب مع حجمه ودقائق تنزيله، ويثبّته حين تضغط الزر.</p>
       <p class="dl-made" data-i18n="dl.made">بُني هذا الإصدار وتحقّق على آلة تطوير، لا بخط الإصدار المتوقف على حساب المشروع. وما جرى التحقق منه بدلاً منه: مجموعة الاختبارات كاملة محلياً، وقياس نطاق ذاكرة هذه الآلة وطباعة السقف منه، وتشغيل الملف على نموذج كثيف وعلى ملف خليط خبراء، وهذا الملف نفسه يُنزَّل من هذه الصفحة ويُقارَن تجزئته ويُفكّ ويُشغَّل مرة أخرى.</p>
-      <div class="dl-what dl-steps" data-i18n="dl.winsteps"><ol><li>نزّل ara-v0.1.43-windows-x86_64.zip وملف .sha256 المرافق له من هذه الصفحة.</li><li>تحقق منه: <code>Get-FileHash .\ara-v0.1.43-windows-x86_64.zip -Algorithm SHA256</code>، وقارن الناتج بالبصمة المنشورة.</li><li>فُكّ ضغطه: انقر بالزر الأيمن ثم Extract All، أو <code>Expand-Archive .\ara-v0.1.43-windows-x86_64.zip -DestinationPath ara</code></li><li>افتح Terminal أو PowerShell في ذلك المجلد وشغّل <code>.\ara.exe</code>. وأول تشغيل يقرأ الجهاز ويعرض النموذج الوحيد الذي يناسب، بزر واحد.</li><li>سيرجّح ويندوز أن يظهر «Windows protected your PC» لأن الملف غير موقّع. اختر More info ثم Run anyway.</li><li>اختياريًا: أضف ذلك المجلد إلى PATH لتشغيل ara من أي مكان.</li></ol></div>
+      <div class="dl-what dl-steps" data-i18n="dl.winsteps"><ol><li>نزّل ara-v0.3.0-windows-x86_64.zip وملف .sha256 المرافق له من هذه الصفحة.</li><li>تحقق منه: <code>Get-FileHash .\ara-v0.3.0-windows-x86_64.zip -Algorithm SHA256</code>، وقارن الناتج بالبصمة المنشورة.</li><li>فُكّ ضغطه: انقر بالزر الأيمن ثم Extract All، أو <code>Expand-Archive .\ara-v0.3.0-windows-x86_64.zip -DestinationPath ara</code></li><li>افتح Terminal أو PowerShell في ذلك المجلد وشغّل <code>.\ara.exe</code>. وأول تشغيل يقرأ الجهاز ويعرض النموذج الوحيد الذي يناسب، بزر واحد.</li><li>سيرجّح ويندوز أن يظهر «Windows protected your PC» لأن الملف غير موقّع. اختر More info ثم Run anyway.</li><li>اختياريًا: أضف ذلك المجلد إلى PATH لتشغيل ara من أي مكان.</li></ol></div>
       <div class="dl-row" data-dl-row></div>
       <div class="dl-hash" data-dl-hash></div>
       <div class="dl-prev" data-dl-prev hidden></div>
@@ -297,12 +297,12 @@ window.ARA_ROUTES = {"en":{"index":"../","limits":"../limits.html"},"ar":{"index
       <div class="cards two">
         <article class="card">
           <div class="upd-head">
-            <h3 data-i18n="up.1.t">0.1.43: التشغيل الأول يقرّر عنك</h3>
-            <span class="upd-tag" data-i18n="up.1.tag">0.1.43</span>
+            <h3 data-i18n="up.1.t">0.3.0: يتذكّر ما قرّرته، ويريك أين قيل</h3>
+            <span class="upd-tag" data-i18n="up.1.tag">0.3.0</span>
           </div>
-          <p data-i18n="up.1.p1">أول تشغيل صار بطاقة لا معالج إعداد. يقرأ هذا الجهاز، ويسمّي النموذج الوحيد الذي يناسب مع حجمه ودقائق تنزيله، ويثبّته حين تضغط الزر؛ وعلى الحدّ يسمّي أصغر نموذج والرقمين معًا بدل أن يعرض تنزيلًا سيفشل.</p>
-          <p data-i18n="up.1.p2">صار التصريح يصل إلى الجولة التي كُتب لها. قبل هذا البناء كان المشروع الذي صرّحت له يظل يرفض كتاباته، لأن الجولة تبدأ بلا تصريح أصلًا. وصار يُنقل إلى نسخة النطاق التي يسمّيها، وتوسيع النطاق بعده يُبطله كما كان.</p>
-          <p data-i18n="up.1.p3">وفي هذا البناء أيضًا: قراءة الصور، ووضع الخطة، والواجهة بست لغات كاملة.</p>
+          <p data-i18n="up.1.p1">كل محادثة تُكتب الآن في سجل محلي أثناء حدوثها، في ملف SQLite على جهازك. لا يُرفع شيء، ولا حساب، والسجل لك: تقرأه وتصحّحه وتحذفه.</p>
+          <p data-i18n="up.1.p2">قبل أن يجيب، يبحث آرا في ذلك السجل ويُعطى أربعة أسطر مطابقة على الأكثر، مع الجلسة والدور والتاريخ الذي جاءت منه. ولا يُعطى السجل كله أبدًا. وحين لا يجد شيئًا يُقال له أن يقول ذلك، بدل أن يجيب من ملخّص واثق لشيء يتذكّره نصف تذكّر.</p>
+          <p data-i18n="up.1.p3">كل سطر يقول من قاله: أنت، أو آرا، أو نتيجة أداة. والحقيقة التي استنتجها آرا تُوسم كاستنتاجه هو، لا كشيء وافقت عليه أنت. ويبقى التاريخ داخل المشروع الذي قيل فيه، وعبور المشاريع يجب أن يُطلب.</p>
         </article>
         <article class="card">
           <div class="upd-head">

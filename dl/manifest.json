@@ -2,7 +2,7 @@
   "schema": 1,
   "channel": "stable",
   "generated_at": "",
-  "key_id": "a1673050fba7acb9",
+  "key_id": "850d06628e5c958a",
   "artifacts": [
     {
       "version": "0.1.41",
@@ -23,6 +23,22 @@
       "bytes": 6827168,
       "packaging": "zip",
       "min_from": null
+    },
+    {
+      "version": "0.1.42",
+      "os": "linux",
+      "arch": "x86_64",
+      "url": "https://ara-ai-dev.github.io/ara-site/dl/ara-v0.1.42-linux-x86_64.tar.gz",
+      "sha256": "d2bbf1fda785d749f3daa13a2bf90ccaa9915eedc2127902fd2213a0289b79f8",
+      "bytes": 4422004
+    },
+    {
+      "version": "0.1.42",
+      "os": "windows",
+      "arch": "x86_64",
+      "url": "https://ara-ai-dev.github.io/ara-site/dl/ara-v0.1.42-windows-x86_64.zip",
+      "sha256": "54dd70a2cadd18d96ab07014cd6a50dfaabc0f2925bf64c1bb7eaa6efd3a8062",
+      "bytes": 4323467
     }
   ]
 }

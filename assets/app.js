@@ -329,13 +329,15 @@
     var a2 = $("[data-demo-a2]", box);
     var perm = $("[data-demo-perm]", box);
     var allow = $("[data-demo-allow]", box);
+    var deny = $("[data-demo-deny]", box);
     var ok = $("[data-demo-ok]", box);
     /* the "logged" line is a p.demo-line; its span holds the text, the line
        holds the state, so the class goes on the line and never on the span */
     var okLine = ok && ok.closest ? ok.closest(".demo-line.ok") : ok;
-    if (!you || !a1 || !a2 || !perm || !allow || !ok) return;
+    if (!you || !a1 || !a2 || !perm || !allow || !deny || !ok) return;
 
     var lines = [t("demo.you"), t("demo.ara1"), t("demo.ara2"), t("demo.perm"), t("demo.allow"), t("demo.ok")];
+    var denyText = t("demo.deny");
 
     function clear() {
       [you, a1, a2, $("[data-demo-perm-text]", box) || perm, ok].forEach(function (el) {
@@ -344,6 +346,7 @@
       perm.classList.remove("show", "approved");
       if (okLine) okLine.classList.remove("show");
       allow.textContent = lines[4];
+      if (deny) deny.textContent = denyText;
     }
 
     function type(el, text, alive) {
@@ -369,6 +372,7 @@
       perm.classList.add("show", "approved");
       $("[data-demo-perm-text]", box).textContent = lines[3];
       allow.textContent = lines[4];
+      if (deny) deny.textContent = denyText;
       ok.textContent = lines[5];
       if (okLine) okLine.classList.add("show");
     }

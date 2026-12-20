@@ -57,3 +57,11 @@ a warning only: during a release it describes the previous release.
    format already contains, not against what we meant it to contain.
 5. Sign the manifest with the release key, and verify the served bytes - fetch
    each file back from its URL and hash what came back, not what is on disk.
+6. Move the version in the strings, not only in the markup: `assets/data.js`,
+   the `dl.winsteps` list, the `dl.smartscreen` sentence and the install
+   script's name all carry the file names of the release they were written for.
+   The SmartScreen sentence names `ara-vX.Y.Z-windows-x86_64.zip` in its
+   Get-FileHash command, so a cut that forgets it leaves a page telling a
+   Windows user to check a file that is no longer the one offered. `tools/render.mjs`
+   in step 3 catches the page and the files disagreeing; it cannot catch a
+   string that still says the old version in a command someone will paste.

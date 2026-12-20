@@ -55,8 +55,31 @@ a warning only: during a release it describes the previous release.
    without complaint, which is what made it a regression rather than a change.
    A field added to a format someone else writes is checked against what that
    format already contains, not against what we meant it to contain.
-5. Sign the manifest with the release key, and verify the served bytes - fetch
-   each file back from its URL and hash what came back, not what is on disk.
+5. Sign and verify every published file, one line per file. "The manifest" is
+   not a line: a release whose archives carry no `.sig` is refused by every
+   installed copy's updater, which verifies an archive's own signature before it
+   unpacks it, and the manifest signing alone hides that completely. Tick each
+   line only when the file is published and its signature verifies against the
+   release public key:
+
+   - [ ] `dl/manifest.json` - published, and its `key_id` is the release key id
+   - [ ] `dl/manifest.json.sig` - published, verifies against the public key
+   - [ ] `dl/ara-vX.Y.Z-linux-x86_64.tar.gz` - published, hash matches the manifest
+   - [ ] `dl/ara-vX.Y.Z-linux-x86_64.tar.gz.sig` - published, verifies
+   - [ ] `dl/ara-vX.Y.Z-windows-x86_64.zip` - published, hash matches the manifest
+   - [ ] `dl/ara-vX.Y.Z-windows-x86_64.zip.sig` - published, verifies
+   - [ ] every other artefact of this release (an APK, a second platform), with
+         its own `.sig`, on its own line
+   - [ ] fetched each file back from its URL and hashed what came back, not what
+         is on disk
+   - [ ] the last line, which cannot be ticked without the ones above:
+         `ARA_RELEASE_PUBKEY=<64 hex> python3 .github/check-release-signatures.py`
+         passes, naming the manifest and every archive the manifest lists
+
+   Then prove the release the way a person meets it: install the previous
+   version's artefact, run its own `ara update` against the live site, and watch
+   it move to the new version with the signature verified. The guard proves the
+   files agree; only an update from an older version proves the update path.
 6. Move the version in the strings, not only in the markup: `assets/data.js`,
    the `dl.winsteps` list, the `dl.smartscreen` sentence and the install
    script's name all carry the file names of the release they were written for.

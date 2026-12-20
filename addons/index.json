@@ -1,7 +1,7 @@
 {
   "schema": 1,
   "revoked": [],
-  "updated": "2026-12-20T02:04:28Z",
+  "updated": "2026-12-20T02:08:12Z",
   "addons": [
     {
       "id": "adb",
@@ -1499,6 +1499,120 @@
       }
     },
     {
+      "id": "huggingface",
+      "name": "Hugging Face",
+      "summary": "Reads your account and searches models and datasets on Hugging Face.",
+      "description": "A connection to Hugging Face over HTTPS with your own token: which account the token belongs to, and search across models and datasets. Nothing runs on this computer; the entry is a connection record and Ara tests it with a probe that needs the token.",
+      "author": "Ara project",
+      "version": "1.0.0",
+      "homepage": "https://github.com/ara-ai-dev/ara",
+      "license": "MIT",
+      "kind": "service",
+      "permissions": {
+        "network": [
+          "huggingface.co"
+        ],
+        "files_read": [],
+        "files_write": [],
+        "commands": []
+      },
+      "artifacts": [],
+      "section": "everyday",
+      "sentence": "Reads the account and searches models and datasets on Hugging Face.",
+      "sentence_ar": "تقرأ الحساب وتبحث في النماذج ومجموعات البيانات على Hugging Face.",
+      "reads": "Public models and datasets, and the account the token belongs to.",
+      "reads_ar": "النماذج ومجموعات البيانات العامة، والحساب الذي يخصه الرمز.",
+      "changes": "Nothing on this computer.",
+      "changes_ar": "لا تغيّر شيئًا على هذا الحاسوب.",
+      "needs_ar": "يحتاج حساب Hugging Face ورمز وصول.",
+      "tags": [
+        "نماذج",
+        "بحث",
+        "حساب"
+      ],
+      "tags_ar": [
+        "نماذج",
+        "بحث",
+        "حساب"
+      ],
+      "examples": [
+        "أي حساب يخص هذا المفتاح؟",
+        "ابحث في Hugging Face عن نماذج للتعرف على الصور"
+      ],
+      "examples_ar": [
+        "أي حساب يخص هذا المفتاح؟",
+        "ابحث في Hugging Face عن نماذج للتعرف على الصور"
+      ],
+      "limits": [
+        "What it can reach is what the token allows.",
+        "No upload and no write in this entry."
+      ],
+      "limits_ar": [
+        "ما يصله هو ما يسمح به الرمز.",
+        "لا رفع ولا كتابة في هذا الإدخال."
+      ],
+      "needs_account": true,
+      "needs_keys": [
+        "HF_TOKEN"
+      ],
+      "offline": false,
+      "transport": {
+        "shape": "http",
+        "base_url": "https://huggingface.co",
+        "auth": {
+          "in": "header",
+          "name": "Authorization",
+          "scheme": "Bearer"
+        },
+        "timeout_secs": 30
+      },
+      "probe": {
+        "method": "GET",
+        "path": "/api/whoami-v2",
+        "requires_key": true,
+        "expect": [
+          200
+        ]
+      },
+      "tools": [
+        {
+          "name": "whoami",
+          "description": "The account the token belongs to.",
+          "method": "GET",
+          "path": "/api/whoami-v2",
+          "parameters": {
+            "type": "object",
+            "properties": {}
+          }
+        },
+        {
+          "name": "search_models",
+          "description": "Search models by name, author or task.",
+          "method": "GET",
+          "path": "/api/models",
+          "parameters": {
+            "type": "object",
+            "properties": {
+              "search": {
+                "type": "string"
+              },
+              "author": {
+                "type": "string"
+              },
+              "limit": {
+                "type": "integer"
+              }
+            }
+          },
+          "query": "arguments"
+        }
+      ],
+      "name_ar": "Hugging Face",
+      "summary_ar": "تقرأ حسابك وتبحث في النماذج ومجموعات البيانات على Hugging Face.",
+      "description_ar": "اتصال بـ Hugging Face عبر HTTPS برمزك: أي حساب يخص الرمز، والبحث في النماذج ومجموعات البيانات. لا شيء يعمل على هذا الحاسوب؛ الإدخال سجل اتصال وتختبره آرا بطلب لا ينجح إلا بالرمز.",
+      "author_ar": "مشروع آرا"
+    },
+    {
       "id": "images",
       "name": "Images",
       "summary": "Resizes, converts, crops and cleans up pictures.",
@@ -1951,6 +2065,117 @@
         "read:~": "تقرأ ملفات Office تحت مجلدك الرئيسي (~). لا تقرأ أي ملف آخر.",
         "write:~": "تكتب الملفات تحت مجلدك الرئيسي (~)، ولا شيء خارجها."
       }
+    },
+    {
+      "id": "ollama",
+      "name": "Ollama",
+      "summary": "Lists and inspects the models on the Ollama running on this computer.",
+      "description": "A connection to the Ollama already running on this machine at 127.0.0.1:11434: list the models that are installed and show the details of one. No key and no account, and it never leaves the machine. Nothing is installed or downloaded by this entry.",
+      "author": "Ara project",
+      "version": "1.0.0",
+      "homepage": "https://github.com/ara-ai-dev/ara",
+      "license": "MIT",
+      "kind": "service",
+      "permissions": {
+        "network": [
+          "127.0.0.1"
+        ],
+        "files_read": [],
+        "files_write": [],
+        "commands": []
+      },
+      "artifacts": [],
+      "section": "developer",
+      "sentence": "Lists and inspects the models on the Ollama running on this machine.",
+      "sentence_ar": "تسرد النماذج في Ollama العامل على هذا الجهاز وتعرض تفاصيلها.",
+      "reads": "The models already installed in this machine's Ollama.",
+      "reads_ar": "النماذج المثبتة أصلًا في Ollama هذا الجهاز.",
+      "changes": "Nothing: this entry only reads the local runtime.",
+      "changes_ar": "لا تغيّر شيئًا، تقرأ وقت التشغيل المحلي فقط.",
+      "needs_ar": "لا يحتاج حسابًا ولا مفتاحًا، لكنه يحتاج Ollama يعمل على الجهاز.",
+      "tags": [
+        "نماذج",
+        "محلي",
+        "Ollama"
+      ],
+      "tags_ar": [
+        "نماذج",
+        "محلي",
+        "Ollama"
+      ],
+      "examples": [
+        "ما النماذج المثبتة عندي في Ollama؟",
+        "اعرض تفاصيل نموذج qwen2.5"
+      ],
+      "examples_ar": [
+        "ما النماذج المثبتة عندي في Ollama؟",
+        "اعرض تفاصيل نموذج qwen2.5"
+      ],
+      "limits": [
+        "Only what is already installed is visible.",
+        "No download and no delete in this entry.",
+        "It needs Ollama running at 127.0.0.1:11434."
+      ],
+      "limits_ar": [
+        "لا يظهر إلا ما هو مثبت بالفعل.",
+        "لا تنزيل ولا حذف في هذا الإدخال.",
+        "يحتاج Ollama يعمل عند 127.0.0.1:11434."
+      ],
+      "needs_account": false,
+      "needs_keys": [],
+      "offline": true,
+      "transport": {
+        "shape": "local",
+        "base_url": "http://127.0.0.1:11434",
+        "auth": {
+          "in": "none"
+        },
+        "timeout_secs": 10
+      },
+      "probe": {
+        "method": "GET",
+        "path": "/api/tags",
+        "requires_key": false,
+        "expect": [
+          200
+        ]
+      },
+      "tools": [
+        {
+          "name": "list_models",
+          "description": "The models installed in this Ollama.",
+          "method": "GET",
+          "path": "/api/tags",
+          "parameters": {
+            "type": "object",
+            "properties": {}
+          }
+        },
+        {
+          "name": "show_model",
+          "description": "Details of one installed model.",
+          "method": "GET",
+          "path": "/api/show",
+          "parameters": {
+            "type": "object",
+            "properties": {
+              "name": {
+                "type": "string"
+              }
+            },
+            "required": [
+              "name"
+            ]
+          },
+          "query": {
+            "name": "arguments"
+          }
+        }
+      ],
+      "name_ar": "Ollama",
+      "summary_ar": "تسرد النماذج في Ollama الذي يعمل على هذا الحاسوب وتعرض تفاصيلها.",
+      "description_ar": "اتصال بـ Ollama العامل على هذا الجهاز عند 127.0.0.1:11434: يسرد النماذج المثبتة ويعرض تفاصيل نموذج واحد. لا مفتاح ولا حساب، ولا يخرج من الجهاز. هذا الإدخال لا يثبّت ولا ينزّل شيئًا.",
+      "author_ar": "مشروع آرا"
     },
     {
       "id": "pdf-extract",
@@ -3064,6 +3289,142 @@
         "read:~/.local/share/ara-tasks": "تقرأ ملف المهام في ~/.local/share/ara-tasks. لا تقرأ أي ملف آخر.",
         "write:~/.local/share/ara-tasks": "تكتب ملف المهام في ~/.local/share/ara-tasks، ولا شيء غيرها."
       }
+    },
+    {
+      "id": "tavily",
+      "name": "Tavily",
+      "summary": "Searches the web and pulls the text of a page, with your own Tavily key.",
+      "description": "A search service reached over HTTPS with your own key: search the web, and pull the text of one or more pages by their address. Nothing runs on this computer and nothing is installed; the entry is a connection record, and Ara tests it with a probe that needs the key.",
+      "author": "Ara project",
+      "version": "1.0.0",
+      "homepage": "https://github.com/ara-ai-dev/ara",
+      "license": "MIT",
+      "kind": "service",
+      "permissions": {
+        "network": [
+          "api.tavily.com"
+        ],
+        "files_read": [],
+        "files_write": [],
+        "commands": []
+      },
+      "artifacts": [],
+      "section": "everyday",
+      "sentence": "Searches the web and extracts page content through Tavily.",
+      "sentence_ar": "تبحث في الويب وتستخرج محتوى الصفحات عبر Tavily.",
+      "reads": "Public web pages, through your own Tavily key.",
+      "reads_ar": "صفحات الويب العامة، عبر مفتاح Tavily الخاص بك.",
+      "changes": "Nothing on this computer.",
+      "changes_ar": "لا تغيّر شيئًا على هذا الحاسوب.",
+      "needs_ar": "يحتاج حساب Tavily ومفتاح API منه.",
+      "tags": [
+        "بحث",
+        "ويب",
+        "صفحات"
+      ],
+      "tags_ar": [
+        "بحث",
+        "ويب",
+        "صفحات"
+      ],
+      "examples": [
+        "ابحث لي عن أسعار الشحن إلى الإسكندرية",
+        "اقرأ لي محتوى هذه الصفحة"
+      ],
+      "examples_ar": [
+        "ابحث لي عن أسعار الشحن إلى الإسكندرية",
+        "اقرأ لي محتوى هذه الصفحة"
+      ],
+      "limits": [
+        "Your Tavily plan sets what it can reach and how many searches you get.",
+        "It returns search results and page text; it does not browse, click or sign in."
+      ],
+      "limits_ar": [
+        "خطة Tavily هي التي تحدد ما يصله وعدد عمليات البحث.",
+        "يعيد نتائج البحث ونص الصفحة، ولا يتصفح ولا ينقر ولا يسجّل الدخول."
+      ],
+      "needs_account": true,
+      "needs_keys": [
+        "TAVILY_API_KEY"
+      ],
+      "offline": false,
+      "transport": {
+        "shape": "http",
+        "base_url": "https://api.tavily.com",
+        "auth": {
+          "in": "header",
+          "name": "Authorization",
+          "scheme": "Bearer"
+        },
+        "timeout_secs": 30
+      },
+      "probe": {
+        "method": "POST",
+        "path": "/search",
+        "requires_key": true,
+        "body": {
+          "query": "ara connect probe",
+          "max_results": 1
+        },
+        "expect": [
+          200
+        ]
+      },
+      "tools": [
+        {
+          "name": "search",
+          "description": "Search the web; returns titles, urls and snippets.",
+          "method": "POST",
+          "path": "/search",
+          "parameters": {
+            "type": "object",
+            "properties": {
+              "query": {
+                "type": "string"
+              },
+              "max_results": {
+                "type": "integer"
+              },
+              "search_depth": {
+                "type": "string",
+                "enum": [
+                  "basic",
+                  "advanced"
+                ]
+              }
+            },
+            "required": [
+              "query"
+            ]
+          },
+          "body": "arguments"
+        },
+        {
+          "name": "extract",
+          "description": "Read the text of one or more pages by url.",
+          "method": "POST",
+          "path": "/extract",
+          "parameters": {
+            "type": "object",
+            "properties": {
+              "urls": {
+                "type": "array",
+                "items": {
+                  "type": "string"
+                }
+              }
+            },
+            "required": [
+              "urls"
+            ]
+          },
+          "body": "arguments"
+        }
+      ],
+      "name_ar": "Tavily",
+      "summary_ar": "تبحث في الويب وتجلب نص صفحة، بمفتاح Tavily الخاص بك.",
+      "description_ar": "خدمة بحث تُبلَغ عبر HTTPS بمفتاحك: تبحث في الويب، وتجلب نص صفحة أو أكثر من عناوينها. لا شيء يعمل على هذا الحاسوب ولا شيء يُثبَّت؛ الإدخال سجل اتصال، وتختبره آرا بطلب لا ينجح إلا بالمفتاح.",
+      "author_ar": "مشروع آرا"
     },
     {
       "id": "telegram",

@@ -1,6 +1,6 @@
 {
   "schema": 1,
-  "updated": "2026-12-20T12:27:13Z",
+  "updated": "2026-12-20T12:46:36Z",
   "revoked": [],
   "addons": [
     {
@@ -2663,7 +2663,7 @@
       "summary": "Lists and inspects the models on the Ollama running on this computer.",
       "description": "A connection to the Ollama already running on this machine at 127.0.0.1:11434: list the models that are installed and show the details of one. No key and no account, and it never leaves the machine. Nothing is installed or downloaded by this entry.",
       "author": "Ara project",
-      "version": "1.0.0",
+      "version": "1.0.1",
       "homepage": "https://github.com/ara-ai-dev/ara",
       "license": "MIT",
       "kind": "service",
@@ -2769,7 +2769,8 @@
       "author_ar": "مشروع آرا",
       "permission_ar": {
         "net:127.0.0.1": "تتصل بـ 127.0.0.1 على جهازك وحده، ولا شيء غيره."
-      }
+      },
+      "min_client": "0.4.7"
     },
     {
       "id": "vuln-report",
@@ -2892,7 +2893,7 @@
       "id": "openai",
       "name": "OpenAI",
       "kind": "service",
-      "version": "1.0.1",
+      "version": "1.0.2",
       "section": "developer",
       "sentence": "Reads the account's model list and usage from OpenAI's API.",
       "reads": "The models and usage the key can see.",
@@ -3001,13 +3002,14 @@
       "license": "MIT",
       "permission_ar": {
         "net:api.openai.com": "تتصل بـ api.openai.com وحدها."
-      }
+      },
+      "min_client": "0.4.7"
     },
     {
       "id": "openrouter",
       "name": "OpenRouter",
       "kind": "service",
-      "version": "1.0.1",
+      "version": "1.0.2",
       "section": "developer",
       "sentence": "Reads this key's own limits and the model list from OpenRouter.",
       "reads": "The key's usage and limits, and the public model list.",
@@ -3109,13 +3111,14 @@
       "license": "MIT",
       "permission_ar": {
         "net:openrouter.ai": "تتصل بـ openrouter.ai وحدها."
-      }
+      },
+      "min_client": "0.4.7"
     },
     {
       "id": "anthropic",
       "name": "Anthropic",
       "kind": "service",
-      "version": "1.0.1",
+      "version": "1.0.2",
       "section": "developer",
       "sentence": "Reads the account's model list from Anthropic's Messages API.",
       "reads": "The models the key can see.",
@@ -3210,13 +3213,14 @@
       "license": "MIT",
       "permission_ar": {
         "net:api.anthropic.com": "تتصل بـ api.anthropic.com وحدها."
-      }
+      },
+      "min_client": "0.4.7"
     },
     {
       "id": "gemini",
       "name": "Google Gemini",
       "kind": "service",
-      "version": "1.0.1",
+      "version": "1.0.2",
       "section": "developer",
       "sentence": "Reads the model list from Google's Gemini API.",
       "reads": "The models the key can see.",
@@ -3307,13 +3311,14 @@
       "license": "MIT",
       "permission_ar": {
         "net:generativelanguage.googleapis.com": "تتصل بـ generativelanguage.googleapis.com وحدها."
-      }
+      },
+      "min_client": "0.4.7"
     },
     {
       "id": "github",
       "name": "GitHub (API)",
       "kind": "service",
-      "version": "1.0.0",
+      "version": "1.0.1",
       "section": "developer",
       "sentence": "Reads your GitHub account, repositories and issues with a personal access token.",
       "reads": "Repositories, issues and pull requests the token can see.",
@@ -3450,13 +3455,14 @@
       "license": "MIT",
       "permission_ar": {
         "net:api.github.com": "تتصل بـ api.github.com وحدها."
-      }
+      },
+      "min_client": "0.4.7"
     },
     {
       "id": "telegram",
       "name": "Telegram Bot",
       "kind": "service",
-      "version": "1.0.0",
+      "version": "1.0.1",
       "section": "everyday",
       "sentence": "Sends and reads messages through a Telegram bot you own.",
       "reads": "Updates addressed to the bot.",
@@ -3585,13 +3591,14 @@
       "license": "MIT",
       "permission_ar": {
         "net:api.telegram.org": "تتصل بـ api.telegram.org وحدها."
-      }
+      },
+      "min_client": "0.4.7"
     },
     {
       "id": "tavily",
       "name": "Tavily",
       "kind": "service",
-      "version": "1.0.1",
+      "version": "1.0.2",
       "section": "everyday",
       "sentence": "Searches the web and extracts page content through Tavily.",
       "reads": "Public web pages, through the account's own key.",
@@ -3726,13 +3733,14 @@
       "license": "MIT",
       "permission_ar": {
         "net:api.tavily.com": "تتصل بـ api.tavily.com وحدها."
-      }
+      },
+      "min_client": "0.4.7"
     },
     {
       "id": "huggingface",
       "name": "Hugging Face",
       "kind": "service",
-      "version": "1.0.1",
+      "version": "1.0.2",
       "section": "everyday",
       "sentence": "Reads the account and searches models and datasets on Hugging Face.",
       "reads": "Public models and datasets, and the account the token belongs to.",
@@ -3845,13 +3853,14 @@
       "license": "MIT",
       "permission_ar": {
         "net:huggingface.co": "تتصل بـ huggingface.co وحدها."
-      }
+      },
+      "min_client": "0.4.7"
     },
     {
       "id": "postgres",
       "name": "PostgreSQL",
       "kind": "service",
-      "version": "1.0.0",
+      "version": "1.0.1",
       "section": "developer",
       "sentence": "Checks that a PostgreSQL server answers, and says what it is.",
       "reads": "Nothing: this entry only opens a connection and reads the server's first byte.",
@@ -3933,7 +3942,8 @@
       "license": "MIT",
       "permission_ar": {
         "net:127.0.0.1": "تتصل بـ 127.0.0.1 وحدها."
-      }
+      },
+      "min_client": "0.4.7"
     }
   ]
 }

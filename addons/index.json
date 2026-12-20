@@ -1,7 +1,7 @@
 {
   "schema": 1,
   "revoked": [],
-  "updated": "2026-12-20T08:04:25Z",
+  "updated": "2026-12-20T08:07:15Z",
   "addons": [
     {
       "id": "adb",
@@ -332,7 +332,7 @@
       "summary": "Issues, pull requests, code search and file reads through GitHub's own MCP server.",
       "description": "GitHub's MCP server: repositories, issues, pull requests, code search and file contents, with a personal access token. Needs Node.js 18 or newer with npx on your PATH.",
       "author": "Ara project",
-      "version": "1.0.2",
+      "version": "1.0.1",
       "homepage": "https://github.com/ara-ai-dev/ara",
       "license": "MIT",
       "kind": "tool",
@@ -342,17 +342,10 @@
           "/usr",
           "/lib",
           "/lib64",
-          "/etc",
-          "/proc",
-          "/dev",
-          "/tmp",
-          "/run",
-          "/sys"
+          "/etc"
         ],
         "files_write": [
-          "~/.npm",
-          "/tmp",
-          "/dev"
+          "~/.npm"
         ],
         "network": [
           "*"
@@ -366,37 +359,37 @@
         {
           "os": "linux",
           "arch": "x86_64",
-          "url": "https://ara-ai-dev.github.io/ara-site/addons/dl/github-mcp-1.0.2.tar.gz",
-          "sha256": "6ff351ead78d13ab34ab7c91a13da31e6adf99f3b743021c5a91f0526f73c0e6",
-          "size": 1883
+          "url": "https://ara-ai-dev.github.io/ara-site/addons/dl/github-mcp-1.0.1.tar.gz",
+          "sha256": "680ef29d5759d7a29929e75cab7c058eb2db30f511ef2eb8b29e8ca223ce9915",
+          "size": 1738
         },
         {
           "os": "linux",
           "arch": "aarch64",
-          "url": "https://ara-ai-dev.github.io/ara-site/addons/dl/github-mcp-1.0.2.tar.gz",
-          "sha256": "6ff351ead78d13ab34ab7c91a13da31e6adf99f3b743021c5a91f0526f73c0e6",
-          "size": 1883
+          "url": "https://ara-ai-dev.github.io/ara-site/addons/dl/github-mcp-1.0.1.tar.gz",
+          "sha256": "680ef29d5759d7a29929e75cab7c058eb2db30f511ef2eb8b29e8ca223ce9915",
+          "size": 1738
         },
         {
           "os": "windows",
           "arch": "x86_64",
-          "url": "https://ara-ai-dev.github.io/ara-site/addons/dl/github-mcp-1.0.2.tar.gz",
-          "sha256": "6ff351ead78d13ab34ab7c91a13da31e6adf99f3b743021c5a91f0526f73c0e6",
-          "size": 1883
+          "url": "https://ara-ai-dev.github.io/ara-site/addons/dl/github-mcp-1.0.1.tar.gz",
+          "sha256": "680ef29d5759d7a29929e75cab7c058eb2db30f511ef2eb8b29e8ca223ce9915",
+          "size": 1738
         },
         {
           "os": "macos",
           "arch": "x86_64",
-          "url": "https://ara-ai-dev.github.io/ara-site/addons/dl/github-mcp-1.0.2.tar.gz",
-          "sha256": "6ff351ead78d13ab34ab7c91a13da31e6adf99f3b743021c5a91f0526f73c0e6",
-          "size": 1883
+          "url": "https://ara-ai-dev.github.io/ara-site/addons/dl/github-mcp-1.0.1.tar.gz",
+          "sha256": "680ef29d5759d7a29929e75cab7c058eb2db30f511ef2eb8b29e8ca223ce9915",
+          "size": 1738
         },
         {
           "os": "macos",
           "arch": "aarch64",
-          "url": "https://ara-ai-dev.github.io/ara-site/addons/dl/github-mcp-1.0.2.tar.gz",
-          "sha256": "6ff351ead78d13ab34ab7c91a13da31e6adf99f3b743021c5a91f0526f73c0e6",
-          "size": 1883
+          "url": "https://ara-ai-dev.github.io/ara-site/addons/dl/github-mcp-1.0.1.tar.gz",
+          "sha256": "680ef29d5759d7a29929e75cab7c058eb2db30f511ef2eb8b29e8ca223ce9915",
+          "size": 1738
         }
       ],
       "section": "developer",
@@ -680,7 +673,7 @@
       "summary": "Read and write Notion pages and databases.",
       "description": "Notion's MCP server: search, read a page, create and update pages, query a database, through the Notion API. Needs Node.js 18 or newer with npx on your PATH.",
       "author": "Ara project",
-      "version": "1.0.2",
+      "version": "1.0.1",
       "homepage": "https://github.com/ara-ai-dev/ara",
       "license": "MIT",
       "kind": "tool",
@@ -690,17 +683,10 @@
           "/usr",
           "/lib",
           "/lib64",
-          "/etc",
-          "/proc",
-          "/dev",
-          "/tmp",
-          "/run",
-          "/sys"
+          "/etc"
         ],
         "files_write": [
-          "~/.npm",
-          "/tmp",
-          "/dev"
+          "~/.npm"
         ],
         "network": [
           "*"
@@ -714,37 +700,37 @@
         {
           "os": "linux",
           "arch": "x86_64",
-          "url": "https://ara-ai-dev.github.io/ara-site/addons/dl/notion-1.0.2.tar.gz",
-          "sha256": "b093854baed1789e118c94bf4d86a75fdcb5d66e31b649106da0e481aefb061d",
-          "size": 1862
+          "url": "https://ara-ai-dev.github.io/ara-site/addons/dl/notion-1.0.1.tar.gz",
+          "sha256": "55aec548b3934513161b16daaa5888f76baeddff743854f0b47760dd483636ba",
+          "size": 1708
         },
         {
           "os": "linux",
           "arch": "aarch64",
-          "url": "https://ara-ai-dev.github.io/ara-site/addons/dl/notion-1.0.2.tar.gz",
-          "sha256": "b093854baed1789e118c94bf4d86a75fdcb5d66e31b649106da0e481aefb061d",
-          "size": 1862
+          "url": "https://ara-ai-dev.github.io/ara-site/addons/dl/notion-1.0.1.tar.gz",
+          "sha256": "55aec548b3934513161b16daaa5888f76baeddff743854f0b47760dd483636ba",
+          "size": 1708
         },
         {
           "os": "windows",
           "arch": "x86_64",
-          "url": "https://ara-ai-dev.github.io/ara-site/addons/dl/notion-1.0.2.tar.gz",
-          "sha256": "b093854baed1789e118c94bf4d86a75fdcb5d66e31b649106da0e481aefb061d",
-          "size": 1862
+          "url": "https://ara-ai-dev.github.io/ara-site/addons/dl/notion-1.0.1.tar.gz",
+          "sha256": "55aec548b3934513161b16daaa5888f76baeddff743854f0b47760dd483636ba",
+          "size": 1708
         },
         {
           "os": "macos",
           "arch": "x86_64",
-          "url": "https://ara-ai-dev.github.io/ara-site/addons/dl/notion-1.0.2.tar.gz",
-          "sha256": "b093854baed1789e118c94bf4d86a75fdcb5d66e31b649106da0e481aefb061d",
-          "size": 1862
+          "url": "https://ara-ai-dev.github.io/ara-site/addons/dl/notion-1.0.1.tar.gz",
+          "sha256": "55aec548b3934513161b16daaa5888f76baeddff743854f0b47760dd483636ba",
+          "size": 1708
         },
         {
           "os": "macos",
           "arch": "aarch64",
-          "url": "https://ara-ai-dev.github.io/ara-site/addons/dl/notion-1.0.2.tar.gz",
-          "sha256": "b093854baed1789e118c94bf4d86a75fdcb5d66e31b649106da0e481aefb061d",
-          "size": 1862
+          "url": "https://ara-ai-dev.github.io/ara-site/addons/dl/notion-1.0.1.tar.gz",
+          "sha256": "55aec548b3934513161b16daaa5888f76baeddff743854f0b47760dd483636ba",
+          "size": 1708
         }
       ],
       "section": "everyday",
@@ -1136,7 +1122,7 @@
       "summary": "Opens a website in a real browser, clicks and types, and tells you what is on the page.",
       "description": "A real browser the agent drives: open a page, click, type, fill and submit a form, download a file, and read what is on screen, including pages behind a sign-in you do yourself. Needs Node.js 18 or newer with npx on your PATH, and a browser download on first use.",
       "author": "Ara project",
-      "version": "1.0.3",
+      "version": "1.0.2",
       "homepage": "https://github.com/ara-ai-dev/ara",
       "license": "MIT",
       "kind": "tool",
@@ -1146,17 +1132,10 @@
           "/usr",
           "/lib",
           "/lib64",
-          "/etc",
-          "/proc",
-          "/dev",
-          "/tmp",
-          "/run",
-          "/sys"
+          "/etc"
         ],
         "files_write": [
-          "~/.npm",
-          "/tmp",
-          "/dev"
+          "~/.npm"
         ],
         "network": [
           "*"
@@ -1170,37 +1149,37 @@
         {
           "os": "linux",
           "arch": "x86_64",
-          "url": "https://ara-ai-dev.github.io/ara-site/addons/dl/playwright-1.0.3.tar.gz",
-          "sha256": "80acc4cc47b37ec7afc25707f4458f612e9467e3b4be60ffa07475778adf8feb",
-          "size": 2015
+          "url": "https://ara-ai-dev.github.io/ara-site/addons/dl/playwright-1.0.2.tar.gz",
+          "sha256": "82077dbb4bcc0a147e2f7db482a04ecffda8899696339227659451e7caab9cad",
+          "size": 1858
         },
         {
           "os": "linux",
           "arch": "aarch64",
-          "url": "https://ara-ai-dev.github.io/ara-site/addons/dl/playwright-1.0.3.tar.gz",
-          "sha256": "80acc4cc47b37ec7afc25707f4458f612e9467e3b4be60ffa07475778adf8feb",
-          "size": 2015
+          "url": "https://ara-ai-dev.github.io/ara-site/addons/dl/playwright-1.0.2.tar.gz",
+          "sha256": "82077dbb4bcc0a147e2f7db482a04ecffda8899696339227659451e7caab9cad",
+          "size": 1858
         },
         {
           "os": "windows",
           "arch": "x86_64",
-          "url": "https://ara-ai-dev.github.io/ara-site/addons/dl/playwright-1.0.3.tar.gz",
-          "sha256": "80acc4cc47b37ec7afc25707f4458f612e9467e3b4be60ffa07475778adf8feb",
-          "size": 2015
+          "url": "https://ara-ai-dev.github.io/ara-site/addons/dl/playwright-1.0.2.tar.gz",
+          "sha256": "82077dbb4bcc0a147e2f7db482a04ecffda8899696339227659451e7caab9cad",
+          "size": 1858
         },
         {
           "os": "macos",
           "arch": "x86_64",
-          "url": "https://ara-ai-dev.github.io/ara-site/addons/dl/playwright-1.0.3.tar.gz",
-          "sha256": "80acc4cc47b37ec7afc25707f4458f612e9467e3b4be60ffa07475778adf8feb",
-          "size": 2015
+          "url": "https://ara-ai-dev.github.io/ara-site/addons/dl/playwright-1.0.2.tar.gz",
+          "sha256": "82077dbb4bcc0a147e2f7db482a04ecffda8899696339227659451e7caab9cad",
+          "size": 1858
         },
         {
           "os": "macos",
           "arch": "aarch64",
-          "url": "https://ara-ai-dev.github.io/ara-site/addons/dl/playwright-1.0.3.tar.gz",
-          "sha256": "80acc4cc47b37ec7afc25707f4458f612e9467e3b4be60ffa07475778adf8feb",
-          "size": 2015
+          "url": "https://ara-ai-dev.github.io/ara-site/addons/dl/playwright-1.0.2.tar.gz",
+          "sha256": "82077dbb4bcc0a147e2f7db482a04ecffda8899696339227659451e7caab9cad",
+          "size": 1858
         }
       ],
       "section": "everyday",

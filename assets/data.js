@@ -111,8 +111,8 @@ window.ARA = {
       arch: "arm64",
       format: "APK",
       proven: false,
-      size: 10186129,
-      sha256: "1192bbd540d8020ffb4f6a2aea0c92bce56a9bb73fe42bd39a202f425ff28f25",
+      size: 10194321,
+      sha256: "0aaab534ad703ec6969dab3faf219e57e305fb9c8bf13f09b13f9ef6b03d0d5a",
       sumFile: true,
       note: "dl.androidnote"
     },
@@ -142,8 +142,8 @@ window.ARA = {
     arch: "arm64",
     format: "APK",
     proven: false,
-    size: 23895441,
-    sha256: "09ca006916753cbd91b85a1c9b509169eccc83c2eb629e545b723957108c37ce",
+    size: 23903633,
+    sha256: "c25a9ddc5f19dce8c6f1bb61e24ee79c5688615f3184b4b68facb5d34c104e1d",
     sumFile: true,
     note: "dl.androidnote"
   },

@@ -29,8 +29,8 @@
       "os": "android",
       "arch": "arm64",
       "url": "https://ara-ai-dev.github.io/ara-site/dl/ara-v0.4.5-android-arm64.apk",
-      "sha256": "1192bbd540d8020ffb4f6a2aea0c92bce56a9bb73fe42bd39a202f425ff28f25",
-      "bytes": 10186129,
+      "sha256": "0aaab534ad703ec6969dab3faf219e57e305fb9c8bf13f09b13f9ef6b03d0d5a",
+      "bytes": 10194321,
       "packaging": "apk",
       "min_from": null
     }

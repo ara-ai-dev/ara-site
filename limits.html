@@ -148,7 +148,7 @@ window.ARA_ROUTES = {"en":{"index":"./","limits":"limits.html"},"ar":{"index":"a
     <h2 data-i18n="lim.h2">Limits</h2>
     <ul class="limits">
       <li data-i18n="lim.1">It is version 0.4.5. Young software: expect rough edges and read the log when something surprises you.</li>
-      <li data-i18n="lim.2">A Linux x86_64 build is published. The Windows x86_64 download is cross-compiled with mingw-w64; it has been run on real Windows on a CI runner, twice, with a real model and a real turn, and it has not yet been run on anyone's own PC.</li>
+      <li data-i18n="lim.2">A Linux x86_64 build is published. The Windows x86_64 download is cross-compiled with mingw-w64; it has not been run on real Windows yet, and it has not been run on anyone's own PC.</li>
       <li data-i18n="lim.3">No model is included. Quality and speed are the model's, not Ara's, and this page publishes no benchmarks.</li>
       <li data-i18n="lim.4">The Telegram Mini App needs a public tunnel. Ara can install cloudflared for you, but it shows you the exact file and checksum first and installs nothing without your say-so.</li>
       <li data-i18n="lim.5">The audit log is a local record. It shows what happened on your machine and whether the file changed afterwards; it is not a notarised proof for anyone else.</li>
@@ -187,7 +187,7 @@ window.ARA_ROUTES = {"en":{"index":"./","limits":"limits.html"},"ar":{"index":"a
         <p class="dl-wait" data-asset-wait="windows" data-i18n="dl.wait">This file is not published yet. It goes here, with its checksum, when it is.</p>
         <div class="code small" data-code="win-verify"></div>
         <div class="code small" data-code="win-run"></div>
-        <p class="hint warn" data-i18n="dl.winwarn">Cross-compiled on Linux with mingw-w64. It has now been run on real Windows, on a CI runner, twice: it installed its runtime, downloaded a model, started the server in two seconds, answered a real turn (95.2 s and 57.1 s), wrote its audit records and verified the chain against a signed checkpoint. What has not been done is running it on your own PC. Earlier builds were only ever run under Wine, and Wine is not Windows.</p>
+        <p class="hint warn" data-i18n="dl.winwarn">Cross-compiled on Linux with mingw-w64. It has not been run on real Windows: earlier builds were only ever started under Wine, and Wine is not Windows. What has been done to this file: the key-shape scan on the built exe, and the download checked against its published hash.</p>
       </article>
     </div>
     <p class="note" data-i18n="dl.note">Every release is built from the same source and published as a plain file, not an installer. No build step, no package manager, nothing added to your system.</p>

@@ -367,6 +367,12 @@ html[dir="ltr"] .ftxt h3{line-height:1.28}
 /* ---------- the download row: a platform, its architecture, its file ---------- */
 .dl-state{margin:0 0 8px;font-size:var(--fs-5);color:var(--mute)}
 .dl-what{margin:0 0 24px;font-size:var(--fs-4);color:var(--dim);max-width:70ch}
+/* the one thing a Windows user meets before the program does: a warning that
+   is expected, and the hash that makes it not the only thing to go on. */
+.dl-warn{margin:0 0 22px;padding:13px 15px;border:1px solid var(--rule);border-left:2px solid var(--accent-line);
+  border-radius:var(--r-md);font-size:var(--fs-4);line-height:1.85;color:var(--dim);max-width:70ch}
+html[dir="rtl"] .dl-warn{border-left:1px solid var(--rule);border-right:2px solid var(--accent-line)}
+.dl-warn code{font-size:.95em;white-space:normal;overflow-wrap:anywhere;word-break:break-word}
 .dl-steps ol{margin:0;padding-left:1.5em;display:grid;gap:8px}
 .dl-steps li{padding-left:2px}
 html[dir="rtl"] .dl-steps ol{padding-left:0;padding-right:1.5em}

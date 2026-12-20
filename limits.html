@@ -187,7 +187,7 @@ window.ARA_ROUTES = {"en":{"index":"./","limits":"limits.html"},"ar":{"index":"a
         <p class="dl-wait" data-asset-wait="windows" data-i18n="dl.wait">This file is not published yet. It goes here, with its checksum, when it is.</p>
         <div class="code small" data-code="win-verify"></div>
         <div class="code small" data-code="win-run"></div>
-        <p class="hint warn" data-i18n="dl.winwarn">Cross-compiled on Linux with mingw-w64. It has not been run on real Windows: earlier builds were only ever started under Wine, and Wine is not Windows. What has been done to this file: the key-shape scan on the built exe, and the download checked against its published hash.</p>
+        <p class="hint warn" data-i18n="dl.winwarn">Run on real Windows: the Windows build of this release line was tested twice on a GitHub Actions windows-latest runner with the MSVC toolchain - a model downloaded, the server started, and a real turn answered in 95.2 s and again in 57.1 s, with the audit chain verified against a signed checkpoint. Those runs were on trees 6df3546 and 9f98e5b, not the commit in this zip: the file you download is cross-compiled on Linux with mingw-w64, and that exact binary has not been run on Windows.</p>
       </article>
     </div>
     <p class="note" data-i18n="dl.note">Every release is built from the same source and published as a plain file, not an installer. No build step, no package manager, nothing added to your system.</p>

@@ -79,8 +79,8 @@
    "applicationCategory": "DeveloperApplication",
    "applicationSubCategory": "AI agent",
    "operatingSystem": "Linux x86_64",
-   "softwareVersion": "0.4.0",
-   "downloadUrl": "https://ara-ai-dev.github.io/ara-site/dl/ara-v0.4.0-linux-x86_64.tar.gz",
+   "softwareVersion": "0.4.1",
+   "downloadUrl": "https://ara-ai-dev.github.io/ara-site/dl/ara-v0.4.1-linux-x86_64.tar.gz",
    "softwareHelp": "https://ara-ai-dev.github.io/ara-site/limits.html",
    "isAccessibleForFree": true,
    "offers": {
@@ -260,11 +260,11 @@ window.ARA_ROUTES = {"en":{"index":"../","limits":"../limits.html"},"ar":{"index
   <section class="sec" id="download">
     <div class="wrap">
       <div class="sec-head"><h2 class="label sc" data-i18n="dl.label">Descargar</h2></div>
-      <p class="dl-state" data-i18n="dl.state">Ya está v0.4.0. Los archivos de Linux y Windows están listos, y también la versión de Android; el archivo de macOS todavía no se publica.</p>
+      <p class="dl-state" data-i18n="dl.state">Ya está v0.4.1. Los archivos de Linux y Windows están listos, y también la versión de Android; el archivo de macOS todavía no se publica.</p>
       <p class="dl-what" data-i18n="dl.what">Ara puede ejecutar el modelo en tu equipo y guarda el registro de auditoría localmente. La configuración, las actualizaciones y las herramientas de red pueden usar Internet.</p>
       <p class="dl-what" data-i18n="dl.install">El instalador es solo para Linux x86_64. Comprueba el archivo contra su suma publicada antes de descomprimir nada, instala en <bdi dir="ltr">~/.local</bdi> e imprime la línea de PATH si la necesita. El primer arranque no hace ninguna pregunta técnica: lee la máquina, nombra el único modelo que encaja con su tamaño y los minutos que tardará, y lo instala cuando pulsas el botón.</p>
       <p class="dl-made" data-i18n="dl.made">Esta versión se construyó y verificó en una máquina de desarrollo, no con el conducto de CI, que está bloqueado en la cuenta del proyecto. Lo que se comprobó en su lugar: la suite completa ejecutada en local, el ancho de banda de memoria medido en esta máquina y el techo impreso a partir de él, el binario ejecutado con un modelo denso y con un archivo de mezcla de expertos, y este mismo archivo descargado desde esta página, con su hash comparado, descomprimido y ejecutado de nuevo.</p>
-      <div class="dl-what dl-steps" data-i18n="dl.winsteps"><ol><li>Descarga ara-v0.4.0-windows-x86_64.zip y su .sha256 de esta página.</li><li>Compruébalo: <code>Get-FileHash .\ara-v0.4.0-windows-x86_64.zip -Algorithm SHA256</code>, y compara con el hash publicado.</li><li>Descomprímelo: clic derecho, Extract All, o <code>Expand-Archive .\ara-v0.4.0-windows-x86_64.zip -DestinationPath ara</code></li><li>Abre Terminal o PowerShell en esa carpeta y ejecuta <code>.\ara.exe</code>. La primera ejecución lee la máquina y ofrece el único modelo que encaja, con un botón.</li><li>Windows probablemente dirá "Windows protected your PC" porque el exe no está firmado. More info y luego Run anyway.</li><li>Opcional: añade esa carpeta al PATH para ejecutar ara desde cualquier sitio.</li></ol></div>
+      <div class="dl-what dl-steps" data-i18n="dl.winsteps"><ol><li>Descarga ara-v0.4.1-windows-x86_64.zip y su .sha256 de esta página.</li><li>Compruébalo: <code>Get-FileHash .\ara-v0.4.1-windows-x86_64.zip -Algorithm SHA256</code>, y compara con el hash publicado.</li><li>Descomprímelo: clic derecho, Extract All, o <code>Expand-Archive .\ara-v0.4.1-windows-x86_64.zip -DestinationPath ara</code></li><li>Abre Terminal o PowerShell en esa carpeta y ejecuta <code>.\ara.exe</code>. La primera ejecución lee la máquina y ofrece el único modelo que encaja, con un botón.</li><li>Windows probablemente dirá "Windows protected your PC" porque el exe no está firmado. More info y luego Run anyway.</li><li>Opcional: añade esa carpeta al PATH para ejecutar ara desde cualquier sitio.</li></ol></div>
       <p class="dl-what" data-i18n="dl.androidwhat">La versión de Android es el mismo motor en un teléfono: el mismo núcleo en Rust, con el modelo dentro de la aplicación. Sin servidor, sin cuenta, y nada de la conversación sale del teléfono. No incluye ningún modelo: la aplicación lista modelos de Hugging Face, descargas uno dentro de ella, comprueba el tamaño y el sha256, y después funciona sin conexión. Es una versión temprana: Android 7.0 o posterior, solo teléfonos ARM de 64 bits (no se instala en un teléfono de 32 bits ni en una imagen de emulador), 8.5 MB, y todavía no la hemos instalado en un teléfono. No hace todo lo que hace la aplicación de escritorio: no corren complementos, Ara Security se queda en un ordenador porque necesita llegar a otros hosts, no hay OCR, y la interfaz del teléfono es su propia página, no la disposición de escritorio.</p>
       <div class="dl-row" data-dl-row></div>
       <div class="dl-hash" data-dl-hash></div>
@@ -290,12 +290,12 @@ window.ARA_ROUTES = {"en":{"index":"../","limits":"../limits.html"},"ar":{"index
       <div class="cards two">
         <article class="card">
           <div class="upd-head">
-            <h3 data-i18n="up.1.t">0.4.0: arranca en tu idioma y la pantalla es nueva</h3>
-            <span class="upd-tag" data-i18n="up.1.tag">0.4.0</span>
+            <h3 data-i18n="up.1.t">0.4.1: la tienda y nueve idiomas</h3>
+            <span class="upd-tag" data-i18n="up.1.tag">0.4.1</span>
           </div>
-          <p data-i18n="up.1.p1">Ara se abre en el idioma de tu dispositivo y toma el primero que puede dibujar entero: árabe, inglés, español, turco, chino o ruso. El selector de Ajustes solo ofrece un idioma terminado, así que ninguna pantalla queda a medio traducir.</p>
-          <p data-i18n="up.1.p2">La primera pantalla tiene una acción clara y dice qué puede hacer esta máquina. En el chat, quien habla tiene su propia columna, así que una conversación larga se lee como una conversación. En una ventana estrecha la barra lateral se vuelve un cajón, la barra dice en qué sección estás y el cuadro de escritura se queda donde está tu pulgar.</p>
-          <p data-i18n="up.1.p3">Conexiones es nuevo: un servicio al que Ara puede llegar y las herramientas que puede usar. Activarlo no entrega nada hasta que marcas una herramienta, y la clave se guarda en un archivo que solo lee tu cuenta y no se vuelve a mostrar.</p>
+          <p data-i18n="up.1.p1">La tienda ahora tiene búsqueda y siete complementos reales que se instalan y funcionan: Archivos, Navegar por webs, Documentos de Office, Imágenes, ZIP, Tareas y Terminal. Cada uno muestra los permisos que pide antes de instalarse, y el catálogo está firmado.</p>
+          <p data-i18n="up.1.p2">La interfaz habla ahora nueve idiomas: árabe, inglés, español, francés, alemán, portugués, italiano, japonés y coreano. Algunos mensajes del propio servidor siguen en inglés en siete de ellos.</p>
+          <p data-i18n="up.1.p3">Las pantallas ahora dicen por qué falló algo, en vez de un error genérico en inglés.</p>
         </article>
         <article class="card">
           <div class="upd-head">
@@ -310,8 +310,8 @@ window.ARA_ROUTES = {"en":{"index":"../","limits":"../limits.html"},"ar":{"index
       </div>
     </div>
     <div class="wrap-wide shot updshot">
-      <div class="frame"><img alt="El chat con una captura de una página rota adjunta, y la respuesta de Ara citando lo que dice la página." data-shot="image" data-i18n-alt="up.1.imgalt" loading="lazy" decoding="async"></div>
-      <p class="cap"><i aria-hidden="true"></i><span data-i18n="up.1.imgcap">Ara leyendo una captura de una página rota: la imagen va con el mensaje y la respuesta cita lo que dice la página.</span></p>
+      <div class="frame"><img alt="La tienda: búsqueda, siete complementos reales, y cada uno muestra sus permisos antes de instalarse." data-shot="image" data-i18n-alt="up.1.imgalt" loading="lazy" decoding="async"></div>
+      <p class="cap"><i aria-hidden="true"></i><span data-i18n="up.1.imgcap">La tienda: búsqueda, siete complementos reales, y cada uno muestra sus permisos antes de instalarse.</span></p>
     </div>
   </section>
 

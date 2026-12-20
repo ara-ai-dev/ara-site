@@ -391,6 +391,11 @@ a.dl-btn:hover{border-color:var(--ink)}
 html[dir="rtl"] .dl-meta{text-align:right}
 .dl-note{font-size:var(--fs-2);color:var(--dim);line-height:1.6}
 .dl-cell{display:flex;flex-direction:column;gap:8px;min-width:0}
+/* the phone cell carries a second file and a sentence: it takes the whole row,
+   with the button on one side and the two lines beside it */
+.dl-cell-android{grid-column:1/-1;display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.2fr);
+  gap:12px;align-items:start}
+@media (max-width:639px){.dl-cell-android{grid-template-columns:minmax(0,1fr)}}
 .dl-extra{display:flex;flex-direction:column;gap:4px;padding:0 2px}
 .dl-full{font-size:var(--fs-2);color:var(--ink);text-decoration:underline;
   text-decoration-color:var(--rule);text-underline-offset:2px}

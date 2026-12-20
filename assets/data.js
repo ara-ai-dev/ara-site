@@ -114,7 +114,6 @@ window.ARA = {
       size: 10067345,
       sha256: "dbcff3a47daf17c61d77fd1cf384fea1bad9bc8b887bd1a3bb9eb16f467e4cd6",
       sumFile: true,
-      untestedKey: "dl.untestedandroid",
       note: "dl.androidnote"
     },
     windows: {
@@ -146,7 +145,6 @@ window.ARA = {
     size: 23657873,
     sha256: "43a2f1d8d1e70f150d198fda3b7c8d1ef6a679e18feca9d373f3a9e4998ebbee",
     sumFile: true,
-    untestedKey: "dl.untestedandroid",
     note: "dl.androidnote"
   },
 

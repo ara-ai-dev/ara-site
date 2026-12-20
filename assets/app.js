@@ -512,7 +512,7 @@
       }
 
       var cell = document.createElement("div");
-      cell.className = "dl-cell";
+      cell.className = plat === "android" ? "dl-cell dl-cell-android" : "dl-cell";
       cell.appendChild(el);
 
       /* the phone build has a second file and a caveat the other platforms do

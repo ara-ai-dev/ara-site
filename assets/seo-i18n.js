@@ -20,9 +20,7 @@ window.ARA_SEO_I18N = {
       "guides.approvals": "Review tool approvals and the audit log",
       "dl.what": "Ara can run the model on your machine and writes its audit log locally. Setup, update checks and network tools can use the network.",
       "data.localp": "Ara can run the model on your machine and writes its audit log locally. Setup, update checks and network tools can use the network.",
-      "data.cloudp": "If you choose a hosted model, Ara sends prompts and context to the provider you configure.",
       "lim.2": "A Linux x86_64 build is published. The Windows x86_64 download is cross-compiled with mingw-w64 and has not been executed, on native Windows or under Wine.",
-      "data.cloudtag": "",
       "hero.h1": "Local AI agent for your machine",
 
       "caps.label": "What is in it",
@@ -55,9 +53,7 @@ window.ARA_SEO_I18N = {
       "guides.approvals": "مراجعة الموافقات وسجل التدقيق (بالإنجليزية)",
       "dl.what": "يمكن لآرا تشغيل النموذج على جهازك، ويكتب سجل التدقيق محليًا. قد يستخدم الإعداد والتحقق من التحديثات وأدوات الشبكة اتصالًا بالإنترنت.",
       "data.localp": "يمكن لآرا تشغيل النموذج على جهازك، ويكتب سجل التدقيق محليًا. قد يستخدم الإعداد والتحقق من التحديثات وأدوات الشبكة اتصالًا بالإنترنت.",
-      "data.cloudp": "إذا اخترت نموذجًا مستضافًا، يرسل آرا المطالبات والسياق إلى المزوّد الذي تضبطه.",
       "lim.2": "تتوفر نسخة لينكس x86_64. وملف ويندوز x86_64 مبني بناءً متقاطعًا بـ mingw-w64 ولم يُشغَّل، لا على ويندوز مباشرة ولا تحت Wine.",
-      "data.cloudtag": "",
       "hero.h1": "وكيل ذكاء اصطناعي محلي لجهازك",
 
       "caps.label": "المزايا",
@@ -90,9 +86,7 @@ window.ARA_SEO_I18N = {
       "guides.approvals": "Araç izinleri ve denetim kaydı (İngilizce)",
       "dl.what": "Ara modeli cihazınızda çalıştırabilir ve denetim kaydını yerel olarak tutar. Kurulum, güncelleme kontrolleri ve ağ araçları ağ bağlantısı kullanabilir.",
       "data.localp": "Ara modeli cihazınızda çalıştırabilir ve denetim kaydını yerel olarak tutar. Kurulum, güncelleme kontrolleri ve ağ araçları ağ bağlantısı kullanabilir.",
-      "data.cloudp": "Barındırılan bir model seçerseniz Ara, istemleri ve bağlamı ayarladığınız sağlayıcıya gönderir.",
       "lim.2": "Linux x86_64 sürümü yayımlandı. Windows x86_64 dosyası mingw-w64 ile çapraz derlendi ve hiç çalıştırılmadı: ne doğrudan Windows üzerinde ne Wine altında.",
-      "data.cloudtag": "",
       "hero.h1": "Makineniz için yerel yapay zekâ ajanı",
 
       "caps.label": "İçinde ne var",
@@ -125,9 +119,7 @@ window.ARA_SEO_I18N = {
       "guides.approvals": "查看工具审批和审计日志（英文）",
       "dl.what": "Ara 可以在本机运行模型，并在本地保存审计日志。设置、更新检查和网络工具可能会使用网络。",
       "data.localp": "Ara 可以在本机运行模型，并在本地保存审计日志。设置、更新检查和网络工具可能会使用网络。",
-      "data.cloudp": "如果选择托管模型，Ara 会将提示和上下文发送给你配置的提供商。",
       "lim.2": "已发布 Linux x86_64 版本。Windows x86_64 文件用 mingw-w64 交叉编译，从未运行过：既没有在原生 Windows 上运行，也没有在 Wine 下运行。",
-      "data.cloudtag": "",
       "hero.h1": "面向你自己机器的本地 AI 智能体",
 
       "caps.label": "包含什么",
@@ -160,9 +152,7 @@ window.ARA_SEO_I18N = {
       "guides.approvals": "Разрешения и журнал аудита (на английском)",
       "dl.what": "Ara может запускать модель на вашем компьютере и хранит журнал аудита локально. Настройка, проверка обновлений и сетевые инструменты могут использовать сеть.",
       "data.localp": "Ara может запускать модель на вашем компьютере и хранит журнал аудита локально. Настройка, проверка обновлений и сетевые инструменты могут использовать сеть.",
-      "data.cloudp": "Если вы выберете удалённую модель, Ara отправит запросы и контекст выбранному провайдеру.",
       "lim.2": "Доступна сборка Linux x86_64. Файл Windows x86_64 собран кросс-компиляцией с mingw-w64 и ни разу не запускался: ни в самой Windows, ни под Wine.",
-      "data.cloudtag": "",
       "hero.h1": "Локальный ИИ-агент для вашей машины",
 
       "caps.label": "Что внутри",
@@ -195,9 +185,7 @@ window.ARA_SEO_I18N = {
       "guides.approvals": "Revisar permisos y registro (inglés)",
       "dl.what": "Ara puede ejecutar el modelo en tu equipo y guarda el registro de auditoría localmente. La configuración, las actualizaciones y las herramientas de red pueden usar Internet.",
       "data.localp": "Ara puede ejecutar el modelo en tu equipo y guarda el registro de auditoría localmente. La configuración, las actualizaciones y las herramientas de red pueden usar Internet.",
-      "data.cloudp": "Si eliges un modelo alojado, Ara envía las solicitudes y el contexto al proveedor que configures.",
       "lim.2": "Hay una versión de Linux x86_64. La descarga de Windows x86_64 se compiló de forma cruzada con mingw-w64 y nunca se ha ejecutado: ni en Windows nativo ni bajo Wine.",
-      "data.cloudtag": "",
       "hero.h1": "Un agente de IA local para tu máquina",
 
       "caps.label": "Qué incluye",

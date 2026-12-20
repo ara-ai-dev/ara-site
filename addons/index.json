@@ -1,6 +1,6 @@
 {
   "schema": 1,
-  "updated": "2026-12-20T11:19:52Z",
+  "updated": "2026-12-20T12:20:49Z",
   "revoked": [],
   "addons": [
     {
@@ -2887,6 +2887,1053 @@
       "summary_ar": "اكتب تقرير ثغرة يقبله المشرف، وسجل تغيير لا يبدو مكتوبًا بآلة.",
       "description_ar": "إجراء وقوالب وأداة فحص لتقارير الثغرات وسجلات تغيير الرقع: الدليل أولًا، وخطوات إعادة إنتاج تعمل، وأثر لا يبالغ، وسجل تغيير بكلماتك بلا ملاحظات إصدار وبلا العبارات التي تُرفض الرقعة بسببها.",
       "author_ar": "مشروع آرا"
+    },
+    {
+      "id": "openai",
+      "name": "OpenAI",
+      "kind": "service",
+      "version": "1.0.0",
+      "section": "models",
+      "sentence": "Reads the account's model list and usage from OpenAI's API.",
+      "reads": "The models and usage the key can see.",
+      "changes": "Nothing on this machine.",
+      "limits": [
+        "The model side of OpenAI is the provider flow; this entry is the API itself.",
+        "What it can reach is what the key allows."
+      ],
+      "needs_account": true,
+      "needs_keys": [
+        "OPENAI_API_KEY"
+      ],
+      "permissions": {
+        "network": [
+          "api.openai.com"
+        ],
+        "files_read": [],
+        "files_write": [],
+        "commands": []
+      },
+      "transport": {
+        "shape": "http",
+        "base_url": "https://api.openai.com/v1",
+        "auth": {
+          "in": "header",
+          "name": "Authorization",
+          "scheme": "Bearer"
+        },
+        "timeout_secs": 30
+      },
+      "probe": {
+        "method": "GET",
+        "path": "/models",
+        "requires_key": true,
+        "expect": [
+          200
+        ],
+        "good": "HTTP 200 with the account's model list.",
+        "bad": "HTTP 401 with a sentence about the key."
+      },
+      "tools": [
+        {
+          "name": "list_models",
+          "description": "The models this key can reach.",
+          "method": "GET",
+          "path": "/models",
+          "parameters": {
+            "type": "object",
+            "properties": {}
+          }
+        },
+        {
+          "name": "model",
+          "description": "One model by id.",
+          "method": "GET",
+          "path": "/models/{id}",
+          "parameters": {
+            "type": "object",
+            "properties": {
+              "id": {
+                "type": "string"
+              }
+            },
+            "required": [
+              "id"
+            ]
+          }
+        }
+      ],
+      "note": "The probe was called from this machine with an invalid key: the service answered 401 \"Incorrect API key provided\". That proves the address, the bearer header and the path reach OpenAI and that OpenAI rejects a bad key. It does not prove a working key.",
+      "name_ar": "OpenAI",
+      "summary": "Reads the model list and the usage an OpenAI key can see.",
+      "summary_ar": "تقرأ قائمة النماذج والاستهلاك الذي يصل إليه مفتاح OpenAI.",
+      "description": "A connection to the OpenAI API at api.openai.com. The key travels as a bearer token in the Authorization header; the tools list the models the key can reach and read one model by id. Nothing is installed and nothing is downloaded by this entry: it is a connection record and nothing else.",
+      "description_ar": "اتصال بواجهة OpenAI عند api.openai.com. ينتقل المفتاح في ترويسة Authorization بصيغة Bearer، وتعرض الأدوات النماذج التي يصل إليها المفتاح وتفاصيل نموذج واحد بالمعرّف. هذا الإدخال لا يثبّت ولا ينزّل شيئًا، وهو سجل اتصال لا غير.",
+      "sentence_ar": "تقرأ قائمة النماذج والاستهلاك من واجهة OpenAI.",
+      "reads_ar": "النماذج والاستهلاك الذي يراه المفتاح.",
+      "changes_ar": "لا شيء على هذا الجهاز.",
+      "needs_ar": "يحتاج حساب OpenAI ومفتاح API، ولا يعمل بدونهما.",
+      "limits_ar": [
+        "جانب النماذج في OpenAI هو مسار المزوّد، وهذا الإدخال هو الواجهة نفسها.",
+        "ما يصل إليه هو ما يسمح به المفتاح."
+      ],
+      "tags": [
+        "models",
+        "API",
+        "OpenAI"
+      ],
+      "tags_ar": [
+        "نماذج",
+        "واجهة برمجية",
+        "OpenAI"
+      ],
+      "examples": [
+        "Which models can my OpenAI key reach?",
+        "Show me the details of gpt-4o."
+      ],
+      "examples_ar": [
+        "ما النماذج التي يصل إليها مفتاحي في OpenAI؟",
+        "اعرض تفاصيل نموذج gpt-4o."
+      ],
+      "offline": false,
+      "author": "Ara project",
+      "author_ar": "مشروع آرا",
+      "homepage": "https://github.com/ara-ai-dev/ara",
+      "license": "MIT",
+      "permission_ar": {
+        "net:api.openai.com": "تتصل بـ api.openai.com وحدها."
+      }
+    },
+    {
+      "id": "openrouter",
+      "name": "OpenRouter",
+      "kind": "service",
+      "version": "1.0.0",
+      "section": "models",
+      "sentence": "Reads this key's own limits and the model list from OpenRouter.",
+      "reads": "The key's usage and limits, and the public model list.",
+      "changes": "Nothing on this machine.",
+      "limits": [
+        "The model side of OpenRouter is the provider flow; this entry is the API itself.",
+        "`/models` answers without a key, so the probe is `/key`: a 200 there would prove nothing about the key."
+      ],
+      "needs_account": true,
+      "needs_keys": [
+        "OPENROUTER_API_KEY"
+      ],
+      "permissions": {
+        "network": [
+          "openrouter.ai"
+        ],
+        "files_read": [],
+        "files_write": [],
+        "commands": []
+      },
+      "transport": {
+        "shape": "http",
+        "base_url": "https://openrouter.ai/api/v1",
+        "auth": {
+          "in": "header",
+          "name": "Authorization",
+          "scheme": "Bearer"
+        },
+        "timeout_secs": 30
+      },
+      "probe": {
+        "method": "GET",
+        "path": "/key",
+        "requires_key": true,
+        "expect": [
+          200
+        ],
+        "good": "HTTP 200 with this key's limits and usage.",
+        "bad": "HTTP 401, whatever sentence OpenRouter chooses."
+      },
+      "tools": [
+        {
+          "name": "key",
+          "description": "What this key is, what it has spent and its limit.",
+          "method": "GET",
+          "path": "/key",
+          "parameters": {
+            "type": "object",
+            "properties": {}
+          }
+        },
+        {
+          "name": "models",
+          "description": "The models OpenRouter offers, with prices.",
+          "method": "GET",
+          "path": "/models",
+          "parameters": {
+            "type": "object",
+            "properties": {}
+          }
+        }
+      ],
+      "note": "The probe was called from this machine with an invalid key: the service answered 401. That proves the address, the header and the path. OpenRouter's sentence depends on how wrong the key is (a token not shaped sk-or-... gets \"Missing Authentication header\", a shaped one gets \"User not found.\"), so the entry reads the status, not the words.",
+      "name_ar": "OpenRouter",
+      "summary": "Reads a key's own limits and the model list from OpenRouter.",
+      "summary_ar": "تقرأ حدود المفتاح نفسه وقائمة النماذج من OpenRouter.",
+      "description": "A connection to OpenRouter at openrouter.ai/api/v1, with the key in a bearer header. The tools read what this key is, what it has spent and its limit, and list the models OpenRouter offers with their prices. Nothing is installed and nothing is downloaded by this entry.",
+      "description_ar": "اتصال بـ OpenRouter عند openrouter.ai/api/v1، والمفتاح في ترويسة Bearer. تقرأ الأدوات ما هذا المفتاح وما أنفقه وحدّه، وتسرد النماذج التي يعرضها OpenRouter مع أسعارها. هذا الإدخال لا يثبّت ولا ينزّل شيئًا.",
+      "sentence_ar": "تقرأ حدود المفتاح نفسه وقائمة النماذج من OpenRouter.",
+      "reads_ar": "استهلاك المفتاح وحدوده، وقائمة النماذج العامة.",
+      "changes_ar": "لا شيء على هذا الجهاز.",
+      "needs_ar": "يحتاج حساب OpenRouter ومفتاح API، ولا يعمل بدونهما.",
+      "limits_ar": [
+        "جانب النماذج في OpenRouter هو مسار المزوّد، وهذا الإدخال هو الواجهة نفسها.",
+        "‏/models يجيب بلا مفتاح، ولذلك الفحص على /key: نجاح هناك لا يقول شيئًا عن المفتاح."
+      ],
+      "tags": [
+        "models",
+        "prices",
+        "API"
+      ],
+      "tags_ar": [
+        "نماذج",
+        "أسعار",
+        "واجهة برمجية"
+      ],
+      "examples": [
+        "How much of my OpenRouter limit is left?",
+        "List the models OpenRouter offers and their prices."
+      ],
+      "examples_ar": [
+        "كم بقي من حدّي في OpenRouter؟",
+        "اعرض نماذج OpenRouter وأسعارها."
+      ],
+      "offline": false,
+      "author": "Ara project",
+      "author_ar": "مشروع آرا",
+      "homepage": "https://github.com/ara-ai-dev/ara",
+      "license": "MIT",
+      "permission_ar": {
+        "net:openrouter.ai": "تتصل بـ openrouter.ai وحدها."
+      }
+    },
+    {
+      "id": "anthropic",
+      "name": "Anthropic",
+      "kind": "service",
+      "version": "1.0.0",
+      "section": "models",
+      "sentence": "Reads the account's model list from Anthropic's Messages API.",
+      "reads": "The models the key can see.",
+      "changes": "Nothing on this machine.",
+      "limits": [
+        "The model side of Anthropic is the provider flow; this entry is the API itself.",
+        "The key travels in x-api-key, not in a bearer header, and every request needs anthropic-version."
+      ],
+      "needs_account": true,
+      "needs_keys": [
+        "ANTHROPIC_API_KEY"
+      ],
+      "permissions": {
+        "network": [
+          "api.anthropic.com"
+        ],
+        "files_read": [],
+        "files_write": [],
+        "commands": []
+      },
+      "transport": {
+        "shape": "http",
+        "base_url": "https://api.anthropic.com/v1",
+        "auth": {
+          "in": "header",
+          "name": "x-api-key",
+          "scheme": ""
+        },
+        "headers": {
+          "anthropic-version": "2023-06-01"
+        },
+        "timeout_secs": 30
+      },
+      "probe": {
+        "method": "GET",
+        "path": "/models",
+        "requires_key": true,
+        "expect": [
+          200
+        ],
+        "good": "HTTP 200 with the model list.",
+        "bad": "HTTP 401 \"invalid x-api-key\"."
+      },
+      "tools": [
+        {
+          "name": "list_models",
+          "description": "The models this key can reach.",
+          "method": "GET",
+          "path": "/models",
+          "parameters": {
+            "type": "object",
+            "properties": {}
+          }
+        }
+      ],
+      "note": "The probe was called from this machine with an invalid key: the service answered 401 \"invalid x-api-key\". That proves the address, the x-api-key header and the anthropic-version header. It does not prove a working key.",
+      "name_ar": "Anthropic",
+      "summary": "Reads the model list an Anthropic key can see.",
+      "summary_ar": "تقرأ قائمة النماذج التي يصل إليها مفتاح Anthropic.",
+      "description": "A connection to Anthropic's API at api.anthropic.com. The key travels in an x-api-key header, not a bearer header, and every request carries anthropic-version. The tool lists the models the key can reach. Nothing is installed and nothing is downloaded by this entry.",
+      "description_ar": "اتصال بواجهة Anthropic عند api.anthropic.com. ينتقل المفتاح في ترويسة x-api-key لا في Bearer، ويحمل كل طلب ترويسة anthropic-version. وتعرض الأداة النماذج التي يصل إليها المفتاح. هذا الإدخال لا يثبّت ولا ينزّل شيئًا.",
+      "sentence_ar": "تقرأ قائمة النماذج من واجهة Anthropic.",
+      "reads_ar": "النماذج التي يراها المفتاح.",
+      "changes_ar": "لا شيء على هذا الجهاز.",
+      "needs_ar": "يحتاج حساب Anthropic ومفتاح API، ولا يعمل بدونهما.",
+      "limits_ar": [
+        "جانب النماذج في Anthropic هو مسار المزوّد، وهذا الإدخال هو الواجهة نفسها.",
+        "المفتاح ينتقل في x-api-key لا في ترويسة Bearer، وكل طلب يحتاج anthropic-version."
+      ],
+      "tags": [
+        "models",
+        "API",
+        "Anthropic"
+      ],
+      "tags_ar": [
+        "نماذج",
+        "واجهة برمجية",
+        "Anthropic"
+      ],
+      "examples": [
+        "Which models can my Anthropic key reach?",
+        "List the Claude models available to me."
+      ],
+      "examples_ar": [
+        "ما النماذج التي يصل إليها مفتاحي في Anthropic؟",
+        "اعرض نماذج Claude المتاحة لي."
+      ],
+      "offline": false,
+      "author": "Ara project",
+      "author_ar": "مشروع آرا",
+      "homepage": "https://github.com/ara-ai-dev/ara",
+      "license": "MIT",
+      "permission_ar": {
+        "net:api.anthropic.com": "تتصل بـ api.anthropic.com وحدها."
+      }
+    },
+    {
+      "id": "gemini",
+      "name": "Google Gemini",
+      "kind": "service",
+      "version": "1.0.0",
+      "section": "models",
+      "sentence": "Reads the model list from Google's Gemini API.",
+      "reads": "The models the key can see.",
+      "changes": "Nothing on this machine.",
+      "limits": [
+        "The model side of Gemini is the provider flow; this entry is the API itself.",
+        "Google takes the key as a query parameter, not in a header."
+      ],
+      "needs_account": true,
+      "needs_keys": [
+        "GEMINI_API_KEY"
+      ],
+      "permissions": {
+        "network": [
+          "generativelanguage.googleapis.com"
+        ],
+        "files_read": [],
+        "files_write": [],
+        "commands": []
+      },
+      "transport": {
+        "shape": "http",
+        "base_url": "https://generativelanguage.googleapis.com/v1beta",
+        "auth": {
+          "in": "query",
+          "param": "key"
+        },
+        "timeout_secs": 30
+      },
+      "probe": {
+        "method": "GET",
+        "path": "/models",
+        "requires_key": true,
+        "expect": [
+          200
+        ],
+        "good": "HTTP 200 with the model list.",
+        "bad": "HTTP 400 with \"API key not valid\"."
+      },
+      "tools": [
+        {
+          "name": "list_models",
+          "description": "The models this key can reach.",
+          "method": "GET",
+          "path": "/models",
+          "parameters": {
+            "type": "object",
+            "properties": {}
+          }
+        }
+      ],
+      "note": "The probe was called from this machine with an invalid key: the service answered 400 \"API key not valid\". Google reports a bad key as 400, not 401, so the entry reads that sentence as a rejected key rather than a broken service.",
+      "name_ar": "Google Gemini",
+      "summary": "Reads the model list a Gemini key can see.",
+      "summary_ar": "تقرأ قائمة النماذج التي يصل إليها مفتاح Gemini.",
+      "description": "A connection to Google's Gemini API at generativelanguage.googleapis.com/v1beta. Google takes the key as a query parameter, not in a header, and reports a bad key as 400 rather than 401. The tool lists the models the key can reach. Nothing is installed and nothing is downloaded by this entry.",
+      "description_ar": "اتصال بواجهة Gemini من Google عند generativelanguage.googleapis.com/v1beta. تأخذ Google المفتاح في معامل الاستعلام لا في ترويسة، وتُبلّغ عن المفتاح الخاطئ بالرمز 400 لا 401. وتعرض الأداة النماذج التي يصل إليها المفتاح. هذا الإدخال لا يثبّت ولا ينزّل شيئًا.",
+      "sentence_ar": "تقرأ قائمة النماذج من واجهة Gemini.",
+      "reads_ar": "النماذج التي يراها المفتاح.",
+      "changes_ar": "لا شيء على هذا الجهاز.",
+      "needs_ar": "يحتاج حساب Google ومفتاح Gemini، ولا يعمل بدونهما.",
+      "limits_ar": [
+        "جانب النماذج في Gemini هو مسار المزوّد، وهذا الإدخال هو الواجهة نفسها.",
+        "‏Google تأخذ المفتاح في معامل الاستعلام لا في ترويسة."
+      ],
+      "tags": [
+        "models",
+        "API",
+        "Gemini"
+      ],
+      "tags_ar": [
+        "نماذج",
+        "واجهة برمجية",
+        "Gemini"
+      ],
+      "examples": [
+        "Which Gemini models can my key reach?",
+        "List the Gemini models available to me."
+      ],
+      "examples_ar": [
+        "ما نماذج Gemini التي يصل إليها مفتاحي؟",
+        "اعرض نماذج Gemini المتاحة لي."
+      ],
+      "offline": false,
+      "author": "Ara project",
+      "author_ar": "مشروع آرا",
+      "homepage": "https://github.com/ara-ai-dev/ara",
+      "license": "MIT",
+      "permission_ar": {
+        "net:generativelanguage.googleapis.com": "تتصل بـ generativelanguage.googleapis.com وحدها."
+      }
+    },
+    {
+      "id": "github",
+      "name": "GitHub (API)",
+      "kind": "service",
+      "version": "1.0.0",
+      "section": "developer",
+      "sentence": "Reads your GitHub account, repositories and issues with a personal access token.",
+      "reads": "Repositories, issues and pull requests the token can see.",
+      "changes": "Nothing: this entry only reads. Writing issues and pull requests is the github-mcp add-on.",
+      "limits": [
+        "What it can do is exactly what the token allows.",
+        "The MCP add-on `github-mcp` is the one that writes; this entry is the plain API."
+      ],
+      "needs_account": true,
+      "needs_keys": [
+        "GITHUB_PERSONAL_ACCESS_TOKEN"
+      ],
+      "permissions": {
+        "network": [
+          "api.github.com"
+        ],
+        "files_read": [],
+        "files_write": [],
+        "commands": []
+      },
+      "transport": {
+        "shape": "http",
+        "base_url": "https://api.github.com",
+        "auth": {
+          "in": "header",
+          "name": "Authorization",
+          "scheme": "Bearer"
+        },
+        "headers": {
+          "Accept": "application/vnd.github+json"
+        },
+        "timeout_secs": 30
+      },
+      "probe": {
+        "method": "GET",
+        "path": "/user",
+        "requires_key": true,
+        "expect": [
+          200
+        ],
+        "good": "HTTP 200 with the account the token belongs to.",
+        "bad": "HTTP 401 \"Bad credentials\"."
+      },
+      "tools": [
+        {
+          "name": "whoami",
+          "description": "The account this token belongs to.",
+          "method": "GET",
+          "path": "/user",
+          "parameters": {
+            "type": "object",
+            "properties": {}
+          }
+        },
+        {
+          "name": "repos",
+          "description": "The repositories this token can see.",
+          "method": "GET",
+          "path": "/user/repos",
+          "parameters": {
+            "type": "object",
+            "properties": {
+              "per_page": {
+                "type": "integer"
+              },
+              "sort": {
+                "type": "string"
+              }
+            }
+          },
+          "query": "arguments"
+        },
+        {
+          "name": "issues",
+          "description": "Open issues in one repository.",
+          "method": "GET",
+          "path": "/repos/{owner}/{repo}/issues",
+          "parameters": {
+            "type": "object",
+            "properties": {
+              "owner": {
+                "type": "string"
+              },
+              "repo": {
+                "type": "string"
+              },
+              "state": {
+                "type": "string"
+              }
+            },
+            "required": [
+              "owner",
+              "repo"
+            ]
+          }
+        }
+      ],
+      "note": "The probe was called from this machine with a real token: HTTP 200 {\"login\":\"ZeroXJacks\"}. That account is whoever owns the token that was pasted; it is not evidence that the reader's own GitHub account is connected.",
+      "name_ar": "GitHub (الواجهة)",
+      "summary": "Reads your GitHub account, repositories and open issues with a token.",
+      "summary_ar": "تقرأ حسابك ومستودعاتك ومسائلك المفتوحة في GitHub بمفتاح وصول.",
+      "description": "A connection to the plain GitHub API at api.github.com, with a personal access token in a bearer header. The tools read the account the token belongs to, the repositories the token can see, and the open issues in one repository. Writing issues and pull requests is the github-mcp add-on, not this entry. Nothing is installed and nothing is downloaded here.",
+      "description_ar": "اتصال بواجهة GitHub المباشرة عند api.github.com، مع مفتاح وصول شخصي في ترويسة Bearer. تقرأ الأدوات الحساب الذي يملك المفتاح، والمستودعات التي يراها، والمسائل المفتوحة في مستودع واحد. أما كتابة المسائل وطلبات الدمج فهي إضافة github-mcp لا هذا الإدخال. ولا يثبّت هذا الإدخال ولا ينزّل شيئًا.",
+      "sentence_ar": "تقرأ حسابك ومستودعاتك ومسائلك في GitHub بمفتاح وصول شخصي.",
+      "reads_ar": "المستودعات والمسائل وطلبات الدمج التي يراها المفتاح.",
+      "changes_ar": "لا شيء: هذا الإدخال يقرأ فقط. وكتابة المسائل وطلبات الدمج من إضافة github-mcp.",
+      "needs_ar": "يحتاج حساب GitHub ومفتاح وصول شخصي، ولا يعمل بدونهما.",
+      "limits_ar": [
+        "ما يستطيعه هو بالضبط ما يسمح به المفتاح.",
+        "إضافة MCP المسماة github-mcp هي التي تكتب، وهذا الإدخال هو الواجهة وحدها."
+      ],
+      "tags": [
+        "repos",
+        "issues",
+        "API"
+      ],
+      "tags_ar": [
+        "مستودعات",
+        "مسائل",
+        "واجهة برمجية"
+      ],
+      "examples": [
+        "Which GitHub account does this token belong to?",
+        "Show the open issues in my project repository."
+      ],
+      "examples_ar": [
+        "هذا المفتاح يخص أي حساب في GitHub؟",
+        "اعرض المسائل المفتوحة في مستودع مشروعي."
+      ],
+      "offline": false,
+      "author": "Ara project",
+      "author_ar": "مشروع آرا",
+      "homepage": "https://github.com/ara-ai-dev/ara",
+      "license": "MIT",
+      "permission_ar": {
+        "net:api.github.com": "تتصل بـ api.github.com وحدها."
+      }
+    },
+    {
+      "id": "telegram",
+      "name": "Telegram Bot",
+      "kind": "service",
+      "version": "1.0.0",
+      "section": "everyday",
+      "sentence": "Sends and reads messages through a Telegram bot you own.",
+      "reads": "Updates addressed to the bot.",
+      "changes": "Sends messages as the bot to chats it can reach.",
+      "limits": [
+        "This is the Bot API, not your personal account: the MTProto add-on `telegram` is the one that signs in as you.",
+        "The token is part of the URL, so it is stored as a secret and never shown again.",
+        "A passing test names the bot that owns the token that was pasted. That bot is whoever made the token; it is not evidence that your own Telegram account is connected."
+      ],
+      "needs_account": true,
+      "needs_keys": [
+        "TELEGRAM_BOT_TOKEN"
+      ],
+      "permissions": {
+        "network": [
+          "api.telegram.org"
+        ],
+        "files_read": [],
+        "files_write": [],
+        "commands": []
+      },
+      "transport": {
+        "shape": "http",
+        "base_url": "https://api.telegram.org",
+        "auth": {
+          "in": "path"
+        },
+        "timeout_secs": 30
+      },
+      "probe": {
+        "method": "GET",
+        "path": "/bot{key}/getMe",
+        "requires_key": true,
+        "expect": [
+          200
+        ],
+        "good": "HTTP 200 {\"ok\":true,\"result\":{\"username\":...}}.",
+        "bad": "HTTP 401 {\"ok\":false,\"description\":\"Unauthorized\"}."
+      },
+      "tools": [
+        {
+          "name": "get_me",
+          "description": "The bot's own name and id.",
+          "method": "GET",
+          "path": "/bot{key}/getMe",
+          "parameters": {
+            "type": "object",
+            "properties": {}
+          }
+        },
+        {
+          "name": "get_updates",
+          "description": "Updates waiting for the bot.",
+          "method": "GET",
+          "path": "/bot{key}/getUpdates",
+          "parameters": {
+            "type": "object",
+            "properties": {
+              "limit": {
+                "type": "integer"
+              }
+            }
+          },
+          "query": "arguments"
+        },
+        {
+          "name": "send_message",
+          "description": "Send a text message to a chat id.",
+          "method": "POST",
+          "path": "/bot{key}/sendMessage",
+          "parameters": {
+            "type": "object",
+            "properties": {
+              "chat_id": {
+                "type": "string"
+              },
+              "text": {
+                "type": "string"
+              }
+            },
+            "required": [
+              "chat_id",
+              "text"
+            ]
+          },
+          "body": "arguments"
+        }
+      ],
+      "note": "The probe was called from this machine with a real bot token: HTTP 200 with the bot's own name. That bot belongs to whoever made the token; it is not evidence that the reader's own Telegram account is connected.",
+      "name_ar": "بوت تيليجرام",
+      "summary": "Sends and reads messages through a Telegram bot you own.",
+      "summary_ar": "ترسل وتقرأ الرسائل عبر بوت تيليجرام تملكه.",
+      "description": "A connection to the Telegram Bot API at api.telegram.org, with the bot token inside the path. The tools read the bot's own name and id, read the updates waiting for it, and send a text message to a chat id. The token is stored as a secret and never shown again. This is the Bot API, not your personal account. Nothing is installed and nothing is downloaded by this entry.",
+      "description_ar": "اتصال بواجهة بوتات تيليجرام عند api.telegram.org، والرمز داخل المسار. تقرأ الأدوات اسم البوت ومعرّفه، والتحديثات المنتظرة له، وترسل رسالة نصية إلى معرّف محادثة. ويُحفظ الرمز سرًّا ولا يُعرض مرة أخرى. هذه واجهة البوتات لا حسابك الشخصي. وهذا الإدخال لا يثبّت ولا ينزّل شيئًا.",
+      "sentence_ar": "ترسل وتقرأ الرسائل عبر بوت تيليجرام تملكه.",
+      "reads_ar": "التحديثات الموجّهة إلى البوت.",
+      "changes_ar": "ترسل رسائل باسم البوت إلى المحادثات التي يصل إليها.",
+      "needs_ar": "يحتاج بوتًا في تيليجرام ورمزه، ولا يعمل بدونهما.",
+      "limits_ar": [
+        "هذه واجهة البوتات لا حسابك الشخصي: إضافة MTProto المسماة telegram هي التي تسجّل الدخول باسمك.",
+        "الرمز جزء من المسار، فيُحفظ سرًّا ولا يُعرض مرة أخرى.",
+        "فحص ناجح يسمّي البوت الذي يملك الرمز الملصق، وهو ليس دليلًا على أن حسابك في تيليجرام متصل."
+      ],
+      "tags": [
+        "messages",
+        "bot",
+        "Telegram"
+      ],
+      "tags_ar": [
+        "رسائل",
+        "بوت",
+        "تيليجرام"
+      ],
+      "examples": [
+        "What is my bot's username?",
+        "Send \"the build passed\" to this chat."
+      ],
+      "examples_ar": [
+        "ما اسم مستخدم بوتي؟",
+        "أرسل «البناء نجح» إلى هذه المحادثة."
+      ],
+      "offline": false,
+      "author": "Ara project",
+      "author_ar": "مشروع آرا",
+      "homepage": "https://github.com/ara-ai-dev/ara",
+      "license": "MIT",
+      "permission_ar": {
+        "net:api.telegram.org": "تتصل بـ api.telegram.org وحدها."
+      }
+    },
+    {
+      "id": "tavily",
+      "name": "Tavily",
+      "kind": "service",
+      "version": "1.0.0",
+      "section": "research",
+      "sentence": "Searches the web and extracts page content through Tavily.",
+      "reads": "Public web pages, through the account's own key.",
+      "changes": "Nothing on this machine.",
+      "limits": [
+        "What it can reach is what the account's plan allows.",
+        "Nothing is written locally."
+      ],
+      "needs_account": true,
+      "needs_keys": [
+        "TAVILY_API_KEY"
+      ],
+      "permissions": {
+        "network": [
+          "api.tavily.com"
+        ],
+        "files_read": [],
+        "files_write": [],
+        "commands": []
+      },
+      "transport": {
+        "shape": "http",
+        "base_url": "https://api.tavily.com",
+        "auth": {
+          "in": "header",
+          "name": "Authorization",
+          "scheme": "Bearer"
+        },
+        "timeout_secs": 30
+      },
+      "probe": {
+        "method": "POST",
+        "path": "/search",
+        "requires_key": true,
+        "body": {
+          "query": "ara connect probe",
+          "max_results": 1
+        },
+        "expect": [
+          200
+        ],
+        "good": "HTTP 200 with a search result for the probe query.",
+        "bad": "HTTP 401 \"Unauthorized: missing or invalid API key\"."
+      },
+      "tools": [
+        {
+          "name": "search",
+          "description": "Search the web; returns titles, urls and snippets.",
+          "method": "POST",
+          "path": "/search",
+          "parameters": {
+            "type": "object",
+            "properties": {
+              "query": {
+                "type": "string"
+              },
+              "max_results": {
+                "type": "integer"
+              },
+              "search_depth": {
+                "type": "string",
+                "enum": [
+                  "basic",
+                  "advanced"
+                ]
+              }
+            },
+            "required": [
+              "query"
+            ]
+          },
+          "body": "arguments"
+        },
+        {
+          "name": "extract",
+          "description": "Read the text of one or more pages by url.",
+          "method": "POST",
+          "path": "/extract",
+          "parameters": {
+            "type": "object",
+            "properties": {
+              "urls": {
+                "type": "array",
+                "items": {
+                  "type": "string"
+                }
+              }
+            },
+            "required": [
+              "urls"
+            ]
+          },
+          "body": "arguments"
+        }
+      ],
+      "note": "The probe was called from this machine with an invalid key: the service answered 401 \"Unauthorized: missing or invalid API key\". That proves the address, the bearer header, the POST body and the path. It does not prove a working key.",
+      "name_ar": "Tavily",
+      "summary": "Searches the web and extracts page text through Tavily.",
+      "summary_ar": "تبحث في الويب وتستخرج نص الصفحات عبر Tavily.",
+      "description": "A connection to Tavily at api.tavily.com, with the key in a bearer header and the query in a POST body. The tools search the web and return titles, urls and snippets, and extract the text of pages by url. What it can reach is what the account's plan allows. Nothing is installed and nothing is downloaded by this entry.",
+      "description_ar": "اتصال بـ Tavily عند api.tavily.com، والمفتاح في ترويسة Bearer والطلب في جسم POST. تبحث الأدوات في الويب وتعيد العناوين والروابط والمقتطفات، وتستخرج نص الصفحات بالرابط. وما تصل إليه هو ما تسمح به خطة الحساب. وهذا الإدخال لا يثبّت ولا ينزّل شيئًا.",
+      "sentence_ar": "تبحث في الويب وتستخرج نص الصفحات عبر Tavily.",
+      "reads_ar": "صفحات الويب العامة، بمفتاح الحساب نفسه.",
+      "changes_ar": "لا شيء على هذا الجهاز.",
+      "needs_ar": "يحتاج حساب Tavily ومفتاح API، ولا يعمل بدونهما.",
+      "limits_ar": [
+        "ما تصل إليه هو ما تسمح به خطة الحساب.",
+        "لا يُكتب شيء محليًا."
+      ],
+      "tags": [
+        "search",
+        "web",
+        "research"
+      ],
+      "tags_ar": [
+        "بحث",
+        "ويب",
+        "بحث معمّق"
+      ],
+      "examples": [
+        "Search the web for the latest release notes of Rust 1.85.",
+        "Extract the text of this page for me."
+      ],
+      "examples_ar": [
+        "ابحث في الويب عن آخر ملاحظات إصدار Rust 1.85.",
+        "استخرج لي نص هذه الصفحة."
+      ],
+      "offline": false,
+      "author": "Ara project",
+      "author_ar": "مشروع آرا",
+      "homepage": "https://github.com/ara-ai-dev/ara",
+      "license": "MIT",
+      "permission_ar": {
+        "net:api.tavily.com": "تتصل بـ api.tavily.com وحدها."
+      }
+    },
+    {
+      "id": "huggingface",
+      "name": "Hugging Face",
+      "kind": "service",
+      "version": "1.0.0",
+      "section": "research",
+      "sentence": "Reads the account and searches models and datasets on Hugging Face.",
+      "reads": "Public models and datasets, and the account the token belongs to.",
+      "changes": "Nothing on this machine.",
+      "limits": [
+        "What it can reach is what the token allows.",
+        "No upload and no write in this entry."
+      ],
+      "needs_account": true,
+      "needs_keys": [
+        "HF_TOKEN"
+      ],
+      "permissions": {
+        "network": [
+          "huggingface.co"
+        ],
+        "files_read": [],
+        "files_write": [],
+        "commands": []
+      },
+      "transport": {
+        "shape": "http",
+        "base_url": "https://huggingface.co",
+        "auth": {
+          "in": "header",
+          "name": "Authorization",
+          "scheme": "Bearer"
+        },
+        "timeout_secs": 30
+      },
+      "probe": {
+        "method": "GET",
+        "path": "/api/whoami-v2",
+        "requires_key": true,
+        "expect": [
+          200
+        ],
+        "good": "HTTP 200 with the account the token belongs to.",
+        "bad": "HTTP 401 \"Invalid username or password\"."
+      },
+      "tools": [
+        {
+          "name": "whoami",
+          "description": "The account the token belongs to.",
+          "method": "GET",
+          "path": "/api/whoami-v2",
+          "parameters": {
+            "type": "object",
+            "properties": {}
+          }
+        },
+        {
+          "name": "search_models",
+          "description": "Search models by name, author or task.",
+          "method": "GET",
+          "path": "/api/models",
+          "parameters": {
+            "type": "object",
+            "properties": {
+              "search": {
+                "type": "string"
+              },
+              "author": {
+                "type": "string"
+              },
+              "limit": {
+                "type": "integer"
+              }
+            }
+          },
+          "query": "arguments"
+        }
+      ],
+      "note": "The probe was called from this machine with an invalid key: the service answered 401 \"Invalid username or password\". That proves the address, the bearer header and the path. It does not prove a working key.",
+      "name_ar": "Hugging Face",
+      "summary": "Reads your Hugging Face account and searches models and datasets.",
+      "summary_ar": "تقرأ حسابك في Hugging Face وتبحث في النماذج ومجموعات البيانات.",
+      "description": "A connection to huggingface.co with the token in a bearer header. The tools read the account the token belongs to and search models by name, author or task. Public models and datasets are visible without writing anything. Nothing is installed and nothing is downloaded by this entry.",
+      "description_ar": "اتصال بـ huggingface.co والرمز في ترويسة Bearer. تقرأ الأدوات الحساب الذي يملك الرمز، وتبحث في النماذج بالاسم أو المؤلف أو المهمة. والنماذج ومجموعات البيانات العامة ظاهرة دون كتابة شيء. وهذا الإدخال لا يثبّت ولا ينزّل شيئًا.",
+      "sentence_ar": "تقرأ حسابك في Hugging Face وتبحث في النماذج ومجموعات البيانات.",
+      "reads_ar": "النماذج ومجموعات البيانات العامة، والحساب الذي يملك الرمز.",
+      "changes_ar": "لا شيء على هذا الجهاز.",
+      "needs_ar": "يحتاج حساب Hugging Face ورمز وصول، ولا يعمل بدونهما.",
+      "limits_ar": [
+        "ما يصل إليه هو ما يسمح به الرمز.",
+        "لا رفع ولا كتابة في هذا الإدخال."
+      ],
+      "tags": [
+        "models",
+        "datasets",
+        "research"
+      ],
+      "tags_ar": [
+        "نماذج",
+        "مجموعات بيانات",
+        "بحث"
+      ],
+      "examples": [
+        "Which Hugging Face account does this token belong to?",
+        "Search Hugging Face for Arabic speech models."
+      ],
+      "examples_ar": [
+        "هذا الرمز يخص أي حساب في Hugging Face؟",
+        "ابحث في Hugging Face عن نماذج كلام عربية."
+      ],
+      "offline": false,
+      "author": "Ara project",
+      "author_ar": "مشروع آرا",
+      "homepage": "https://github.com/ara-ai-dev/ara",
+      "license": "MIT",
+      "permission_ar": {
+        "net:huggingface.co": "تتصل بـ huggingface.co وحدها."
+      }
+    },
+    {
+      "id": "postgres",
+      "name": "PostgreSQL",
+      "kind": "service",
+      "version": "1.0.0",
+      "section": "developer",
+      "sentence": "Checks that a PostgreSQL server answers, and says what it is.",
+      "reads": "Nothing: this entry only opens a connection and reads the server's first byte.",
+      "changes": "Nothing.",
+      "limits": [
+        "A database is not HTTP, so the probe is a TCP connection and the server's first byte, which needs no Node and no driver.",
+        "It checks the address and the protocol, not the password: the credential is a connection string and it is not sent by this probe.",
+        "This entry exposes no SQL tools. Querying the database is the postgres-mcp add-on, which takes the same connection string."
+      ],
+      "needs_account": false,
+      "needs_keys": [
+        "POSTGRES_CONNECTION_STRING"
+      ],
+      "permissions": {
+        "network": [
+          "127.0.0.1"
+        ],
+        "files_read": [],
+        "files_write": [],
+        "commands": []
+      },
+      "transport": {
+        "shape": "tcp",
+        "base_url": "tcp://127.0.0.1:5432",
+        "auth": {
+          "in": "none"
+        },
+        "timeout_secs": 10
+      },
+      "probe": {
+        "method": "CONNECT",
+        "path": "",
+        "requires_key": false,
+        "expect_bytes": [
+          82,
+          69
+        ],
+        "good": "The server answers 0x52 (authentication requested) or 0x45 (error response): something is speaking PostgreSQL at that address.",
+        "bad": "No answer, or a first byte that is not a PostgreSQL message."
+      },
+      "tools": [],
+      "note": "Not probed from here: no PostgreSQL server was reachable on this machine. The probe is a TCP connection plus the server's first byte (82 = R, authentication requested; 69 = E, error response), so it proves the address and the protocol and says nothing about the password.",
+      "name_ar": "PostgreSQL",
+      "summary": "Checks that a PostgreSQL server answers, and says what it is.",
+      "summary_ar": "تتحقق من أن خادم PostgreSQL يجيب، وتقول ما هو.",
+      "description": "A socket connection to a PostgreSQL server, tcp://127.0.0.1:5432 by default. The test opens a TCP connection and reads the server's first byte: 0x52 means the server asked for authentication, 0x45 means it sent an error response, and either one means something is speaking PostgreSQL at that address. The password is not sent by this test. This entry exposes no SQL tools: querying the database is the postgres-mcp add-on, which takes the same connection string. Nothing is installed and nothing is downloaded by this entry.",
+      "description_ar": "اتصال مقبس بخادم PostgreSQL، افتراضيًا tcp://127.0.0.1:5432. يفتح الفحص اتصال TCP ويقرأ أول بايت من الخادم: 0x52 يعني أن الخادم طلب المصادقة، و0x45 يعني أنه أرسل رد خطأ، وكلاهما يعني أن شيئًا يتكلم PostgreSQL عند ذلك العنوان. ولا تُرسل كلمة المرور في هذا الفحص. وهذا الإدخال لا يعرض أدوات SQL: الاستعلام عن القاعدة من إضافة postgres-mcp التي تأخذ سلسلة الاتصال نفسها. ولا يثبّت هذا الإدخال ولا ينزّل شيئًا.",
+      "sentence_ar": "تتحقق من أن خادم PostgreSQL يجيب، وتقول ما هو.",
+      "reads_ar": "لا شيء: هذا الإدخال يفتح اتصالًا ويقرأ أول بايت من الخادم فقط.",
+      "changes_ar": "لا شيء.",
+      "needs_ar": "لا يحتاج حسابًا، بل سلسلة اتصال بقاعدة البيانات عند الربط؛ والفحص نفسه لا يرسل كلمة المرور.",
+      "limits_ar": [
+        "قاعدة البيانات ليست HTTP، فالفحص اتصال TCP وأول بايت من الخادم، ولا يحتاج Node ولا مشغّلًا.",
+        "يفحص العنوان والبروتوكول لا كلمة المرور: بيانات الاعتماد سلسلة اتصال ولا يرسلها هذا الفحص.",
+        "هذا الإدخال لا يعرض أدوات SQL. والاستعلام عن القاعدة من إضافة postgres-mcp التي تأخذ سلسلة الاتصال نفسها."
+      ],
+      "tags": [
+        "database",
+        "SQL",
+        "local"
+      ],
+      "tags_ar": [
+        "قاعدة بيانات",
+        "SQL",
+        "محلي"
+      ],
+      "examples": [
+        "Is there a PostgreSQL server answering on this machine?",
+        "Check that my database address speaks PostgreSQL."
+      ],
+      "examples_ar": [
+        "هل يوجد خادم PostgreSQL يجيب على هذا الجهاز؟",
+        "تحقق من أن عنوان قاعدتي يتكلم PostgreSQL."
+      ],
+      "offline": false,
+      "author": "Ara project",
+      "author_ar": "مشروع آرا",
+      "homepage": "https://github.com/ara-ai-dev/ara",
+      "license": "MIT",
+      "permission_ar": {
+        "net:127.0.0.1": "تتصل بـ 127.0.0.1 وحدها."
+      }
     }
   ]
 }

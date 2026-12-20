@@ -79,8 +79,8 @@
    "applicationCategory": "DeveloperApplication",
    "applicationSubCategory": "AI agent",
    "operatingSystem": "Linux x86_64",
-   "softwareVersion": "0.4.5",
-   "downloadUrl": "https://ara-ai-dev.github.io/ara-site/dl/ara-v0.4.5-linux-x86_64.tar.gz",
+   "softwareVersion": "0.4.6",
+   "downloadUrl": "https://ara-ai-dev.github.io/ara-site/dl/ara-v0.4.6-linux-x86_64.tar.gz",
    "softwareHelp": "https://ara-ai-dev.github.io/ara-site/limits.html",
    "isAccessibleForFree": true,
    "offers": {
@@ -260,11 +260,11 @@ window.ARA_ROUTES = {"en":{"index":"./","limits":"limits.html"},"ar":{"index":"a
   <section class="sec" id="download">
     <div class="wrap">
       <div class="sec-head"><h2 class="label sc" data-i18n="dl.label">Download</h2></div>
-      <p class="dl-state" data-i18n="dl.state">v0.4.5 is out. The Linux and Windows files are ready; the macOS file is not published yet.</p>
+      <p class="dl-state" data-i18n="dl.state">v0.4.6 is out. The Linux and Windows files are ready; the macOS file is not published yet.</p>
       <p class="dl-what" data-i18n="dl.what">Ara can run the model on your machine and writes its audit log locally. Setup, update checks and network tools can use the network.</p>
       <p class="dl-what" data-i18n="dl.install">The installer is for Linux x86_64 only. It checks the file against its published checksum before it unpacks anything, installs into <bdi dir="ltr">~/.local</bdi>, and prints the PATH line if it needs one. The first run asks nothing technical: it reads the machine, names the one model that fits with its size and the minutes it will take, and installs it when you press the button.</p>
       <p class="dl-made" data-i18n="dl.made">This release was built and verified on a development machine, not by the CI pipeline, which is blocked on the project's account. What was checked instead: the full test suite run locally, the memory bandwidth measured on this machine and the ceiling printed from it, the binary run against a dense model and a mixture-of-experts file, and this file downloaded back from this page, its hash compared, unpacked and run again.</p>
-      <div class="dl-what dl-steps" data-i18n="dl.winsteps"><ol><li>Download ara-v0.4.5-windows-x86_64.zip and its .sha256 from this page.</li><li>Check it: <code>Get-FileHash .\ara-v0.4.5-windows-x86_64.zip -Algorithm SHA256</code>, and compare with the published hash.</li><li>Unpack it: right-click, Extract All, or <code>Expand-Archive .\ara-v0.4.5-windows-x86_64.zip -DestinationPath ara</code></li><li>Open Terminal or PowerShell in that folder and run <code>.\ara.exe</code>. The first run reads the machine and offers the one model that fits, with one button.</li><li>Windows will probably say "Windows protected your PC" because the exe is not code-signed. More info, then Run anyway.</li><li>Optional: add that folder to PATH to run ara from anywhere.</li></ol></div>
+      <div class="dl-what dl-steps" data-i18n="dl.winsteps"><ol><li>Download ara-v0.4.6-windows-x86_64.zip and its .sha256 from this page.</li><li>Check it: <code>Get-FileHash .\ara-v0.4.6-windows-x86_64.zip -Algorithm SHA256</code>, and compare with the published hash.</li><li>Unpack it: right-click, Extract All, or <code>Expand-Archive .\ara-v0.4.6-windows-x86_64.zip -DestinationPath ara</code></li><li>Open Terminal or PowerShell in that folder and run <code>.\ara.exe</code>. The first run reads the machine and offers the one model that fits, with one button.</li><li>Windows will probably say "Windows protected your PC" because the exe is not code-signed. More info, then Run anyway.</li><li>Optional: add that folder to PATH to run ara from anywhere.</li></ol></div>
       <div class="dl-row" data-dl-row></div>
       <div class="dl-hash" data-dl-hash></div>
       <div class="dl-prev" data-dl-prev hidden></div>
@@ -289,40 +289,40 @@ window.ARA_ROUTES = {"en":{"index":"./","limits":"limits.html"},"ar":{"index":"a
       <div class="cards two">
         <article class="card">
           <div class="upd-head">
-            <h3 data-i18n="up.2.t">0.4.4 - skills that reach the model</h3>
-            <span class="upd-tag" data-i18n="up.2.tag">0.4.4</span>
+            <h3 data-i18n="up.2.t">0.4.5 - the page says what is true</h3>
+            <span class="upd-tag" data-i18n="up.2.tag">0.4.5</span>
           </div>
-          <p data-i18n="up.2.p1">Installing a skill now changes what Ara can do. It lists the skills you have - one line each, when to use it, and where it lives - reads the one that fits when it needs it, and works from it. Turn it off and those instructions stop reaching the model. Before this, a skill was installed and never used.</p>
-          <p data-i18n="up.2.p2">The store only offers what this version can use. When an add-on needs a newer Ara, the row stays and says which version it needs, instead of failing at the end of an install.</p>
-          <p data-i18n="up.2.p3">The permission card now says what each permission means in the interface's own language, Arabic included, instead of English under a translated title.</p>
-          <p data-i18n="up.2.p4">The check that stops a key reaching a release now looks for a key, not for a few letters that happen to appear inside a word, and it runs on the file that was just built.</p>
+          <p data-i18n="up.2.p1">The interface is in English, Arabic and Spanish on the desktop, chosen from Settings, and the choice sticks. On the phone it is in nine languages.</p>
+          <p data-i18n="up.2.p2">The provider sentence on Home now names what actually travels: what Ara remembers, the project file, matching excerpts from earlier conversations, the list of installed skills, and whatever a tool reads. Your permissions and your decision record stay on this machine. That is a correction to a claim the product made, not a wording change.</p>
+          <p data-i18n="up.2.p3">A skill row says on or off, not running, and shows the files the skill reads instead of offering a Check that could only fail. Removing a skill no longer claims a process was stopped. The connection form shows a preset's own test path, so testing a working Ollama no longer fails. Permissions says one thing in one place.</p>
+          <p data-i18n="up.2.p4">The desktop and the phone come from one core commit, 6e1399f.</p>
         </article>
         <article class="card">
           <div class="upd-head">
-            <h3 data-i18n="up.3.t">0.4.2 - refusals you can see</h3>
-            <span class="upd-tag" data-i18n="up.3.tag">0.4.2</span>
+            <h3 data-i18n="up.3.t">0.4.4 - skills that reach the model</h3>
+            <span class="upd-tag" data-i18n="up.3.tag">0.4.4</span>
           </div>
-          <p data-i18n="up.3.p1">When Ara did not do something, it now says so in the conversation. A refused tool call used to end with a friendly answer and nothing else; the refusal is now a line in the turn, so you learn that the thing you asked for was blocked instead of assuming it happened.</p>
-          <p data-i18n="up.3.p2">The first run now downloads a model on machines that used to be told they could not run one.</p>
-          <p data-i18n="up.3.p3">The Arabic interface no longer carries English inside it, and a release build refuses to start from a tree nobody checked.</p>
+          <p data-i18n="up.3.p1">Installing a skill now changes what Ara can do. It lists the skills you have - one line each, when to use it, and where it lives - reads the one that fits when it needs it, and works from it. Turn it off and those instructions stop reaching the model. Before this, a skill was installed and never used.</p>
+          <p data-i18n="up.3.p2">The store only offers what this version can use. When an add-on needs a newer Ara, the row stays and says which version it needs, instead of failing at the end of an install.</p>
+          <p data-i18n="up.3.p3">The permission card now says what each permission means in the interface's own language, Arabic included, instead of English under a translated title.</p>
         </article>
         <article class="card">
           <div class="upd-head">
-            <h3 data-i18n="up.4.t">Vulnerability discovery</h3>
-            <span class="upd-tag" data-i18n="up.4.tag">Not released</span>
+            <h3 data-i18n="up.4.t">0.4.2 - refusals you can see</h3>
+            <span class="upd-tag" data-i18n="up.4.tag">0.4.2</span>
           </div>
-          <p data-i18n="up.4.p1">Ara will keep a decision ledger rather than a list of findings. Every hypothesis it forms will sit in one of four states: act, gather, wait, or escalate to you.</p>
-          <p data-i18n="up.4.p2">Confidence will come from what was actually executed, not from what the model asserts about itself.</p>
-          <p data-i18n="up.4.p3">Nothing will be called a result until a separate pass tries to kill it and fails.</p>
+          <p data-i18n="up.4.p1">When Ara did not do something, it now says so in the conversation. A refused tool call used to end with a friendly answer and nothing else; the refusal is now a line in the turn, so you learn that the thing you asked for was blocked instead of assuming it happened.</p>
+          <p data-i18n="up.4.p2">The first run now downloads a model on machines that used to be told they could not run one.</p>
+          <p data-i18n="up.4.p3">The Arabic interface no longer carries English inside it, and a release build refuses to start from a tree nobody checked.</p>
         </article>
         <article class="card">
           <div class="upd-head">
-            <h3 data-i18n="up.4.t">Vulnerability discovery</h3>
-            <span class="upd-tag pending" data-i18n="up.4.tag">Not released</span>
+            <h3 data-i18n="up.4.t">0.4.2 - refusals you can see</h3>
+            <span class="upd-tag pending" data-i18n="up.4.tag">0.4.2</span>
           </div>
-          <p data-i18n="up.4.p1">Ara will keep a decision ledger rather than a list of findings. Every hypothesis it forms will sit in one of four states: act, gather, wait, or escalate to you.</p>
-          <p data-i18n="up.4.p2">Confidence will come from what was actually executed, not from what the model asserts about itself.</p>
-          <p data-i18n="up.4.p3">Nothing will be called a result until a separate pass tries to kill it and fails.</p>
+          <p data-i18n="up.4.p1">When Ara did not do something, it now says so in the conversation. A refused tool call used to end with a friendly answer and nothing else; the refusal is now a line in the turn, so you learn that the thing you asked for was blocked instead of assuming it happened.</p>
+          <p data-i18n="up.4.p2">The first run now downloads a model on machines that used to be told they could not run one.</p>
+          <p data-i18n="up.4.p3">The Arabic interface no longer carries English inside it, and a release build refuses to start from a tree nobody checked.</p>
           <p data-i18n="up.4.p4">This work is in design. It is not in the download.</p>
         </article>
       </div>

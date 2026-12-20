@@ -147,7 +147,7 @@ window.ARA_ROUTES = {"en":{"index":"../","limits":"../limits.html"},"ar":{"index
   <section class="wrap section">
     <h2 data-i18n="lim.h2">边界</h2>
     <ul class="limits">
-      <li data-i18n="lim.1">版本 0.4.5。年轻的软件：请预期毛边，遇到意外时读日志。</li>
+      <li data-i18n="lim.1">版本 0.4.6。年轻的软件：请预期毛边，遇到意外时读日志。</li>
       <li data-i18n="lim.2">已发布 Linux x86_64 构建。Windows x86_64 下载用 mingw-w64 交叉编译；它还没有在真实的 Windows 上运行过，也还没有在任何人的自己电脑上运行过。</li>
       <li data-i18n="lim.3">不包含模型。质量与速度取决于模型，而不是 Ara；本页不发布任何基准测试。</li>
       <li data-i18n="lim.4">Telegram 小程序需要一条公网隧道。Ara 可以替你安装 cloudflared，但它会先给你看确切的文件和校验和，未经你同意不安装任何东西。</li>
@@ -187,7 +187,7 @@ window.ARA_ROUTES = {"en":{"index":"../","limits":"../limits.html"},"ar":{"index
         <p class="dl-wait" data-asset-wait="windows" data-i18n="dl.wait">此文件尚未发布。发布后会连同校验和显示在这里。</p>
         <div class="code small" data-code="win-verify"></div>
         <div class="code small" data-code="win-run"></div>
-        <p class="hint warn" data-i18n="dl.winwarn">在 Linux 上用 mingw-w64 交叉编译。尚未在真实的 Windows 上运行：此前的构建只在 Wine 下启动过，而 Wine 不是 Windows。对这个文件做过的事：在编译出的 exe 上扫描形似密钥的字符串，以及下载后与已发布的 sha256 比对。</p>
+        <p class="hint warn" data-i18n="dl.winwarn">在真实的 Windows 上运行过：本版本线的 Windows 构建在 GitHub Actions windows-latest 运行器上用 MSVC 工具链测试了两次——下载了模型、启动了服务器、真实回答了一轮对话，分别用时 95.2 秒和 57.1 秒，并对照已签名的检查点验证了审计链。但那两次运行针对的是 6df3546 和 9f98e5b 两个树，不是这个压缩包里的提交：你下载的文件是在 Linux 上用 mingw-w64 交叉编译的，这个具体的二进制文件没有在 Windows 上运行过。</p>
       </article>
     </div>
     <p class="note" data-i18n="dl.note">每个版本都由同一份源码构建，作为单个文件发布，而不是安装程序。没有构建步骤，没有包管理器，不会向你的系统添加任何东西。</p>

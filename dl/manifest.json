@@ -5,22 +5,22 @@
   "key_id": "850d06628e5c958a",
   "artifacts": [
     {
-      "version": "0.4.5",
+      "version": "0.4.6",
       "os": "linux",
       "arch": "x86_64",
-      "url": "https://ara-ai-dev.github.io/ara-site/dl/ara-v0.4.5-linux-x86_64.tar.gz",
-      "sha256": "e6042cd070ac02a5e4dd429775cbca020e6f8ad2223c6f2026c45ea9dae29374",
-      "bytes": 6588528,
+      "url": "https://ara-ai-dev.github.io/ara-site/dl/ara-v0.4.6-linux-x86_64.tar.gz",
+      "sha256": "787e8f6ecfb138e6ea0c727b0b0ab4011fac3ceda43c105b5662dcf60430732f",
+      "bytes": 6685548,
       "packaging": "tar.gz",
       "min_from": null
     },
     {
-      "version": "0.4.5",
+      "version": "0.4.6",
       "os": "windows",
       "arch": "x86_64",
-      "url": "https://ara-ai-dev.github.io/ara-site/dl/ara-v0.4.5-windows-x86_64.zip",
-      "sha256": "c99f63187e5523fe928734d727edbd7f84e6f9e9f720e1335fa525b5fa1f39e0",
-      "bytes": 6391781,
+      "url": "https://ara-ai-dev.github.io/ara-site/dl/ara-v0.4.6-windows-x86_64.zip",
+      "sha256": "1cb0bf6423f4a49914ad1f88beb2bafc035aafa2446a8a1d83a9f2ebda0ace89",
+      "bytes": 6481961,
       "packaging": "zip",
       "min_from": null
     }

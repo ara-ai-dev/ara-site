@@ -79,8 +79,8 @@
    "applicationCategory": "DeveloperApplication",
    "applicationSubCategory": "AI agent",
    "operatingSystem": "Linux x86_64",
-   "softwareVersion": "0.4.5",
-   "downloadUrl": "https://ara-ai-dev.github.io/ara-site/dl/ara-v0.4.5-linux-x86_64.tar.gz",
+   "softwareVersion": "0.4.6",
+   "downloadUrl": "https://ara-ai-dev.github.io/ara-site/dl/ara-v0.4.6-linux-x86_64.tar.gz",
    "softwareHelp": "https://ara-ai-dev.github.io/ara-site/limits.html",
    "isAccessibleForFree": true,
    "offers": {
@@ -260,11 +260,11 @@ window.ARA_ROUTES = {"en":{"index":"../","limits":"../limits.html"},"ar":{"index
   <section class="sec" id="download">
     <div class="wrap">
       <div class="sec-head"><h2 class="label sc" data-i18n="dl.label">Descargar</h2></div>
-      <p class="dl-state" data-i18n="dl.state">Ya está v0.4.5. Los archivos de Linux y Windows están listos; el archivo de macOS todavía no se publica.</p>
+      <p class="dl-state" data-i18n="dl.state">Ya está v0.4.6. Los archivos de Linux y Windows están listos; el archivo de macOS todavía no se publica.</p>
       <p class="dl-what" data-i18n="dl.what">Ara puede ejecutar el modelo en tu equipo y guarda el registro de auditoría localmente. La configuración, las actualizaciones y las herramientas de red pueden usar Internet.</p>
       <p class="dl-what" data-i18n="dl.install">El instalador es solo para Linux x86_64. Comprueba el archivo contra su suma publicada antes de descomprimir nada, instala en <bdi dir="ltr">~/.local</bdi> e imprime la línea de PATH si la necesita. El primer arranque no hace ninguna pregunta técnica: lee la máquina, nombra el único modelo que encaja con su tamaño y los minutos que tardará, y lo instala cuando pulsas el botón.</p>
       <p class="dl-made" data-i18n="dl.made">Esta versión se construyó y verificó en una máquina de desarrollo, no con el conducto de CI, que está bloqueado en la cuenta del proyecto. Lo que se comprobó en su lugar: la suite completa ejecutada en local, el ancho de banda de memoria medido en esta máquina y el techo impreso a partir de él, el binario ejecutado con un modelo denso y con un archivo de mezcla de expertos, y este mismo archivo descargado desde esta página, con su hash comparado, descomprimido y ejecutado de nuevo.</p>
-      <div class="dl-what dl-steps" data-i18n="dl.winsteps"><ol><li>Descarga ara-v0.4.5-windows-x86_64.zip y su .sha256 de esta página.</li><li>Compruébalo: <code>Get-FileHash .\ara-v0.4.5-windows-x86_64.zip -Algorithm SHA256</code>, y compara con el hash publicado.</li><li>Descomprímelo: clic derecho, Extract All, o <code>Expand-Archive .\ara-v0.4.5-windows-x86_64.zip -DestinationPath ara</code></li><li>Abre Terminal o PowerShell en esa carpeta y ejecuta <code>.\ara.exe</code>. La primera ejecución lee la máquina y ofrece el único modelo que encaja, con un botón.</li><li>Windows probablemente dirá "Windows protected your PC" porque el exe no está firmado. More info y luego Run anyway.</li><li>Opcional: añade esa carpeta al PATH para ejecutar ara desde cualquier sitio.</li></ol></div>
+      <div class="dl-what dl-steps" data-i18n="dl.winsteps"><ol><li>Descarga ara-v0.4.6-windows-x86_64.zip y su .sha256 de esta página.</li><li>Compruébalo: <code>Get-FileHash .\ara-v0.4.6-windows-x86_64.zip -Algorithm SHA256</code>, y compara con el hash publicado.</li><li>Descomprímelo: clic derecho, Extract All, o <code>Expand-Archive .\ara-v0.4.6-windows-x86_64.zip -DestinationPath ara</code></li><li>Abre Terminal o PowerShell en esa carpeta y ejecuta <code>.\ara.exe</code>. La primera ejecución lee la máquina y ofrece el único modelo que encaja, con un botón.</li><li>Windows probablemente dirá "Windows protected your PC" porque el exe no está firmado. More info y luego Run anyway.</li><li>Opcional: añade esa carpeta al PATH para ejecutar ara desde cualquier sitio.</li></ol></div>
       <div class="dl-row" data-dl-row></div>
       <div class="dl-hash" data-dl-hash></div>
       <div class="dl-prev" data-dl-prev hidden></div>
@@ -289,47 +289,47 @@ window.ARA_ROUTES = {"en":{"index":"../","limits":"../limits.html"},"ar":{"index
       <div class="cards two">
         <article class="card">
           <div class="upd-head">
-            <h3 data-i18n="up.2.t">0.4.4: habilidades que llegan al modelo</h3>
-            <span class="upd-tag" data-i18n="up.2.tag">0.4.4</span>
+            <h3 data-i18n="up.2.t">0.4.5 - la página dice lo que es cierto</h3>
+            <span class="upd-tag" data-i18n="up.2.tag">0.4.5</span>
           </div>
-          <p data-i18n="up.2.p1">Instalar una habilidad ahora cambia lo que Ara sabe hacer. Enumera las que tienes - una línea cada una, cuándo usarla y dónde vive -, lee la que encaja cuando la necesita y trabaja con ella. Si la desactivas, esas instrucciones dejan de llegar al modelo. Antes, una habilidad se instalaba y nunca se usaba.</p>
-          <p data-i18n="up.2.p2">La tienda solo ofrece lo que esta versión puede usar. Cuando un complemento necesita un Ara más nuevo, la fila se queda y dice qué versión necesita, en vez de fallar al final de la instalación.</p>
-          <p data-i18n="up.2.p3">La tarjeta de permisos dice ahora qué significa cada permiso en el idioma de la propia interfaz, el árabe incluido, y no en inglés bajo un título traducido.</p>
-          <p data-i18n="up.2.p4">La comprobación que impide que una clave llegue a una versión publicada ahora busca una clave entera, no unas letras que aparecen por casualidad dentro de una palabra, y se ejecuta sobre el archivo recién compilado.</p>
+          <p data-i18n="up.2.p1">La interfaz está en inglés, árabe y español en el ordenador, se elige en Ajustes y la elección se mantiene. En el teléfono está en nueve idiomas.</p>
+          <p data-i18n="up.2.p2">La frase sobre el proveedor en Inicio ahora nombra lo que de verdad viaja: lo que Ara recuerda de usted, el archivo del proyecto, los fragmentos de conversaciones anteriores que responden a esto, la lista de habilidades instaladas y lo que lea una herramienta. Sus permisos y su registro de decisiones se quedan en esta máquina. Es la corrección de una afirmación que el producto hacía, no un cambio de redacción.</p>
+          <p data-i18n="up.2.p3">La fila de una habilidad dice activada o desactivada, no en marcha, y muestra los archivos que lee en lugar de ofrecer un Comprobar que solo podía fallar. Quitar una habilidad ya no afirma que se detuvo un proceso. El formulario de conexión muestra la ruta de prueba del propio ajuste, así que probar un Ollama que funciona ya no falla. Permisos dice una sola cosa en un solo sitio.</p>
+          <p data-i18n="up.2.p4">El ordenador y el teléfono salen de un mismo commit del núcleo: 6e1399f.</p>
         </article>
         <article class="card">
           <div class="upd-head">
-            <h3 data-i18n="up.3.t">0.4.2: las negativas que se ven</h3>
-            <span class="upd-tag" data-i18n="up.3.tag">0.4.2</span>
+            <h3 data-i18n="up.3.t">0.4.4: habilidades que llegan al modelo</h3>
+            <span class="upd-tag" data-i18n="up.3.tag">0.4.4</span>
           </div>
-          <p data-i18n="up.3.p1">Cuando Ara no hizo algo, ahora lo dice en la conversación. Una llamada a una herramienta rechazada antes terminaba con una respuesta amable y nada más; ahora la negativa es una línea del turno, así que te enteras de que lo que pediste quedó bloqueado en vez de suponer que ocurrió.</p>
-          <p data-i18n="up.3.p2">El primer arranque ahora descarga un modelo en máquinas a las que antes se les decía que no podían ejecutar uno.</p>
-          <p data-i18n="up.3.p3">La interfaz árabe ya no lleva inglés dentro, y una compilación de versión se niega a empezar desde un árbol que nadie revisó.</p>
+          <p data-i18n="up.3.p1">Instalar una habilidad ahora cambia lo que Ara sabe hacer. Enumera las que tienes - una línea cada una, cuándo usarla y dónde vive -, lee la que encaja cuando la necesita y trabaja con ella. Si la desactivas, esas instrucciones dejan de llegar al modelo. Antes, una habilidad se instalaba y nunca se usaba.</p>
+          <p data-i18n="up.3.p2">La tienda solo ofrece lo que esta versión puede usar. Cuando un complemento necesita un Ara más nuevo, la fila se queda y dice qué versión necesita, en vez de fallar al final de la instalación.</p>
+          <p data-i18n="up.3.p3">La tarjeta de permisos dice ahora qué significa cada permiso en el idioma de la propia interfaz, el árabe incluido, y no en inglés bajo un título traducido.</p>
         </article>
         <article class="card">
           <div class="upd-head">
-            <h3 data-i18n="up.4.t">Descubrimiento de vulnerabilidades</h3>
-            <span class="upd-tag" data-i18n="up.4.tag">Sin publicar</span>
+            <h3 data-i18n="up.4.t">0.4.2: las negativas que se ven</h3>
+            <span class="upd-tag" data-i18n="up.4.tag">0.4.2</span>
           </div>
-          <p data-i18n="up.4.p1">Ara llevará un registro de decisiones en lugar de una lista de hallazgos. Cada hipótesis que forme estará en uno de cuatro estados: actuar, reunir, esperar o escalar a ti.</p>
-          <p data-i18n="up.4.p2">La confianza vendrá de lo que se ejecutó de verdad, no de lo que el modelo afirma sobre sí mismo.</p>
-          <p data-i18n="up.4.p3">Nada se llamará resultado hasta que un paso separado intente matarlo y falle.</p>
+          <p data-i18n="up.4.p1">Cuando Ara no hizo algo, ahora lo dice en la conversación. Una llamada a una herramienta rechazada antes terminaba con una respuesta amable y nada más; ahora la negativa es una línea del turno, así que te enteras de que lo que pediste quedó bloqueado en vez de suponer que ocurrió.</p>
+          <p data-i18n="up.4.p2">El primer arranque ahora descarga un modelo en máquinas a las que antes se les decía que no podían ejecutar uno.</p>
+          <p data-i18n="up.4.p3">La interfaz árabe ya no lleva inglés dentro, y una compilación de versión se niega a empezar desde un árbol que nadie revisó.</p>
         </article>
         <article class="card">
           <div class="upd-head">
-            <h3 data-i18n="up.4.t">Descubrimiento de vulnerabilidades</h3>
-            <span class="upd-tag pending" data-i18n="up.4.tag">Sin publicar</span>
+            <h3 data-i18n="up.4.t">0.4.2: las negativas que se ven</h3>
+            <span class="upd-tag pending" data-i18n="up.4.tag">0.4.2</span>
           </div>
-          <p data-i18n="up.4.p1">Ara llevará un registro de decisiones en lugar de una lista de hallazgos. Cada hipótesis que forme estará en uno de cuatro estados: actuar, reunir, esperar o escalar a ti.</p>
-          <p data-i18n="up.4.p2">La confianza vendrá de lo que se ejecutó de verdad, no de lo que el modelo afirma sobre sí mismo.</p>
-          <p data-i18n="up.4.p3">Nada se llamará resultado hasta que un paso separado intente matarlo y falle.</p>
-          <p data-i18n="up.4.p4">Este trabajo está en diseño. No está en la descarga.</p>
+          <p data-i18n="up.4.p1">Cuando Ara no hizo algo, ahora lo dice en la conversación. Una llamada a una herramienta rechazada antes terminaba con una respuesta amable y nada más; ahora la negativa es una línea del turno, así que te enteras de que lo que pediste quedó bloqueado en vez de suponer que ocurrió.</p>
+          <p data-i18n="up.4.p2">El primer arranque ahora descarga un modelo en máquinas a las que antes se les decía que no podían ejecutar uno.</p>
+          <p data-i18n="up.4.p3">La interfaz árabe ya no lleva inglés dentro, y una compilación de versión se niega a empezar desde un árbol que nadie revisó.</p>
+          <p data-i18n="up.4.p4">This work is in design. It is not in the download.</p>
         </article>
       </div>
     </div>
     <div class="wrap-wide shot updshot">
       <div class="frame"><img alt="The Store: search, seven real add-ons, and each one shows its permissions before it installs." data-shot="image" data-i18n-alt="up.1.imgalt" loading="lazy" decoding="async"></div>
-      <p class="cap"><i aria-hidden="true"></i><span data-i18n="up.4.imgcap">La tienda: búsqueda, siete complementos reales, y cada uno muestra sus permisos antes de instalarse.</span></p>
+      <p class="cap"><i aria-hidden="true"></i><span data-i18n="up.4.imgcap">The Store: search, seven real add-ons, and each one shows its permissions before it installs.</span></p>
     </div>
   </section>
 

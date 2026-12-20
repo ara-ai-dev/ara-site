@@ -79,8 +79,8 @@
    "applicationCategory": "DeveloperApplication",
    "applicationSubCategory": "AI agent",
    "operatingSystem": "Linux x86_64",
-   "softwareVersion": "0.4.5",
-   "downloadUrl": "https://ara-ai-dev.github.io/ara-site/dl/ara-v0.4.5-linux-x86_64.tar.gz",
+   "softwareVersion": "0.4.6",
+   "downloadUrl": "https://ara-ai-dev.github.io/ara-site/dl/ara-v0.4.6-linux-x86_64.tar.gz",
    "softwareHelp": "https://ara-ai-dev.github.io/ara-site/limits.html",
    "isAccessibleForFree": true,
    "offers": {
@@ -260,11 +260,11 @@ window.ARA_ROUTES = {"en":{"index":"../","limits":"../limits.html"},"ar":{"index
   <section class="sec" id="download">
     <div class="wrap">
       <div class="sec-head"><h2 class="label sc" data-i18n="dl.label">İndir</h2></div>
-      <p class="dl-state" data-i18n="dl.state">v0.4.5 çıktı. Linux ve Windows dosyaları hazır; macOS dosyası henüz yayımlanmadı.</p>
+      <p class="dl-state" data-i18n="dl.state">v0.4.6 çıktı. Linux ve Windows dosyaları hazır; macOS dosyası henüz yayımlanmadı.</p>
       <p class="dl-what" data-i18n="dl.what">Ara modeli cihazınızda çalıştırabilir ve denetim kaydını yerel olarak tutar. Kurulum, güncelleme kontrolleri ve ağ araçları ağ bağlantısı kullanabilir.</p>
       <p class="dl-what" data-i18n="dl.install">Kurulum yalnızca Linux x86_64 içindir. Herhangi bir şeyi açmadan önce dosyayı yayımlanmış sağlama toplamıyla denetler, <bdi dir="ltr">~/.local</bdi> içine kurar ve gerekirse PATH satırını yazdırır. İlk çalıştırma teknik hiçbir şey sormaz: makineyi okur, sığan tek modeli boyutu ve sürecek dakikalarla adlandırır ve düğmeye bastığınızda kurar.</p>
       <p class="dl-made" data-i18n="dl.made">Bu sürüm CI hattında değil, bir geliştirme makinesinde derlendi ve doğrulandı; hat projenin hesabında takılı. Onun yerine kontrol edilenler: test paketinin tamamının yerelde çalıştırılması, bu makinede bellek bant genişliğinin ölçülmesi ve tavanın ondan yazılması, ikili dosyanın yoğun bir modelde ve bir uzman karışımı dosyasında çalıştırılması, ve bu dosyanın bu sayfadan geri indirilip özetinin karşılaştırılması, açılması ve yeniden çalıştırılması.</p>
-      <div class="dl-what dl-steps" data-i18n="dl.winsteps"><ol><li>ara-v0.4.5-windows-x86_64.zip ve .sha256 dosyasını bu sayfadan indirin.</li><li>Doğrulayın: <code>Get-FileHash .\ara-v0.4.5-windows-x86_64.zip -Algorithm SHA256</code> ve yayımlanan özetle karşılaştırın.</li><li>Açın: sağ tık, Extract All, ya da <code>Expand-Archive .\ara-v0.4.5-windows-x86_64.zip -DestinationPath ara</code></li><li>O klasörde Terminal veya PowerShell açın ve <code>.\ara.exe</code> çalıştırın. İlk çalıştırma makineyi okur ve sığan tek modeli tek düğmeyle önerir.</li><li>Windows, exe imzasız olduğu için büyük olasılıkla "Windows protected your PC" der. More info, sonra Run anyway.</li><li>İsteğe bağlı: ara'yı her yerden çalıştırmak için o klasörü PATH'e ekleyin.</li></ol></div>
+      <div class="dl-what dl-steps" data-i18n="dl.winsteps"><ol><li>ara-v0.4.6-windows-x86_64.zip ve .sha256 dosyasını bu sayfadan indirin.</li><li>Doğrulayın: <code>Get-FileHash .\ara-v0.4.6-windows-x86_64.zip -Algorithm SHA256</code> ve yayımlanan özetle karşılaştırın.</li><li>Açın: sağ tık, Extract All, ya da <code>Expand-Archive .\ara-v0.4.6-windows-x86_64.zip -DestinationPath ara</code></li><li>O klasörde Terminal veya PowerShell açın ve <code>.\ara.exe</code> çalıştırın. İlk çalıştırma makineyi okur ve sığan tek modeli tek düğmeyle önerir.</li><li>Windows, exe imzasız olduğu için büyük olasılıkla "Windows protected your PC" der. More info, sonra Run anyway.</li><li>İsteğe bağlı: ara'yı her yerden çalıştırmak için o klasörü PATH'e ekleyin.</li></ol></div>
       <div class="dl-row" data-dl-row></div>
       <div class="dl-hash" data-dl-hash></div>
       <div class="dl-prev" data-dl-prev hidden></div>
@@ -289,47 +289,47 @@ window.ARA_ROUTES = {"en":{"index":"../","limits":"../limits.html"},"ar":{"index
       <div class="cards two">
         <article class="card">
           <div class="upd-head">
-            <h3 data-i18n="up.2.t">0.4.4: modele ulaşan yetenekler</h3>
-            <span class="upd-tag" data-i18n="up.2.tag">0.4.4</span>
+            <h3 data-i18n="up.2.t">0.4.5 - sayfa doğru olanı söylüyor</h3>
+            <span class="upd-tag" data-i18n="up.2.tag">0.4.5</span>
           </div>
-          <p data-i18n="up.2.p1">Bir yetenek kurmak artık Ara'nın ne yapabildiğini değiştiriyor. Elinizdeki yetenekleri listeliyor - her biri tek satır, ne zaman kullanılacağı ve nerede durduğu - işe uyanı okuyup onunla çalışıyor. Kapatın, o yönergeler modele ulaşmayı bırakıyor. Bundan önce yetenek kuruluyor ama hiç kullanılmıyordu.</p>
-          <p data-i18n="up.2.p2">Mağaza yalnızca bu sürümün kullanabildiğini öneriyor. Bir eklenti daha yeni bir Ara gerektiriyorsa satır kalıyor ve hangi sürümü gerektirdiğini söylüyor; kurulumun sonunda başarısız olmuyor.</p>
-          <p data-i18n="up.2.p3">İzin kartı artık her iznin ne anlama geldiğini arayüzün kendi dilinde söylüyor, Arapça dahil; çevrilmiş bir başlığın altında İngilizce değil.</p>
-          <p data-i18n="up.2.p4">Bir anahtarın sürüme sızmasını engelleyen denetim artık bir sözcüğün içine denk gelen birkaç harfi değil, anahtarın kendisini arıyor ve yeni derlenen dosya üzerinde çalışıyor.</p>
+          <p data-i18n="up.2.p1">Arayüz masaüstünde İngilizce, Arapça ve İspanyolca; Ayarlar'dan seçiliyor ve seçim kalıcı. Telefonda dokuz dilde.</p>
+          <p data-i18n="up.2.p2">Ana sayfadaki sağlayıcı cümlesi artık gerçekten neyin gittiğini söylüyor: Ara'nın sizinle ilgili hatırladıkları, proje dosyası, bu soruyu yanıtlamak için önceki konuşmalardan alınan bölümler, kurulu yeteneklerin listesi ve bir aracın okuduğu her şey. İzinleriniz ve karar kaydınız bu makinede kalır. Bu, ürünün verdiği bir sözün düzeltilmesi; bir ifade değişikliği değil.</p>
+          <p data-i18n="up.2.p3">Yetenek satırı artık "çalışıyor" değil açık ya da kapalı diyor ve yalnızca başarısız olabilecek bir Denetle düğmesi yerine okuduğu dosyaları gösteriyor. Bir yeteneği kaldırmak artık bir sürecin durdurulduğunu söylemiyor. Bağlantı formu hazır ayarın kendi test yolunu gösteriyor, böylece çalışan bir Ollama'yı test etmek artık başarısız olmuyor. İzinler tek şeyi tek yerde söylüyor.</p>
+          <p data-i18n="up.2.p4">Masaüstü ve telefon aynı çekirdek sürümünden geliyor: 6e1399f.</p>
         </article>
         <article class="card">
           <div class="upd-head">
-            <h3 data-i18n="up.3.t">0.4.2: görebildiğiniz retler</h3>
-            <span class="upd-tag" data-i18n="up.3.tag">0.4.2</span>
+            <h3 data-i18n="up.3.t">0.4.4: modele ulaşan yetenekler</h3>
+            <span class="upd-tag" data-i18n="up.3.tag">0.4.4</span>
           </div>
-          <p data-i18n="up.3.p1">Ara bir şeyi yapmadığında artık bunu sohbette söylüyor. Reddedilen bir araç çağrısı eskiden yalnızca dostça bir yanıtla bitiyordu; ret artık turun içinde bir satır, böylece istediğiniz şeyin engellendiğini öğreniyorsunuz, olduğunu varsaymıyorsunuz.</p>
-          <p data-i18n="up.3.p2">İlk çalıştırma, eskiden model çalıştıramayacağı söylenen makinelerde artık bir model indiriyor.</p>
-          <p data-i18n="up.3.p3">Arapça arayüzde artık içinde İngilizce yok ve sürüm derlemesi kimsenin denetlemediği bir ağaçtan başlamayı reddediyor.</p>
+          <p data-i18n="up.3.p1">Bir yetenek kurmak artık Ara'nın ne yapabildiğini değiştiriyor. Elinizdeki yetenekleri listeliyor - her biri tek satır, ne zaman kullanılacağı ve nerede durduğu - işe uyanı okuyup onunla çalışıyor. Kapatın, o yönergeler modele ulaşmayı bırakıyor. Bundan önce yetenek kuruluyor ama hiç kullanılmıyordu.</p>
+          <p data-i18n="up.3.p2">Mağaza yalnızca bu sürümün kullanabildiğini öneriyor. Bir eklenti daha yeni bir Ara gerektiriyorsa satır kalıyor ve hangi sürümü gerektirdiğini söylüyor; kurulumun sonunda başarısız olmuyor.</p>
+          <p data-i18n="up.3.p3">İzin kartı artık her iznin ne anlama geldiğini arayüzün kendi dilinde söylüyor, Arapça dahil; çevrilmiş bir başlığın altında İngilizce değil.</p>
         </article>
         <article class="card">
           <div class="upd-head">
-            <h3 data-i18n="up.4.t">Güvenlik açığı keşfi</h3>
-            <span class="upd-tag" data-i18n="up.4.tag">Henüz yayımlanmadı</span>
+            <h3 data-i18n="up.4.t">0.4.2: görebildiğiniz retler</h3>
+            <span class="upd-tag" data-i18n="up.4.tag">0.4.2</span>
           </div>
-          <p data-i18n="up.4.p1">Ara, bulgu listesi yerine bir karar defteri tutacak. Kurduğu her hipotez dört durumdan birinde olacak: eyleme geç, topla, bekle ya da sana yükselt.</p>
-          <p data-i18n="up.4.p2">Güven, modelin kendisi hakkında iddia ettiğinden değil, gerçekten yürütülen şeyden gelecek.</p>
-          <p data-i18n="up.4.p3">Ayrı bir geçiş onu öldürmeyi deneyip başarısız olmadan hiçbir şeye sonuç denmeyecek.</p>
+          <p data-i18n="up.4.p1">Ara bir şeyi yapmadığında artık bunu sohbette söylüyor. Reddedilen bir araç çağrısı eskiden yalnızca dostça bir yanıtla bitiyordu; ret artık turun içinde bir satır, böylece istediğiniz şeyin engellendiğini öğreniyorsunuz, olduğunu varsaymıyorsunuz.</p>
+          <p data-i18n="up.4.p2">İlk çalıştırma, eskiden model çalıştıramayacağı söylenen makinelerde artık bir model indiriyor.</p>
+          <p data-i18n="up.4.p3">Arapça arayüzde artık içinde İngilizce yok ve sürüm derlemesi kimsenin denetlemediği bir ağaçtan başlamayı reddediyor.</p>
         </article>
         <article class="card">
           <div class="upd-head">
-            <h3 data-i18n="up.4.t">Güvenlik açığı keşfi</h3>
-            <span class="upd-tag pending" data-i18n="up.4.tag">Henüz yayımlanmadı</span>
+            <h3 data-i18n="up.4.t">0.4.2: görebildiğiniz retler</h3>
+            <span class="upd-tag pending" data-i18n="up.4.tag">0.4.2</span>
           </div>
-          <p data-i18n="up.4.p1">Ara, bulgu listesi yerine bir karar defteri tutacak. Kurduğu her hipotez dört durumdan birinde olacak: eyleme geç, topla, bekle ya da sana yükselt.</p>
-          <p data-i18n="up.4.p2">Güven, modelin kendisi hakkında iddia ettiğinden değil, gerçekten yürütülen şeyden gelecek.</p>
-          <p data-i18n="up.4.p3">Ayrı bir geçiş onu öldürmeyi deneyip başarısız olmadan hiçbir şeye sonuç denmeyecek.</p>
-          <p data-i18n="up.4.p4">Bu çalışma tasarım aşamasında. İndirmede yok.</p>
+          <p data-i18n="up.4.p1">Ara bir şeyi yapmadığında artık bunu sohbette söylüyor. Reddedilen bir araç çağrısı eskiden yalnızca dostça bir yanıtla bitiyordu; ret artık turun içinde bir satır, böylece istediğiniz şeyin engellendiğini öğreniyorsunuz, olduğunu varsaymıyorsunuz.</p>
+          <p data-i18n="up.4.p2">İlk çalıştırma, eskiden model çalıştıramayacağı söylenen makinelerde artık bir model indiriyor.</p>
+          <p data-i18n="up.4.p3">Arapça arayüzde artık içinde İngilizce yok ve sürüm derlemesi kimsenin denetlemediği bir ağaçtan başlamayı reddediyor.</p>
+          <p data-i18n="up.4.p4">This work is in design. It is not in the download.</p>
         </article>
       </div>
     </div>
     <div class="wrap-wide shot updshot">
       <div class="frame"><img alt="The Store: search, seven real add-ons, and each one shows its permissions before it installs." data-shot="image" data-i18n-alt="up.1.imgalt" loading="lazy" decoding="async"></div>
-      <p class="cap"><i aria-hidden="true"></i><span data-i18n="up.4.imgcap">Mağaza: arama, yedi gerçek eklenti ve her biri kurulmadan önce izinlerini gösteriyor.</span></p>
+      <p class="cap"><i aria-hidden="true"></i><span data-i18n="up.4.imgcap">The Store: search, seven real add-ons, and each one shows its permissions before it installs.</span></p>
     </div>
   </section>
 

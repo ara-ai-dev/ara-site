@@ -1,7 +1,7 @@
 {
   "schema": 1,
   "revoked": [],
-  "updated": "2026-12-20T08:02:43Z",
+  "updated": "2026-12-20T08:04:25Z",
   "addons": [
     {
       "id": "adb",
@@ -327,6 +327,146 @@
       }
     },
     {
+      "id": "github-mcp",
+      "name": "GitHub",
+      "summary": "Issues, pull requests, code search and file reads through GitHub's own MCP server.",
+      "description": "GitHub's MCP server: repositories, issues, pull requests, code search and file contents, with a personal access token. Needs Node.js 18 or newer with npx on your PATH.",
+      "author": "Ara project",
+      "version": "1.0.2",
+      "homepage": "https://github.com/ara-ai-dev/ara",
+      "license": "MIT",
+      "kind": "tool",
+      "permissions": {
+        "files_read": [
+          "~",
+          "/usr",
+          "/lib",
+          "/lib64",
+          "/etc",
+          "/proc",
+          "/dev",
+          "/tmp",
+          "/run",
+          "/sys"
+        ],
+        "files_write": [
+          "~/.npm",
+          "/tmp",
+          "/dev"
+        ],
+        "network": [
+          "*"
+        ],
+        "commands": [
+          "npx",
+          "node"
+        ]
+      },
+      "artifacts": [
+        {
+          "os": "linux",
+          "arch": "x86_64",
+          "url": "https://ara-ai-dev.github.io/ara-site/addons/dl/github-mcp-1.0.2.tar.gz",
+          "sha256": "6ff351ead78d13ab34ab7c91a13da31e6adf99f3b743021c5a91f0526f73c0e6",
+          "size": 1883
+        },
+        {
+          "os": "linux",
+          "arch": "aarch64",
+          "url": "https://ara-ai-dev.github.io/ara-site/addons/dl/github-mcp-1.0.2.tar.gz",
+          "sha256": "6ff351ead78d13ab34ab7c91a13da31e6adf99f3b743021c5a91f0526f73c0e6",
+          "size": 1883
+        },
+        {
+          "os": "windows",
+          "arch": "x86_64",
+          "url": "https://ara-ai-dev.github.io/ara-site/addons/dl/github-mcp-1.0.2.tar.gz",
+          "sha256": "6ff351ead78d13ab34ab7c91a13da31e6adf99f3b743021c5a91f0526f73c0e6",
+          "size": 1883
+        },
+        {
+          "os": "macos",
+          "arch": "x86_64",
+          "url": "https://ara-ai-dev.github.io/ara-site/addons/dl/github-mcp-1.0.2.tar.gz",
+          "sha256": "6ff351ead78d13ab34ab7c91a13da31e6adf99f3b743021c5a91f0526f73c0e6",
+          "size": 1883
+        },
+        {
+          "os": "macos",
+          "arch": "aarch64",
+          "url": "https://ara-ai-dev.github.io/ara-site/addons/dl/github-mcp-1.0.2.tar.gz",
+          "sha256": "6ff351ead78d13ab34ab7c91a13da31e6adf99f3b743021c5a91f0526f73c0e6",
+          "size": 1883
+        }
+      ],
+      "section": "developer",
+      "sentence": "Reads and updates your GitHub issues, pull requests and code.",
+      "sentence_ar": "يقرأ قضايا GitHub وطلبات الدمج والشيفرة ويحدّثها.",
+      "reads": "Repositories, issues, pull requests and files the token can see.",
+      "reads_ar": "المستودعات والقضايا وطلبات الدمج والملفات التي يراها الرمز.",
+      "changes": "Creates issues, comments, branches and pull requests.",
+      "changes_ar": "ينشئ القضايا والتعليقات والفروع وطلبات الدمج.",
+      "needs_ar": "يحتاج حساب GitHub ورمز وصول شخصيًا تحدد صلاحياته.",
+      "tags": [
+        "GitHub",
+        "قضايا",
+        "طلبات دمج"
+      ],
+      "tags_ar": [
+        "GitHub",
+        "قضايا",
+        "طلبات دمج"
+      ],
+      "examples": [
+        "ما القضايا المفتوحة في هذا المستودع؟",
+        "علّق على طلب الدمج رقم 42"
+      ],
+      "examples_ar": [
+        "ما القضايا المفتوحة في هذا المستودع؟",
+        "علّق على طلب الدمج رقم 42"
+      ],
+      "limits": [
+        "What it can do is exactly what the token allows.",
+        "It does not run CI or merge on its own unless the token allows it."
+      ],
+      "limits_ar": [
+        "ما يستطيعه هو ما يسمح به الرمز بالضبط.",
+        "لا يشغّل التكامل المستمر ولا يدمج من تلقاء نفسه إلا إذا سمح الرمز."
+      ],
+      "needs_account": true,
+      "needs_keys": [
+        "GITHUB_PERSONAL_ACCESS_TOKEN"
+      ],
+      "offline": false,
+      "runner": "npx",
+      "package": "@modelcontextprotocol/server-github@2025.4.8",
+      "args": [
+        "-y",
+        "@modelcontextprotocol/server-github@2025.4.8"
+      ],
+      "env_keys": [
+        "GITHUB_PERSONAL_ACCESS_TOKEN"
+      ],
+      "requires": [
+        "node"
+      ],
+      "name_ar": "GitHub",
+      "summary_ar": "القضايا وطلبات الدمج والبحث في الشيفرة وقراءة الملفات عبر خادم GitHub الرسمي.",
+      "description_ar": "خادم GitHub: المستودعات والقضايا وطلبات الدمج والبحث في الشيفرة ومحتوى الملفات، برمز وصول شخصي. تحتاج Node.js 18 أو أحدث و npx في PATH.",
+      "author_ar": "مشروع آرا",
+      "permission_ar": {
+        "read:~": "تقرأ الملفات في مجلدك الرئيسي (~) لأن الحزمة تُثبَّت هناك، ولا شيء خارجه.",
+        "read:/usr": "تقرأ برامج النظام في /usr، ومنها node.",
+        "read:/lib": "تقرأ مكتبات النظام في /lib.",
+        "read:/lib64": "تقرأ مكتبات النظام في /lib64.",
+        "read:/etc": "تقرأ إعدادات النظام في /etc، مثل المنطقة الزمنية.",
+        "write:~/.npm": "تكتب في مجلد npx المؤقت ~/.npm، ولا شيء غيره.",
+        "net:*": "تستخدم الشبكة للاتصال بما تطلبه. نظام الحصر لا يستطيع تحديد المضيف، فهذا البند يفتح الشبكة كلها.",
+        "cmd:npx": "تشغّل npx لتنزيل الحزمة وتشغيلها.",
+        "cmd:node": "تشغّل node، وهو ما تعمل به الحزمة."
+      }
+    },
+    {
       "id": "http-probe",
       "name": "HTTP probe",
       "summary": "Send one HTTP request and read the status, headers, redirects and TLS facts.",
@@ -532,6 +672,146 @@
         "write:~": "تكتب الصور تحت مجلدك الرئيسي (~)، ولا شيء خارجها.",
         "cmd:magick": "تشغّل magick من ImageMagick عند الحاجة.",
         "cmd:convert": "تشغّل convert من الإصدارات الأقدم من ImageMagick."
+      }
+    },
+    {
+      "id": "notion",
+      "name": "Notion",
+      "summary": "Read and write Notion pages and databases.",
+      "description": "Notion's MCP server: search, read a page, create and update pages, query a database, through the Notion API. Needs Node.js 18 or newer with npx on your PATH.",
+      "author": "Ara project",
+      "version": "1.0.2",
+      "homepage": "https://github.com/ara-ai-dev/ara",
+      "license": "MIT",
+      "kind": "tool",
+      "permissions": {
+        "files_read": [
+          "~",
+          "/usr",
+          "/lib",
+          "/lib64",
+          "/etc",
+          "/proc",
+          "/dev",
+          "/tmp",
+          "/run",
+          "/sys"
+        ],
+        "files_write": [
+          "~/.npm",
+          "/tmp",
+          "/dev"
+        ],
+        "network": [
+          "*"
+        ],
+        "commands": [
+          "npx",
+          "node"
+        ]
+      },
+      "artifacts": [
+        {
+          "os": "linux",
+          "arch": "x86_64",
+          "url": "https://ara-ai-dev.github.io/ara-site/addons/dl/notion-1.0.2.tar.gz",
+          "sha256": "b093854baed1789e118c94bf4d86a75fdcb5d66e31b649106da0e481aefb061d",
+          "size": 1862
+        },
+        {
+          "os": "linux",
+          "arch": "aarch64",
+          "url": "https://ara-ai-dev.github.io/ara-site/addons/dl/notion-1.0.2.tar.gz",
+          "sha256": "b093854baed1789e118c94bf4d86a75fdcb5d66e31b649106da0e481aefb061d",
+          "size": 1862
+        },
+        {
+          "os": "windows",
+          "arch": "x86_64",
+          "url": "https://ara-ai-dev.github.io/ara-site/addons/dl/notion-1.0.2.tar.gz",
+          "sha256": "b093854baed1789e118c94bf4d86a75fdcb5d66e31b649106da0e481aefb061d",
+          "size": 1862
+        },
+        {
+          "os": "macos",
+          "arch": "x86_64",
+          "url": "https://ara-ai-dev.github.io/ara-site/addons/dl/notion-1.0.2.tar.gz",
+          "sha256": "b093854baed1789e118c94bf4d86a75fdcb5d66e31b649106da0e481aefb061d",
+          "size": 1862
+        },
+        {
+          "os": "macos",
+          "arch": "aarch64",
+          "url": "https://ara-ai-dev.github.io/ara-site/addons/dl/notion-1.0.2.tar.gz",
+          "sha256": "b093854baed1789e118c94bf4d86a75fdcb5d66e31b649106da0e481aefb061d",
+          "size": 1862
+        }
+      ],
+      "section": "everyday",
+      "sentence": "Searches your Notion pages, reads them, and can add a page.",
+      "sentence_ar": "يبحث في صفحات Notion ويقرأها، ويستطيع إضافة صفحة.",
+      "reads": "The pages the integration has been shared with.",
+      "reads_ar": "الصفحات التي شوُرك معها التكامل.",
+      "changes": "Creates pages and appends content.",
+      "changes_ar": "ينشئ الصفحات ويضيف محتوى.",
+      "needs_ar": "يحتاج حساب Notion وتكاملًا داخليًا يعطي رمز وصول، وصفحات مشتركة معه.",
+      "tags": [
+        "ملاحظات",
+        "صفحات",
+        "بحث"
+      ],
+      "tags_ar": [
+        "ملاحظات",
+        "صفحات",
+        "بحث"
+      ],
+      "examples": [
+        "ابحث في Notion عن ملاحظات الاجتماع",
+        "أضف صفحة بعنوان خطة الأسبوع"
+      ],
+      "examples_ar": [
+        "ابحث في Notion عن ملاحظات الاجتماع",
+        "أضف صفحة بعنوان خطة الأسبوع"
+      ],
+      "limits": [
+        "A page is invisible to it until it is shared with the integration.",
+        "Blocks it does not know are read as plain text."
+      ],
+      "limits_ar": [
+        "الصفحة لا تُرى حتى تُشارك مع التكامل.",
+        "الكتل التي لا يعرفها تُقرأ كنص عادي."
+      ],
+      "needs_account": true,
+      "needs_keys": [
+        "NOTION_TOKEN"
+      ],
+      "offline": false,
+      "runner": "npx",
+      "package": "@notionhq/notion-mcp-server@2.7.0",
+      "args": [
+        "-y",
+        "@notionhq/notion-mcp-server@2.7.0"
+      ],
+      "env_keys": [
+        "NOTION_TOKEN"
+      ],
+      "requires": [
+        "node"
+      ],
+      "name_ar": "Notion",
+      "summary_ar": "يقرأ ويكتب صفحات وقواعد Notion.",
+      "description_ar": "خادم Notion: البحث وقراءة صفحة وإنشاء الصفحات وتحديثها والاستعلام عن قاعدة بيانات عبر واجهة Notion. تحتاج Node.js 18 أو أحدث و npx في PATH.",
+      "author_ar": "مشروع آرا",
+      "permission_ar": {
+        "read:~": "تقرأ الملفات في مجلدك الرئيسي (~) لأن الحزمة تُثبَّت هناك، ولا شيء خارجه.",
+        "read:/usr": "تقرأ برامج النظام في /usr، ومنها node.",
+        "read:/lib": "تقرأ مكتبات النظام في /lib.",
+        "read:/lib64": "تقرأ مكتبات النظام في /lib64.",
+        "read:/etc": "تقرأ إعدادات النظام في /etc، مثل المنطقة الزمنية.",
+        "write:~/.npm": "تكتب في مجلد npx المؤقت ~/.npm، ولا شيء غيره.",
+        "net:*": "تستخدم الشبكة للاتصال بما تطلبه. نظام الحصر لا يستطيع تحديد المضيف، فهذا البند يفتح الشبكة كلها.",
+        "cmd:npx": "تشغّل npx لتنزيل الحزمة وتشغيلها.",
+        "cmd:node": "تشغّل node، وهو ما تعمل به الحزمة."
       }
     },
     {
@@ -848,6 +1128,141 @@
       "permission_ar": {
         "read:~": "تقرأ ملفات PDF تحت مجلدك الرئيسي (~). لا تقرأ أي ملف آخر.",
         "cmd:pdftotext": "تشغّل pdftotext إن كان مثبتًا لاستخراج النص؛ وبدونه تقرأ الملف بنفسها."
+      }
+    },
+    {
+      "id": "playwright",
+      "name": "Browse websites for me",
+      "summary": "Opens a website in a real browser, clicks and types, and tells you what is on the page.",
+      "description": "A real browser the agent drives: open a page, click, type, fill and submit a form, download a file, and read what is on screen, including pages behind a sign-in you do yourself. Needs Node.js 18 or newer with npx on your PATH, and a browser download on first use.",
+      "author": "Ara project",
+      "version": "1.0.3",
+      "homepage": "https://github.com/ara-ai-dev/ara",
+      "license": "MIT",
+      "kind": "tool",
+      "permissions": {
+        "files_read": [
+          "~",
+          "/usr",
+          "/lib",
+          "/lib64",
+          "/etc",
+          "/proc",
+          "/dev",
+          "/tmp",
+          "/run",
+          "/sys"
+        ],
+        "files_write": [
+          "~/.npm",
+          "/tmp",
+          "/dev"
+        ],
+        "network": [
+          "*"
+        ],
+        "commands": [
+          "npx",
+          "node"
+        ]
+      },
+      "artifacts": [
+        {
+          "os": "linux",
+          "arch": "x86_64",
+          "url": "https://ara-ai-dev.github.io/ara-site/addons/dl/playwright-1.0.3.tar.gz",
+          "sha256": "80acc4cc47b37ec7afc25707f4458f612e9467e3b4be60ffa07475778adf8feb",
+          "size": 2015
+        },
+        {
+          "os": "linux",
+          "arch": "aarch64",
+          "url": "https://ara-ai-dev.github.io/ara-site/addons/dl/playwright-1.0.3.tar.gz",
+          "sha256": "80acc4cc47b37ec7afc25707f4458f612e9467e3b4be60ffa07475778adf8feb",
+          "size": 2015
+        },
+        {
+          "os": "windows",
+          "arch": "x86_64",
+          "url": "https://ara-ai-dev.github.io/ara-site/addons/dl/playwright-1.0.3.tar.gz",
+          "sha256": "80acc4cc47b37ec7afc25707f4458f612e9467e3b4be60ffa07475778adf8feb",
+          "size": 2015
+        },
+        {
+          "os": "macos",
+          "arch": "x86_64",
+          "url": "https://ara-ai-dev.github.io/ara-site/addons/dl/playwright-1.0.3.tar.gz",
+          "sha256": "80acc4cc47b37ec7afc25707f4458f612e9467e3b4be60ffa07475778adf8feb",
+          "size": 2015
+        },
+        {
+          "os": "macos",
+          "arch": "aarch64",
+          "url": "https://ara-ai-dev.github.io/ara-site/addons/dl/playwright-1.0.3.tar.gz",
+          "sha256": "80acc4cc47b37ec7afc25707f4458f612e9467e3b4be60ffa07475778adf8feb",
+          "size": 2015
+        }
+      ],
+      "section": "everyday",
+      "sentence": "Browses a website for you in a real browser: open a page, click, fill a form, read what is on screen.",
+      "sentence_ar": "تتصفّح موقعًا عنك في متصفح حقيقي: تفتح صفحة وتنقر وتملأ نموذجًا وتقرأ ما على الشاشة.",
+      "reads": "Whatever the browser can open, including pages behind a sign-in.",
+      "reads_ar": "كل ما يستطيع المتصفح فتحه، ومنه الصفحات خلف تسجيل الدخول.",
+      "changes": "Clicks, types, submits forms and downloads files.",
+      "changes_ar": "ينقر ويكتب ويرسل النماذج وينزّل الملفات.",
+      "needs_ar": "لا يحتاج حسابًا ولا مفتاحًا، لكنه يحتاج Node.js و npx وتنزيل المتصفح مرة واحدة.",
+      "tags": [
+        "متصفح",
+        "ويب",
+        "نقر"
+      ],
+      "tags_ar": [
+        "متصفح",
+        "ويب",
+        "نقر"
+      ],
+      "examples": [
+        "افتح موقع شركة الكهرباء واقرأ لي قيمة آخر فاتورة",
+        "املأ نموذج الحجز هذا وأرسله"
+      ],
+      "examples_ar": [
+        "افتح موقع شركة الكهرباء واقرأ لي قيمة آخر فاتورة",
+        "املأ نموذج الحجز هذا وأرسله"
+      ],
+      "limits": [
+        "It needs a browser download on first use.",
+        "It drives a visible browser, so it is slower than reading a page directly."
+      ],
+      "limits_ar": [
+        "يحتاج تنزيل متصفح عند أول استخدام.",
+        "يشغّل متصفحًا ظاهرًا، فهو أبطأ من قراءة الصفحة مباشرة."
+      ],
+      "needs_account": false,
+      "needs_keys": [],
+      "offline": false,
+      "runner": "npx",
+      "package": "@playwright/mcp@0.0.88",
+      "args": [
+        "-y",
+        "@playwright/mcp@0.0.88"
+      ],
+      "requires": [
+        "node"
+      ],
+      "name_ar": "تصفّح المواقع عني",
+      "summary_ar": "تفتح موقعًا في متصفح حقيقي، وتنقر وتكتب، وتخبرك بما في الصفحة.",
+      "description_ar": "متصفح حقيقي يقوده الوكيل: يفتح صفحة، وينقر، ويكتب، ويملأ نموذجًا ويرسله، وينزّل ملفًا، ويقرأ ما على الشاشة، ومنه الصفحات خلف تسجيل دخول تسجّله أنت. يحتاج Node.js 18 أو أحدث و npx في PATH، وتنزيل متصفح عند أول استخدام.",
+      "author_ar": "مشروع آرا",
+      "permission_ar": {
+        "read:~": "تقرأ الملفات في مجلدك الرئيسي (~) لأن الحزمة تُثبَّت هناك، ولا شيء خارجه.",
+        "read:/usr": "تقرأ برامج النظام في /usr، ومنها node.",
+        "read:/lib": "تقرأ مكتبات النظام في /lib.",
+        "read:/lib64": "تقرأ مكتبات النظام في /lib64.",
+        "read:/etc": "تقرأ إعدادات النظام في /etc، مثل المنطقة الزمنية.",
+        "write:~/.npm": "تكتب في مجلد npx المؤقت ~/.npm، ولا شيء غيره.",
+        "net:*": "تستخدم الشبكة للاتصال بما تطلبه. نظام الحصر لا يستطيع تحديد المضيف، فهذا البند يفتح الشبكة كلها.",
+        "cmd:npx": "تشغّل npx لتنزيل الحزمة وتشغيلها.",
+        "cmd:node": "تشغّل node، وهو ما تعمل به الحزمة."
       }
     },
     {

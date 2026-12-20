@@ -111,8 +111,8 @@ window.ARA = {
       arch: "arm64",
       format: "APK",
       proven: false,
-      size: 8559483,
-      sha256: "2d9fc4610534cbe5a1344b6a426a9ab2984997f6551d5560fb59be20e427cbfb",
+      size: 8588155,
+      sha256: "67b80d3d81ed227fdc6d3a2ac0e251944cde424d2549b5ad469e38a62c6b4cc3",
       sumFile: true,
       untestedKey: "dl.untestedandroid",
       note: "dl.androidnote"

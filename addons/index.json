@@ -1,6 +1,6 @@
 {
   "schema": 1,
-  "updated": "2026-12-20T01:25:04Z",
+  "updated": "2026-12-20T01:30:00Z",
   "addons": [
     {
       "id": "adb",
@@ -8,7 +8,7 @@
       "summary": "Drive an Android device from this computer through adb: devices, shell, logcat, install.",
       "description": "Runs the real adb binary on this computer against a device with USB debugging on: list devices, run a shell command, read logcat, install an APK, list packages. Nothing is emulated; with no device attached it says so. It asks to run adb and to read the folder your APKs are in. Requires Python 3.8 or newer, reachable as `python3` on your PATH: the store starts it by that name, and on Windows that name usually has to be added.",
       "author": "Ara project",
-      "version": "1.0.0",
+      "version": "1.0.1",
       "homepage": "https://github.com/ara-ai-dev/ara",
       "license": "MIT",
       "permissions": {
@@ -29,37 +29,37 @@
         {
           "os": "linux",
           "arch": "x86_64",
-          "url": "https://ara-ai-dev.github.io/ara-site/addons/dl/adb-1.0.0.tar.gz",
-          "sha256": "bd8af9ddd78f743fefc3e2be19b98b94314402dfa0568c9c266e8d7eabe758e6",
-          "size": 6471
+          "url": "https://ara-ai-dev.github.io/ara-site/addons/dl/adb-1.0.1.tar.gz",
+          "sha256": "47ba3a62914bea99a4f342f17fb3a1d7af36ea5c552297bbe84c76a347036dc0",
+          "size": 6898
         },
         {
           "os": "linux",
           "arch": "aarch64",
-          "url": "https://ara-ai-dev.github.io/ara-site/addons/dl/adb-1.0.0.tar.gz",
-          "sha256": "bd8af9ddd78f743fefc3e2be19b98b94314402dfa0568c9c266e8d7eabe758e6",
-          "size": 6471
+          "url": "https://ara-ai-dev.github.io/ara-site/addons/dl/adb-1.0.1.tar.gz",
+          "sha256": "47ba3a62914bea99a4f342f17fb3a1d7af36ea5c552297bbe84c76a347036dc0",
+          "size": 6898
         },
         {
           "os": "windows",
           "arch": "x86_64",
-          "url": "https://ara-ai-dev.github.io/ara-site/addons/dl/adb-1.0.0.tar.gz",
-          "sha256": "bd8af9ddd78f743fefc3e2be19b98b94314402dfa0568c9c266e8d7eabe758e6",
-          "size": 6471
+          "url": "https://ara-ai-dev.github.io/ara-site/addons/dl/adb-1.0.1.tar.gz",
+          "sha256": "47ba3a62914bea99a4f342f17fb3a1d7af36ea5c552297bbe84c76a347036dc0",
+          "size": 6898
         },
         {
           "os": "macos",
           "arch": "x86_64",
-          "url": "https://ara-ai-dev.github.io/ara-site/addons/dl/adb-1.0.0.tar.gz",
-          "sha256": "bd8af9ddd78f743fefc3e2be19b98b94314402dfa0568c9c266e8d7eabe758e6",
-          "size": 6471
+          "url": "https://ara-ai-dev.github.io/ara-site/addons/dl/adb-1.0.1.tar.gz",
+          "sha256": "47ba3a62914bea99a4f342f17fb3a1d7af36ea5c552297bbe84c76a347036dc0",
+          "size": 6898
         },
         {
           "os": "macos",
           "arch": "aarch64",
-          "url": "https://ara-ai-dev.github.io/ara-site/addons/dl/adb-1.0.0.tar.gz",
-          "sha256": "bd8af9ddd78f743fefc3e2be19b98b94314402dfa0568c9c266e8d7eabe758e6",
-          "size": 6471
+          "url": "https://ara-ai-dev.github.io/ara-site/addons/dl/adb-1.0.1.tar.gz",
+          "sha256": "47ba3a62914bea99a4f342f17fb3a1d7af36ea5c552297bbe84c76a347036dc0",
+          "size": 6898
         }
       ],
       "name_ar": "التحكم في جهاز أندرويد",
@@ -79,7 +79,7 @@
       "summary": "Search text inside the files under your home folder, list files, read a line range.",
       "description": "Walks the files under your home folder and searches them for a pattern, lists files by name, or reads a line range of one file. It skips binaries and build directories and stops at the result cap. Requires Python 3.8 or newer, reachable as `python3` on your PATH: the store starts it by that name, and on Windows that name usually has to be added.",
       "author": "Ara project",
-      "version": "1.0.0",
+      "version": "1.0.1",
       "homepage": "https://github.com/ara-ai-dev/ara",
       "license": "MIT",
       "permissions": {
@@ -94,37 +94,37 @@
         {
           "os": "linux",
           "arch": "x86_64",
-          "url": "https://ara-ai-dev.github.io/ara-site/addons/dl/fs-search-1.0.0.tar.gz",
-          "sha256": "153bc1b90df6f50a9dba80a345c32e441b67ddaa047d183e1c51a73bf82dbb22",
-          "size": 5856
+          "url": "https://ara-ai-dev.github.io/ara-site/addons/dl/fs-search-1.0.1.tar.gz",
+          "sha256": "cf07119853f309849c4d0ab0c107aad68609aa925a6a6f805725fa74d385395b",
+          "size": 6293
         },
         {
           "os": "linux",
           "arch": "aarch64",
-          "url": "https://ara-ai-dev.github.io/ara-site/addons/dl/fs-search-1.0.0.tar.gz",
-          "sha256": "153bc1b90df6f50a9dba80a345c32e441b67ddaa047d183e1c51a73bf82dbb22",
-          "size": 5856
+          "url": "https://ara-ai-dev.github.io/ara-site/addons/dl/fs-search-1.0.1.tar.gz",
+          "sha256": "cf07119853f309849c4d0ab0c107aad68609aa925a6a6f805725fa74d385395b",
+          "size": 6293
         },
         {
           "os": "windows",
           "arch": "x86_64",
-          "url": "https://ara-ai-dev.github.io/ara-site/addons/dl/fs-search-1.0.0.tar.gz",
-          "sha256": "153bc1b90df6f50a9dba80a345c32e441b67ddaa047d183e1c51a73bf82dbb22",
-          "size": 5856
+          "url": "https://ara-ai-dev.github.io/ara-site/addons/dl/fs-search-1.0.1.tar.gz",
+          "sha256": "cf07119853f309849c4d0ab0c107aad68609aa925a6a6f805725fa74d385395b",
+          "size": 6293
         },
         {
           "os": "macos",
           "arch": "x86_64",
-          "url": "https://ara-ai-dev.github.io/ara-site/addons/dl/fs-search-1.0.0.tar.gz",
-          "sha256": "153bc1b90df6f50a9dba80a345c32e441b67ddaa047d183e1c51a73bf82dbb22",
-          "size": 5856
+          "url": "https://ara-ai-dev.github.io/ara-site/addons/dl/fs-search-1.0.1.tar.gz",
+          "sha256": "cf07119853f309849c4d0ab0c107aad68609aa925a6a6f805725fa74d385395b",
+          "size": 6293
         },
         {
           "os": "macos",
           "arch": "aarch64",
-          "url": "https://ara-ai-dev.github.io/ara-site/addons/dl/fs-search-1.0.0.tar.gz",
-          "sha256": "153bc1b90df6f50a9dba80a345c32e441b67ddaa047d183e1c51a73bf82dbb22",
-          "size": 5856
+          "url": "https://ara-ai-dev.github.io/ara-site/addons/dl/fs-search-1.0.1.tar.gz",
+          "sha256": "cf07119853f309849c4d0ab0c107aad68609aa925a6a6f805725fa74d385395b",
+          "size": 6293
         }
       ],
       "name_ar": "البحث في الملفات",
@@ -141,7 +141,7 @@
       "summary": "Read a repository: status, log, diff, show, branches. Read-only.",
       "description": "Five tools that read a local Git repository and change nothing in it: status, recent commits, working-tree and staged diffs, one commit, and the branch list. It asks to read your home folder, where your repositories are, and to run git. Requires Python 3.8 or newer, reachable as `python3` on your PATH: the store starts it by that name, and on Windows that name usually has to be added.",
       "author": "Ara project",
-      "version": "1.0.0",
+      "version": "1.0.1",
       "homepage": "https://github.com/ara-ai-dev/ara",
       "license": "MIT",
       "permissions": {
@@ -158,37 +158,37 @@
         {
           "os": "linux",
           "arch": "x86_64",
-          "url": "https://ara-ai-dev.github.io/ara-site/addons/dl/git-read-1.0.0.tar.gz",
-          "sha256": "06cde63a88cb34cd06efcc610802f7e2b9892cf7f26722ac81d2e8da4be32246",
-          "size": 6032
+          "url": "https://ara-ai-dev.github.io/ara-site/addons/dl/git-read-1.0.1.tar.gz",
+          "sha256": "dad540414bb3a7dd3e6e89ad0622385a00092dca34a244743f0c046fd432b929",
+          "size": 6463
         },
         {
           "os": "linux",
           "arch": "aarch64",
-          "url": "https://ara-ai-dev.github.io/ara-site/addons/dl/git-read-1.0.0.tar.gz",
-          "sha256": "06cde63a88cb34cd06efcc610802f7e2b9892cf7f26722ac81d2e8da4be32246",
-          "size": 6032
+          "url": "https://ara-ai-dev.github.io/ara-site/addons/dl/git-read-1.0.1.tar.gz",
+          "sha256": "dad540414bb3a7dd3e6e89ad0622385a00092dca34a244743f0c046fd432b929",
+          "size": 6463
         },
         {
           "os": "windows",
           "arch": "x86_64",
-          "url": "https://ara-ai-dev.github.io/ara-site/addons/dl/git-read-1.0.0.tar.gz",
-          "sha256": "06cde63a88cb34cd06efcc610802f7e2b9892cf7f26722ac81d2e8da4be32246",
-          "size": 6032
+          "url": "https://ara-ai-dev.github.io/ara-site/addons/dl/git-read-1.0.1.tar.gz",
+          "sha256": "dad540414bb3a7dd3e6e89ad0622385a00092dca34a244743f0c046fd432b929",
+          "size": 6463
         },
         {
           "os": "macos",
           "arch": "x86_64",
-          "url": "https://ara-ai-dev.github.io/ara-site/addons/dl/git-read-1.0.0.tar.gz",
-          "sha256": "06cde63a88cb34cd06efcc610802f7e2b9892cf7f26722ac81d2e8da4be32246",
-          "size": 6032
+          "url": "https://ara-ai-dev.github.io/ara-site/addons/dl/git-read-1.0.1.tar.gz",
+          "sha256": "dad540414bb3a7dd3e6e89ad0622385a00092dca34a244743f0c046fd432b929",
+          "size": 6463
         },
         {
           "os": "macos",
           "arch": "aarch64",
-          "url": "https://ara-ai-dev.github.io/ara-site/addons/dl/git-read-1.0.0.tar.gz",
-          "sha256": "06cde63a88cb34cd06efcc610802f7e2b9892cf7f26722ac81d2e8da4be32246",
-          "size": 6032
+          "url": "https://ara-ai-dev.github.io/ara-site/addons/dl/git-read-1.0.1.tar.gz",
+          "sha256": "dad540414bb3a7dd3e6e89ad0622385a00092dca34a244743f0c046fd432b929",
+          "size": 6463
         }
       ],
       "name_ar": "قراءة مستودع Git",
@@ -206,7 +206,7 @@
       "summary": "Send one HTTP request and read the status, headers, redirects and TLS facts.",
       "description": "Sends an HTTP request with the method, headers and body you choose and returns the status, headers, body, timing, and the TLS version, cipher and certificate issuer. It asks for the network because it cannot work without it. Requires Python 3.8 or newer, reachable as `python3` on your PATH: the store starts it by that name, and on Windows that name usually has to be added.",
       "author": "Ara project",
-      "version": "1.0.0",
+      "version": "1.0.1",
       "homepage": "https://github.com/ara-ai-dev/ara",
       "license": "MIT",
       "permissions": {
@@ -221,37 +221,37 @@
         {
           "os": "linux",
           "arch": "x86_64",
-          "url": "https://ara-ai-dev.github.io/ara-site/addons/dl/http-probe-1.0.0.tar.gz",
-          "sha256": "ec27957016625f3df7e32c1c62b68bf0952d1b13543c90815dff38a369b18622",
-          "size": 6363
+          "url": "https://ara-ai-dev.github.io/ara-site/addons/dl/http-probe-1.0.1.tar.gz",
+          "sha256": "107806db169a51b5e435872a3e835cc5f4c78512c11607acba8103df34822830",
+          "size": 6793
         },
         {
           "os": "linux",
           "arch": "aarch64",
-          "url": "https://ara-ai-dev.github.io/ara-site/addons/dl/http-probe-1.0.0.tar.gz",
-          "sha256": "ec27957016625f3df7e32c1c62b68bf0952d1b13543c90815dff38a369b18622",
-          "size": 6363
+          "url": "https://ara-ai-dev.github.io/ara-site/addons/dl/http-probe-1.0.1.tar.gz",
+          "sha256": "107806db169a51b5e435872a3e835cc5f4c78512c11607acba8103df34822830",
+          "size": 6793
         },
         {
           "os": "windows",
           "arch": "x86_64",
-          "url": "https://ara-ai-dev.github.io/ara-site/addons/dl/http-probe-1.0.0.tar.gz",
-          "sha256": "ec27957016625f3df7e32c1c62b68bf0952d1b13543c90815dff38a369b18622",
-          "size": 6363
+          "url": "https://ara-ai-dev.github.io/ara-site/addons/dl/http-probe-1.0.1.tar.gz",
+          "sha256": "107806db169a51b5e435872a3e835cc5f4c78512c11607acba8103df34822830",
+          "size": 6793
         },
         {
           "os": "macos",
           "arch": "x86_64",
-          "url": "https://ara-ai-dev.github.io/ara-site/addons/dl/http-probe-1.0.0.tar.gz",
-          "sha256": "ec27957016625f3df7e32c1c62b68bf0952d1b13543c90815dff38a369b18622",
-          "size": 6363
+          "url": "https://ara-ai-dev.github.io/ara-site/addons/dl/http-probe-1.0.1.tar.gz",
+          "sha256": "107806db169a51b5e435872a3e835cc5f4c78512c11607acba8103df34822830",
+          "size": 6793
         },
         {
           "os": "macos",
           "arch": "aarch64",
-          "url": "https://ara-ai-dev.github.io/ara-site/addons/dl/http-probe-1.0.0.tar.gz",
-          "sha256": "ec27957016625f3df7e32c1c62b68bf0952d1b13543c90815dff38a369b18622",
-          "size": 6363
+          "url": "https://ara-ai-dev.github.io/ara-site/addons/dl/http-probe-1.0.1.tar.gz",
+          "sha256": "107806db169a51b5e435872a3e835cc5f4c78512c11607acba8103df34822830",
+          "size": 6793
         }
       ],
       "name_ar": "فحص HTTP",
@@ -312,7 +312,7 @@
       "summary": "List tables, show schema, run one SELECT on a SQLite file. Writes are refused.",
       "description": "Opens a SQLite file read-only: tables with row counts, the CREATE statement, and one SELECT or WITH statement per call. A write keyword or a second statement is refused before it runs. Requires Python 3.8 or newer, reachable as `python3` on your PATH: the store starts it by that name, and on Windows that name usually has to be added.",
       "author": "Ara project",
-      "version": "1.0.0",
+      "version": "1.0.1",
       "homepage": "https://github.com/ara-ai-dev/ara",
       "license": "MIT",
       "permissions": {
@@ -327,37 +327,37 @@
         {
           "os": "linux",
           "arch": "x86_64",
-          "url": "https://ara-ai-dev.github.io/ara-site/addons/dl/sqlite-read-1.0.0.tar.gz",
-          "sha256": "3b79ff7cce6b820b272fa457fb38513dea74a7def4b104ecf2061c7ccb88f97c",
-          "size": 5837
+          "url": "https://ara-ai-dev.github.io/ara-site/addons/dl/sqlite-read-1.0.1.tar.gz",
+          "sha256": "5d22df570c05dda1f9aa728b78fcc79d95a1d6956583476cee280cb7542423d6",
+          "size": 6276
         },
         {
           "os": "linux",
           "arch": "aarch64",
-          "url": "https://ara-ai-dev.github.io/ara-site/addons/dl/sqlite-read-1.0.0.tar.gz",
-          "sha256": "3b79ff7cce6b820b272fa457fb38513dea74a7def4b104ecf2061c7ccb88f97c",
-          "size": 5837
+          "url": "https://ara-ai-dev.github.io/ara-site/addons/dl/sqlite-read-1.0.1.tar.gz",
+          "sha256": "5d22df570c05dda1f9aa728b78fcc79d95a1d6956583476cee280cb7542423d6",
+          "size": 6276
         },
         {
           "os": "windows",
           "arch": "x86_64",
-          "url": "https://ara-ai-dev.github.io/ara-site/addons/dl/sqlite-read-1.0.0.tar.gz",
-          "sha256": "3b79ff7cce6b820b272fa457fb38513dea74a7def4b104ecf2061c7ccb88f97c",
-          "size": 5837
+          "url": "https://ara-ai-dev.github.io/ara-site/addons/dl/sqlite-read-1.0.1.tar.gz",
+          "sha256": "5d22df570c05dda1f9aa728b78fcc79d95a1d6956583476cee280cb7542423d6",
+          "size": 6276
         },
         {
           "os": "macos",
           "arch": "x86_64",
-          "url": "https://ara-ai-dev.github.io/ara-site/addons/dl/sqlite-read-1.0.0.tar.gz",
-          "sha256": "3b79ff7cce6b820b272fa457fb38513dea74a7def4b104ecf2061c7ccb88f97c",
-          "size": 5837
+          "url": "https://ara-ai-dev.github.io/ara-site/addons/dl/sqlite-read-1.0.1.tar.gz",
+          "sha256": "5d22df570c05dda1f9aa728b78fcc79d95a1d6956583476cee280cb7542423d6",
+          "size": 6276
         },
         {
           "os": "macos",
           "arch": "aarch64",
-          "url": "https://ara-ai-dev.github.io/ara-site/addons/dl/sqlite-read-1.0.0.tar.gz",
-          "sha256": "3b79ff7cce6b820b272fa457fb38513dea74a7def4b104ecf2061c7ccb88f97c",
-          "size": 5837
+          "url": "https://ara-ai-dev.github.io/ara-site/addons/dl/sqlite-read-1.0.1.tar.gz",
+          "sha256": "5d22df570c05dda1f9aa728b78fcc79d95a1d6956583476cee280cb7542423d6",
+          "size": 6276
         }
       ],
       "name_ar": "قراءة قواعد SQLite",

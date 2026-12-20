@@ -1,7 +1,7 @@
 {
   "schema": 1,
   "revoked": [],
-  "updated": "2026-12-20T08:07:15Z",
+  "updated": "2026-12-20T08:08:28Z",
   "addons": [
     {
       "id": "adb",
@@ -1245,6 +1245,137 @@
       }
     },
     {
+      "id": "postgres-mcp",
+      "name": "PostgreSQL",
+      "summary": "Query a PostgreSQL database read-only, with its schema in front of the model.",
+      "description": "The reference PostgreSQL server: one connection string, schema inspection and read-only queries. Needs Node.js 18 or newer with npx on your PATH.",
+      "author": "Ara project",
+      "version": "1.0.1",
+      "homepage": "https://github.com/ara-ai-dev/ara",
+      "license": "MIT",
+      "kind": "tool",
+      "permissions": {
+        "files_read": [
+          "~",
+          "/usr",
+          "/lib",
+          "/lib64",
+          "/etc"
+        ],
+        "files_write": [
+          "~/.npm"
+        ],
+        "network": [
+          "*"
+        ],
+        "commands": [
+          "npx",
+          "node"
+        ]
+      },
+      "artifacts": [
+        {
+          "os": "linux",
+          "arch": "x86_64",
+          "url": "https://ara-ai-dev.github.io/ara-site/addons/dl/postgres-mcp-1.0.1.tar.gz",
+          "sha256": "4f2a2879877010404c6622d8c5106c65f2ad8fef457794c75b2ca1052862753c",
+          "size": 1780
+        },
+        {
+          "os": "linux",
+          "arch": "aarch64",
+          "url": "https://ara-ai-dev.github.io/ara-site/addons/dl/postgres-mcp-1.0.1.tar.gz",
+          "sha256": "4f2a2879877010404c6622d8c5106c65f2ad8fef457794c75b2ca1052862753c",
+          "size": 1780
+        },
+        {
+          "os": "windows",
+          "arch": "x86_64",
+          "url": "https://ara-ai-dev.github.io/ara-site/addons/dl/postgres-mcp-1.0.1.tar.gz",
+          "sha256": "4f2a2879877010404c6622d8c5106c65f2ad8fef457794c75b2ca1052862753c",
+          "size": 1780
+        },
+        {
+          "os": "macos",
+          "arch": "x86_64",
+          "url": "https://ara-ai-dev.github.io/ara-site/addons/dl/postgres-mcp-1.0.1.tar.gz",
+          "sha256": "4f2a2879877010404c6622d8c5106c65f2ad8fef457794c75b2ca1052862753c",
+          "size": 1780
+        },
+        {
+          "os": "macos",
+          "arch": "aarch64",
+          "url": "https://ara-ai-dev.github.io/ara-site/addons/dl/postgres-mcp-1.0.1.tar.gz",
+          "sha256": "4f2a2879877010404c6622d8c5106c65f2ad8fef457794c75b2ca1052862753c",
+          "size": 1780
+        }
+      ],
+      "section": "developer",
+      "sentence": "Runs read queries against a PostgreSQL database and shows the schema.",
+      "sentence_ar": "ينفّذ استعلامات قراءة على قاعدة PostgreSQL ويعرض بنيتها.",
+      "reads": "The database whose connection string it was given.",
+      "reads_ar": "قاعدة البيانات التي أُعطي نص اتصالها.",
+      "changes": "Reads only by default; writing needs a connection the server is allowed to write with.",
+      "changes_ar": "يقرأ فقط افتراضيًا، والكتابة تحتاج اتصالًا مسموحًا له بالكتابة.",
+      "needs_ar": "لا يحتاج حسابًا، بل نص اتصال قاعدة بيانات تعمل على جهازك أو على شبكتك.",
+      "tags": [
+        "قاعدة بيانات",
+        "استعلام",
+        "PostgreSQL"
+      ],
+      "tags_ar": [
+        "قاعدة بيانات",
+        "استعلام",
+        "PostgreSQL"
+      ],
+      "examples": [
+        "ما جداول قاعدة البيانات؟",
+        "كم صفًا في جدول الطلبات هذا الشهر؟"
+      ],
+      "examples_ar": [
+        "ما جداول قاعدة البيانات؟",
+        "كم صفًا في جدول الطلبات هذا الشهر؟"
+      ],
+      "limits": [
+        "It needs a PostgreSQL server already running; without one it says so.",
+        "Only the database in the connection string is reachable."
+      ],
+      "limits_ar": [
+        "يحتاج خدمة PostgreSQL تعمل، وبدونها يقول ذلك.",
+        "لا تُرى إلا قاعدة البيانات التي في نص الاتصال."
+      ],
+      "needs_account": false,
+      "needs_keys": [
+        "DATABASE_URL"
+      ],
+      "offline": true,
+      "runner": "npx",
+      "package": "@modelcontextprotocol/server-postgres@0.6.2",
+      "args": [
+        "-y",
+        "@modelcontextprotocol/server-postgres@0.6.2",
+        "postgresql://localhost/postgres"
+      ],
+      "requires": [
+        "node"
+      ],
+      "name_ar": "PostgreSQL",
+      "summary_ar": "يستعلم من قاعدة PostgreSQL للقراءة فقط، مع بنيتها أمام النموذج.",
+      "description_ar": "خادم PostgreSQL المرجعي: سلسلة اتصال واحدة، وفحص البنية، واستعلامات قراءة فقط. تحتاج Node.js 18 أو أحدث و npx في PATH.",
+      "author_ar": "مشروع آرا",
+      "permission_ar": {
+        "read:~": "تقرأ الملفات في مجلدك الرئيسي (~) لأن الحزمة تُثبَّت هناك، ولا شيء خارجه.",
+        "read:/usr": "تقرأ برامج النظام في /usr، ومنها node.",
+        "read:/lib": "تقرأ مكتبات النظام في /lib.",
+        "read:/lib64": "تقرأ مكتبات النظام في /lib64.",
+        "read:/etc": "تقرأ إعدادات النظام في /etc، مثل المنطقة الزمنية.",
+        "write:~/.npm": "تكتب في مجلد npx المؤقت ~/.npm، ولا شيء غيره.",
+        "net:*": "تستخدم الشبكة للاتصال بما تطلبه. نظام الحصر لا يستطيع تحديد المضيف، فهذا البند يفتح الشبكة كلها.",
+        "cmd:npx": "تشغّل npx لتنزيل الحزمة وتشغيلها.",
+        "cmd:node": "تشغّل node، وهو ما تعمل به الحزمة."
+      }
+    },
+    {
       "id": "ssh-exec",
       "name": "SSH",
       "summary": "Run a command on a host that is saved in your ssh config.",
@@ -1557,6 +1688,134 @@
         "read:~": "تقرأ الملفات تحت مجلدك الرئيسي (~). لا تقرأ أي ملف آخر.",
         "write:~": "تكتب الملفات تحت مجلدك الرئيسي (~)، ولا شيء خارجها.",
         "cmd:sh": "تشغّل sh لتنفيذ الأمر."
+      }
+    },
+    {
+      "id": "youtube",
+      "name": "YouTube transcript",
+      "summary": "Brings the transcript of a YouTube video so it can be read or summarised.",
+      "description": "For a video that is on YouTube: it fetches the subtitles the video already carries, by link or id, so the video can be read or summarised. It does not listen to the audio; a recording on your own machine goes to the audio transcriber instead. Needs Node.js 18 or newer with npx on your PATH.",
+      "author": "Ara project",
+      "version": "1.0.2",
+      "homepage": "https://github.com/sinco-lab/mcp-youtube-transcript",
+      "license": "MIT",
+      "kind": "tool",
+      "permissions": {
+        "files_read": [
+          "~",
+          "/usr",
+          "/lib",
+          "/lib64",
+          "/etc"
+        ],
+        "files_write": [
+          "~/.npm"
+        ],
+        "network": [
+          "*"
+        ],
+        "commands": [
+          "npx",
+          "node"
+        ]
+      },
+      "artifacts": [
+        {
+          "os": "linux",
+          "arch": "x86_64",
+          "url": "https://ara-ai-dev.github.io/ara-site/addons/dl/youtube-1.0.2.tar.gz",
+          "sha256": "50e6ef39d56364dfd4cf92f0e01e512e26fd5c08a48a177edd5890df240c09c9",
+          "size": 1741
+        },
+        {
+          "os": "linux",
+          "arch": "aarch64",
+          "url": "https://ara-ai-dev.github.io/ara-site/addons/dl/youtube-1.0.2.tar.gz",
+          "sha256": "50e6ef39d56364dfd4cf92f0e01e512e26fd5c08a48a177edd5890df240c09c9",
+          "size": 1741
+        },
+        {
+          "os": "windows",
+          "arch": "x86_64",
+          "url": "https://ara-ai-dev.github.io/ara-site/addons/dl/youtube-1.0.2.tar.gz",
+          "sha256": "50e6ef39d56364dfd4cf92f0e01e512e26fd5c08a48a177edd5890df240c09c9",
+          "size": 1741
+        },
+        {
+          "os": "macos",
+          "arch": "x86_64",
+          "url": "https://ara-ai-dev.github.io/ara-site/addons/dl/youtube-1.0.2.tar.gz",
+          "sha256": "50e6ef39d56364dfd4cf92f0e01e512e26fd5c08a48a177edd5890df240c09c9",
+          "size": 1741
+        },
+        {
+          "os": "macos",
+          "arch": "aarch64",
+          "url": "https://ara-ai-dev.github.io/ara-site/addons/dl/youtube-1.0.2.tar.gz",
+          "sha256": "50e6ef39d56364dfd4cf92f0e01e512e26fd5c08a48a177edd5890df240c09c9",
+          "size": 1741
+        }
+      ],
+      "section": "everyday",
+      "sentence": "Brings the subtitles of a YouTube video, so a video can be read or summarised.",
+      "sentence_ar": "تجلب ترجمة فيديو من يوتيوب، ليُقرأ الفيديو أو يُلخّص.",
+      "reads": "The public subtitles of a video, by link or id.",
+      "reads_ar": "الترجمة المنشورة للفيديو، من رابطه أو معرّفه.",
+      "changes": "Nothing: it only reads.",
+      "changes_ar": "لا يغيّر شيئًا، يقرأ فقط.",
+      "needs_ar": "لا يحتاج حسابًا ولا مفتاحًا.",
+      "tags": [
+        "فيديو",
+        "نص",
+        "تلخيص"
+      ],
+      "tags_ar": [
+        "فيديو",
+        "نص",
+        "تلخيص"
+      ],
+      "examples": [
+        "لخّص لي هذا الفيديو: https://youtu.be/…",
+        "اكتب لي نص الفيديو الأول"
+      ],
+      "examples_ar": [
+        "لخّص لي هذا الفيديو: https://youtu.be/…",
+        "اكتب لي نص الفيديو الأول"
+      ],
+      "limits": [
+        "A video with no subtitles returns nothing to summarise.",
+        "Private and age-restricted videos are not readable."
+      ],
+      "limits_ar": [
+        "الفيديو بلا ترجمة لا يعطي نصًا لتلخّصه.",
+        "الفيديوهات الخاصة والمقيّدة بالعمر لا تُقرأ."
+      ],
+      "needs_account": false,
+      "needs_keys": [],
+      "offline": false,
+      "runner": "npx",
+      "package": "@sinco-lab/mcp-youtube-transcript@0.0.12",
+      "args": [
+        "-y",
+        "@sinco-lab/mcp-youtube-transcript@0.0.12"
+      ],
+      "requires": [
+        "node"
+      ],
+      "name_ar": "نص فيديو يوتيوب",
+      "summary_ar": "يجلب نص فيديو من يوتيوب لتقرأه أو تلخّصه.",
+      "description_ar": "للفيديو الموجود على يوتيوب: تجلب الترجمة التي يحملها الفيديو، من رابطه أو معرّفه، ليُقرأ الفيديو أو يُلخّص. لا تسمع الصوت؛ والتسجيل الموجود على جهازك يذهب إلى مفرّغ الصوت بدلًا منها. تحتاج Node.js 18 أو أحدث و npx في PATH.",
+      "author_ar": "مشروع آرا",
+      "permission_ar": {
+        "read:~": "تقرأ الملفات في مجلدك الرئيسي (~) لأن الحزمة تُثبَّت هناك، ولا شيء خارجه.",
+        "read:/usr": "تقرأ برامج النظام في /usr، ومنها node.",
+        "read:/lib": "تقرأ مكتبات النظام في /lib.",
+        "read:/lib64": "تقرأ مكتبات النظام في /lib64.",
+        "read:/etc": "تقرأ إعدادات النظام في /etc، مثل المنطقة الزمنية.",
+        "write:~/.npm": "تكتب في مجلد npx المؤقت ~/.npm، ولا شيء غيره.",
+        "net:*": "تستخدم الشبكة للاتصال بما تطلبه. نظام الحصر لا يستطيع تحديد المضيف، فهذا البند يفتح الشبكة كلها.",
+        "cmd:npx": "تشغّل npx لتنزيل الحزمة وتشغيلها.",
+        "cmd:node": "تشغّل node، وهو ما تعمل به الحزمة."
       }
     },
     {

@@ -16,12 +16,12 @@ window.ARA = {
   // nothing on the page is clickable that goes nowhere.
   published: true,
 
-  version: "0.4.6",     // the software version; Cargo.toml says the same
+  version: "0.4.7",     // the software version; Cargo.toml says the same
   // Empty until the release job has produced the file. Fill both from that
   // artifact's own `ara version` output and from nothing else.
   // Both read off the published file itself: `tar xzf`, then `./ara version`.
   commit: "c8bd396a5c4b",
-  versionLine: "ara 0.4.6 (c8bd396a5c4b)",
+  versionLine: "ara 0.4.7 (ab77dd965df2)",
 
   // Where the published files live: a plain file host, no account needed.
   releaseBase: "https://ara-ai-dev.github.io/ara-site/dl/",
@@ -80,12 +80,12 @@ window.ARA = {
   // exact file that is published, never before.
   assets: {
     linux: {
-      name: "ara-v0.4.6-linux-x86_64.tar.gz",
+      name: "ara-v0.4.7-linux-x86_64.tar.gz",
       arch: "x86_64",
       format: "ELF 64-bit x86-64",
       proven: true,        // built and run on this platform
-      size: 6685548,       // bytes, from the published file
-      sha256: "787e8f6ecfb138e6ea0c727b0b0ab4011fac3ceda43c105b5662dcf60430732f",
+      size: 7506088,       // bytes, from the published file
+      sha256: "bb9d767d33e97bc6a64f24d71c84e371e2ba330f100d2d5ca9d923948e6426d4",
       sumFile: true,       // a .sha256 file sits beside it on the host
       note: "dl.linuxnote"
     },
@@ -103,12 +103,12 @@ window.ARA = {
       note: ""
     },
     windows: {
-      name: "ara-v0.4.6-windows-x86_64.zip",
+      name: "ara-v0.4.7-windows-x86_64.zip",
       arch: "x86_64",
       format: "PE32+ console, x86-64",
       proven: false,
-      size: 6481961,
-      sha256: "1cb0bf6423f4a49914ad1f88beb2bafc035aafa2446a8a1d83a9f2ebda0ace89",
+      size: 7279987,
+      sha256: "51834b758c1774a7e617262085ad1acdfb2e4ccaab2ab48d36dc989341db2606",
       sumFile: true,
       note: "dl.winwarn"
     }
@@ -118,7 +118,7 @@ window.ARA = {
   /* No phone build on this page for 0.4.5. The pair that was published closes
      on launch on the one phone that installed it, so it is off the manifest and
      off this row: a disabled button reading "not yet" would promise a fix in
-     the same release. The entries come back with 0.4.6, which carries the
+     the same release. The entries come back with 0.4.7, which carries the
      guards, the atomic writes and the service fix that were missing here. */
   // The way back: exactly one previous release stays on this page, with both
   // its files and their hashes. It moves with each release: when 0.1.8 ships,

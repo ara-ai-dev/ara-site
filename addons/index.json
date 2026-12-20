@@ -1,7 +1,7 @@
 {
   "schema": 1,
   "revoked": [],
-  "updated": "2026-12-20T08:14:24Z",
+  "updated": "2026-12-20T10:30:03Z",
   "addons": [
     {
       "id": "adb",
@@ -2325,6 +2325,824 @@
         "read:~": "تقرأ الملفات والأرشيفات تحت مجلدك الرئيسي (~). لا تقرأ أي ملف آخر.",
         "write:~": "تكتب الأرشيفات والمجلدات تحت مجلدك الرئيسي (~)، ولا شيء خارجها."
       }
+    },
+    {
+      "id": "arabic-tech-writing",
+      "name": "Arabic technical writing",
+      "summary": "Modern Standard Arabic for products: what to translate, what to leave in Latin, and one word per concept.",
+      "description": "Register, punctuation, direction with Latin text, interface and error-message rules, a glossary of terms with the cases where English stays, and a checklist to run before shipping.",
+      "author": "Ara project",
+      "version": "1.0.0",
+      "homepage": "https://github.com/ara-ai-dev/ara",
+      "license": "MIT",
+      "kind": "skill",
+      "permissions": {},
+      "artifacts": [
+        {
+          "os": "linux",
+          "arch": "x86_64",
+          "url": "https://ara-ai-dev.github.io/ara-site/addons/dl/arabic-tech-writing-1.0.0.tar.gz",
+          "sha256": "df19b16b5a5c17c10c7fd94035dcc7dbb0f0a763e3df0a6d376ba879a0ea970e",
+          "size": 3979
+        },
+        {
+          "os": "linux",
+          "arch": "aarch64",
+          "url": "https://ara-ai-dev.github.io/ara-site/addons/dl/arabic-tech-writing-1.0.0.tar.gz",
+          "sha256": "df19b16b5a5c17c10c7fd94035dcc7dbb0f0a763e3df0a6d376ba879a0ea970e",
+          "size": 3979
+        },
+        {
+          "os": "windows",
+          "arch": "x86_64",
+          "url": "https://ara-ai-dev.github.io/ara-site/addons/dl/arabic-tech-writing-1.0.0.tar.gz",
+          "sha256": "df19b16b5a5c17c10c7fd94035dcc7dbb0f0a763e3df0a6d376ba879a0ea970e",
+          "size": 3979
+        },
+        {
+          "os": "macos",
+          "arch": "x86_64",
+          "url": "https://ara-ai-dev.github.io/ara-site/addons/dl/arabic-tech-writing-1.0.0.tar.gz",
+          "sha256": "df19b16b5a5c17c10c7fd94035dcc7dbb0f0a763e3df0a6d376ba879a0ea970e",
+          "size": 3979
+        },
+        {
+          "os": "macos",
+          "arch": "aarch64",
+          "url": "https://ara-ai-dev.github.io/ara-site/addons/dl/arabic-tech-writing-1.0.0.tar.gz",
+          "sha256": "df19b16b5a5c17c10c7fd94035dcc7dbb0f0a763e3df0a6d376ba879a0ea970e",
+          "size": 3979
+        }
+      ],
+      "section": "skills",
+      "sentence": "Writes Arabic technical text that reads like a person wrote it, with the terms kept consistent.",
+      "sentence_ar": "يكتب نصًا تقنيًا عربيًا يبدو مكتوبًا بإنسان، بمصطلحات ثابتة.",
+      "reads": "The text you give it and its glossary.",
+      "reads_ar": "النص الذي تعطيه له ومسرد المصطلحات.",
+      "changes": "Nothing outside the text it is asked to write.",
+      "changes_ar": "لا يغيّر شيئًا خارج النص الذي يُطلب منه كتابته.",
+      "needs_ar": "لا يحتاج حسابًا ولا مفتاحًا.",
+      "tags": [
+        "عربية",
+        "كتابة",
+        "مصطلحات"
+      ],
+      "tags_ar": [
+        "عربية",
+        "كتابة",
+        "مصطلحات"
+      ],
+      "examples": [
+        "اكتب وصفًا عربيًا لهذه الميزة",
+        "راجع هذه الفقرة: هل تبدو مترجمة؟"
+      ],
+      "examples_ar": [
+        "اكتب وصفًا عربيًا لهذه الميزة",
+        "راجع هذه الفقرة: هل تبدو مترجمة؟"
+      ],
+      "limits": [
+        "It follows one house style; a different style needs its glossary changed.",
+        "It does not translate poetry or legal text."
+      ],
+      "limits_ar": [
+        "يتبع أسلوبًا واحدًا، والأسلوب المختلف يحتاج تغيير مسرده.",
+        "لا يترجم الشعر ولا النصوص القانونية."
+      ],
+      "needs_account": false,
+      "needs_keys": [],
+      "offline": true,
+      "files": [
+        {
+          "path": "SKILL.md",
+          "sha256": "ec8a584f8174f7cfd298c0e51df8d2738ac45ae6c711ab4d113bad773a3e9064",
+          "bytes": 2431
+        },
+        {
+          "path": "checklists/checklist.md",
+          "sha256": "c55edbd8fc0549c6187a2f38276dabc90612f1301bfa75e26267273c3a3fbed5",
+          "bytes": 630
+        },
+        {
+          "path": "glossary.md",
+          "sha256": "5ac20048b43684e528bb333cebe2791663eef033578713cb91a387c0b2ca94ff",
+          "bytes": 1988
+        }
+      ],
+      "name_ar": "الكتابة التقنية بالعربية",
+      "summary_ar": "عربية فصحى للمنتجات: ما يُترجم وما يبقى لاتينيًا، وكلمة واحدة لكل مفهوم.",
+      "description_ar": "المستوى، وعلامات الترقيم، والاتجاه مع النص اللاتيني، وقواعد واجهة الاستخدام ورسائل الخطأ، ومعجم مصطلحات مع الحالات التي يبقى فيها الإنجليزي، وقائمة تحقق قبل النشر.",
+      "author_ar": "مشروع آرا"
+    },
+    {
+      "id": "code-review",
+      "name": "Code review",
+      "summary": "Review a change in a fixed order, rank findings by severity, and report without noise.",
+      "description": "How to read a diff, what to look for by area and language, the four severities and what each one means, and how to write one comment that gets fixed. Includes a diff overview script.",
+      "author": "Ara project",
+      "version": "1.0.0",
+      "homepage": "https://github.com/ara-ai-dev/ara",
+      "license": "MIT",
+      "kind": "skill",
+      "permissions": {},
+      "artifacts": [
+        {
+          "os": "linux",
+          "arch": "x86_64",
+          "url": "https://ara-ai-dev.github.io/ara-site/addons/dl/code-review-1.0.0.tar.gz",
+          "sha256": "e7e4397aead039c753e2c02a2d88d4d139f833d03bea62f28470476e4021e585",
+          "size": 5039
+        },
+        {
+          "os": "linux",
+          "arch": "aarch64",
+          "url": "https://ara-ai-dev.github.io/ara-site/addons/dl/code-review-1.0.0.tar.gz",
+          "sha256": "e7e4397aead039c753e2c02a2d88d4d139f833d03bea62f28470476e4021e585",
+          "size": 5039
+        },
+        {
+          "os": "windows",
+          "arch": "x86_64",
+          "url": "https://ara-ai-dev.github.io/ara-site/addons/dl/code-review-1.0.0.tar.gz",
+          "sha256": "e7e4397aead039c753e2c02a2d88d4d139f833d03bea62f28470476e4021e585",
+          "size": 5039
+        },
+        {
+          "os": "macos",
+          "arch": "x86_64",
+          "url": "https://ara-ai-dev.github.io/ara-site/addons/dl/code-review-1.0.0.tar.gz",
+          "sha256": "e7e4397aead039c753e2c02a2d88d4d139f833d03bea62f28470476e4021e585",
+          "size": 5039
+        },
+        {
+          "os": "macos",
+          "arch": "aarch64",
+          "url": "https://ara-ai-dev.github.io/ara-site/addons/dl/code-review-1.0.0.tar.gz",
+          "sha256": "e7e4397aead039c753e2c02a2d88d4d139f833d03bea62f28470476e4021e585",
+          "size": 5039
+        }
+      ],
+      "section": "skills",
+      "sentence": "Reviews a diff or a file and reports what is wrong, in order of what matters.",
+      "sentence_ar": "يراجع فرقًا أو ملفًا ويبلّغ بما فيه خطأ، مرتّبًا بحسب الأهمية.",
+      "reads": "The diff or files you give it.",
+      "reads_ar": "الفروق أو الملفات التي تعطيها له.",
+      "changes": "Nothing: it only reads.",
+      "changes_ar": "لا يغيّر شيئًا، يقرأ فقط.",
+      "needs_ar": "لا يحتاج حسابًا ولا مفتاحًا.",
+      "tags": [
+        "مراجعة",
+        "شيفرة",
+        "فروق"
+      ],
+      "tags_ar": [
+        "مراجعة",
+        "شيفرة",
+        "فروق"
+      ],
+      "examples": [
+        "راجع هذه الرقعة قبل دفعها",
+        "ما المشاكل في هذا الملف؟"
+      ],
+      "examples_ar": [
+        "راجع هذه الرقعة قبل دفعها",
+        "ما المشاكل في هذا الملف؟"
+      ],
+      "limits": [
+        "It reviews what it is shown, not the whole repository.",
+        "It cannot run your tests."
+      ],
+      "limits_ar": [
+        "يراجع ما يُعرض عليه لا المستودع كله.",
+        "لا يستطيع تشغيل اختباراتك."
+      ],
+      "needs_account": false,
+      "needs_keys": [],
+      "offline": true,
+      "files": [
+        {
+          "path": "SKILL.md",
+          "sha256": "de69b27ea8d61b3c020029f0b6200040059892f8bf585efd5f3fa58fd26fe420",
+          "bytes": 3165
+        },
+        {
+          "path": "checklists/by-area.md",
+          "sha256": "7bb215dbc403410f85e4f70e15043d6142122e33228d3ac670e3481aafaa63c9",
+          "bytes": 1619
+        },
+        {
+          "path": "scripts/diff_overview.py",
+          "sha256": "6fbe08b36cce9a07de6df1a5f3a9bbd04680096f203f57243ed045855789e309",
+          "bytes": 1907
+        },
+        {
+          "path": "templates/review.md",
+          "sha256": "0d0bb2a7d615e0d768ef12ebe1f8c3ce2cb8bbc5e8194fcbdc6f36808ba1cb2e",
+          "bytes": 555
+        }
+      ],
+      "name_ar": "مراجعة الشيفرة",
+      "summary_ar": "راجع تغييرًا بترتيب ثابت، ورتّب الملاحظات بالخطورة، وأبلغ دون ضجيج.",
+      "description_ar": "كيف تقرأ فرقًا، وما تبحث عنه في كل مجال ولغة، والدرجات الأربع ومعنى كل واحدة، وكيف تكتب ملاحظة واحدة تُصلَح. مع أداة لعرض ملخص الفرق.",
+      "author_ar": "مشروع آرا"
+    },
+    {
+      "id": "data-analysis",
+      "name": "Data analysis",
+      "summary": "Answer a question from a table: profile it, name the traps, and report a number with its denominator.",
+      "description": "A procedure for CSV and query results, the traps that ruin a total, how to choose a chart, and how to report so someone else can repeat it. Includes a CSV profiler and an SVG bar chart writer.",
+      "author": "Ara project",
+      "version": "1.0.0",
+      "homepage": "https://github.com/ara-ai-dev/ara",
+      "license": "MIT",
+      "kind": "skill",
+      "permissions": {},
+      "artifacts": [
+        {
+          "os": "linux",
+          "arch": "x86_64",
+          "url": "https://ara-ai-dev.github.io/ara-site/addons/dl/data-analysis-1.0.0.tar.gz",
+          "sha256": "fe44256ade77473eb97be605950f0d8cd69eed8e4ce624a25bad8d2a1d6e4ba8",
+          "size": 4913
+        },
+        {
+          "os": "linux",
+          "arch": "aarch64",
+          "url": "https://ara-ai-dev.github.io/ara-site/addons/dl/data-analysis-1.0.0.tar.gz",
+          "sha256": "fe44256ade77473eb97be605950f0d8cd69eed8e4ce624a25bad8d2a1d6e4ba8",
+          "size": 4913
+        },
+        {
+          "os": "windows",
+          "arch": "x86_64",
+          "url": "https://ara-ai-dev.github.io/ara-site/addons/dl/data-analysis-1.0.0.tar.gz",
+          "sha256": "fe44256ade77473eb97be605950f0d8cd69eed8e4ce624a25bad8d2a1d6e4ba8",
+          "size": 4913
+        },
+        {
+          "os": "macos",
+          "arch": "x86_64",
+          "url": "https://ara-ai-dev.github.io/ara-site/addons/dl/data-analysis-1.0.0.tar.gz",
+          "sha256": "fe44256ade77473eb97be605950f0d8cd69eed8e4ce624a25bad8d2a1d6e4ba8",
+          "size": 4913
+        },
+        {
+          "os": "macos",
+          "arch": "aarch64",
+          "url": "https://ara-ai-dev.github.io/ara-site/addons/dl/data-analysis-1.0.0.tar.gz",
+          "sha256": "fe44256ade77473eb97be605950f0d8cd69eed8e4ce624a25bad8d2a1d6e4ba8",
+          "size": 4913
+        }
+      ],
+      "section": "skills",
+      "sentence": "Profiles a CSV file and draws a chart from it.",
+      "sentence_ar": "يصف ملف CSV ويصف بياناته ويرسم منه مخططًا.",
+      "reads": "The CSV file you give it.",
+      "reads_ar": "ملف CSV الذي تعطيه له.",
+      "changes": "Writes the chart file it draws.",
+      "changes_ar": "يكتب ملف المخطط الذي يرسمه.",
+      "needs_ar": "لا يحتاج حسابًا ولا مفتاحًا.",
+      "tags": [
+        "بيانات",
+        "CSV",
+        "رسوم"
+      ],
+      "tags_ar": [
+        "بيانات",
+        "CSV",
+        "رسوم"
+      ],
+      "examples": [
+        "حلّل لي هذا الملف: كم صفًا وما الأعمدة؟",
+        "ارسم مخططًا للمبيعات شهريًا"
+      ],
+      "examples_ar": [
+        "حلّل لي هذا الملف: كم صفًا وما الأعمدة؟",
+        "ارسم مخططًا للمبيعات شهريًا"
+      ],
+      "limits": [
+        "CSV only; spreadsheets in other formats need exporting first.",
+        "The chart is an SVG file, not an interactive page."
+      ],
+      "limits_ar": [
+        "CSV فقط، والجداول بصيغ أخرى تحتاج تصديرًا أولًا.",
+        "المخطط ملف SVG لا صفحة تفاعلية."
+      ],
+      "needs_account": false,
+      "needs_keys": [],
+      "offline": true,
+      "files": [
+        {
+          "path": "SKILL.md",
+          "sha256": "563d02d2ea634494bff2bd49275cbab152920467a844fae15267aea24fe227e6",
+          "bytes": 2672
+        },
+        {
+          "path": "checklists/traps.md",
+          "sha256": "c9999a8e585473e7b93c6e6fa50f534f0da3cdf644971a0a05037e6545d1292b",
+          "bytes": 668
+        },
+        {
+          "path": "scripts/bar_chart_svg.py",
+          "sha256": "7c0fb263f25aa85abf2fca8ee74a1113c0417548f1f96fbca901d498ab79c436",
+          "bytes": 2206
+        },
+        {
+          "path": "scripts/profile_csv.py",
+          "sha256": "a0ff3a5552ea9ebe835c9ceec0a18426fb723894e0caad91d7b6fcf43c02ae3c",
+          "bytes": 2136
+        }
+      ],
+      "name_ar": "تحليل البيانات",
+      "summary_ar": "أجب عن سؤال من جدول: افحصه، وسمّ المزالق، وأبلغ برقم مع مقامه.",
+      "description_ar": "إجراء لملفات CSV ونتائج الاستعلامات، والمزالق التي تُفسد المجموع، وكيف تختار رسمًا، وكيف تُبلغ ليتمكن غيرك من التكرار. مع أداة لفحص CSV وأخرى لرسم أعمدة SVG.",
+      "author_ar": "مشروع آرا"
+    },
+    {
+      "id": "huggingface",
+      "name": "Hugging Face",
+      "summary": "Reads your account and searches models and datasets on Hugging Face.",
+      "description": "A connection to Hugging Face over HTTPS with your own token: which account the token belongs to, and search across models and datasets. Nothing runs on this computer; the entry is a connection record and Ara tests it with a probe that needs the token.",
+      "author": "Ara project",
+      "version": "1.0.0",
+      "homepage": "https://github.com/ara-ai-dev/ara",
+      "license": "MIT",
+      "kind": "service",
+      "permissions": {
+        "network": [
+          "huggingface.co"
+        ],
+        "files_read": [],
+        "files_write": [],
+        "commands": []
+      },
+      "artifacts": [],
+      "section": "everyday",
+      "sentence": "Reads the account and searches models and datasets on Hugging Face.",
+      "sentence_ar": "تقرأ الحساب وتبحث في النماذج ومجموعات البيانات على Hugging Face.",
+      "reads": "Public models and datasets, and the account the token belongs to.",
+      "reads_ar": "النماذج ومجموعات البيانات العامة، والحساب الذي يخصه الرمز.",
+      "changes": "Nothing on this computer.",
+      "changes_ar": "لا تغيّر شيئًا على هذا الحاسوب.",
+      "needs_ar": "يحتاج حساب Hugging Face ورمز وصول.",
+      "tags": [
+        "نماذج",
+        "بحث",
+        "حساب"
+      ],
+      "tags_ar": [
+        "نماذج",
+        "بحث",
+        "حساب"
+      ],
+      "examples": [
+        "أي حساب يخص هذا المفتاح؟",
+        "ابحث في Hugging Face عن نماذج للتعرف على الصور"
+      ],
+      "examples_ar": [
+        "أي حساب يخص هذا المفتاح؟",
+        "ابحث في Hugging Face عن نماذج للتعرف على الصور"
+      ],
+      "limits": [
+        "What it can reach is what the token allows.",
+        "No upload and no write in this entry."
+      ],
+      "limits_ar": [
+        "ما يصله هو ما يسمح به الرمز.",
+        "لا رفع ولا كتابة في هذا الإدخال."
+      ],
+      "needs_account": true,
+      "needs_keys": [
+        "HF_TOKEN"
+      ],
+      "offline": false,
+      "transport": {
+        "shape": "http",
+        "base_url": "https://huggingface.co",
+        "auth": {
+          "in": "header",
+          "name": "Authorization",
+          "scheme": "Bearer"
+        },
+        "timeout_secs": 30
+      },
+      "probe": {
+        "method": "GET",
+        "path": "/api/whoami-v2",
+        "requires_key": true,
+        "expect": [
+          200
+        ]
+      },
+      "tools": [
+        {
+          "name": "whoami",
+          "description": "The account the token belongs to.",
+          "method": "GET",
+          "path": "/api/whoami-v2",
+          "parameters": {
+            "type": "object",
+            "properties": {}
+          }
+        },
+        {
+          "name": "search_models",
+          "description": "Search models by name, author or task.",
+          "method": "GET",
+          "path": "/api/models",
+          "parameters": {
+            "type": "object",
+            "properties": {
+              "search": {
+                "type": "string"
+              },
+              "author": {
+                "type": "string"
+              },
+              "limit": {
+                "type": "integer"
+              }
+            }
+          },
+          "query": "arguments"
+        }
+      ],
+      "name_ar": "Hugging Face",
+      "summary_ar": "تقرأ حسابك وتبحث في النماذج ومجموعات البيانات على Hugging Face.",
+      "description_ar": "اتصال بـ Hugging Face عبر HTTPS برمزك: أي حساب يخص الرمز، والبحث في النماذج ومجموعات البيانات. لا شيء يعمل على هذا الحاسوب؛ الإدخال سجل اتصال وتختبره آرا بطلب لا ينجح إلا بالرمز.",
+      "author_ar": "مشروع آرا",
+      "permission_ar": {
+        "net:huggingface.co": "تتصل بـ huggingface.co وحده، ولا شيء غيره."
+      }
+    },
+    {
+      "id": "ollama",
+      "name": "Ollama",
+      "summary": "Lists and inspects the models on the Ollama running on this computer.",
+      "description": "A connection to the Ollama already running on this machine at 127.0.0.1:11434: list the models that are installed and show the details of one. No key and no account, and it never leaves the machine. Nothing is installed or downloaded by this entry.",
+      "author": "Ara project",
+      "version": "1.0.0",
+      "homepage": "https://github.com/ara-ai-dev/ara",
+      "license": "MIT",
+      "kind": "service",
+      "permissions": {
+        "network": [
+          "127.0.0.1"
+        ],
+        "files_read": [],
+        "files_write": [],
+        "commands": []
+      },
+      "artifacts": [],
+      "section": "developer",
+      "sentence": "Lists and inspects the models on the Ollama running on this machine.",
+      "sentence_ar": "تسرد النماذج في Ollama العامل على هذا الجهاز وتعرض تفاصيلها.",
+      "reads": "The models already installed in this machine's Ollama.",
+      "reads_ar": "النماذج المثبتة أصلًا في Ollama هذا الجهاز.",
+      "changes": "Nothing: this entry only reads the local runtime.",
+      "changes_ar": "لا تغيّر شيئًا، تقرأ وقت التشغيل المحلي فقط.",
+      "needs_ar": "لا يحتاج حسابًا ولا مفتاحًا، لكنه يحتاج Ollama يعمل على الجهاز.",
+      "tags": [
+        "نماذج",
+        "محلي",
+        "Ollama"
+      ],
+      "tags_ar": [
+        "نماذج",
+        "محلي",
+        "Ollama"
+      ],
+      "examples": [
+        "ما النماذج المثبتة عندي في Ollama؟",
+        "اعرض تفاصيل نموذج qwen2.5"
+      ],
+      "examples_ar": [
+        "ما النماذج المثبتة عندي في Ollama؟",
+        "اعرض تفاصيل نموذج qwen2.5"
+      ],
+      "limits": [
+        "Only what is already installed is visible.",
+        "No download and no delete in this entry.",
+        "It needs Ollama running at 127.0.0.1:11434."
+      ],
+      "limits_ar": [
+        "لا يظهر إلا ما هو مثبت بالفعل.",
+        "لا تنزيل ولا حذف في هذا الإدخال.",
+        "يحتاج Ollama يعمل عند 127.0.0.1:11434."
+      ],
+      "needs_account": false,
+      "needs_keys": [],
+      "offline": true,
+      "transport": {
+        "shape": "local",
+        "base_url": "http://127.0.0.1:11434",
+        "auth": {
+          "in": "none"
+        },
+        "timeout_secs": 10
+      },
+      "probe": {
+        "method": "GET",
+        "path": "/api/tags",
+        "requires_key": false,
+        "expect": [
+          200
+        ]
+      },
+      "tools": [
+        {
+          "name": "list_models",
+          "description": "The models installed in this Ollama.",
+          "method": "GET",
+          "path": "/api/tags",
+          "parameters": {
+            "type": "object",
+            "properties": {}
+          }
+        },
+        {
+          "name": "show_model",
+          "description": "Details of one installed model.",
+          "method": "GET",
+          "path": "/api/show",
+          "parameters": {
+            "type": "object",
+            "properties": {
+              "name": {
+                "type": "string"
+              }
+            },
+            "required": [
+              "name"
+            ]
+          },
+          "query": {
+            "name": "arguments"
+          }
+        }
+      ],
+      "name_ar": "Ollama",
+      "summary_ar": "تسرد النماذج في Ollama الذي يعمل على هذا الحاسوب وتعرض تفاصيلها.",
+      "description_ar": "اتصال بـ Ollama العامل على هذا الجهاز عند 127.0.0.1:11434: يسرد النماذج المثبتة ويعرض تفاصيل نموذج واحد. لا مفتاح ولا حساب، ولا يخرج من الجهاز. هذا الإدخال لا يثبّت ولا ينزّل شيئًا.",
+      "author_ar": "مشروع آرا",
+      "permission_ar": {
+        "net:127.0.0.1": "تتصل بـ 127.0.0.1 على جهازك وحده، ولا شيء غيره."
+      }
+    },
+    {
+      "id": "tavily",
+      "name": "Tavily",
+      "summary": "Searches the web and pulls the text of a page, with your own Tavily key.",
+      "description": "A search service reached over HTTPS with your own key: search the web, and pull the text of one or more pages by their address. Nothing runs on this computer and nothing is installed; the entry is a connection record, and Ara tests it with a probe that needs the key.",
+      "author": "Ara project",
+      "version": "1.0.0",
+      "homepage": "https://github.com/ara-ai-dev/ara",
+      "license": "MIT",
+      "kind": "service",
+      "permissions": {
+        "network": [
+          "api.tavily.com"
+        ],
+        "files_read": [],
+        "files_write": [],
+        "commands": []
+      },
+      "artifacts": [],
+      "section": "everyday",
+      "sentence": "Searches the web and extracts page content through Tavily.",
+      "sentence_ar": "تبحث في الويب وتستخرج محتوى الصفحات عبر Tavily.",
+      "reads": "Public web pages, through your own Tavily key.",
+      "reads_ar": "صفحات الويب العامة، عبر مفتاح Tavily الخاص بك.",
+      "changes": "Nothing on this computer.",
+      "changes_ar": "لا تغيّر شيئًا على هذا الحاسوب.",
+      "needs_ar": "يحتاج حساب Tavily ومفتاح API منه.",
+      "tags": [
+        "بحث",
+        "ويب",
+        "صفحات"
+      ],
+      "tags_ar": [
+        "بحث",
+        "ويب",
+        "صفحات"
+      ],
+      "examples": [
+        "ابحث لي عن أسعار الشحن إلى الإسكندرية",
+        "اقرأ لي محتوى هذه الصفحة"
+      ],
+      "examples_ar": [
+        "ابحث لي عن أسعار الشحن إلى الإسكندرية",
+        "اقرأ لي محتوى هذه الصفحة"
+      ],
+      "limits": [
+        "Your Tavily plan sets what it can reach and how many searches you get.",
+        "It returns search results and page text; it does not browse, click or sign in."
+      ],
+      "limits_ar": [
+        "خطة Tavily هي التي تحدد ما يصله وعدد عمليات البحث.",
+        "يعيد نتائج البحث ونص الصفحة، ولا يتصفح ولا ينقر ولا يسجّل الدخول."
+      ],
+      "needs_account": true,
+      "needs_keys": [
+        "TAVILY_API_KEY"
+      ],
+      "offline": false,
+      "transport": {
+        "shape": "http",
+        "base_url": "https://api.tavily.com",
+        "auth": {
+          "in": "header",
+          "name": "Authorization",
+          "scheme": "Bearer"
+        },
+        "timeout_secs": 30
+      },
+      "probe": {
+        "method": "POST",
+        "path": "/search",
+        "requires_key": true,
+        "body": {
+          "query": "ara connect probe",
+          "max_results": 1
+        },
+        "expect": [
+          200
+        ]
+      },
+      "tools": [
+        {
+          "name": "search",
+          "description": "Search the web; returns titles, urls and snippets.",
+          "method": "POST",
+          "path": "/search",
+          "parameters": {
+            "type": "object",
+            "properties": {
+              "query": {
+                "type": "string"
+              },
+              "max_results": {
+                "type": "integer"
+              },
+              "search_depth": {
+                "type": "string",
+                "enum": [
+                  "basic",
+                  "advanced"
+                ]
+              }
+            },
+            "required": [
+              "query"
+            ]
+          },
+          "body": "arguments"
+        },
+        {
+          "name": "extract",
+          "description": "Read the text of one or more pages by url.",
+          "method": "POST",
+          "path": "/extract",
+          "parameters": {
+            "type": "object",
+            "properties": {
+              "urls": {
+                "type": "array",
+                "items": {
+                  "type": "string"
+                }
+              }
+            },
+            "required": [
+              "urls"
+            ]
+          },
+          "body": "arguments"
+        }
+      ],
+      "name_ar": "Tavily",
+      "summary_ar": "تبحث في الويب وتجلب نص صفحة، بمفتاح Tavily الخاص بك.",
+      "description_ar": "خدمة بحث تُبلَغ عبر HTTPS بمفتاحك: تبحث في الويب، وتجلب نص صفحة أو أكثر من عناوينها. لا شيء يعمل على هذا الحاسوب ولا شيء يُثبَّت؛ الإدخال سجل اتصال، وتختبره آرا بطلب لا ينجح إلا بالمفتاح.",
+      "author_ar": "مشروع آرا",
+      "permission_ar": {
+        "net:api.tavily.com": "تتصل بـ api.tavily.com وحده، ولا شيء غيره."
+      }
+    },
+    {
+      "id": "vuln-report",
+      "name": "Vulnerability report",
+      "summary": "Write a vulnerability report a maintainer will act on, and a changelog that does not read as machine-written.",
+      "description": "A procedure, templates and a checker for vulnerability reports and patch changelogs: evidence first, reproduction that runs, impact that does not overclaim, and a changelog in your own words with no version notes and none of the phrases that get a patch rejected.",
+      "author": "Ara project",
+      "version": "1.0.0",
+      "homepage": "https://github.com/ara-ai-dev/ara",
+      "license": "MIT",
+      "kind": "skill",
+      "permissions": {},
+      "artifacts": [
+        {
+          "os": "linux",
+          "arch": "x86_64",
+          "url": "https://ara-ai-dev.github.io/ara-site/addons/dl/vuln-report-1.0.0.tar.gz",
+          "sha256": "5b03fda692adab02fbd9f3596c84e37cd27325ba353cc859737b6aa922cc38e2",
+          "size": 5420
+        },
+        {
+          "os": "linux",
+          "arch": "aarch64",
+          "url": "https://ara-ai-dev.github.io/ara-site/addons/dl/vuln-report-1.0.0.tar.gz",
+          "sha256": "5b03fda692adab02fbd9f3596c84e37cd27325ba353cc859737b6aa922cc38e2",
+          "size": 5420
+        },
+        {
+          "os": "windows",
+          "arch": "x86_64",
+          "url": "https://ara-ai-dev.github.io/ara-site/addons/dl/vuln-report-1.0.0.tar.gz",
+          "sha256": "5b03fda692adab02fbd9f3596c84e37cd27325ba353cc859737b6aa922cc38e2",
+          "size": 5420
+        },
+        {
+          "os": "macos",
+          "arch": "x86_64",
+          "url": "https://ara-ai-dev.github.io/ara-site/addons/dl/vuln-report-1.0.0.tar.gz",
+          "sha256": "5b03fda692adab02fbd9f3596c84e37cd27325ba353cc859737b6aa922cc38e2",
+          "size": 5420
+        },
+        {
+          "os": "macos",
+          "arch": "aarch64",
+          "url": "https://ara-ai-dev.github.io/ara-site/addons/dl/vuln-report-1.0.0.tar.gz",
+          "sha256": "5b03fda692adab02fbd9f3596c84e37cd27325ba353cc859737b6aa922cc38e2",
+          "size": 5420
+        }
+      ],
+      "section": "skills",
+      "sentence": "Writes a vulnerability report a maintainer will act on, with a changelog that does not read as machine-written.",
+      "sentence_ar": "يكتب تقرير ثغرة يعمل عليه المشرف، مع سجل تغيير لا يبدو مكتوبًا بآلة.",
+      "reads": "The notes, diffs and files you give it.",
+      "reads_ar": "الملاحظات والفروق والملفات التي تعطيها له.",
+      "changes": "Nothing outside the files it is asked to write.",
+      "changes_ar": "لا يغيّر شيئًا خارج الملفات التي يُطلب منه كتابتها.",
+      "needs_ar": "لا يحتاج حسابًا ولا مفتاحًا.",
+      "tags": [
+        "ثغرة",
+        "تقرير",
+        "سجل تغيير"
+      ],
+      "tags_ar": [
+        "ثغرة",
+        "تقرير",
+        "سجل تغيير"
+      ],
+      "examples": [
+        "اكتب تقريرًا عن هذه الثغرة لهذا المشروع",
+        "راجع سجل التغيير قبل إرسال الرقعة"
+      ],
+      "examples_ar": [
+        "اكتب تقريرًا عن هذه الثغرة لهذا المشروع",
+        "راجع سجل التغيير قبل إرسال الرقعة"
+      ],
+      "limits": [
+        "It is a method and templates, not a scanner.",
+        "It cannot judge impact you have not established."
+      ],
+      "limits_ar": [
+        "إجراء وقوالب لا ماسح.",
+        "لا يحكم على أثر لم تثبته."
+      ],
+      "needs_account": false,
+      "needs_keys": [],
+      "offline": true,
+      "files": [
+        {
+          "path": "SKILL.md",
+          "sha256": "f6c7238a76c2519b8f2309b2486a70fe5c3f7e5c57af7915bd1981ce9fc19e61",
+          "bytes": 3742
+        },
+        {
+          "path": "checklists/maintainer.md",
+          "sha256": "8428a212934a2596435e2ab0bb8d238c9b005b82f1926c48533c7d6eca1d96b7",
+          "bytes": 728
+        },
+        {
+          "path": "scripts/check_text.py",
+          "sha256": "7bc095483b2ca765bb5f288563d61f95bac4a7b6503318887583e551e87ef35d",
+          "bytes": 2343
+        },
+        {
+          "path": "templates/changelog.md",
+          "sha256": "7f2cdd68fa978292c67002993897e657bc84c5c879ab2909559dba46ab05ca31",
+          "bytes": 568
+        },
+        {
+          "path": "templates/report.md",
+          "sha256": "c6875c8697a7e92613020715594bdfc81aac37670ef53161e92ca1bef87fad24",
+          "bytes": 806
+        }
+      ],
+      "name_ar": "تقرير ثغرة",
+      "summary_ar": "اكتب تقرير ثغرة يقبله المشرف، وسجل تغيير لا يبدو مكتوبًا بآلة.",
+      "description_ar": "إجراء وقوالب وأداة فحص لتقارير الثغرات وسجلات تغيير الرقع: الدليل أولًا، وخطوات إعادة إنتاج تعمل، وأثر لا يبالغ، وسجل تغيير بكلماتك بلا ملاحظات إصدار وبلا العبارات التي تُرفض الرقعة بسببها.",
+      "author_ar": "مشروع آرا"
     }
   ]
 }

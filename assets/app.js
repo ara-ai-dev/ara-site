@@ -504,10 +504,12 @@
         el.appendChild(note);
       }
 
-      if (a.proven === false) {
+      /* a tag only when this platform names its own caveat: falling back to a
+         generic one put "not run on Windows" inside the Android card */
+      if (a.proven === false && a.untestedKey) {
         var tag = document.createElement("span");
         tag.className = "dl-tag";
-        tag.textContent = t(a.untestedKey || "dl.untested");
+        tag.textContent = t(a.untestedKey);
         el.appendChild(tag);
       }
 

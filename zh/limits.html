@@ -148,7 +148,7 @@ window.ARA_ROUTES = {"en":{"index":"../","limits":"../limits.html"},"ar":{"index
     <h2 data-i18n="lim.h2">边界</h2>
     <ul class="limits">
       <li data-i18n="lim.1">版本 0.4.2。年轻的软件：请预期毛边，遇到意外时读日志。</li>
-      <li data-i18n="lim.2">已发布 Linux x86_64 版本。Windows x86_64 文件用 mingw-w64 交叉编译，从未运行过：既没有在原生 Windows 上运行，也没有在 Wine 下运行。</li>
+      <li data-i18n="lim.2">已发布 Linux x86_64 构建。Windows x86_64 下载用 mingw-w64 交叉编译；它已在真实的 Windows 上、在 CI 运行器上运行过两次，用的是真实模型和真实的一轮对话，还没有在任何人的自己电脑上运行过。</li>
       <li data-i18n="lim.3">不包含模型。质量与速度取决于模型，而不是 Ara；本页不发布任何基准测试。</li>
       <li data-i18n="lim.4">Telegram 小程序需要一条公网隧道。Ara 可以替你安装 cloudflared，但它会先给你看确切的文件和校验和，未经你同意不安装任何东西。</li>
       <li data-i18n="lim.5">审计日志是本地记录：它显示你的机器上发生了什么、文件之后有没有变。它不是给他人看的公证证明。</li>
@@ -187,7 +187,7 @@ window.ARA_ROUTES = {"en":{"index":"../","limits":"../limits.html"},"ar":{"index
         <p class="dl-wait" data-asset-wait="windows" data-i18n="dl.wait">此文件尚未发布。发布后会连同校验和显示在这里。</p>
         <div class="code small" data-code="win-verify"></div>
         <div class="code small" data-code="win-run"></div>
-        <p class="hint warn" data-i18n="dl.winwarn">在 Linux 上用 mingw-w64 交叉编译。图标在 exe 内部，已通过读取文件的资源目录核实，版本字符串也在二进制文件中。这个构建从未运行过：既没有在 Windows 上运行，也没有在 Wine 下运行。更早的构建曾在 Wine 下运行过，而 Wine 也不是 Windows，所以这里没有任何东西能证明它在真实的 Windows 机器上能运行。</p>
+        <p class="hint warn" data-i18n="dl.winwarn">在 Linux 上用 mingw-w64 交叉编译。现在它已在真实的 Windows 上、在 CI 运行器上运行过两次：安装了运行时、下载了一个模型、两秒内启动服务器、真实回答了一轮对话（95.2 秒和 57.1 秒）、写入了审计记录并对照签名检查点验证了链条。还没有做的，是在你自己的电脑上运行它。更早的构建只在 Wine 下运行过，而 Wine 不是 Windows。</p>
       </article>
     </div>
     <p class="note" data-i18n="dl.note">每个版本都由同一份源码构建，作为单个文件发布，而不是安装程序。没有构建步骤，没有包管理器，不会向你的系统添加任何东西。</p>

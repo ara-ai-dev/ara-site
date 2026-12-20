@@ -20,7 +20,7 @@ window.ARA_SEO_I18N = {
       "guides.approvals": "Review tool approvals and the audit log",
       "dl.what": "Ara can run the model on your machine and writes its audit log locally. Setup, update checks and network tools can use the network.",
       "data.localp": "Ara can run the model on your machine and writes its audit log locally. Setup, update checks and network tools can use the network.",
-      "lim.2": "A Linux x86_64 build is published. The Windows x86_64 download is cross-compiled with mingw-w64 and has not been executed, on native Windows or under Wine.",
+      "lim.2": "A Linux x86_64 build is published. The Windows x86_64 download is cross-compiled with mingw-w64; it has been run on real Windows on a CI runner, twice, with a real model and a real turn, and it has not yet been run on anyone's own PC.",
       "hero.h1": "Local AI agent for your machine",
 
       "caps.label": "What is in it",
@@ -39,7 +39,7 @@ window.ARA_SEO_I18N = {
       "faq.q2": "Which models can it use?",
       "faq.a2": "A model already running on your machine (Ollama, LM Studio, vLLM, llama-server), or any OpenAI-compatible endpoint. Ara ships no model and publishes no benchmarks: quality and speed are the model's, not Ara's.",
       "faq.q3": "Does it run on Windows?",
-      "faq.a3": "A Windows x86_64 zip is published, cross-compiled from the same source with mingw-w64. Its icon was verified inside the exe and it has not been executed, on Windows or under Wine. It is not code-signed, and there is no installer: unpack the zip and run ara.exe.",
+      "faq.a3": "A Windows x86_64 zip is published, cross-compiled from the same source with mingw-w64. Its icon was verified inside the exe, and it has been run on real Windows on a CI runner twice, with a real model and a real turn; it has not yet been run on anyone's own PC. It is not code-signed, and there is no installer: unpack the zip and run ara.exe.",
 
     }
   },
@@ -53,7 +53,7 @@ window.ARA_SEO_I18N = {
       "guides.approvals": "مراجعة الموافقات وسجل التدقيق (بالإنجليزية)",
       "dl.what": "يمكن لآرا تشغيل النموذج على جهازك، ويكتب سجل التدقيق محليًا. قد يستخدم الإعداد والتحقق من التحديثات وأدوات الشبكة اتصالًا بالإنترنت.",
       "data.localp": "يمكن لآرا تشغيل النموذج على جهازك، ويكتب سجل التدقيق محليًا. قد يستخدم الإعداد والتحقق من التحديثات وأدوات الشبكة اتصالًا بالإنترنت.",
-      "lim.2": "تتوفر نسخة لينكس x86_64. وملف ويندوز x86_64 مبني بناءً متقاطعًا بـ mingw-w64 ولم يُشغَّل، لا على ويندوز مباشرة ولا تحت Wine.",
+      "lim.2": "يُنشر بناء لينكس x86_64. وملف ويندوز x86_64 مبني بـ mingw-w64 بناءً متقاطعًا؛ وقد شُغّل على ويندوز حقيقي على مشغّل CI مرّتين، بنموذج حقيقي ودور حقيقي، ولم يُشغَّل بعد على جهاز أحد.",
       "hero.h1": "وكيل ذكاء اصطناعي محلي لجهازك",
 
       "caps.label": "المزايا",
@@ -72,7 +72,7 @@ window.ARA_SEO_I18N = {
       "faq.q2": "أي نموذجات يستخدم؟",
       "faq.a2": "نموذجًا يعمل على جهازك (Ollama أو LM Studio أو vLLM أو llama-server)، أو أي نقطة نهاية متوافقة مع OpenAI. لا يشحن آرا نموذجًا ولا ينشر أرقام أداء: الجودة والسرعة للنموذج لا لآرا.",
       "faq.q3": "هل يعمل على ويندوز؟",
-      "faq.a3": "يوجد ملف zip لويندوز x86_64، مبني من المصدر نفسه بـ mingw-w64 بناءً متقاطعًا. تحقّقنا من أيقونته داخل الملف التنفيذي، ولم يُشغَّل قط، لا على ويندوز ولا تحت Wine. وغير موقّع بشهادة، وبلا مثبّت: فكّ الضغط وشغّل ara.exe.",
+      "faq.a3": "يوجد ملف zip لويندوز x86_64، مبني من المصدر نفسه بـ mingw-w64 بناءً متقاطعًا. تحقّقنا من أيقونته داخل الملف التنفيذي، وقد شُغّل على ويندوز حقيقي على مشغّل CI مرّتين، بنموذج حقيقي ودور حقيقي؛ ولم يُشغَّل بعد على جهاز أحد. وهو غير موقّع بشهادة، وبلا مثبّت: فكّ الضغط وشغّل ara.exe.",
 
     }
   },
@@ -86,7 +86,7 @@ window.ARA_SEO_I18N = {
       "guides.approvals": "Araç izinleri ve denetim kaydı (İngilizce)",
       "dl.what": "Ara modeli cihazınızda çalıştırabilir ve denetim kaydını yerel olarak tutar. Kurulum, güncelleme kontrolleri ve ağ araçları ağ bağlantısı kullanabilir.",
       "data.localp": "Ara modeli cihazınızda çalıştırabilir ve denetim kaydını yerel olarak tutar. Kurulum, güncelleme kontrolleri ve ağ araçları ağ bağlantısı kullanabilir.",
-      "lim.2": "Linux x86_64 sürümü yayımlandı. Windows x86_64 dosyası mingw-w64 ile çapraz derlendi ve hiç çalıştırılmadı: ne doğrudan Windows üzerinde ne Wine altında.",
+      "lim.2": "Linux x86_64 derlemesi yayımlandı. Windows x86_64 indirmesi mingw-w64 ile çapraz derlendi; gerçek Windows'ta bir CI çalıştırıcısında iki kez, gerçek bir model ve gerçek bir turla çalıştırıldı ve henüz kimsenin kendi bilgisayarında çalıştırılmadı.",
       "hero.h1": "Makineniz için yerel yapay zekâ ajanı",
 
       "caps.label": "İçinde ne var",
@@ -105,7 +105,7 @@ window.ARA_SEO_I18N = {
       "faq.q2": "Hangi modellerle çalışır?",
       "faq.a2": "Makinenizde çalışan bir modelle (Ollama, LM Studio, vLLM, llama-server) veya OpenAI uyumlu herhangi bir uç noktayla. Ara model içermez ve ölçüm yayımlamaz: kalite ve hız modelin, Ara'nın değil.",
       "faq.q3": "Windows'ta çalışır mı?",
-      "faq.a3": "Windows x86_64 için bir zip yayımlandı; aynı kaynaktan mingw-w64 ile çapraz derlendi. Simgesi exe'nin içinde doğrulandı ve hiç çalıştırılmadı: ne Windows'ta ne Wine altında. Kod imzası yok ve kurulum dosyası yok: zipi açıp ara.exe çalıştırın.",
+      "faq.a3": "Windows x86_64 için bir zip yayımlandı; aynı kaynaktan mingw-w64 ile çapraz derlendi. Simgesi exe'nin içinde doğrulandı ve gerçek Windows'ta bir CI çalıştırıcısında iki kez, gerçek bir model ve gerçek bir turla çalıştırıldı; henüz kimsenin kendi bilgisayarında çalıştırılmadı. Kod imzası yok ve kurulum dosyası yok: zipi açıp ara.exe çalıştırın.",
 
     }
   },
@@ -119,7 +119,7 @@ window.ARA_SEO_I18N = {
       "guides.approvals": "查看工具审批和审计日志（英文）",
       "dl.what": "Ara 可以在本机运行模型，并在本地保存审计日志。设置、更新检查和网络工具可能会使用网络。",
       "data.localp": "Ara 可以在本机运行模型，并在本地保存审计日志。设置、更新检查和网络工具可能会使用网络。",
-      "lim.2": "已发布 Linux x86_64 版本。Windows x86_64 文件用 mingw-w64 交叉编译，从未运行过：既没有在原生 Windows 上运行，也没有在 Wine 下运行。",
+      "lim.2": "已发布 Linux x86_64 构建。Windows x86_64 下载用 mingw-w64 交叉编译；它已在真实的 Windows 上、在 CI 运行器上运行过两次，用的是真实模型和真实的一轮对话，还没有在任何人的自己电脑上运行过。",
       "hero.h1": "面向你自己机器的本地 AI 智能体",
 
       "caps.label": "包含什么",
@@ -138,7 +138,7 @@ window.ARA_SEO_I18N = {
       "faq.q2": "能用哪些模型？",
       "faq.a2": "你机器上已经在运行的模型（Ollama、LM Studio、vLLM、llama-server），或任何兼容 OpenAI 的端点。Ara 不附带模型，也不公布基准数字：质量和速度是模型的，不是 Ara 的。",
       "faq.q3": "能在 Windows 上运行吗？",
-      "faq.a3": "已发布 Windows x86_64 的 zip，用 mingw-w64 从同一份源码交叉编译。图标已在 exe 内核实，且从未运行过：既没有在 Windows 上运行，也没有在 Wine 下运行。没有代码签名，也没有安装程序：解压后运行 ara.exe。",
+      "faq.a3": "已发布 Windows x86_64 的 zip，用 mingw-w64 从同一份源码交叉编译。图标已在 exe 内核实，并已在真实的 Windows 上、在 CI 运行器上运行过两次，用的是真实模型和真实的一轮对话；还没有在任何人的自己电脑上运行过。没有代码签名，也没有安装程序：解压后运行 ara.exe。",
 
     }
   },
@@ -152,7 +152,7 @@ window.ARA_SEO_I18N = {
       "guides.approvals": "Разрешения и журнал аудита (на английском)",
       "dl.what": "Ara может запускать модель на вашем компьютере и хранит журнал аудита локально. Настройка, проверка обновлений и сетевые инструменты могут использовать сеть.",
       "data.localp": "Ara может запускать модель на вашем компьютере и хранит журнал аудита локально. Настройка, проверка обновлений и сетевые инструменты могут использовать сеть.",
-      "lim.2": "Доступна сборка Linux x86_64. Файл Windows x86_64 собран кросс-компиляцией с mingw-w64 и ни разу не запускался: ни в самой Windows, ни под Wine.",
+      "lim.2": "Опубликована сборка для Linux x86_64. Загрузка для Windows x86_64 собрана с mingw-w64; она запускалась на настоящей Windows на CI-раннере дважды, с настоящей моделью и настоящим ходом, и на чьём-либо собственном ПК пока не запускалась.",
       "hero.h1": "Локальный ИИ-агент для вашей машины",
 
       "caps.label": "Что внутри",
@@ -171,7 +171,7 @@ window.ARA_SEO_I18N = {
       "faq.q2": "С какими моделями он работает?",
       "faq.a2": "С моделью, уже работающей на вашей машине (Ollama, LM Studio, vLLM, llama-server), или с любой совместимой с OpenAI точкой входа. Ara не включает модель и не публикует замеров: качество и скорость принадлежат модели, а не Ara.",
       "faq.q3": "Работает ли он на Windows?",
-      "faq.a3": "Опубликован zip для Windows x86_64, собранный из того же исходного кода с mingw-w64 кросс-компиляцией. Иконка проверена внутри exe, и он ни разу не запускался: ни в Windows, ни под Wine. Подписи кода нет, установщика нет: распакуйте zip и запустите ara.exe.",
+      "faq.a3": "Опубликован zip для Windows x86_64, собранный из того же исходного кода с mingw-w64 кросс-компиляцией. Иконка проверена внутри exe, и он запускался на настоящей Windows на CI-раннере дважды, с настоящей моделью и настоящим ходом; на чьём-либо собственном ПК он пока не запускался. Подписи кода нет, установщика нет: распакуйте zip и запустите ara.exe.",
 
     }
   },
@@ -185,7 +185,7 @@ window.ARA_SEO_I18N = {
       "guides.approvals": "Revisar permisos y registro (inglés)",
       "dl.what": "Ara puede ejecutar el modelo en tu equipo y guarda el registro de auditoría localmente. La configuración, las actualizaciones y las herramientas de red pueden usar Internet.",
       "data.localp": "Ara puede ejecutar el modelo en tu equipo y guarda el registro de auditoría localmente. La configuración, las actualizaciones y las herramientas de red pueden usar Internet.",
-      "lim.2": "Hay una versión de Linux x86_64. La descarga de Windows x86_64 se compiló de forma cruzada con mingw-w64 y nunca se ha ejecutado: ni en Windows nativo ni bajo Wine.",
+      "lim.2": "Se publica una compilación para Linux x86_64. La descarga para Windows x86_64 se compila de forma cruzada con mingw-w64; se ha ejecutado en Windows real, en un runner de CI, dos veces, con un modelo real y un turno real, y todavía no se ha ejecutado en el PC de nadie.",
       "hero.h1": "Un agente de IA local para tu máquina",
 
       "caps.label": "Qué incluye",
@@ -204,7 +204,7 @@ window.ARA_SEO_I18N = {
       "faq.q2": "¿Con qué modelos funciona?",
       "faq.a2": "Con un modelo que ya corra en tu máquina (Ollama, LM Studio, vLLM, llama-server), o con cualquier endpoint compatible con OpenAI. Ara no incluye modelo y no publica cifras: la calidad y la velocidad son del modelo, no de Ara.",
       "faq.q3": "¿Funciona en Windows?",
-      "faq.a3": "Hay un zip para Windows x86_64, compilado de forma cruzada desde el mismo código con mingw-w64. Su icono se verificó dentro del exe y nunca se ha ejecutado: ni en Windows ni bajo Wine. No está firmado y no hay instalador: descomprime el zip y ejecuta ara.exe.",
+      "faq.a3": "Hay un zip para Windows x86_64, compilado de forma cruzada desde el mismo código con mingw-w64. Su icono se verificó dentro del exe y se ha ejecutado en Windows real, en un runner de CI, dos veces, con un modelo real y un turno real; todavía no se ha ejecutado en el PC de nadie. No está firmado y no hay instalador: descomprime el zip y ejecuta ara.exe.",
 
     }
   }

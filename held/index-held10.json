@@ -1,0 +1,1355 @@
+{
+  "schema": 1,
+  "revoked": [],
+  "updated": "2026-12-20T08:16:20Z",
+  "addons": [
+    {
+      "id": "brave-search",
+      "name": "Brave Search",
+      "summary": "Web and local search through the Brave Search API. Needs a Brave Search API key (BRAVE_API_KEY). It does not start without one.",
+      "description": "The reference Brave Search server: web search and local search, with an API key. Needs Node.js 18 or newer with npx on your PATH. Needs a Brave Search API key (BRAVE_API_KEY). It does not start without one.",
+      "author": "Ara project",
+      "version": "1.0.2",
+      "homepage": "https://github.com/ara-ai-dev/ara",
+      "license": "MIT",
+      "kind": "tool",
+      "permissions": {
+        "files_read": [
+          "~",
+          "/usr",
+          "/lib",
+          "/lib64",
+          "/etc"
+        ],
+        "files_write": [
+          "~/.npm"
+        ],
+        "network": [
+          "*"
+        ],
+        "commands": [
+          "npx",
+          "node"
+        ]
+      },
+      "artifacts": [
+        {
+          "os": "linux",
+          "arch": "x86_64",
+          "url": "https://ara-ai-dev.github.io/ara-site/addons/dl/brave-search-1.0.2.tar.gz",
+          "sha256": "ce42bfd54111cfb51e2aa065c7d18460d721625625dd8fbcc2cb993cfbee13d8",
+          "size": 1747
+        },
+        {
+          "os": "linux",
+          "arch": "aarch64",
+          "url": "https://ara-ai-dev.github.io/ara-site/addons/dl/brave-search-1.0.2.tar.gz",
+          "sha256": "ce42bfd54111cfb51e2aa065c7d18460d721625625dd8fbcc2cb993cfbee13d8",
+          "size": 1747
+        },
+        {
+          "os": "windows",
+          "arch": "x86_64",
+          "url": "https://ara-ai-dev.github.io/ara-site/addons/dl/brave-search-1.0.2.tar.gz",
+          "sha256": "ce42bfd54111cfb51e2aa065c7d18460d721625625dd8fbcc2cb993cfbee13d8",
+          "size": 1747
+        },
+        {
+          "os": "macos",
+          "arch": "x86_64",
+          "url": "https://ara-ai-dev.github.io/ara-site/addons/dl/brave-search-1.0.2.tar.gz",
+          "sha256": "ce42bfd54111cfb51e2aa065c7d18460d721625625dd8fbcc2cb993cfbee13d8",
+          "size": 1747
+        },
+        {
+          "os": "macos",
+          "arch": "aarch64",
+          "url": "https://ara-ai-dev.github.io/ara-site/addons/dl/brave-search-1.0.2.tar.gz",
+          "sha256": "ce42bfd54111cfb51e2aa065c7d18460d721625625dd8fbcc2cb993cfbee13d8",
+          "size": 1747
+        }
+      ],
+      "section": "everyday",
+      "sentence": "Searches the web and brings back pages with their links.",
+      "sentence_ar": "يبحث في الويب ويعيد الصفحات مع روابطها.",
+      "reads": "Public web pages returned by the search service.",
+      "reads_ar": "صفحات الويب العامة التي تعيدها خدمة البحث.",
+      "changes": "Nothing: it only reads.",
+      "changes_ar": "لا يغيّر شيئًا، يقرأ فقط.",
+      "needs_ar": "يحتاج مفتاح Brave Search (BRAVE_API_KEY)، ولا يبدأ دونه.",
+      "tags": [
+        "بحث",
+        "ويب",
+        "مصادر"
+      ],
+      "tags_ar": [
+        "بحث",
+        "ويب",
+        "مصادر"
+      ],
+      "examples": [
+        "ابحث لي عن أسعار الشحن إلى الإسكندرية",
+        "ما آخر أخبار هذا الموضوع؟"
+      ],
+      "examples_ar": [
+        "ابحث لي عن أسعار الشحن إلى الإسكندرية",
+        "ما آخر أخبار هذا الموضوع؟"
+      ],
+      "limits": [
+        "Results are excerpts, not full pages; reading a page needs the fetch add-on.",
+        "The free key has a monthly query limit."
+      ],
+      "limits_ar": [
+        "النتائج مقتطفات لا صفحات كاملة، وقراءة الصفحة تحتاج إضافة الجلب.",
+        "المفتاح المجاني له حدّ شهري للاستعلامات."
+      ],
+      "needs_account": true,
+      "needs_keys": [
+        "BRAVE_API_KEY"
+      ],
+      "offline": false,
+      "runner": "npx",
+      "package": "@modelcontextprotocol/server-brave-search@0.6.2",
+      "args": [
+        "-y",
+        "@modelcontextprotocol/server-brave-search@0.6.2"
+      ],
+      "env_keys": [
+        "BRAVE_API_KEY"
+      ],
+      "requires": [
+        "node"
+      ],
+      "name_ar": "بحث Brave",
+      "summary_ar": "بحث ويب ومحلي عبر واجهة Brave Search. يحتاج مفتاح Brave Search (BRAVE_API_KEY)، ولا يبدأ دونه.",
+      "description_ar": "خادم بحث Brave المرجعي: بحث ويب وبحث محلي، بمفتاح واجهة. تحتاج Node.js 18 أو أحدث و npx في PATH. يحتاج مفتاح Brave Search (BRAVE_API_KEY)، ولا يبدأ دونه.",
+      "author_ar": "مشروع آرا",
+      "permission_ar": {
+        "read:~": "تقرأ الملفات في مجلدك الرئيسي (~) لأن الحزمة تُثبَّت هناك، ولا شيء خارجه.",
+        "read:/usr": "تقرأ برامج النظام في /usr، ومنها node.",
+        "read:/lib": "تقرأ مكتبات النظام في /lib.",
+        "read:/lib64": "تقرأ مكتبات النظام في /lib64.",
+        "read:/etc": "تقرأ إعدادات النظام في /etc، مثل المنطقة الزمنية.",
+        "write:~/.npm": "تكتب في مجلد npx المؤقت ~/.npm، ولا شيء غيره.",
+        "net:*": "تستخدم الشبكة للاتصال بما تطلبه. نظام الحصر لا يستطيع تحديد المضيف، فهذا البند يفتح الشبكة كلها.",
+        "cmd:npx": "تشغّل npx لتنزيل الحزمة وتشغيلها.",
+        "cmd:node": "تشغّل node، وهو ما تعمل به الحزمة."
+      }
+    },
+    {
+      "id": "docker-mcp",
+      "name": "Docker",
+      "summary": "List, inspect, run and stop containers on the local daemon. Needs a running Docker daemon on this machine. It does not start without one.",
+      "description": "The Docker MCP server: containers, images, logs and exec against the local daemon through the Docker API. Needs uv installed, which provides uvx. Needs a running Docker daemon on this machine. It does not start without one.",
+      "author": "Ara project",
+      "version": "1.0.2",
+      "homepage": "https://github.com/ara-ai-dev/ara",
+      "license": "MIT",
+      "kind": "tool",
+      "permissions": {
+        "files_read": [
+          "~",
+          "/usr",
+          "/lib",
+          "/lib64",
+          "/etc",
+          "/proc",
+          "/var/run/docker.sock"
+        ],
+        "files_write": [
+          "~/.cache",
+          "~/.local",
+          "/tmp",
+          "/var/run/docker.sock"
+        ],
+        "network": [
+          "*"
+        ],
+        "commands": [
+          "uvx",
+          "uv",
+          "python3"
+        ]
+      },
+      "artifacts": [
+        {
+          "os": "linux",
+          "arch": "x86_64",
+          "url": "https://ara-ai-dev.github.io/ara-site/addons/dl/docker-mcp-1.0.2.tar.gz",
+          "sha256": "95848f7afa2d50c85b68bbf793485320884cb8619fe0d617b65da4229af59e84",
+          "size": 1801
+        },
+        {
+          "os": "linux",
+          "arch": "aarch64",
+          "url": "https://ara-ai-dev.github.io/ara-site/addons/dl/docker-mcp-1.0.2.tar.gz",
+          "sha256": "95848f7afa2d50c85b68bbf793485320884cb8619fe0d617b65da4229af59e84",
+          "size": 1801
+        },
+        {
+          "os": "windows",
+          "arch": "x86_64",
+          "url": "https://ara-ai-dev.github.io/ara-site/addons/dl/docker-mcp-1.0.2.tar.gz",
+          "sha256": "95848f7afa2d50c85b68bbf793485320884cb8619fe0d617b65da4229af59e84",
+          "size": 1801
+        },
+        {
+          "os": "macos",
+          "arch": "x86_64",
+          "url": "https://ara-ai-dev.github.io/ara-site/addons/dl/docker-mcp-1.0.2.tar.gz",
+          "sha256": "95848f7afa2d50c85b68bbf793485320884cb8619fe0d617b65da4229af59e84",
+          "size": 1801
+        },
+        {
+          "os": "macos",
+          "arch": "aarch64",
+          "url": "https://ara-ai-dev.github.io/ara-site/addons/dl/docker-mcp-1.0.2.tar.gz",
+          "sha256": "95848f7afa2d50c85b68bbf793485320884cb8619fe0d617b65da4229af59e84",
+          "size": 1801
+        }
+      ],
+      "section": "developer",
+      "sentence": "Lists, starts and stops Docker containers on your machine.",
+      "sentence_ar": "يسرد حاويات Docker على جهازك ويشغّلها ويوقفها.",
+      "reads": "The Docker daemon on this machine: containers, images, logs.",
+      "reads_ar": "خدمة Docker على هذا الجهاز: الحاويات والصور والسجلات.",
+      "changes": "Starts, stops, restarts and removes containers.",
+      "changes_ar": "يشغّل الحاويات ويوقفها ويعيد تشغيلها ويحذفها.",
+      "needs_ar": "يحتاج خدمة Docker تعمل على هذا الجهاز، ولا يبدأ دونها.",
+      "tags": [
+        "حاويات",
+        "تشغيل",
+        "خدمات"
+      ],
+      "tags_ar": [
+        "حاويات",
+        "تشغيل",
+        "خدمات"
+      ],
+      "examples": [
+        "ما الحاويات التي تعمل الآن؟",
+        "أوقف حاوية قاعدة البيانات"
+      ],
+      "examples_ar": [
+        "ما الحاويات التي تعمل الآن؟",
+        "أوقف حاوية قاعدة البيانات"
+      ],
+      "limits": [
+        "Without a running Docker daemon it reports that and does nothing else.",
+        "Anything the containers themselves reach on the network is outside its view."
+      ],
+      "limits_ar": [
+        "بلا خدمة Docker تعمل يبلّغ بذلك ولا يفعل غيره.",
+        "ما تصل إليه الحاويات نفسها على الشبكة خارج نطاق رؤيته."
+      ],
+      "needs_account": false,
+      "needs_keys": [],
+      "offline": true,
+      "runner": "uvx",
+      "package": "mcp-server-docker==0.3.0",
+      "args": [
+        "mcp-server-docker==0.3.0"
+      ],
+      "requires": [
+        "uv"
+      ],
+      "name_ar": "Docker",
+      "summary_ar": "يسرد الحاويات ويعرض وصفها ويشغّلها ويوقفها على هذا الجهاز. يحتاج خدمة Docker تعمل على هذا الجهاز، ولا يبدأ دونها.",
+      "description_ar": "خادم Docker: الحاويات والصور والسجلات وتنفيذ الأوامر على الخدمة المحلية عبر واجهة Docker. تحتاج uv مثبتًا، فهو يوفّر uvx. يحتاج خدمة Docker تعمل على هذا الجهاز، ولا يبدأ دونها.",
+      "author_ar": "مشروع آرا",
+      "permission_ar": {
+        "read:~": "تقرأ الملفات في مجلدك الرئيسي (~) لأن الحزمة تُثبَّت هناك، ولا شيء خارجه.",
+        "read:/usr": "تقرأ برامج النظام في /usr، ومنها node.",
+        "read:/lib": "تقرأ مكتبات النظام في /lib.",
+        "read:/lib64": "تقرأ مكتبات النظام في /lib64.",
+        "read:/etc": "تقرأ إعدادات النظام في /etc، مثل المنطقة الزمنية.",
+        "read:/proc": "تقرأ معلومات النظام في /proc.",
+        "read:/var/run/docker.sock": "تقرأ مقبس Docker في /var/run/docker.sock لتصل إلى خدمة Docker.",
+        "write:~/.cache": "تكتب في مجلد uv المؤقت ~/.cache، ولا شيء غيره.",
+        "write:~/.local": "تكتب في ~/.local حيث تُثبَّت حزم بايثون، ولا شيء غيره.",
+        "write:/tmp": "تكتب ملفات مؤقتة في /tmp، ولا شيء غيرها.",
+        "write:/var/run/docker.sock": "تكتب في مقبس Docker في /var/run/docker.sock لتصل إلى خدمة Docker.",
+        "net:*": "تستخدم الشبكة للاتصال بما تطلبه. نظام الحصر لا يستطيع تحديد المضيف، فهذا البند يفتح الشبكة كلها.",
+        "cmd:uvx": "تشغّل uvx لتنزيل الحزمة وتشغيلها.",
+        "cmd:uv": "تشغّل uv لإدارة بيئة الحزمة.",
+        "cmd:python3": "تشغّل python3، ولغة الحزمة بايثون."
+      }
+    },
+    {
+      "id": "gmail",
+      "name": "Gmail",
+      "summary": "Reads, searches, sends and organises your Gmail from the conversation. Needs a Google OAuth client and a one-time sign-in. It does not start until that is done.",
+      "description": "The widely used Gmail server: list, search, read, send, draft, label and archive mail. Needs Node.js 18 or newer with npx on your PATH, and a Google OAuth client file you create once in a Google Cloud project; the add-on names the variable that points at it. Needs a Google OAuth client and a one-time sign-in. It does not start until that is done.",
+      "author": "Ara project",
+      "version": "1.0.2",
+      "homepage": "https://github.com/gongrzhe/server-gmail-autoauth-mcp",
+      "license": "MIT",
+      "kind": "tool",
+      "permissions": {
+        "files_read": [
+          "~",
+          "/usr",
+          "/lib",
+          "/lib64",
+          "/etc"
+        ],
+        "files_write": [
+          "~/.npm"
+        ],
+        "network": [
+          "*"
+        ],
+        "commands": [
+          "npx",
+          "node"
+        ]
+      },
+      "artifacts": [
+        {
+          "os": "linux",
+          "arch": "x86_64",
+          "url": "https://ara-ai-dev.github.io/ara-site/addons/dl/gmail-1.0.2.tar.gz",
+          "sha256": "aa83c90996596b96410ca0957b38a174c98fb5931e964372bf4b17726e110957",
+          "size": 2007
+        },
+        {
+          "os": "linux",
+          "arch": "aarch64",
+          "url": "https://ara-ai-dev.github.io/ara-site/addons/dl/gmail-1.0.2.tar.gz",
+          "sha256": "aa83c90996596b96410ca0957b38a174c98fb5931e964372bf4b17726e110957",
+          "size": 2007
+        },
+        {
+          "os": "windows",
+          "arch": "x86_64",
+          "url": "https://ara-ai-dev.github.io/ara-site/addons/dl/gmail-1.0.2.tar.gz",
+          "sha256": "aa83c90996596b96410ca0957b38a174c98fb5931e964372bf4b17726e110957",
+          "size": 2007
+        },
+        {
+          "os": "macos",
+          "arch": "x86_64",
+          "url": "https://ara-ai-dev.github.io/ara-site/addons/dl/gmail-1.0.2.tar.gz",
+          "sha256": "aa83c90996596b96410ca0957b38a174c98fb5931e964372bf4b17726e110957",
+          "size": 2007
+        },
+        {
+          "os": "macos",
+          "arch": "aarch64",
+          "url": "https://ara-ai-dev.github.io/ara-site/addons/dl/gmail-1.0.2.tar.gz",
+          "sha256": "aa83c90996596b96410ca0957b38a174c98fb5931e964372bf4b17726e110957",
+          "size": 2007
+        }
+      ],
+      "section": "everyday",
+      "sentence": "Reads, searches and sends your Gmail without leaving the conversation.",
+      "sentence_ar": "يقرأ بريدك في Gmail ويبحث فيه ويرسل منه دون أن تخرج من المحادثة.",
+      "reads": "Your Gmail mailbox: messages, threads, labels and attachments.",
+      "reads_ar": "صندوق بريدك في Gmail: الرسائل والمحادثات والعلامات والمرفقات.",
+      "changes": "Can send, draft, label, archive and trash mail.",
+      "changes_ar": "يستطيع الإرسال وإنشاء المسودات ووضع العلامات والأرشفة والنقل إلى المهملات.",
+      "needs_ar": "يحتاج عميل OAuth من جوجل وتسجيل دخول مرة واحدة، ولا يبدأ قبل ذلك.",
+      "tags": [
+        "بريد",
+        "قراءة",
+        "إرسال"
+      ],
+      "tags_ar": [
+        "بريد",
+        "قراءة",
+        "إرسال"
+      ],
+      "examples": [
+        "اقرأ لي آخر ثلاث رسائل من البنك",
+        "أرسل ردًا قصيرًا أعتذر فيه عن الموعد"
+      ],
+      "examples_ar": [
+        "اقرأ لي آخر ثلاث رسائل من البنك",
+        "أرسل ردًا قصيرًا أعتذر فيه عن الموعد"
+      ],
+      "limits": [
+        "Google shows an unverified app warning until the OAuth client is published.",
+        "Sending is limited by your Google account's own limits."
+      ],
+      "limits_ar": [
+        "تعرض Google تحذيرًا من تطبيق غير موثّق حتى يُنشر عميل OAuth.",
+        "الإرسال مقيّد بحدود حسابك في Google نفسه."
+      ],
+      "needs_account": true,
+      "needs_keys": [
+        "GMAIL_CREDENTIALS_PATH"
+      ],
+      "offline": false,
+      "runner": "npx",
+      "package": "@gongrzhe/server-gmail-autoauth-mcp@1.1.11",
+      "args": [
+        "-y",
+        "@gongrzhe/server-gmail-autoauth-mcp@1.1.11"
+      ],
+      "env_keys": [
+        "GMAIL_CREDENTIALS_PATH"
+      ],
+      "requires": [
+        "node"
+      ],
+      "name_ar": "Gmail",
+      "summary_ar": "يقرأ ويبحث ويرسل ويرتّب بريدك في Gmail من المحادثة. يحتاج عميل OAuth من جوجل وتسجيل دخول مرة واحدة، ولا يبدأ قبل ذلك.",
+      "description_ar": "خادم Gmail الشائع: يسرد ويبحث ويقرأ ويرسل ويحرّر المسودات ويضع العلامات ويؤرشف البريد. يحتاج Node.js 18 أو أحدث و npx في PATH، ويحتاج ملف عميل OAuth من Google تُنشئه مرة واحدة في مشروع Google Cloud؛ وتسمّي الإضافة المتغيّر الذي يشير إليه. يحتاج عميل OAuth من جوجل وتسجيل دخول مرة واحدة، ولا يبدأ قبل ذلك.",
+      "author_ar": "مشروع آرا",
+      "permission_ar": {
+        "read:~": "تقرأ الملفات في مجلدك الرئيسي (~) لأن الحزمة تُثبَّت هناك، ولا شيء خارجه.",
+        "read:/usr": "تقرأ برامج النظام في /usr، ومنها node.",
+        "read:/lib": "تقرأ مكتبات النظام في /lib.",
+        "read:/lib64": "تقرأ مكتبات النظام في /lib64.",
+        "read:/etc": "تقرأ إعدادات النظام في /etc، مثل المنطقة الزمنية.",
+        "write:~/.npm": "تكتب في مجلد npx المؤقت ~/.npm، ولا شيء غيره.",
+        "net:*": "تستخدم الشبكة للاتصال بما تطلبه. نظام الحصر لا يستطيع تحديد المضيف، فهذا البند يفتح الشبكة كلها.",
+        "cmd:npx": "تشغّل npx لتنزيل الحزمة وتشغيلها.",
+        "cmd:node": "تشغّل node، وهو ما تعمل به الحزمة."
+      }
+    },
+    {
+      "id": "google-calendar",
+      "name": "Google Calendar",
+      "summary": "Shows your calendar and creates or moves events. Needs a Google OAuth key file (gcp-oauth.keys.json) and a one-time sign-in.",
+      "description": "The widely used Google Calendar server: list calendars, read events, create, update and delete them, and find free time. Needs Node.js 18 or newer with npx on your PATH, and Google OAuth credentials you create once in a Google Cloud project. Needs a Google OAuth key file (gcp-oauth.keys.json) and a one-time sign-in.",
+      "author": "Ara project",
+      "version": "1.0.2",
+      "homepage": "https://github.com/cocal/google-calendar-mcp",
+      "license": "MIT",
+      "kind": "tool",
+      "permissions": {
+        "files_read": [
+          "~",
+          "/usr",
+          "/lib",
+          "/lib64",
+          "/etc"
+        ],
+        "files_write": [
+          "~/.npm"
+        ],
+        "network": [
+          "*"
+        ],
+        "commands": [
+          "npx",
+          "node"
+        ]
+      },
+      "artifacts": [
+        {
+          "os": "linux",
+          "arch": "x86_64",
+          "url": "https://ara-ai-dev.github.io/ara-site/addons/dl/google-calendar-1.0.2.tar.gz",
+          "sha256": "6797ff7c9338ce18da71f0f972361568e08b3deda49289d94d195adb8d8ca695",
+          "size": 1888
+        },
+        {
+          "os": "linux",
+          "arch": "aarch64",
+          "url": "https://ara-ai-dev.github.io/ara-site/addons/dl/google-calendar-1.0.2.tar.gz",
+          "sha256": "6797ff7c9338ce18da71f0f972361568e08b3deda49289d94d195adb8d8ca695",
+          "size": 1888
+        },
+        {
+          "os": "windows",
+          "arch": "x86_64",
+          "url": "https://ara-ai-dev.github.io/ara-site/addons/dl/google-calendar-1.0.2.tar.gz",
+          "sha256": "6797ff7c9338ce18da71f0f972361568e08b3deda49289d94d195adb8d8ca695",
+          "size": 1888
+        },
+        {
+          "os": "macos",
+          "arch": "x86_64",
+          "url": "https://ara-ai-dev.github.io/ara-site/addons/dl/google-calendar-1.0.2.tar.gz",
+          "sha256": "6797ff7c9338ce18da71f0f972361568e08b3deda49289d94d195adb8d8ca695",
+          "size": 1888
+        },
+        {
+          "os": "macos",
+          "arch": "aarch64",
+          "url": "https://ara-ai-dev.github.io/ara-site/addons/dl/google-calendar-1.0.2.tar.gz",
+          "sha256": "6797ff7c9338ce18da71f0f972361568e08b3deda49289d94d195adb8d8ca695",
+          "size": 1888
+        }
+      ],
+      "section": "everyday",
+      "sentence": "Shows what is on your calendar and adds or moves events.",
+      "sentence_ar": "يعرض ما في تقويمك ويضيف المواعيد أو ينقلها.",
+      "reads": "The calendars the credentials can see: events, times and attendees.",
+      "reads_ar": "التقاويم التي تراها بيانات الاعتماد: المواعيد والأوقات والمدعوون.",
+      "changes": "Creates, edits and deletes events.",
+      "changes_ar": "ينشئ المواعيد ويعدّلها ويحذفها.",
+      "needs_ar": "يحتاج ملف مفاتيح OAuth من جوجل (gcp-oauth.keys.json) وتسجيل دخول مرة واحدة.",
+      "tags": [
+        "تقويم",
+        "مواعيد",
+        "تذكير"
+      ],
+      "tags_ar": [
+        "تقويم",
+        "مواعيد",
+        "تذكير"
+      ],
+      "examples": [
+        "ماذا عندي غدًا؟",
+        "أضف موعد طبيب الثلاثاء الساعة 5"
+      ],
+      "examples_ar": [
+        "ماذا عندي غدًا؟",
+        "أضف موعد طبيب الثلاثاء الساعة 5"
+      ],
+      "limits": [
+        "It does not send invitations on its own unless the event asks for it.",
+        "Recurring-event edits follow Google's own rules."
+      ],
+      "limits_ar": [
+        "لا يرسل الدعوات من تلقاء نفسه إلا إذا طلب الموعد ذلك.",
+        "تعديل المواعيد المتكررة يتبع قواعد Google نفسها."
+      ],
+      "needs_account": true,
+      "needs_keys": [
+        "GOOGLE_OAUTH_CREDENTIALS",
+        "GOOGLE_SERVICE_ACCOUNT_KEY"
+      ],
+      "offline": false,
+      "runner": "npx",
+      "package": "@cocal/google-calendar-mcp@2.8.1",
+      "args": [
+        "-y",
+        "@cocal/google-calendar-mcp@2.8.1"
+      ],
+      "env_keys": [
+        "GOOGLE_OAUTH_CREDENTIALS",
+        "GOOGLE_SERVICE_ACCOUNT_KEY"
+      ],
+      "requires": [
+        "node"
+      ],
+      "name_ar": "تقويم Google",
+      "summary_ar": "يعرض تقويمك وينشئ المواعيد أو ينقلها. يحتاج ملف مفاتيح OAuth من جوجل (gcp-oauth.keys.json) وتسجيل دخول مرة واحدة.",
+      "description_ar": "خادم تقويم Google الشائع: يسرد التقاويم، ويقرأ المواعيد، وينشئها ويعدّلها ويحذفها، ويجد الأوقات الفارغة. يحتاج Node.js 18 أو أحدث و npx في PATH، وبيانات OAuth من Google تُنشئها مرة واحدة في مشروع Google Cloud. يحتاج ملف مفاتيح OAuth من جوجل (gcp-oauth.keys.json) وتسجيل دخول مرة واحدة.",
+      "author_ar": "مشروع آرا",
+      "permission_ar": {
+        "read:~": "تقرأ الملفات في مجلدك الرئيسي (~) لأن الحزمة تُثبَّت هناك، ولا شيء خارجه.",
+        "read:/usr": "تقرأ برامج النظام في /usr، ومنها node.",
+        "read:/lib": "تقرأ مكتبات النظام في /lib.",
+        "read:/lib64": "تقرأ مكتبات النظام في /lib64.",
+        "read:/etc": "تقرأ إعدادات النظام في /etc، مثل المنطقة الزمنية.",
+        "write:~/.npm": "تكتب في مجلد npx المؤقت ~/.npm، ولا شيء غيره.",
+        "net:*": "تستخدم الشبكة للاتصال بما تطلبه. نظام الحصر لا يستطيع تحديد المضيف، فهذا البند يفتح الشبكة كلها.",
+        "cmd:npx": "تشغّل npx لتنزيل الحزمة وتشغيلها.",
+        "cmd:node": "تشغّل node، وهو ما تعمل به الحزمة."
+      }
+    },
+    {
+      "id": "google-drive",
+      "name": "Google Drive",
+      "summary": "Search and read files in Google Drive. Needs a Google OAuth sign-in, run once with the `auth` argument.",
+      "description": "The reference Google Drive server: search Drive and read a file's contents, using a service account credential. Needs Node.js 18 or newer with npx on your PATH. Needs a Google OAuth sign-in, run once with the `auth` argument.",
+      "author": "Ara project",
+      "version": "1.0.2",
+      "homepage": "https://github.com/ara-ai-dev/ara",
+      "license": "MIT",
+      "kind": "tool",
+      "permissions": {
+        "files_read": [
+          "~",
+          "/usr",
+          "/lib",
+          "/lib64",
+          "/etc"
+        ],
+        "files_write": [
+          "~/.npm"
+        ],
+        "network": [
+          "*"
+        ],
+        "commands": [
+          "npx",
+          "node"
+        ]
+      },
+      "artifacts": [
+        {
+          "os": "linux",
+          "arch": "x86_64",
+          "url": "https://ara-ai-dev.github.io/ara-site/addons/dl/google-drive-1.0.2.tar.gz",
+          "sha256": "928efd0749802bd2c370b90942755c5257699408d616a015e275ed1cbba358f1",
+          "size": 1776
+        },
+        {
+          "os": "linux",
+          "arch": "aarch64",
+          "url": "https://ara-ai-dev.github.io/ara-site/addons/dl/google-drive-1.0.2.tar.gz",
+          "sha256": "928efd0749802bd2c370b90942755c5257699408d616a015e275ed1cbba358f1",
+          "size": 1776
+        },
+        {
+          "os": "windows",
+          "arch": "x86_64",
+          "url": "https://ara-ai-dev.github.io/ara-site/addons/dl/google-drive-1.0.2.tar.gz",
+          "sha256": "928efd0749802bd2c370b90942755c5257699408d616a015e275ed1cbba358f1",
+          "size": 1776
+        },
+        {
+          "os": "macos",
+          "arch": "x86_64",
+          "url": "https://ara-ai-dev.github.io/ara-site/addons/dl/google-drive-1.0.2.tar.gz",
+          "sha256": "928efd0749802bd2c370b90942755c5257699408d616a015e275ed1cbba358f1",
+          "size": 1776
+        },
+        {
+          "os": "macos",
+          "arch": "aarch64",
+          "url": "https://ara-ai-dev.github.io/ara-site/addons/dl/google-drive-1.0.2.tar.gz",
+          "sha256": "928efd0749802bd2c370b90942755c5257699408d616a015e275ed1cbba358f1",
+          "size": 1776
+        }
+      ],
+      "section": "everyday",
+      "sentence": "Finds a file in your Google Drive and reads it out.",
+      "sentence_ar": "يبحث عن ملف في Google Drive ويقرأ محتواه.",
+      "reads": "Files in the Drive account the credential belongs to.",
+      "reads_ar": "الملفات في حساب Drive الذي يخصّه ملف الاعتماد.",
+      "changes": "Nothing: it only reads.",
+      "changes_ar": "لا يغيّر شيئًا، يقرأ فقط.",
+      "needs_ar": "يحتاج تسجيل دخول OAuth من جوجل يُنفَّذ مرة واحدة بالوسيط auth.",
+      "tags": [
+        "ملفات",
+        "بحث",
+        "قراءة"
+      ],
+      "tags_ar": [
+        "ملفات",
+        "بحث",
+        "قراءة"
+      ],
+      "examples": [
+        "ابحث في درايف عن ملف اسمه فاتورة نوفمبر",
+        "اقرأ لي أول صفحة من العرض التقديمي"
+      ],
+      "examples_ar": [
+        "ابحث في درايف عن ملف اسمه فاتورة نوفمبر",
+        "اقرأ لي أول صفحة من العرض التقديمي"
+      ],
+      "limits": [
+        "Searches by name and reads contents; it does not edit or upload.",
+        "A service account only sees files shared with it."
+      ],
+      "limits_ar": [
+        "يبحث بالاسم ويقرأ المحتوى، ولا يعدّل ولا يرفع.",
+        "حساب الخدمة لا يرى إلا الملفات التي شوُركت معه."
+      ],
+      "needs_account": true,
+      "needs_keys": [
+        "GOOGLE_APPLICATION_CREDENTIALS"
+      ],
+      "offline": false,
+      "runner": "npx",
+      "package": "@modelcontextprotocol/server-gdrive@2025.1.14",
+      "args": [
+        "-y",
+        "@modelcontextprotocol/server-gdrive@2025.1.14"
+      ],
+      "env_keys": [
+        "GOOGLE_APPLICATION_CREDENTIALS"
+      ],
+      "requires": [
+        "node"
+      ],
+      "name_ar": "Google Drive",
+      "summary_ar": "يبحث عن ملفات Google Drive ويقرأها. يحتاج تسجيل دخول OAuth من جوجل يُنفَّذ مرة واحدة بالوسيط auth.",
+      "description_ar": "خادم Google Drive المرجعي: يبحث في Drive ويقرأ محتوى ملف، باستخدام بيانات حساب خدمة. تحتاج Node.js 18 أو أحدث و npx في PATH. يحتاج تسجيل دخول OAuth من جوجل يُنفَّذ مرة واحدة بالوسيط auth.",
+      "author_ar": "مشروع آرا",
+      "permission_ar": {
+        "read:~": "تقرأ الملفات في مجلدك الرئيسي (~) لأن الحزمة تُثبَّت هناك، ولا شيء خارجه.",
+        "read:/usr": "تقرأ برامج النظام في /usr، ومنها node.",
+        "read:/lib": "تقرأ مكتبات النظام في /lib.",
+        "read:/lib64": "تقرأ مكتبات النظام في /lib64.",
+        "read:/etc": "تقرأ إعدادات النظام في /etc، مثل المنطقة الزمنية.",
+        "write:~/.npm": "تكتب في مجلد npx المؤقت ~/.npm، ولا شيء غيره.",
+        "net:*": "تستخدم الشبكة للاتصال بما تطلبه. نظام الحصر لا يستطيع تحديد المضيف، فهذا البند يفتح الشبكة كلها.",
+        "cmd:npx": "تشغّل npx لتنزيل الحزمة وتشغيلها.",
+        "cmd:node": "تشغّل node، وهو ما تعمل به الحزمة."
+      }
+    },
+    {
+      "id": "sentry",
+      "name": "Sentry",
+      "summary": "Read issues and events from a Sentry organisation. Needs `sentry auth login` first: the server refuses to start unauthenticated.",
+      "description": "Sentry's MCP server: projects, issues, events and stack traces, with a Sentry access token. Needs Node.js 18 or newer with npx on your PATH. Needs `sentry auth login` first: the server refuses to start unauthenticated.",
+      "author": "Ara project",
+      "version": "1.0.2",
+      "homepage": "https://github.com/ara-ai-dev/ara",
+      "license": "MIT",
+      "kind": "tool",
+      "permissions": {
+        "files_read": [
+          "~",
+          "/usr",
+          "/lib",
+          "/lib64",
+          "/etc"
+        ],
+        "files_write": [
+          "~/.npm"
+        ],
+        "network": [
+          "*"
+        ],
+        "commands": [
+          "npx",
+          "node"
+        ]
+      },
+      "artifacts": [
+        {
+          "os": "linux",
+          "arch": "x86_64",
+          "url": "https://ara-ai-dev.github.io/ara-site/addons/dl/sentry-1.0.2.tar.gz",
+          "sha256": "7b7c4df9a395acf5178c9e7a55a72d05ad45ec0485e340a52c0d46ecdff88303",
+          "size": 1780
+        },
+        {
+          "os": "linux",
+          "arch": "aarch64",
+          "url": "https://ara-ai-dev.github.io/ara-site/addons/dl/sentry-1.0.2.tar.gz",
+          "sha256": "7b7c4df9a395acf5178c9e7a55a72d05ad45ec0485e340a52c0d46ecdff88303",
+          "size": 1780
+        },
+        {
+          "os": "windows",
+          "arch": "x86_64",
+          "url": "https://ara-ai-dev.github.io/ara-site/addons/dl/sentry-1.0.2.tar.gz",
+          "sha256": "7b7c4df9a395acf5178c9e7a55a72d05ad45ec0485e340a52c0d46ecdff88303",
+          "size": 1780
+        },
+        {
+          "os": "macos",
+          "arch": "x86_64",
+          "url": "https://ara-ai-dev.github.io/ara-site/addons/dl/sentry-1.0.2.tar.gz",
+          "sha256": "7b7c4df9a395acf5178c9e7a55a72d05ad45ec0485e340a52c0d46ecdff88303",
+          "size": 1780
+        },
+        {
+          "os": "macos",
+          "arch": "aarch64",
+          "url": "https://ara-ai-dev.github.io/ara-site/addons/dl/sentry-1.0.2.tar.gz",
+          "sha256": "7b7c4df9a395acf5178c9e7a55a72d05ad45ec0485e340a52c0d46ecdff88303",
+          "size": 1780
+        }
+      ],
+      "section": "developer",
+      "sentence": "Brings your Sentry errors and issues into the conversation so they can be fixed.",
+      "sentence_ar": "يجلب أخطاء Sentry وقضاياها إلى المحادثة لتُصلح.",
+      "reads": "The Sentry projects the token can see: issues, events, stack traces.",
+      "reads_ar": "مشاريع Sentry التي يراها الرمز: القضايا والأحداث وتتبّع الأخطاء.",
+      "changes": "Can update issue state and add comments.",
+      "changes_ar": "يستطيع تحديث حالة القضية وإضافة تعليقات.",
+      "needs_ar": "يحتاج تسجيل الدخول أولًا عبر sentry auth login، فالخادم لا يبدأ دون مصادقة.",
+      "tags": [
+        "أخطاء",
+        "مراقبة",
+        "تطبيق"
+      ],
+      "tags_ar": [
+        "أخطاء",
+        "مراقبة",
+        "تطبيق"
+      ],
+      "examples": [
+        "ما أكثر خطأ تكرر اليوم؟",
+        "اقرأ تفاصيل هذه القضية"
+      ],
+      "examples_ar": [
+        "ما أكثر خطأ تكرر اليوم؟",
+        "اقرأ تفاصيل هذه القضية"
+      ],
+      "limits": [
+        "It reads errors, not your application's logs or metrics.",
+        "Nothing is sent until the app reports to Sentry."
+      ],
+      "limits_ar": [
+        "يقرأ الأخطاء لا سجلات تطبيقك ولا مقاييسه.",
+        "لا يصل شيء قبل أن يبلّغ التطبيق إلى Sentry."
+      ],
+      "needs_account": true,
+      "needs_keys": [
+        "SENTRY_ACCESS_TOKEN"
+      ],
+      "offline": false,
+      "runner": "npx",
+      "package": "@sentry/mcp-server@4.9.0",
+      "args": [
+        "-y",
+        "@sentry/mcp-server@4.9.0"
+      ],
+      "env_keys": [
+        "SENTRY_ACCESS_TOKEN"
+      ],
+      "requires": [
+        "node"
+      ],
+      "name_ar": "Sentry",
+      "summary_ar": "يقرأ القضايا والأحداث من منظومة Sentry. يحتاج تسجيل الدخول أولًا عبر sentry auth login، فالخادم لا يبدأ دون مصادقة.",
+      "description_ar": "خادم Sentry: المشاريع والقضايا والأحداث وآثار التكدس، برمز وصول Sentry. تحتاج Node.js 18 أو أحدث و npx في PATH. يحتاج تسجيل الدخول أولًا عبر sentry auth login، فالخادم لا يبدأ دون مصادقة.",
+      "author_ar": "مشروع آرا",
+      "permission_ar": {
+        "read:~": "تقرأ الملفات في مجلدك الرئيسي (~) لأن الحزمة تُثبَّت هناك، ولا شيء خارجه.",
+        "read:/usr": "تقرأ برامج النظام في /usr، ومنها node.",
+        "read:/lib": "تقرأ مكتبات النظام في /lib.",
+        "read:/lib64": "تقرأ مكتبات النظام في /lib64.",
+        "read:/etc": "تقرأ إعدادات النظام في /etc، مثل المنطقة الزمنية.",
+        "write:~/.npm": "تكتب في مجلد npx المؤقت ~/.npm، ولا شيء غيره.",
+        "net:*": "تستخدم الشبكة للاتصال بما تطلبه. نظام الحصر لا يستطيع تحديد المضيف، فهذا البند يفتح الشبكة كلها.",
+        "cmd:npx": "تشغّل npx لتنزيل الحزمة وتشغيلها.",
+        "cmd:node": "تشغّل node، وهو ما تعمل به الحزمة."
+      }
+    },
+    {
+      "id": "sheets",
+      "name": "Google Sheets",
+      "summary": "Reads and writes the rows of a Google spreadsheet. Needs Google service credentials; it exits while loading its config without them.",
+      "description": "A Google Sheets server: read a range, write rows, append and create sheets. Needs Node.js 18 or newer with npx on your PATH, and Google OAuth client credentials or a service account key you create once. Needs Google service credentials; it exits while loading its config without them.",
+      "author": "Ara project",
+      "version": "1.0.2",
+      "homepage": "https://github.com/mcp-z/mcp-sheets",
+      "license": "MIT",
+      "kind": "tool",
+      "permissions": {
+        "files_read": [
+          "~",
+          "/usr",
+          "/lib",
+          "/lib64",
+          "/etc"
+        ],
+        "files_write": [
+          "~/.npm"
+        ],
+        "network": [
+          "*"
+        ],
+        "commands": [
+          "npx",
+          "node"
+        ]
+      },
+      "artifacts": [
+        {
+          "os": "linux",
+          "arch": "x86_64",
+          "url": "https://ara-ai-dev.github.io/ara-site/addons/dl/sheets-1.0.2.tar.gz",
+          "sha256": "0493dc27d5aaa1cc81c312921114c952c7e4a6f1db7fc92833a46b8f43ac2909",
+          "size": 1767
+        },
+        {
+          "os": "linux",
+          "arch": "aarch64",
+          "url": "https://ara-ai-dev.github.io/ara-site/addons/dl/sheets-1.0.2.tar.gz",
+          "sha256": "0493dc27d5aaa1cc81c312921114c952c7e4a6f1db7fc92833a46b8f43ac2909",
+          "size": 1767
+        },
+        {
+          "os": "windows",
+          "arch": "x86_64",
+          "url": "https://ara-ai-dev.github.io/ara-site/addons/dl/sheets-1.0.2.tar.gz",
+          "sha256": "0493dc27d5aaa1cc81c312921114c952c7e4a6f1db7fc92833a46b8f43ac2909",
+          "size": 1767
+        },
+        {
+          "os": "macos",
+          "arch": "x86_64",
+          "url": "https://ara-ai-dev.github.io/ara-site/addons/dl/sheets-1.0.2.tar.gz",
+          "sha256": "0493dc27d5aaa1cc81c312921114c952c7e4a6f1db7fc92833a46b8f43ac2909",
+          "size": 1767
+        },
+        {
+          "os": "macos",
+          "arch": "aarch64",
+          "url": "https://ara-ai-dev.github.io/ara-site/addons/dl/sheets-1.0.2.tar.gz",
+          "sha256": "0493dc27d5aaa1cc81c312921114c952c7e4a6f1db7fc92833a46b8f43ac2909",
+          "size": 1767
+        }
+      ],
+      "section": "everyday",
+      "sentence": "Reads and writes the rows of a Google spreadsheet.",
+      "sentence_ar": "يقرأ صفوف جدول Google ويكتب فيها.",
+      "reads": "The spreadsheet you point it at, cell by cell.",
+      "reads_ar": "الجدول الذي تحدده، خلية بخلية.",
+      "changes": "Writes and appends rows, and creates sheets.",
+      "changes_ar": "يكتب الصفوف ويضيفها، وينشئ أوراقًا.",
+      "needs_ar": "يحتاج بيانات اعتماد خدمة من جوجل، ويخرج أثناء تحميل إعداده دونها.",
+      "tags": [
+        "جداول",
+        "صفوف",
+        "أرقام"
+      ],
+      "tags_ar": [
+        "جداول",
+        "صفوف",
+        "أرقام"
+      ],
+      "examples": [
+        "اقرأ لي صفوف الورقة الأولى",
+        "أضف صفًا بمصروف اليوم 120 جنيهًا"
+      ],
+      "examples_ar": [
+        "اقرأ لي صفوف الورقة الأولى",
+        "أضف صفًا بمصروف اليوم 120 جنيهًا"
+      ],
+      "limits": [
+        "It works on one spreadsheet at a time.",
+        "Formulas are written as text; it does not calculate them."
+      ],
+      "limits_ar": [
+        "يعمل على جدول واحد في المرة.",
+        "الصيغ تُكتب كنص، ولا يحسبها."
+      ],
+      "needs_account": true,
+      "needs_keys": [
+        "GOOGLE_CLIENT_ID",
+        "GOOGLE_CLIENT_SECRET",
+        "GOOGLE_SERVICE_ACCOUNT_KEY_FILE"
+      ],
+      "offline": false,
+      "runner": "npx",
+      "package": "@mcp-z/mcp-sheets@2.6.6",
+      "args": [
+        "-y",
+        "@mcp-z/mcp-sheets@2.6.6"
+      ],
+      "env_keys": [
+        "GOOGLE_CLIENT_ID",
+        "GOOGLE_CLIENT_SECRET",
+        "GOOGLE_SERVICE_ACCOUNT_KEY_FILE"
+      ],
+      "requires": [
+        "node"
+      ],
+      "name_ar": "جداول Google",
+      "summary_ar": "يقرأ صفوف جدول Google ويكتب فيها. يحتاج بيانات اعتماد خدمة من جوجل، ويخرج أثناء تحميل إعداده دونها.",
+      "description_ar": "خادم لجداول Google: يقرأ نطاقًا، ويكتب صفوفًا، ويضيف صفوفًا، وينشئ جداول. يحتاج Node.js 18 أو أحدث و npx في PATH، وبيانات عميل OAuth أو مفتاح حساب خدمة تُنشئه مرة واحدة. يحتاج بيانات اعتماد خدمة من جوجل، ويخرج أثناء تحميل إعداده دونها.",
+      "author_ar": "مشروع آرا",
+      "permission_ar": {
+        "read:~": "تقرأ الملفات في مجلدك الرئيسي (~) لأن الحزمة تُثبَّت هناك، ولا شيء خارجه.",
+        "read:/usr": "تقرأ برامج النظام في /usr، ومنها node.",
+        "read:/lib": "تقرأ مكتبات النظام في /lib.",
+        "read:/lib64": "تقرأ مكتبات النظام في /lib64.",
+        "read:/etc": "تقرأ إعدادات النظام في /etc، مثل المنطقة الزمنية.",
+        "write:~/.npm": "تكتب في مجلد npx المؤقت ~/.npm، ولا شيء غيره.",
+        "net:*": "تستخدم الشبكة للاتصال بما تطلبه. نظام الحصر لا يستطيع تحديد المضيف، فهذا البند يفتح الشبكة كلها.",
+        "cmd:npx": "تشغّل npx لتنزيل الحزمة وتشغيلها.",
+        "cmd:node": "تشغّل node، وهو ما تعمل به الحزمة."
+      }
+    },
+    {
+      "id": "slack",
+      "name": "Slack",
+      "summary": "Read channels and post messages in one Slack workspace. Needs SLACK_BOT_TOKEN and SLACK_TEAM_ID. It does not start without both.",
+      "description": "The reference Slack server: list channels, read history, post a message, reply in a thread. Needs Node.js 18 or newer with npx on your PATH. Needs SLACK_BOT_TOKEN and SLACK_TEAM_ID. It does not start without both.",
+      "author": "Ara project",
+      "version": "1.0.2",
+      "homepage": "https://github.com/ara-ai-dev/ara",
+      "license": "MIT",
+      "kind": "tool",
+      "permissions": {
+        "files_read": [
+          "~",
+          "/usr",
+          "/lib",
+          "/lib64",
+          "/etc"
+        ],
+        "files_write": [
+          "~/.npm"
+        ],
+        "network": [
+          "*"
+        ],
+        "commands": [
+          "npx",
+          "node"
+        ]
+      },
+      "artifacts": [
+        {
+          "os": "linux",
+          "arch": "x86_64",
+          "url": "https://ara-ai-dev.github.io/ara-site/addons/dl/slack-1.0.2.tar.gz",
+          "sha256": "3b8484498890d698d785f1924e6c53f9999d889d3d94aa1c4602bffad4c5ee37",
+          "size": 1642
+        },
+        {
+          "os": "linux",
+          "arch": "aarch64",
+          "url": "https://ara-ai-dev.github.io/ara-site/addons/dl/slack-1.0.2.tar.gz",
+          "sha256": "3b8484498890d698d785f1924e6c53f9999d889d3d94aa1c4602bffad4c5ee37",
+          "size": 1642
+        },
+        {
+          "os": "windows",
+          "arch": "x86_64",
+          "url": "https://ara-ai-dev.github.io/ara-site/addons/dl/slack-1.0.2.tar.gz",
+          "sha256": "3b8484498890d698d785f1924e6c53f9999d889d3d94aa1c4602bffad4c5ee37",
+          "size": 1642
+        },
+        {
+          "os": "macos",
+          "arch": "x86_64",
+          "url": "https://ara-ai-dev.github.io/ara-site/addons/dl/slack-1.0.2.tar.gz",
+          "sha256": "3b8484498890d698d785f1924e6c53f9999d889d3d94aa1c4602bffad4c5ee37",
+          "size": 1642
+        },
+        {
+          "os": "macos",
+          "arch": "aarch64",
+          "url": "https://ara-ai-dev.github.io/ara-site/addons/dl/slack-1.0.2.tar.gz",
+          "sha256": "3b8484498890d698d785f1924e6c53f9999d889d3d94aa1c4602bffad4c5ee37",
+          "size": 1642
+        }
+      ],
+      "section": "everyday",
+      "sentence": "Reads channels and sends messages in your Slack workspace.",
+      "sentence_ar": "يقرأ القنوات ويرسل الرسائل في مساحة عملك على Slack.",
+      "reads": "The channels the bot has been added to.",
+      "reads_ar": "القنوات التي أُضيف إليها البوت.",
+      "changes": "Sends messages and replies in threads.",
+      "changes_ar": "يرسل الرسائل ويرد في السلاسل.",
+      "needs_ar": "يحتاج SLACK_BOT_TOKEN وSLACK_TEAM_ID، ولا يبدأ دونهما.",
+      "tags": [
+        "فريق",
+        "قنوات",
+        "رسائل"
+      ],
+      "tags_ar": [
+        "فريق",
+        "قنوات",
+        "رسائل"
+      ],
+      "examples": [
+        "اقرأ آخر رسائل قناة الإصدارات",
+        "أرسل في القناة أن النشر تم"
+      ],
+      "examples_ar": [
+        "اقرأ آخر رسائل قناة الإصدارات",
+        "أرسل في القناة أن النشر تم"
+      ],
+      "limits": [
+        "It sees only channels the bot was invited to.",
+        "It posts as the bot, not as you."
+      ],
+      "limits_ar": [
+        "لا يرى إلا القنوات التي دُعي إليها البوت.",
+        "ينشر باسم البوت لا باسمك."
+      ],
+      "needs_account": true,
+      "needs_keys": [
+        "SLACK_BOT_TOKEN",
+        "SLACK_TEAM_ID"
+      ],
+      "offline": false,
+      "runner": "npx",
+      "package": "@modelcontextprotocol/server-slack@2025.4.25",
+      "args": [
+        "-y",
+        "@modelcontextprotocol/server-slack@2025.4.25"
+      ],
+      "env_keys": [
+        "SLACK_BOT_TOKEN",
+        "SLACK_TEAM_ID"
+      ],
+      "requires": [
+        "node"
+      ],
+      "name_ar": "Slack",
+      "summary_ar": "يقرأ القنوات وينشر الرسائل في مساحة عمل Slack واحدة. يحتاج SLACK_BOT_TOKEN وSLACK_TEAM_ID، ولا يبدأ دونهما.",
+      "description_ar": "خادم Slack المرجعي: يسرد القنوات ويقرأ السجل وينشر رسالة ويرد في سلسلة. تحتاج Node.js 18 أو أحدث و npx في PATH. يحتاج SLACK_BOT_TOKEN وSLACK_TEAM_ID، ولا يبدأ دونهما.",
+      "author_ar": "مشروع آرا",
+      "permission_ar": {
+        "read:~": "تقرأ الملفات في مجلدك الرئيسي (~) لأن الحزمة تُثبَّت هناك، ولا شيء خارجه.",
+        "read:/usr": "تقرأ برامج النظام في /usr، ومنها node.",
+        "read:/lib": "تقرأ مكتبات النظام في /lib.",
+        "read:/lib64": "تقرأ مكتبات النظام في /lib64.",
+        "read:/etc": "تقرأ إعدادات النظام في /etc، مثل المنطقة الزمنية.",
+        "write:~/.npm": "تكتب في مجلد npx المؤقت ~/.npm، ولا شيء غيره.",
+        "net:*": "تستخدم الشبكة للاتصال بما تطلبه. نظام الحصر لا يستطيع تحديد المضيف، فهذا البند يفتح الشبكة كلها.",
+        "cmd:npx": "تشغّل npx لتنزيل الحزمة وتشغيلها.",
+        "cmd:node": "تشغّل node، وهو ما تعمل به الحزمة."
+      }
+    },
+    {
+      "id": "whatsapp",
+      "name": "WhatsApp",
+      "summary": "Reads and sends your WhatsApp messages by linking your own account once. Needs a paired WhatsApp session; it does not answer until the pairing is done.",
+      "description": "A WhatsApp server that drives WhatsApp Web: list chats, read messages, send text and files. Needs Node.js 18 or newer with npx on your PATH, and a one-time link of your own WhatsApp account by scanning a QR code in the terminal. It is a community server, not an official WhatsApp product, and it keeps a session folder on your machine. Needs a paired WhatsApp session; it does not answer until the pairing is done.",
+      "author": "Ara project",
+      "version": "1.0.2",
+      "homepage": "https://github.com/mcp-whatsapp-web/mcp-whatsapp-web",
+      "license": "MIT",
+      "kind": "tool",
+      "permissions": {
+        "files_read": [
+          "~",
+          "/usr",
+          "/lib",
+          "/lib64",
+          "/etc"
+        ],
+        "files_write": [
+          "~/.npm"
+        ],
+        "network": [
+          "*"
+        ],
+        "commands": [
+          "npx",
+          "node"
+        ]
+      },
+      "artifacts": [
+        {
+          "os": "linux",
+          "arch": "x86_64",
+          "url": "https://ara-ai-dev.github.io/ara-site/addons/dl/whatsapp-1.0.2.tar.gz",
+          "sha256": "6303110f80362d92a4c9ca93087b773cb4a0dfbb5cf27cb314018363c3981e9f",
+          "size": 1872
+        },
+        {
+          "os": "linux",
+          "arch": "aarch64",
+          "url": "https://ara-ai-dev.github.io/ara-site/addons/dl/whatsapp-1.0.2.tar.gz",
+          "sha256": "6303110f80362d92a4c9ca93087b773cb4a0dfbb5cf27cb314018363c3981e9f",
+          "size": 1872
+        },
+        {
+          "os": "windows",
+          "arch": "x86_64",
+          "url": "https://ara-ai-dev.github.io/ara-site/addons/dl/whatsapp-1.0.2.tar.gz",
+          "sha256": "6303110f80362d92a4c9ca93087b773cb4a0dfbb5cf27cb314018363c3981e9f",
+          "size": 1872
+        },
+        {
+          "os": "macos",
+          "arch": "x86_64",
+          "url": "https://ara-ai-dev.github.io/ara-site/addons/dl/whatsapp-1.0.2.tar.gz",
+          "sha256": "6303110f80362d92a4c9ca93087b773cb4a0dfbb5cf27cb314018363c3981e9f",
+          "size": 1872
+        },
+        {
+          "os": "macos",
+          "arch": "aarch64",
+          "url": "https://ara-ai-dev.github.io/ara-site/addons/dl/whatsapp-1.0.2.tar.gz",
+          "sha256": "6303110f80362d92a4c9ca93087b773cb4a0dfbb5cf27cb314018363c3981e9f",
+          "size": 1872
+        }
+      ],
+      "section": "everyday",
+      "sentence": "Reads your WhatsApp messages and sends new ones after you link your account once.",
+      "sentence_ar": "يقرأ رسائل واتساب ويرسل غيرها بعد أن تربط حسابك مرة واحدة.",
+      "reads": "Your WhatsApp chats and their messages, after linking.",
+      "reads_ar": "محادثات واتساب ورسائلها، بعد الربط.",
+      "changes": "Sends text and files, and marks messages read.",
+      "changes_ar": "يرسل النصوص والملفات، ويعلّم الرسائل كمقروءة.",
+      "needs_ar": "يحتاج جلسة واتساب مقترنة، ولا يستجيب قبل إتمام الاقتران.",
+      "tags": [
+        "رسائل",
+        "محادثات",
+        "إرسال"
+      ],
+      "tags_ar": [
+        "رسائل",
+        "محادثات",
+        "إرسال"
+      ],
+      "examples": [
+        "اقرأ آخر رسائل أمي",
+        "أرسل لها أنني وصلت"
+      ],
+      "examples_ar": [
+        "اقرأ آخر رسائل أمي",
+        "أرسل لها أنني وصلت"
+      ],
+      "limits": [
+        "It is a community server, not an official WhatsApp product.",
+        "The phone must stay connected; the session folder on your machine is your login."
+      ],
+      "limits_ar": [
+        "الخادم من المجتمع وليس منتجًا رسميًا من واتساب.",
+        "يجب أن يبقى الهاتف متصلًا، ومجلد الجلسة على جهازك هو تسجيل الدخول."
+      ],
+      "needs_account": true,
+      "needs_keys": [
+        "WHATSAPP_SESSION_DIR"
+      ],
+      "offline": false,
+      "runner": "npx",
+      "package": "mcp-whatsapp-web@1.5.3",
+      "args": [
+        "-y",
+        "mcp-whatsapp-web@1.5.3"
+      ],
+      "env_keys": [
+        "WHATSAPP_SESSION_DIR"
+      ],
+      "requires": [
+        "node"
+      ],
+      "name_ar": "واتساب",
+      "summary_ar": "يقرأ رسائل واتساب ويرسلها بعد ربط حسابك مرة واحدة. يحتاج جلسة واتساب مقترنة، ولا يستجيب قبل إتمام الاقتران.",
+      "description_ar": "خادم واتساب يعمل عبر WhatsApp Web: يسرد المحادثات، ويقرأ الرسائل، ويرسل النصوص والملفات. يحتاج Node.js 18 أو أحدث و npx في PATH، وربط حساب واتساب مرة واحدة بمسح رمز QR في الطرفية. الخادم من المجتمع وليس منتجًا رسميًا من واتساب، ويحفظ مجلد جلسة على جهازك. يحتاج جلسة واتساب مقترنة، ولا يستجيب قبل إتمام الاقتران.",
+      "author_ar": "مشروع آرا",
+      "permission_ar": {
+        "read:~": "تقرأ الملفات في مجلدك الرئيسي (~) لأن الحزمة تُثبَّت هناك، ولا شيء خارجه.",
+        "read:/usr": "تقرأ برامج النظام في /usr، ومنها node.",
+        "read:/lib": "تقرأ مكتبات النظام في /lib.",
+        "read:/lib64": "تقرأ مكتبات النظام في /lib64.",
+        "read:/etc": "تقرأ إعدادات النظام في /etc، مثل المنطقة الزمنية.",
+        "write:~/.npm": "تكتب في مجلد npx المؤقت ~/.npm، ولا شيء غيره.",
+        "net:*": "تستخدم الشبكة للاتصال بما تطلبه. نظام الحصر لا يستطيع تحديد المضيف، فهذا البند يفتح الشبكة كلها.",
+        "cmd:npx": "تشغّل npx لتنزيل الحزمة وتشغيلها.",
+        "cmd:node": "تشغّل node، وهو ما تعمل به الحزمة."
+      }
+    },
+    {
+      "id": "telegram-mtproto",
+      "name": "Telegram (MTProto)",
+      "summary": "Reads and sends your Telegram messages by signing in once. Needs TELEGRAM_API_ID, TELEGRAM_API_HASH and a saved session from my.telegram.org. A bot token does not work with this one.",
+      "description": "A Telegram server over MTProto: list chats, read and send messages, send files and react. Needs Node.js 18 or newer with npx on your PATH, and your own Telegram API id and hash from my.telegram.org, plus a one-time sign-in that saves a session file. Needs TELEGRAM_API_ID, TELEGRAM_API_HASH and a saved session from my.telegram.org. A bot token does not work with this one.",
+      "author": "Ara project",
+      "version": "1.0.2",
+      "homepage": "https://github.com/overpod/mcp-telegram",
+      "license": "MIT",
+      "kind": "tool",
+      "permissions": {
+        "files_read": [
+          "~",
+          "/usr",
+          "/lib",
+          "/lib64",
+          "/etc"
+        ],
+        "files_write": [
+          "~/.npm"
+        ],
+        "network": [
+          "*"
+        ],
+        "commands": [
+          "npx",
+          "node"
+        ]
+      },
+      "artifacts": [
+        {
+          "os": "linux",
+          "arch": "x86_64",
+          "url": "https://ara-ai-dev.github.io/ara-site/addons/dl/telegram-mtproto-1.0.2.tar.gz",
+          "sha256": "5e21fb6fda2ed6e9ed7d54b66e29397f6298f6b8c99fdacdfd847c262e9ce65e",
+          "size": 1853
+        },
+        {
+          "os": "linux",
+          "arch": "aarch64",
+          "url": "https://ara-ai-dev.github.io/ara-site/addons/dl/telegram-mtproto-1.0.2.tar.gz",
+          "sha256": "5e21fb6fda2ed6e9ed7d54b66e29397f6298f6b8c99fdacdfd847c262e9ce65e",
+          "size": 1853
+        },
+        {
+          "os": "windows",
+          "arch": "x86_64",
+          "url": "https://ara-ai-dev.github.io/ara-site/addons/dl/telegram-mtproto-1.0.2.tar.gz",
+          "sha256": "5e21fb6fda2ed6e9ed7d54b66e29397f6298f6b8c99fdacdfd847c262e9ce65e",
+          "size": 1853
+        },
+        {
+          "os": "macos",
+          "arch": "x86_64",
+          "url": "https://ara-ai-dev.github.io/ara-site/addons/dl/telegram-mtproto-1.0.2.tar.gz",
+          "sha256": "5e21fb6fda2ed6e9ed7d54b66e29397f6298f6b8c99fdacdfd847c262e9ce65e",
+          "size": 1853
+        },
+        {
+          "os": "macos",
+          "arch": "aarch64",
+          "url": "https://ara-ai-dev.github.io/ara-site/addons/dl/telegram-mtproto-1.0.2.tar.gz",
+          "sha256": "5e21fb6fda2ed6e9ed7d54b66e29397f6298f6b8c99fdacdfd847c262e9ce65e",
+          "size": 1853
+        }
+      ],
+      "section": "everyday",
+      "sentence": "Reads your Telegram chats and sends messages, files and reactions.",
+      "sentence_ar": "يقرأ محادثاتك في تيليجرام ويرسل الرسائل والملفات والتفاعلات.",
+      "reads": "Your Telegram chats, channels and their messages.",
+      "reads_ar": "محادثاتك وقنواتك في تيليجرام ورسائلها.",
+      "changes": "Sends messages and files, and reacts to messages.",
+      "changes_ar": "يرسل الرسائل والملفات، ويتفاعل مع الرسائل.",
+      "needs_ar": "يحتاج TELEGRAM_API_ID وTELEGRAM_API_HASH وجلسة محفوظة من my.telegram.org. رمز البوت لا يعمل معه.",
+      "tags": [
+        "رسائل",
+        "قنوات",
+        "إرسال"
+      ],
+      "tags_ar": [
+        "رسائل",
+        "قنوات",
+        "إرسال"
+      ],
+      "examples": [
+        "اقرأ آخر رسائل قناة الأخبار",
+        "أرسل لسامي الملف الذي نزّلته"
+      ],
+      "examples_ar": [
+        "اقرأ آخر رسائل قناة الأخبار",
+        "أرسل لسامي الملف الذي نزّلته"
+      ],
+      "limits": [
+        "It signs in as your account, so it sees what you see.",
+        "Telegram may ask for the login code again if the session file is removed."
+      ],
+      "limits_ar": [
+        "يدخل بحسابك، فيرى ما تراه.",
+        "قد يطلب تيليجرام رمز الدخول مرة أخرى إن حُذف ملف الجلسة."
+      ],
+      "needs_account": true,
+      "needs_keys": [
+        "TELEGRAM_API_ID",
+        "TELEGRAM_API_HASH",
+        "TELEGRAM_SESSION_PATH"
+      ],
+      "offline": false,
+      "runner": "npx",
+      "package": "@overpod/mcp-telegram@1.49.0",
+      "args": [
+        "-y",
+        "@overpod/mcp-telegram@1.49.0"
+      ],
+      "env_keys": [
+        "TELEGRAM_API_ID",
+        "TELEGRAM_API_HASH",
+        "TELEGRAM_SESSION_PATH"
+      ],
+      "requires": [
+        "node"
+      ],
+      "name_ar": "تيليجرام",
+      "summary_ar": "يقرأ رسائل تيليجرام ويرسلها بعد تسجيل الدخول مرة واحدة. يحتاج TELEGRAM_API_ID وTELEGRAM_API_HASH وجلسة محفوظة من my.telegram.org. رمز البوت لا يعمل معه.",
+      "description_ar": "خادم تيليجرام عبر MTProto: يسرد المحادثات، ويقرأ الرسائل ويرسلها، ويرسل الملفات، ويتفاعل معها. يحتاج Node.js 18 أو أحدث و npx في PATH، ومعرّف API ومفتاحه من my.telegram.org، وتسجيل دخول مرة واحدة يحفظ ملف جلسة. يحتاج TELEGRAM_API_ID وTELEGRAM_API_HASH وجلسة محفوظة من my.telegram.org. رمز البوت لا يعمل معه.",
+      "author_ar": "مشروع آرا",
+      "permission_ar": {
+        "read:~": "تقرأ الملفات في مجلدك الرئيسي (~) لأن الحزمة تُثبَّت هناك، ولا شيء خارجه.",
+        "read:/usr": "تقرأ برامج النظام في /usr، ومنها node.",
+        "read:/lib": "تقرأ مكتبات النظام في /lib.",
+        "read:/lib64": "تقرأ مكتبات النظام في /lib64.",
+        "read:/etc": "تقرأ إعدادات النظام في /etc، مثل المنطقة الزمنية.",
+        "write:~/.npm": "تكتب في مجلد npx المؤقت ~/.npm، ولا شيء غيره.",
+        "net:*": "تستخدم الشبكة للاتصال بما تطلبه. نظام الحصر لا يستطيع تحديد المضيف، فهذا البند يفتح الشبكة كلها.",
+        "cmd:npx": "تشغّل npx لتنزيل الحزمة وتشغيلها.",
+        "cmd:node": "تشغّل node، وهو ما تعمل به الحزمة."
+      }
+    }
+  ]
+}

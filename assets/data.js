@@ -16,12 +16,12 @@ window.ARA = {
   // nothing on the page is clickable that goes nowhere.
   published: true,
 
-  version: "0.4.4",     // the software version; Cargo.toml says the same
+  version: "0.4.5",     // the software version; Cargo.toml says the same
   // Empty until the release job has produced the file. Fill both from that
   // artifact's own `ara version` output and from nothing else.
   // Both read off the published file itself: `tar xzf`, then `./ara version`.
-  commit: "339abf598dca",
-  versionLine: "ara 0.4.4 (339abf598dca)",
+  commit: "6e1399f34122",
+  versionLine: "ara 0.4.5 (6e1399f34122)",
 
   // Where the published files live: a plain file host, no account needed.
   releaseBase: "https://ara-ai-dev.github.io/ara-site/dl/",
@@ -80,12 +80,12 @@ window.ARA = {
   // exact file that is published, never before.
   assets: {
     linux: {
-      name: "ara-v0.4.4-linux-x86_64.tar.gz",
+      name: "ara-v0.4.5-linux-x86_64.tar.gz",
       arch: "x86_64",
       format: "ELF 64-bit x86-64",
       proven: true,        // built and run on this platform
-      size: 6574767,       // bytes, from the published file
-      sha256: "7cc264b50d6a62c034b24e29efbf373a0cdbaa7245fe00ed2cceb53cdadc2d01",
+      size: 6588528,       // bytes, from the published file
+      sha256: "e6042cd070ac02a5e4dd429775cbca020e6f8ad2223c6f2026c45ea9dae29374",
       sumFile: true,       // a .sha256 file sits beside it on the host
       note: "dl.linuxnote"
     },
@@ -106,23 +106,23 @@ window.ARA = {
       /* The phone build is its own line: versioned by the app (0.2.2), not by
          the desktop release, so its name carries its own version. Read off the
          file that is in dl/. */
-      name: "ara-v0.4.4-android-arm64.apk",
-      version: "0.4.4",   // the app reports 0.4.4-core; the file ships with the 0.4.4 release
+      name: "ara-v0.4.5-android-arm64.apk",
+      version: "0.4.5",   // the app reports 0.4.5-core; the file ships with the 0.4.5 release
       arch: "arm64",
       format: "APK",
       proven: false,
-      size: 10087825,
-      sha256: "a89ab25fc3a3f2cc2e3e549dd4c2735102a4e245f0cf5ef0ca1962aac4cf1221",
+      size: 10186129,
+      sha256: "1192bbd540d8020ffb4f6a2aea0c92bce56a9bb73fe42bd39a202f425ff28f25",
       sumFile: true,
       note: "dl.androidnote"
     },
     windows: {
-      name: "ara-v0.4.4-windows-x86_64.zip",
+      name: "ara-v0.4.5-windows-x86_64.zip",
       arch: "x86_64",
       format: "PE32+ console, x86-64",
       proven: false,
-      size: 6369504,
-      sha256: "45da7d3e0ddc1848934d222033dc5ed47a69c4fbdcea990006555e474364fe01",
+      size: 6391781,
+      sha256: "c99f63187e5523fe928734d727edbd7f84e6f9e9f720e1335fa525b5fa1f39e0",
       sumFile: true,
       note: "dl.winwarn"
     }
@@ -137,13 +137,13 @@ window.ARA = {
      `assets` is an update target and must be in the manifest, and this one is
      a page download with its own published hash. */
   androidFull: {
-    name: "ara-v0.4.4-android-arm64-full.apk",
-    version: "0.4.4-core",
+    name: "ara-v0.4.5-android-arm64-full.apk",
+    version: "0.4.5-core",
     arch: "arm64",
     format: "APK",
     proven: false,
-    size: 23694737,
-    sha256: "400b4df7959a5bd28294490cc4d7fe5fe4aee1d1aeae8e0245cc2a77cec137a7",
+    size: 23895441,
+    sha256: "09ca006916753cbd91b85a1c9b509169eccc83c2eb629e545b723957108c37ce",
     sumFile: true,
     note: "dl.androidnote"
   },
@@ -152,17 +152,17 @@ window.ARA = {
   // its files and their hashes. It moves with each release: when 0.1.8 ships,
   // this becomes 0.1.7. Read every value off the file that is in dl/.
   previous: {
-    version: "0.4.2",
+    version: "0.4.4",
     assets: {
       linux: {
-        name: "ara-v0.4.2-linux-x86_64.tar.gz",
-        size: 6556721,
-        sha256: "a897d39adbd8762cf7fed253172fc181fe36442b401d73f36f6f5af4c8e5967b"
+        name: "ara-v0.4.4-linux-x86_64.tar.gz",
+        size: 6574767,
+        sha256: "7cc264b50d6a62c034b24e29efbf373a0cdbaa7245fe00ed2cceb53cdadc2d01"
       },
       windows: {
-        name: "ara-v0.4.2-windows-x86_64.zip",
-        size: 6319808,
-        sha256: "4157c595fbb64cc8b94bde7e0e062bac546de6e501ce0d7371834fa91fefb72b"
+        name: "ara-v0.4.4-windows-x86_64.zip",
+        size: 6369504,
+        sha256: "45da7d3e0ddc1848934d222033dc5ed47a69c4fbdcea990006555e474364fe01"
       }
     }
   }

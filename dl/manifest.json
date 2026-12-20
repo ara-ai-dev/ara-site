@@ -5,32 +5,32 @@
   "key_id": "850d06628e5c958a",
   "artifacts": [
     {
-      "version": "0.4.4",
+      "version": "0.4.5",
       "os": "linux",
       "arch": "x86_64",
-      "url": "https://ara-ai-dev.github.io/ara-site/dl/ara-v0.4.4-linux-x86_64.tar.gz",
-      "sha256": "7cc264b50d6a62c034b24e29efbf373a0cdbaa7245fe00ed2cceb53cdadc2d01",
-      "bytes": 6574767,
+      "url": "https://ara-ai-dev.github.io/ara-site/dl/ara-v0.4.5-linux-x86_64.tar.gz",
+      "sha256": "e6042cd070ac02a5e4dd429775cbca020e6f8ad2223c6f2026c45ea9dae29374",
+      "bytes": 6588528,
       "packaging": "tar.gz",
       "min_from": null
     },
     {
-      "version": "0.4.4",
+      "version": "0.4.5",
       "os": "windows",
       "arch": "x86_64",
-      "url": "https://ara-ai-dev.github.io/ara-site/dl/ara-v0.4.4-windows-x86_64.zip",
-      "sha256": "45da7d3e0ddc1848934d222033dc5ed47a69c4fbdcea990006555e474364fe01",
-      "bytes": 6369504,
+      "url": "https://ara-ai-dev.github.io/ara-site/dl/ara-v0.4.5-windows-x86_64.zip",
+      "sha256": "c99f63187e5523fe928734d727edbd7f84e6f9e9f720e1335fa525b5fa1f39e0",
+      "bytes": 6391781,
       "packaging": "zip",
       "min_from": null
     },
     {
-      "version": "0.4.4",
+      "version": "0.4.5",
       "os": "android",
       "arch": "arm64",
-      "url": "https://ara-ai-dev.github.io/ara-site/dl/ara-v0.4.4-android-arm64.apk",
-      "sha256": "a89ab25fc3a3f2cc2e3e549dd4c2735102a4e245f0cf5ef0ca1962aac4cf1221",
-      "bytes": 10087825,
+      "url": "https://ara-ai-dev.github.io/ara-site/dl/ara-v0.4.5-android-arm64.apk",
+      "sha256": "1192bbd540d8020ffb4f6a2aea0c92bce56a9bb73fe42bd39a202f425ff28f25",
+      "bytes": 10186129,
       "packaging": "apk",
       "min_from": null
     }

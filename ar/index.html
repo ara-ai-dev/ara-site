@@ -79,8 +79,8 @@
    "applicationCategory": "DeveloperApplication",
    "applicationSubCategory": "AI agent",
    "operatingSystem": "Linux x86_64",
-   "softwareVersion": "0.4.4",
-   "downloadUrl": "https://ara-ai-dev.github.io/ara-site/dl/ara-v0.4.4-linux-x86_64.tar.gz",
+   "softwareVersion": "0.4.5",
+   "downloadUrl": "https://ara-ai-dev.github.io/ara-site/dl/ara-v0.4.5-linux-x86_64.tar.gz",
    "softwareHelp": "https://ara-ai-dev.github.io/ara-site/limits.html",
    "isAccessibleForFree": true,
    "offers": {
@@ -260,11 +260,11 @@ window.ARA_ROUTES = {"en":{"index":"../","limits":"../limits.html"},"ar":{"index
   <section class="sec" id="download">
     <div class="wrap">
       <div class="sec-head"><h2 class="label sc" data-i18n="dl.label">التنزيل</h2></div>
-      <p class="dl-state" data-i18n="dl.state">صدر الإصدار v0.4.4. ملفّا لينكس وويندوز جاهزان، ونسخة أندرويد كذلك، ولم تُنشر نسخة macOS بعد.</p>
+      <p class="dl-state" data-i18n="dl.state">صدر الإصدار v0.4.5. ملفّا لينكس وويندوز جاهزان، ونسخة أندرويد كذلك، ولم تُنشر نسخة macOS بعد.</p>
       <p class="dl-what" data-i18n="dl.what">يمكن لآرا تشغيل النموذج على جهازك، ويكتب سجل التدقيق محليًا. قد يستخدم الإعداد والتحقق من التحديثات وأدوات الشبكة اتصالًا بالإنترنت.</p>
       <p class="dl-what" data-i18n="dl.install">المثبّت للينكس x86_64 وحده. يتحقق من الملف مقابل بصمته المنشورة قبل أن يفكّ أي شيء، ويثبّت في <bdi dir="ltr">~/.local</bdi>، ويطبع سطر <bdi dir="ltr">PATH</bdi> إن احتاج إليه. وأول تشغيل لا يسأل سؤالًا تقنيًا: يقرأ الجهاز، ويسمّي النموذج الوحيد الذي يناسب مع حجمه ودقائق تنزيله، ويثبّته حين تضغط الزر.</p>
       <p class="dl-made" data-i18n="dl.made">بُني هذا الإصدار وتحقّق على آلة تطوير، لا بخط الإصدار المتوقف على حساب المشروع. وما جرى التحقق منه بدلاً منه: مجموعة الاختبارات كاملة محلياً، وقياس نطاق ذاكرة هذه الآلة وطباعة السقف منه، وتشغيل الملف على نموذج كثيف وعلى ملف خليط خبراء، وهذا الملف نفسه يُنزَّل من هذه الصفحة ويُقارَن تجزئته ويُفكّ ويُشغَّل مرة أخرى.</p>
-      <div class="dl-what dl-steps" data-i18n="dl.winsteps"><ol><li>نزّل ara-v0.4.4-windows-x86_64.zip وملف .sha256 المرافق له من هذه الصفحة.</li><li>تحقق منه: <code>Get-FileHash .\ara-v0.4.4-windows-x86_64.zip -Algorithm SHA256</code>، وقارن الناتج بالبصمة المنشورة.</li><li>فُكّ ضغطه: انقر بالزر الأيمن ثم Extract All، أو <code>Expand-Archive .\ara-v0.4.4-windows-x86_64.zip -DestinationPath ara</code></li><li>افتح Terminal أو PowerShell في ذلك المجلد وشغّل <code>.\ara.exe</code>. وأول تشغيل يقرأ الجهاز ويعرض النموذج الوحيد الذي يناسب، بزر واحد.</li><li>سيرجّح ويندوز أن يظهر «Windows protected your PC» لأن الملف غير موقّع. اختر More info ثم Run anyway.</li><li>اختياريًا: أضف ذلك المجلد إلى PATH لتشغيل ara من أي مكان.</li></ol></div>
+      <div class="dl-what dl-steps" data-i18n="dl.winsteps"><ol><li>نزّل ara-v0.4.5-windows-x86_64.zip وملف .sha256 المرافق له من هذه الصفحة.</li><li>تحقق منه: <code>Get-FileHash .\ara-v0.4.5-windows-x86_64.zip -Algorithm SHA256</code>، وقارن الناتج بالبصمة المنشورة.</li><li>فُكّ ضغطه: انقر بالزر الأيمن ثم Extract All، أو <code>Expand-Archive .\ara-v0.4.5-windows-x86_64.zip -DestinationPath ara</code></li><li>افتح Terminal أو PowerShell في ذلك المجلد وشغّل <code>.\ara.exe</code>. وأول تشغيل يقرأ الجهاز ويعرض النموذج الوحيد الذي يناسب، بزر واحد.</li><li>سيرجّح ويندوز أن يظهر «Windows protected your PC» لأن الملف غير موقّع. اختر More info ثم Run anyway.</li><li>اختياريًا: أضف ذلك المجلد إلى PATH لتشغيل ara من أي مكان.</li></ol></div>
       <p class="dl-what" data-i18n="dl.androidwhat">نسخة أندرويد هي المحرّك نفسه على الهاتف: النواة نفسها بلغة Rust، والنموذج يعمل داخل التطبيق. لا خادم ولا حساب، ولا شيء من المحادثة يخرج من الهاتف. ولا يأتي معها نموذج: التطبيق يعرض نماذج من Hugging Face، تنزّل واحدًا داخله، فيتحقق من الحجم ومن sha256، وبعدها يعمل دون إنترنت. وهي نسخة مبكرة: أندرويد 7.0 أو أحدث، وهواتف arm64 ذات 64 بت فقط (لا تُثبَّت على هاتف 32 بت ولا على صورة محاكي)، وحجمها 8.5 ميغابايت، ولم نُثبّتها على هاتف بعد. ولا تفعل كل ما يفعله تطبيق الحاسب: لا إضافات تعمل عليها، و«أمان آرا» يبقى على الحاسب لأنه يحتاج الوصول إلى مضيفات أخرى، ولا قراءة للنصوص من الصور، وواجهة الهاتف صفحة خاصة بها لا تخطيط الحاسب.</p>
       <div class="dl-row" data-dl-row></div>
       <div class="dl-hash" data-dl-hash></div>
@@ -290,47 +290,47 @@ window.ARA_ROUTES = {"en":{"index":"../","limits":"../limits.html"},"ar":{"index
       <div class="cards two">
         <article class="card">
           <div class="upd-head">
-            <h3 data-i18n="up.1.t">0.4.4 — مهارات تصل إلى النموذج</h3>
-            <span class="upd-tag" data-i18n="up.1.tag">0.4.4</span>
+            <h3 data-i18n="up.2.t">0.4.4 — مهارات تصل إلى النموذج</h3>
+            <span class="upd-tag" data-i18n="up.2.tag">0.4.4</span>
           </div>
-          <p data-i18n="up.1.p1">تثبيت مهارة صار يغيّر ما يستطيعه آرا. يسرد المهارات التي عندك — سطر لكل واحدة، ومتى تُستخدم، وأين تسكن — ويقرأ التي تناسب المهمة حين يحتاجها، ويعمل بها. أوقفها، فتتوقف تعليماتها عن الوصول إلى النموذج. قبل هذا كانت المهارة تُثبَّت ولا تُستخدم.</p>
-          <p data-i18n="up.1.p2">المتجر لا يعرض إلا ما تستطيعه هذه النسخة. وإذا احتاجت إضافةٌ آرا أحدث، بقي السطر وقال أي نسخة يحتاج، بدل أن يفشل التثبيت في آخره.</p>
-          <p data-i18n="up.1.p3">بطاقة الصلاحيات صارت تقول معنى كل صلاحية بلغة الواجهة نفسها، العربية منها، لا إنجليزيةً تحت عنوان مترجم.</p>
-          <p data-i18n="up.1.p4">الفحص الذي يمنع تسرّب مفتاح إلى الإصدار صار يبحث عن مفتاح كامل، لا عن أحرف قليلة تصادف أنها داخل كلمة، ويجري على الملف الذي بُني للتو.</p>
+          <p data-i18n="up.2.p1">تثبيت مهارة صار يغيّر ما يستطيعه آرا. يسرد المهارات التي عندك — سطر لكل واحدة، ومتى تُستخدم، وأين تسكن — ويقرأ التي تناسب المهمة حين يحتاجها، ويعمل بها. أوقفها، فتتوقف تعليماتها عن الوصول إلى النموذج. قبل هذا كانت المهارة تُثبَّت ولا تُستخدم.</p>
+          <p data-i18n="up.2.p2">المتجر لا يعرض إلا ما تستطيعه هذه النسخة. وإذا احتاجت إضافةٌ آرا أحدث، بقي السطر وقال أي نسخة يحتاج، بدل أن يفشل التثبيت في آخره.</p>
+          <p data-i18n="up.2.p3">بطاقة الصلاحيات صارت تقول معنى كل صلاحية بلغة الواجهة نفسها، العربية منها، لا إنجليزيةً تحت عنوان مترجم.</p>
+          <p data-i18n="up.2.p4">الفحص الذي يمنع تسرّب مفتاح إلى الإصدار صار يبحث عن مفتاح كامل، لا عن أحرف قليلة تصادف أنها داخل كلمة، ويجري على الملف الذي بُني للتو.</p>
         </article>
         <article class="card">
           <div class="upd-head">
-            <h3 data-i18n="up.2.t">0.4.2 — رفض تراه</h3>
-            <span class="upd-tag" data-i18n="up.2.tag">0.4.2</span>
+            <h3 data-i18n="up.3.t">0.4.2 — رفض تراه</h3>
+            <span class="upd-tag" data-i18n="up.3.tag">0.4.2</span>
           </div>
-          <p data-i18n="up.2.p1">حين لم يفعل آرا شيئًا، صار يقول ذلك في المحادثة. كان نداء أداة مرفوض ينتهي بردٍّ ودود لا غير؛ والآن الرفض سطر في الدور نفسه، فتعلم أن ما طلبته قد مُنع بدل أن تفترض أنه حدث.</p>
-          <p data-i18n="up.2.p2">أول تشغيل صار ينزّل نموذجًا على أجهزة كانت تُبلَّغ من قبل أنها لا تستطيع تشغيل نموذج.</p>
-          <p data-i18n="up.2.p3">الواجهة العربية لم يبقَ فيها إنجليزي، وبناء الإصدار يرفض أن يبدأ من شجرة لم يفحصها أحد.</p>
+          <p data-i18n="up.3.p1">حين لم يفعل آرا شيئًا، صار يقول ذلك في المحادثة. كان نداء أداة مرفوض ينتهي بردٍّ ودود لا غير؛ والآن الرفض سطر في الدور نفسه، فتعلم أن ما طلبته قد مُنع بدل أن تفترض أنه حدث.</p>
+          <p data-i18n="up.3.p2">أول تشغيل صار ينزّل نموذجًا على أجهزة كانت تُبلَّغ من قبل أنها لا تستطيع تشغيل نموذج.</p>
+          <p data-i18n="up.3.p3">الواجهة العربية لم يبقَ فيها إنجليزي، وبناء الإصدار يرفض أن يبدأ من شجرة لم يفحصها أحد.</p>
         </article>
         <article class="card">
           <div class="upd-head">
-            <h3 data-i18n="up.3.t">استكشاف الثغرات</h3>
-            <span class="upd-tag" data-i18n="up.3.tag">لم يُنشر بعد</span>
+            <h3 data-i18n="up.4.t">استكشاف الثغرات</h3>
+            <span class="upd-tag" data-i18n="up.4.tag">لم يُنشر بعد</span>
           </div>
-          <p data-i18n="up.3.p1">سيحتفظ آرا بسجلّ قرارات بدل قائمة نتائج. كل فرضية يكوّنها ستكون في واحدة من أربع حالات: تصرّف، اجمع، انتظر، أو صعّدها إليك.</p>
-          <p data-i18n="up.3.p2">ستأتي الثقة مما نُفِّذ فعلًا، لا مما يؤكّده النموذج عن نفسه.</p>
-          <p data-i18n="up.3.p3">لن يُسمّى شيء نتيجة قبل أن تحاول تمريرة منفصلة قتله وتفشل.</p>
+          <p data-i18n="up.4.p1">سيحتفظ آرا بسجلّ قرارات بدل قائمة نتائج. كل فرضية يكوّنها ستكون في واحدة من أربع حالات: تصرّف، اجمع، انتظر، أو صعّدها إليك.</p>
+          <p data-i18n="up.4.p2">ستأتي الثقة مما نُفِّذ فعلًا، لا مما يؤكّده النموذج عن نفسه.</p>
+          <p data-i18n="up.4.p3">لن يُسمّى شيء نتيجة قبل أن تحاول تمريرة منفصلة قتله وتفشل.</p>
         </article>
         <article class="card">
           <div class="upd-head">
-            <h3 data-i18n="up.4.t">Vulnerability discovery</h3>
-            <span class="upd-tag pending" data-i18n="up.4.tag">Not released</span>
+            <h3 data-i18n="up.4.t">استكشاف الثغرات</h3>
+            <span class="upd-tag pending" data-i18n="up.4.tag">لم يُنشر بعد</span>
           </div>
-          <p data-i18n="up.4.p1">Ara will keep a decision ledger rather than a list of findings. Every hypothesis it forms will sit in one of four states: act, gather, wait, or escalate to you.</p>
-          <p data-i18n="up.4.p2">Confidence will come from what was actually executed, not from what the model asserts about itself.</p>
-          <p data-i18n="up.4.p3">Nothing will be called a result until a separate pass tries to kill it and fails.</p>
-          <p data-i18n="up.4.p4">This work is in design. It is not in the download.</p>
+          <p data-i18n="up.4.p1">سيحتفظ آرا بسجلّ قرارات بدل قائمة نتائج. كل فرضية يكوّنها ستكون في واحدة من أربع حالات: تصرّف، اجمع، انتظر، أو صعّدها إليك.</p>
+          <p data-i18n="up.4.p2">ستأتي الثقة مما نُفِّذ فعلًا، لا مما يؤكّده النموذج عن نفسه.</p>
+          <p data-i18n="up.4.p3">لن يُسمّى شيء نتيجة قبل أن تحاول تمريرة منفصلة قتله وتفشل.</p>
+          <p data-i18n="up.4.p4">هذا العمل في طور التصميم، وليس في التنزيل.</p>
         </article>
       </div>
     </div>
     <div class="wrap-wide shot updshot">
       <div class="frame"><img alt="The Store: search, seven real add-ons, and each one shows its permissions before it installs." data-shot="image" data-i18n-alt="up.1.imgalt" loading="lazy" decoding="async"></div>
-      <p class="cap"><i aria-hidden="true"></i><span data-i18n="up.3.imgcap">المتجر: بحث، وسبع إضافات حقيقية، وكل واحدة تعرض صلاحياتها قبل التثبيت.</span></p>
+      <p class="cap"><i aria-hidden="true"></i><span data-i18n="up.4.imgcap">المتجر: بحث، وسبع إضافات حقيقية، وكل واحدة تعرض صلاحياتها قبل التثبيت.</span></p>
     </div>
   </section>
 

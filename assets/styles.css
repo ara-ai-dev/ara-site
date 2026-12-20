@@ -390,6 +390,12 @@ a.dl-btn:hover{border-color:var(--ink)}
   direction:ltr;unicode-bidi:isolate}
 html[dir="rtl"] .dl-meta{text-align:right}
 .dl-note{font-size:var(--fs-2);color:var(--dim);line-height:1.6}
+.dl-cell{display:flex;flex-direction:column;gap:8px;min-width:0}
+.dl-extra{display:flex;flex-direction:column;gap:4px;padding:0 2px}
+.dl-full{font-size:var(--fs-2);color:var(--ink);text-decoration:underline;
+  text-decoration-color:var(--rule);text-underline-offset:2px}
+.dl-full:hover{text-decoration-color:var(--ink)}
+.dl-warn{font-size:var(--fs-2);color:var(--dim);line-height:1.6;margin:0}
 .dl-tag{font-size:var(--fs-2);color:var(--dim)}
 .dl-hash{margin-top:20px;font-size:var(--fs-4);color:var(--dim)}
 .dl-hash p{margin:0 0 6px}

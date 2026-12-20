@@ -8,7 +8,7 @@
 # is the same as running it once.
 set -eu
 
-VERSION="0.4.1"
+VERSION="0.4.2"
 BASE="${ARA_BASE_URL:-https://ara-ai-dev.github.io/ara-site/dl}"
 PREFIX="${ARA_PREFIX:-$HOME/.local}"
 OPT_DIR="$PREFIX/opt/ara"

@@ -79,8 +79,8 @@
    "applicationCategory": "DeveloperApplication",
    "applicationSubCategory": "AI agent",
    "operatingSystem": "Linux x86_64",
-   "softwareVersion": "0.4.1",
-   "downloadUrl": "https://ara-ai-dev.github.io/ara-site/dl/ara-v0.4.1-linux-x86_64.tar.gz",
+   "softwareVersion": "0.4.2",
+   "downloadUrl": "https://ara-ai-dev.github.io/ara-site/dl/ara-v0.4.2-linux-x86_64.tar.gz",
    "softwareHelp": "https://ara-ai-dev.github.io/ara-site/limits.html",
    "isAccessibleForFree": true,
    "offers": {
@@ -260,12 +260,12 @@ window.ARA_ROUTES = {"en":{"index":"../","limits":"../limits.html"},"ar":{"index
   <section class="sec" id="download">
     <div class="wrap">
       <div class="sec-head"><h2 class="label sc" data-i18n="dl.label">下载</h2></div>
-      <p class="dl-state" data-i18n="dl.state">v0.4.1 已发布。Linux 和 Windows 文件已就绪，Android 版也已就绪；macOS 文件尚未发布。</p>
+      <p class="dl-state" data-i18n="dl.state">v0.4.2 已发布。Linux 和 Windows 文件已就绪，Android 版也已就绪；macOS 文件尚未发布。</p>
       <p class="dl-what" data-i18n="dl.what">Ara 可以在本机运行模型，并在本地保存审计日志。设置、更新检查和网络工具可能会使用网络。</p>
       <p class="dl-what" data-i18n="dl.install">安装程序仅适用于 Linux x86_64。它在解开任何东西之前先用已发布的校验和核对文件，安装到 <bdi dir="ltr">~/.local</bdi>，需要时打印 PATH 那一行。首次运行不问任何技术问题：它读取机器，说出合适的那个模型及其大小和需要几分钟，你按下按钮它就安装。</p>
       <p class="dl-made" data-i18n="dl.made">本版本在开发机上构建和验证，而不是由 CI 流水线完成，因为流水线卡在项目账号上。替代的检查是：在本地运行完整测试套件，测量这台机器的内存带宽并据此打印上限，用稠密模型和混合专家文件运行可执行文件，以及把本文件从本页下载回来、比对哈希、解包并再次运行。</p>
-      <div class="dl-what dl-steps" data-i18n="dl.winsteps"><ol><li>从本页下载 ara-v0.4.1-windows-x86_64.zip 及其 .sha256 文件。</li><li>校验：<code>Get-FileHash .\ara-v0.4.1-windows-x86_64.zip -Algorithm SHA256</code>，与公布的哈希比对。</li><li>解压：右键 Extract All，或 <code>Expand-Archive .\ara-v0.4.1-windows-x86_64.zip -DestinationPath ara</code></li><li>在该文件夹打开 Terminal 或 PowerShell，运行 <code>.\ara.exe</code>。首次运行会读取这台机器，用一个按钮提供合适的那个模型。</li><li>由于 exe 未签名，Windows 多半会提示 "Windows protected your PC"。选择 More info，再选 Run anyway。</li><li>可选：把该文件夹加入 PATH，以便在任何位置运行 ara。</li></ol></div>
-      <p class="dl-what" data-i18n="dl.androidwhat">Android 版是同一个引擎放到手机上：同一个 Rust 内核，模型在应用内运行。没有服务器，没有账号，对话的任何内容都不离开手机。它不自带模型：应用列出 Hugging Face 上的模型，你在应用内下载一个，它会核对大小和 sha256，之后即可离线使用。这是早期版本：需要 Android 7.0 或更高，仅支持 64 位 ARM 手机（无法安装在 32 位手机或模拟器镜像上），8.5 MB，我们还没有在手机上安装过。它做不到桌面版的全部事情：不能运行附加组件，Ara Security 仍留在电脑上，因为它需要访问其他主机；没有文字识别；手机界面是它自己的页面，不是桌面布局。</p>
+      <div class="dl-what dl-steps" data-i18n="dl.winsteps"><ol><li>从本页下载 ara-v0.4.2-windows-x86_64.zip 及其 .sha256 文件。</li><li>校验：<code>Get-FileHash .\ara-v0.4.2-windows-x86_64.zip -Algorithm SHA256</code>，与公布的哈希比对。</li><li>解压：右键 Extract All，或 <code>Expand-Archive .\ara-v0.4.2-windows-x86_64.zip -DestinationPath ara</code></li><li>在该文件夹打开 Terminal 或 PowerShell，运行 <code>.\ara.exe</code>。首次运行会读取这台机器，用一个按钮提供合适的那个模型。</li><li>由于 exe 未签名，Windows 多半会提示 "Windows protected your PC"。选择 More info，再选 Run anyway。</li><li>可选：把该文件夹加入 PATH，以便在任何位置运行 ara。</li></ol></div>
+      <p class="dl-what" data-i18n="dl.androidwhat">Android 版是同一个引擎放到手机上：同一个 Rust 内核，模型在应用内运行。没有服务器，没有账号，对话的任何内容都不离开手机。它不自带模型：应用列出 Hugging Face 上的模型，你在应用内下载一个，它会核对大小和 sha256，之后即可离线使用。这是早期版本：需要 Android 7.0 或更高，仅支持 64 位 ARM 手机（无法安装在 32 位手机或模拟器镜像上），9.6 MB，我们还没有在手机上安装过。它做不到桌面版的全部事情：不能运行附加组件，Ara Security 仍留在电脑上，因为它需要访问其他主机；没有文字识别；手机界面是它自己的页面，不是桌面布局。</p>
       <div class="dl-row" data-dl-row></div>
       <div class="dl-hash" data-dl-hash></div>
       <div class="dl-prev" data-dl-prev hidden></div>
@@ -290,28 +290,37 @@ window.ARA_ROUTES = {"en":{"index":"../","limits":"../limits.html"},"ar":{"index
       <div class="cards two">
         <article class="card">
           <div class="upd-head">
-            <h3 data-i18n="up.1.t">0.4.1：商店与九种语言</h3>
-            <span class="upd-tag" data-i18n="up.1.tag">0.4.1</span>
+            <h3 data-i18n="up.1.t">0.4.2：看得见的拒绝</h3>
+            <span class="upd-tag" data-i18n="up.1.tag">0.4.2</span>
           </div>
-          <p data-i18n="up.1.p1">商店现在有搜索和七个真正能安装、能运行的扩展：文件、浏览网页、Office 文档、图片、ZIP、任务和终端。每一个在安装前都会显示它申请的权限，目录是签名的。</p>
-          <p data-i18n="up.1.p2">界面现在支持九种语言：阿拉伯语、英语、西班牙语、法语、德语、葡萄牙语、意大利语、日语和韩语。其中七种语言里，服务器自身的一些消息仍是英语。</p>
-          <p data-i18n="up.1.p3">各个界面现在会说明失败的原因，而不是一句笼统的英文报错。</p>
+          <p data-i18n="up.1.p1">Ara 没有做某件事时，现在会在对话里说出来。被拒绝的工具调用过去只以一句友好的回答收尾；现在拒绝是这一轮里的一行字，你因此知道你要的事被挡住了，而不是以为它已经发生。</p>
+          <p data-i18n="up.1.p2">首次运行现在会在那些过去被告知无法运行模型的机器上下载一个模型。</p>
+          <p data-i18n="up.1.p3">阿拉伯语界面里不再夹着英文，发布构建也拒绝从没有人检查过的代码树开始。</p>
         </article>
         <article class="card">
           <div class="upd-head">
-            <h3 data-i18n="up.2.t">漏洞发现</h3>
-            <span class="upd-tag pending" data-i18n="up.2.tag">尚未发布</span>
+            <h3 data-i18n="up.2.t">0.4.1：商店与九种语言</h3>
+            <span class="upd-tag" data-i18n="up.2.tag">0.4.1</span>
           </div>
-          <p data-i18n="up.2.p1">Ara 将保留一份决策账本，而不是一份发现清单。它提出的每个假设都会处于四种状态之一：行动、收集、等待，或上报给你。</p>
-          <p data-i18n="up.2.p2">信心将来自实际执行了什么，而不是模型对自己的断言。</p>
-          <p data-i18n="up.2.p3">在另一轮独立检查尝试推翻它并失败之前，任何东西都不会被称为结果。</p>
-          <p data-i18n="up.2.p4">这项工作处于设计阶段，不在下载中。</p>
+          <p data-i18n="up.2.p1">商店现在有搜索和七个真正能安装、能运行的扩展：文件、浏览网页、Office 文档、图片、ZIP、任务和终端。每一个在安装前都会显示它申请的权限，目录是签名的。</p>
+          <p data-i18n="up.2.p2">界面现在支持九种语言：阿拉伯语、英语、西班牙语、法语、德语、葡萄牙语、意大利语、日语和韩语。其中七种语言里，服务器自身的一些消息仍是英语。</p>
+          <p data-i18n="up.2.p3">各个界面现在会说明失败的原因，而不是一句笼统的英文报错。</p>
+        </article>
+        <article class="card">
+          <div class="upd-head">
+            <h3 data-i18n="up.3.t">漏洞发现</h3>
+            <span class="upd-tag pending" data-i18n="up.3.tag">尚未发布</span>
+          </div>
+          <p data-i18n="up.3.p1">Ara 将保留一份决策账本，而不是一份发现清单。它提出的每个假设都会处于四种状态之一：行动、收集、等待，或上报给你。</p>
+          <p data-i18n="up.3.p2">信心将来自实际执行了什么，而不是模型对自己的断言。</p>
+          <p data-i18n="up.3.p3">在另一轮独立检查尝试推翻它并失败之前，任何东西都不会被称为结果。</p>
+          <p data-i18n="up.3.p4">这项工作处于设计阶段，不在下载中。</p>
         </article>
       </div>
     </div>
     <div class="wrap-wide shot updshot">
-      <div class="frame"><img alt="商店：搜索、七个真正的扩展，每一个在安装前显示其权限。" data-shot="image" data-i18n-alt="up.1.imgalt" loading="lazy" decoding="async"></div>
-      <p class="cap"><i aria-hidden="true"></i><span data-i18n="up.1.imgcap">商店：搜索、七个真正的扩展，每一个在安装前显示其权限。</span></p>
+      <div class="frame"><img alt="The Store: search, seven real add-ons, and each one shows its permissions before it installs." data-shot="image" data-i18n-alt="up.1.imgalt" loading="lazy" decoding="async"></div>
+      <p class="cap"><i aria-hidden="true"></i><span data-i18n="up.2.imgcap">商店：搜索、七个真正的扩展，每一个在安装前显示其权限。</span></p>
     </div>
   </section>
 

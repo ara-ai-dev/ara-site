@@ -1,16 +1,18 @@
 {
   "schema": 1,
-  "updated": "2026-12-20T01:30:00Z",
+  "revoked": [],
+  "updated": "2026-12-20T01:55:09Z",
   "addons": [
     {
       "id": "adb",
       "name": "Android device control",
       "summary": "Drive an Android device from this computer through adb: devices, shell, logcat, install.",
-      "description": "Runs the real adb binary on this computer against a device with USB debugging on: list devices, run a shell command, read logcat, install an APK, list packages. Nothing is emulated; with no device attached it says so. It asks to run adb and to read the folder your APKs are in. Requires Python 3.8 or newer, reachable as `python3` on your PATH: the store starts it by that name, and on Windows that name usually has to be added.",
+      "description": "Runs the real adb binary on this computer against a device with USB debugging on: list devices, run a shell command, read logcat, install an APK, list packages. Nothing is emulated; with no device attached it says so. Requires Python 3.8 or newer, reachable as `python3` on your PATH.",
       "author": "Ara project",
       "version": "1.0.1",
       "homepage": "https://github.com/ara-ai-dev/ara",
       "license": "MIT",
+      "kind": "tool",
       "permissions": {
         "files_read": [
           "~"
@@ -30,41 +32,78 @@
           "os": "linux",
           "arch": "x86_64",
           "url": "https://ara-ai-dev.github.io/ara-site/addons/dl/adb-1.0.1.tar.gz",
-          "sha256": "47ba3a62914bea99a4f342f17fb3a1d7af36ea5c552297bbe84c76a347036dc0",
-          "size": 6898
+          "sha256": "b5bcc69f9357ae921379b621b2a2c2f1b98ad8f11fe0d548386173d58e4fb807",
+          "size": 7229
         },
         {
           "os": "linux",
           "arch": "aarch64",
           "url": "https://ara-ai-dev.github.io/ara-site/addons/dl/adb-1.0.1.tar.gz",
-          "sha256": "47ba3a62914bea99a4f342f17fb3a1d7af36ea5c552297bbe84c76a347036dc0",
-          "size": 6898
+          "sha256": "b5bcc69f9357ae921379b621b2a2c2f1b98ad8f11fe0d548386173d58e4fb807",
+          "size": 7229
         },
         {
           "os": "windows",
           "arch": "x86_64",
           "url": "https://ara-ai-dev.github.io/ara-site/addons/dl/adb-1.0.1.tar.gz",
-          "sha256": "47ba3a62914bea99a4f342f17fb3a1d7af36ea5c552297bbe84c76a347036dc0",
-          "size": 6898
+          "sha256": "b5bcc69f9357ae921379b621b2a2c2f1b98ad8f11fe0d548386173d58e4fb807",
+          "size": 7229
         },
         {
           "os": "macos",
           "arch": "x86_64",
           "url": "https://ara-ai-dev.github.io/ara-site/addons/dl/adb-1.0.1.tar.gz",
-          "sha256": "47ba3a62914bea99a4f342f17fb3a1d7af36ea5c552297bbe84c76a347036dc0",
-          "size": 6898
+          "sha256": "b5bcc69f9357ae921379b621b2a2c2f1b98ad8f11fe0d548386173d58e4fb807",
+          "size": 7229
         },
         {
           "os": "macos",
           "arch": "aarch64",
           "url": "https://ara-ai-dev.github.io/ara-site/addons/dl/adb-1.0.1.tar.gz",
-          "sha256": "47ba3a62914bea99a4f342f17fb3a1d7af36ea5c552297bbe84c76a347036dc0",
-          "size": 6898
+          "sha256": "b5bcc69f9357ae921379b621b2a2c2f1b98ad8f11fe0d548386173d58e4fb807",
+          "size": 7229
         }
       ],
+      "section": "developer",
+      "sentence": "Controls an Android phone or emulator connected by USB or network.",
+      "sentence_ar": "يتحكم في هاتف أندرويد أو محاكٍ موصول بكابل أو بالشبكة.",
+      "reads": "The connected device: its screen, files and installed apps.",
+      "reads_ar": "الجهاز الموصول: شاشته وملفاته وتطبيقاته المثبتة.",
+      "changes": "Installs and removes apps, taps, types and takes screenshots.",
+      "changes_ar": "يثبّت التطبيقات ويحذفها، وينقر ويكتب ويلتقط صورًا للشاشة.",
+      "needs_ar": "لا يحتاج حسابًا ولا مفتاحًا، لكنه يحتاج adb وسماح التصحيح على الهاتف.",
+      "tags": [
+        "أندرويد",
+        "هاتف",
+        "تحكم"
+      ],
+      "tags_ar": [
+        "أندرويد",
+        "هاتف",
+        "تحكم"
+      ],
+      "examples": [
+        "ما التطبيقات المثبتة على الهاتف؟",
+        "التقط صورة من شاشة الهاتف"
+      ],
+      "examples_ar": [
+        "ما التطبيقات المثبتة على الهاتف؟",
+        "التقط صورة من شاشة الهاتف"
+      ],
+      "limits": [
+        "USB debugging must be enabled on the phone first.",
+        "It works with the device that is connected now."
+      ],
+      "limits_ar": [
+        "يجب تشغيل تصحيح USB على الهاتف أولًا.",
+        "يعمل مع الجهاز الموصول الآن."
+      ],
+      "needs_account": false,
+      "needs_keys": [],
+      "offline": true,
       "name_ar": "التحكم في جهاز أندرويد",
       "summary_ar": "يشغّل adb من هذا الحاسوب على جهاز أندرويد: الأجهزة، الأوامر، السجل، وتثبيت حزمة.",
-      "description_ar": "يشغّل أداة adb الحقيقية على هذا الحاسوب على جهاز بتصحيح USB: يسرد الأجهزة، وينفّذ أمرًا، ويقرأ السجل، ويثبّت حزمة APK، ويسرد الحزم. لا محاكاة: إن لم يكن هناك جهاز متصل تقول ذلك. تطلب تشغيل adb وقراءة المجلد الذي فيه ملفات APK. تحتاج Python 3.8 أو أحدث باسم `python3` في PATH، لأن المتجر يشغّلها بهذا الاسم، وعلى ويندوز غالبًا تحتاج إلى إضافته.",
+      "description_ar": "يشغّل أداة adb الحقيقية على هذا الحاسوب على جهاز بتصحيح USB: يسرد الأجهزة، وينفّذ أمرًا، ويقرأ السجل، ويثبّت حزمة APK، ويسرد الحزم. لا محاكاة: إن لم يكن هناك جهاز متصل تقول ذلك. تحتاج Python 3.8 أو أحدث باسم `python3` في PATH.",
       "author_ar": "مشروع آرا",
       "permission_ar": {
         "read:~": "تقرأ الملفات تحت مجلدك الرئيسي (~). لا تقرأ أي ملف آخر.",
@@ -74,14 +113,15 @@
       }
     },
     {
-      "id": "fs-search",
-      "name": "File search",
-      "summary": "Search text inside the files under your home folder, list files, read a line range.",
-      "description": "Walks the files under your home folder and searches them for a pattern, lists files by name, or reads a line range of one file. It skips binaries and build directories and stops at the result cap. Requires Python 3.8 or newer, reachable as `python3` on your PATH: the store starts it by that name, and on Windows that name usually has to be added.",
+      "id": "ara-security",
+      "name": "Ara Security",
+      "summary": "Check a folder for committed passwords, keys and unsafe command patterns.",
+      "description": "Scans a folder for credentials written into source files, private keys, tokens, files of environment values that were committed, downloaded scripts piped into a shell, commands run through a shell, and world-writable files. Each finding names the file, the line, why it matters and how to fix it, and a secret is printed with its middle removed. It is not a full audit and it says so. Needs Python 3.8 or newer, reachable as `python3` on your PATH.",
       "author": "Ara project",
-      "version": "1.0.1",
+      "version": "1.0.0",
       "homepage": "https://github.com/ara-ai-dev/ara",
       "license": "MIT",
+      "kind": "tool",
       "permissions": {
         "files_read": [
           "~"
@@ -94,56 +134,1886 @@
         {
           "os": "linux",
           "arch": "x86_64",
-          "url": "https://ara-ai-dev.github.io/ara-site/addons/dl/fs-search-1.0.1.tar.gz",
-          "sha256": "cf07119853f309849c4d0ab0c107aad68609aa925a6a6f805725fa74d385395b",
-          "size": 6293
+          "url": "https://ara-ai-dev.github.io/ara-site/addons/dl/ara-security-1.0.0.tar.gz",
+          "sha256": "db75785bd4b6014ea80a35e237ff3d92448d774865a89d185af62a6263353427",
+          "size": 8599
         },
         {
           "os": "linux",
           "arch": "aarch64",
-          "url": "https://ara-ai-dev.github.io/ara-site/addons/dl/fs-search-1.0.1.tar.gz",
-          "sha256": "cf07119853f309849c4d0ab0c107aad68609aa925a6a6f805725fa74d385395b",
-          "size": 6293
+          "url": "https://ara-ai-dev.github.io/ara-site/addons/dl/ara-security-1.0.0.tar.gz",
+          "sha256": "db75785bd4b6014ea80a35e237ff3d92448d774865a89d185af62a6263353427",
+          "size": 8599
         },
         {
           "os": "windows",
           "arch": "x86_64",
-          "url": "https://ara-ai-dev.github.io/ara-site/addons/dl/fs-search-1.0.1.tar.gz",
-          "sha256": "cf07119853f309849c4d0ab0c107aad68609aa925a6a6f805725fa74d385395b",
-          "size": 6293
+          "url": "https://ara-ai-dev.github.io/ara-site/addons/dl/ara-security-1.0.0.tar.gz",
+          "sha256": "db75785bd4b6014ea80a35e237ff3d92448d774865a89d185af62a6263353427",
+          "size": 8599
         },
         {
           "os": "macos",
           "arch": "x86_64",
-          "url": "https://ara-ai-dev.github.io/ara-site/addons/dl/fs-search-1.0.1.tar.gz",
-          "sha256": "cf07119853f309849c4d0ab0c107aad68609aa925a6a6f805725fa74d385395b",
-          "size": 6293
+          "url": "https://ara-ai-dev.github.io/ara-site/addons/dl/ara-security-1.0.0.tar.gz",
+          "sha256": "db75785bd4b6014ea80a35e237ff3d92448d774865a89d185af62a6263353427",
+          "size": 8599
         },
         {
           "os": "macos",
           "arch": "aarch64",
-          "url": "https://ara-ai-dev.github.io/ara-site/addons/dl/fs-search-1.0.1.tar.gz",
-          "sha256": "cf07119853f309849c4d0ab0c107aad68609aa925a6a6f805725fa74d385395b",
-          "size": 6293
+          "url": "https://ara-ai-dev.github.io/ara-site/addons/dl/ara-security-1.0.0.tar.gz",
+          "sha256": "db75785bd4b6014ea80a35e237ff3d92448d774865a89d185af62a6263353427",
+          "size": 8599
         }
       ],
-      "name_ar": "البحث في الملفات",
-      "summary_ar": "يبحث عن نص في الملفات تحت مجلدك الرئيسي، ويسرد الملفات، ويقرأ نطاق أسطر.",
-      "description_ar": "يمشي على الملفات تحت مجلدك الرئيسي ويبحث فيها عن تعبير، أو يسرد الملفات بالاسم، أو يقرأ نطاق أسطر من ملف واحد. يتجاهل الملفات الثنائية ومجلدات البناء، ويقف عند حد النتائج. تحتاج Python 3.8 أو أحدث باسم `python3` في PATH، لأن المتجر يشغّلها بهذا الاسم، وعلى ويندوز غالبًا تحتاج إلى إضافته.",
+      "section": "security",
+      "sentence": "Checks a folder for passwords and keys written into the files, and for unsafe commands.",
+      "sentence_ar": "يفحص مجلدًا بحثًا عن كلمات مرور ومفاتيح مكتوبة في الملفات وعن أوامر غير آمنة.",
+      "reads": "The files under the folder you name.",
+      "reads_ar": "الملفات تحت المجلد الذي تسمّيه.",
+      "changes": "Nothing: it only reads, and it never writes a secret into its report.",
+      "changes_ar": "لا يغيّر شيئًا، يقرأ فقط، ولا يكتب سرًّا في تقريره.",
+      "needs_ar": "لا يحتاج حسابًا ولا مفتاحًا.",
+      "tags": [
+        "أمان",
+        "أسرار",
+        "فحص"
+      ],
+      "tags_ar": [
+        "أمان",
+        "أسرار",
+        "فحص"
+      ],
+      "examples": [
+        "افحص هذا المشروع قبل النشر",
+        "هل في هذا الملف مفتاح مكتوب؟"
+      ],
+      "examples_ar": [
+        "افحص هذا المشروع قبل النشر",
+        "هل في هذا الملف مفتاح مكتوب؟"
+      ],
+      "limits": [
+        "It matches known patterns; it is not a full audit and says so.",
+        "It does not trace data flow or judge whether a finding is reachable."
+      ],
+      "limits_ar": [
+        "يطابق أنماطًا معروفة، وليس تدقيقًا كاملًا ويقول ذلك.",
+        "لا يتتبّع مسار البيانات ولا يحكم إن كانت الملاحظة قابلة للاستغلال."
+      ],
+      "needs_account": false,
+      "needs_keys": [],
+      "offline": true,
+      "name_ar": "أمان آرا",
+      "summary_ar": "تفحص مجلدًا بحثًا عن كلمات مرور ومفاتيح مكتوبة في الملفات وأنماط أوامر غير آمنة.",
+      "description_ar": "تفحص مجلدًا بحثًا عن بيانات دخول مكتوبة داخل الملفات، ومفاتيح خاصة، ورموز وصول، وملفات قيم بيئة أُضيفت إلى المستودع، وسكربتات تُنزَّل وتُنفَّذ في صدفة واحدة، وأوامر تُشغَّل عبر الصدفة، وملفات يكتبها أي مستخدم. كل ملاحظة تذكر الملف والسطر وسبب الأهمية وطريقة الإصلاح، ويُعرض السرّ بمحذف وسطه. الأداة ليست تدقيقًا كاملًا وتقول ذلك. تحتاج Python 3.8 أو أحدث باسم `python3` في PATH.",
       "author_ar": "مشروع آرا",
       "permission_ar": {
-        "read:~": "تقرأ الملفات تحت مجلدك الرئيسي (~). لا تقرأ أي ملف آخر."
+        "read:~": "تقرأ الملفات تحت مجلدك الرئيسي (~) لتفحصها. لا تقرأ أي ملف آخر."
       }
     },
     {
-      "id": "git-read",
-      "name": "Git reader",
-      "summary": "Read a repository: status, log, diff, show, branches. Read-only.",
-      "description": "Five tools that read a local Git repository and change nothing in it: status, recent commits, working-tree and staged diffs, one commit, and the branch list. It asks to read your home folder, where your repositories are, and to run git. Requires Python 3.8 or newer, reachable as `python3` on your PATH: the store starts it by that name, and on Windows that name usually has to be added.",
+      "id": "audio-transcribe",
+      "name": "Audio to text",
+      "summary": "Transcribe an audio file with a local engine, no cloud and no key.",
+      "description": "Turns speech in an audio file into text with the first local engine it finds: whisper, whisper.cpp, or faster-whisper. It never calls a service and needs no key; when no engine is installed it says which one to install instead of guessing the words. Requires Python 3.8 or newer, reachable as `python3` on your PATH.",
+      "author": "Ara project",
+      "version": "1.0.0",
+      "homepage": "https://github.com/ara-ai-dev/ara",
+      "license": "MIT",
+      "kind": "tool",
+      "permissions": {
+        "files_read": [
+          "~"
+        ],
+        "files_write": [
+          "~/.cache/ara-transcribe"
+        ],
+        "network": [],
+        "commands": [
+          "whisper",
+          "whisper-cli",
+          "whisper-cpp",
+          "main",
+          "ffmpeg"
+        ]
+      },
+      "artifacts": [
+        {
+          "os": "linux",
+          "arch": "x86_64",
+          "url": "https://ara-ai-dev.github.io/ara-site/addons/dl/audio-transcribe-1.0.0.tar.gz",
+          "sha256": "010a725ec06917cf0afbf058293cab05db0c5805883c528ebd7891ea4405f6b2",
+          "size": 7023
+        },
+        {
+          "os": "linux",
+          "arch": "aarch64",
+          "url": "https://ara-ai-dev.github.io/ara-site/addons/dl/audio-transcribe-1.0.0.tar.gz",
+          "sha256": "010a725ec06917cf0afbf058293cab05db0c5805883c528ebd7891ea4405f6b2",
+          "size": 7023
+        },
+        {
+          "os": "windows",
+          "arch": "x86_64",
+          "url": "https://ara-ai-dev.github.io/ara-site/addons/dl/audio-transcribe-1.0.0.tar.gz",
+          "sha256": "010a725ec06917cf0afbf058293cab05db0c5805883c528ebd7891ea4405f6b2",
+          "size": 7023
+        },
+        {
+          "os": "macos",
+          "arch": "x86_64",
+          "url": "https://ara-ai-dev.github.io/ara-site/addons/dl/audio-transcribe-1.0.0.tar.gz",
+          "sha256": "010a725ec06917cf0afbf058293cab05db0c5805883c528ebd7891ea4405f6b2",
+          "size": 7023
+        },
+        {
+          "os": "macos",
+          "arch": "aarch64",
+          "url": "https://ara-ai-dev.github.io/ara-site/addons/dl/audio-transcribe-1.0.0.tar.gz",
+          "sha256": "010a725ec06917cf0afbf058293cab05db0c5805883c528ebd7891ea4405f6b2",
+          "size": 7023
+        }
+      ],
+      "section": "everyday",
+      "sentence": "Turns a voice recording or audio file into written text.",
+      "sentence_ar": "يحوّل تسجيلًا صوتيًا أو ملف صوت إلى نص مكتوب.",
+      "reads": "The audio file you point it at.",
+      "reads_ar": "ملف الصوت الذي تحدده.",
+      "changes": "Nothing: it only reads.",
+      "changes_ar": "لا يغيّر شيئًا، يقرأ فقط.",
+      "needs_ar": "لا يحتاج حسابًا ولا مفتاحًا، لكنه يحتاج محرّك تفريغ مثبتًا على الجهاز.",
+      "tags": [
+        "صوت",
+        "تفريغ",
+        "نص"
+      ],
+      "tags_ar": [
+        "صوت",
+        "تفريغ",
+        "نص"
+      ],
+      "examples": [
+        "فرّغ لي هذا التسجيل",
+        "اكتب ما قيل في الملف الصوتي المرفق"
+      ],
+      "examples_ar": [
+        "فرّغ لي هذا التسجيل",
+        "اكتب ما قيل في الملف الصوتي المرفق"
+      ],
+      "limits": [
+        "Accuracy drops with background noise and with overlapping speakers.",
+        "It needs a local speech engine; without one the answer names what to install."
+      ],
+      "limits_ar": [
+        "الدقة تقل مع الضجيج وتداخل الأصوات.",
+        "يحتاج محرّك تفريغ محليًا، وبدونه تسمّي الإجابة ما يجب تثبيته."
+      ],
+      "needs_account": false,
+      "needs_keys": [],
+      "offline": true,
+      "name_ar": "تحويل الصوت إلى نص",
+      "summary_ar": "يحوّل ملف صوت إلى نص بمحرك محلي، دون سحابة ودون مفتاح.",
+      "description_ar": "يحوّل الكلام في ملف صوتي إلى نص بأول محرك محلي يجده: whisper أو whisper.cpp أو faster-whisper. لا يتصل بأي خدمة ولا يحتاج مفتاحًا، وإن لم يكن هناك محرك قال أي واحد تثبّت، بدل أن يخمّن الكلام. تحتاج Python 3.8 أو أحدث باسم `python3` في PATH.",
+      "author_ar": "مشروع آرا",
+      "permission_ar": {
+        "read:~": "تقرأ ملفات الصوت تحت مجلدك الرئيسي (~). لا تقرأ أي ملف آخر.",
+        "write:~/.cache/ara-transcribe": "تكتب النص المؤقت في ~/.cache/ara-transcribe، ولا شيء غيره.",
+        "cmd:whisper": "تشغّل whisper، أداة openai-whisper، لتحويل الصوت إلى نص.",
+        "cmd:whisper-cli": "تشغّل whisper-cli، وهو الاسم نفسه في بعض الحزم.",
+        "cmd:whisper-cpp": "تشغّل whisper-cpp، أداة whisper.cpp.",
+        "cmd:main": "تشغّل main، وهو اسم أداة whisper.cpp عند بنائها من المصدر.",
+        "cmd:ffmpeg": "تشغّل ffmpeg لتحويل الصوت إن لزم."
+      }
+    },
+    {
+      "id": "brave-search",
+      "name": "Brave Search",
+      "summary": "Web and local search through the Brave Search API.",
+      "description": "The reference Brave Search server: web search and local search, with an API key. Needs Node.js 18 or newer with npx on your PATH.",
+      "author": "Ara project",
+      "version": "1.0.0",
+      "homepage": "https://github.com/ara-ai-dev/ara",
+      "license": "MIT",
+      "kind": "tool",
+      "permissions": {
+        "files_read": [
+          "~",
+          "/usr",
+          "/lib",
+          "/lib64",
+          "/etc"
+        ],
+        "files_write": [
+          "~/.npm"
+        ],
+        "network": [
+          "*"
+        ],
+        "commands": [
+          "npx",
+          "node"
+        ]
+      },
+      "artifacts": [
+        {
+          "os": "linux",
+          "arch": "x86_64",
+          "url": "https://ara-ai-dev.github.io/ara-site/addons/dl/brave-search-1.0.0.tar.gz",
+          "sha256": "9d3a8c74383ce1e10ba176568262aaa517b95b1de7e2814b08dc3a1114260210",
+          "size": 1583
+        },
+        {
+          "os": "linux",
+          "arch": "aarch64",
+          "url": "https://ara-ai-dev.github.io/ara-site/addons/dl/brave-search-1.0.0.tar.gz",
+          "sha256": "9d3a8c74383ce1e10ba176568262aaa517b95b1de7e2814b08dc3a1114260210",
+          "size": 1583
+        },
+        {
+          "os": "windows",
+          "arch": "x86_64",
+          "url": "https://ara-ai-dev.github.io/ara-site/addons/dl/brave-search-1.0.0.tar.gz",
+          "sha256": "9d3a8c74383ce1e10ba176568262aaa517b95b1de7e2814b08dc3a1114260210",
+          "size": 1583
+        },
+        {
+          "os": "macos",
+          "arch": "x86_64",
+          "url": "https://ara-ai-dev.github.io/ara-site/addons/dl/brave-search-1.0.0.tar.gz",
+          "sha256": "9d3a8c74383ce1e10ba176568262aaa517b95b1de7e2814b08dc3a1114260210",
+          "size": 1583
+        },
+        {
+          "os": "macos",
+          "arch": "aarch64",
+          "url": "https://ara-ai-dev.github.io/ara-site/addons/dl/brave-search-1.0.0.tar.gz",
+          "sha256": "9d3a8c74383ce1e10ba176568262aaa517b95b1de7e2814b08dc3a1114260210",
+          "size": 1583
+        }
+      ],
+      "section": "everyday",
+      "sentence": "Searches the web and brings back pages with their links.",
+      "sentence_ar": "يبحث في الويب ويعيد الصفحات مع روابطها.",
+      "reads": "Public web pages returned by the search service.",
+      "reads_ar": "صفحات الويب العامة التي تعيدها خدمة البحث.",
+      "changes": "Nothing: it only reads.",
+      "changes_ar": "لا يغيّر شيئًا، يقرأ فقط.",
+      "needs_ar": "يحتاج مفتاح Brave Search، ويُطلب بحساب مجاني.",
+      "tags": [
+        "بحث",
+        "ويب",
+        "مصادر"
+      ],
+      "tags_ar": [
+        "بحث",
+        "ويب",
+        "مصادر"
+      ],
+      "examples": [
+        "ابحث لي عن أسعار الشحن إلى الإسكندرية",
+        "ما آخر أخبار هذا الموضوع؟"
+      ],
+      "examples_ar": [
+        "ابحث لي عن أسعار الشحن إلى الإسكندرية",
+        "ما آخر أخبار هذا الموضوع؟"
+      ],
+      "limits": [
+        "Results are excerpts, not full pages; reading a page needs the fetch add-on.",
+        "The free key has a monthly query limit."
+      ],
+      "limits_ar": [
+        "النتائج مقتطفات لا صفحات كاملة، وقراءة الصفحة تحتاج إضافة الجلب.",
+        "المفتاح المجاني له حدّ شهري للاستعلامات."
+      ],
+      "needs_account": true,
+      "needs_keys": [
+        "BRAVE_API_KEY"
+      ],
+      "offline": false,
+      "runner": "npx",
+      "package": "@modelcontextprotocol/server-brave-search@0.6.2",
+      "args": [
+        "-y",
+        "@modelcontextprotocol/server-brave-search@0.6.2"
+      ],
+      "env_keys": [
+        "BRAVE_API_KEY"
+      ],
+      "requires": [
+        "node"
+      ],
+      "name_ar": "بحث Brave",
+      "summary_ar": "بحث ويب ومحلي عبر واجهة Brave Search.",
+      "description_ar": "خادم بحث Brave المرجعي: بحث ويب وبحث محلي، بمفتاح واجهة. تحتاج Node.js 18 أو أحدث و npx في PATH.",
+      "author_ar": "مشروع آرا",
+      "permission_ar": {
+        "read:~": "تقرأ الملفات تحت ~. لا تقرأ أي ملف آخر.",
+        "read:/usr": "تقرأ الملفات تحت /usr. لا تقرأ أي ملف آخر.",
+        "read:/lib": "تقرأ الملفات تحت /lib. لا تقرأ أي ملف آخر.",
+        "read:/lib64": "تقرأ الملفات تحت /lib64. لا تقرأ أي ملف آخر.",
+        "read:/etc": "تقرأ الملفات تحت /etc. لا تقرأ أي ملف آخر.",
+        "write:~/.npm": "تكتب الملفات تحت ~/.npm، ولا شيء غيرها.",
+        "net:*": "تستخدم الشبكة للاتصال بما تطلبه. نظام الحصر لا يستطيع تحديد المضيف، فهذا البند يفتح الشبكة كلها.",
+        "cmd:npx": "تشغّل npx.",
+        "cmd:node": "تشغّل node."
+      }
+    },
+    {
+      "id": "docker-mcp",
+      "name": "Docker",
+      "summary": "List, inspect, run and stop containers on the local daemon.",
+      "description": "The Docker MCP server: containers, images, logs and exec against the local daemon through the Docker API. Needs uv installed, which provides uvx.",
+      "author": "Ara project",
+      "version": "1.0.0",
+      "homepage": "https://github.com/ara-ai-dev/ara",
+      "license": "MIT",
+      "kind": "tool",
+      "permissions": {
+        "files_read": [
+          "~",
+          "/usr",
+          "/lib",
+          "/lib64",
+          "/etc",
+          "/proc",
+          "/var/run/docker.sock"
+        ],
+        "files_write": [
+          "~/.cache",
+          "~/.local",
+          "/tmp",
+          "/var/run/docker.sock"
+        ],
+        "network": [
+          "*"
+        ],
+        "commands": [
+          "uvx",
+          "uv",
+          "python3"
+        ]
+      },
+      "artifacts": [
+        {
+          "os": "linux",
+          "arch": "x86_64",
+          "url": "https://ara-ai-dev.github.io/ara-site/addons/dl/docker-mcp-1.0.0.tar.gz",
+          "sha256": "e26f537e91cc3a0552763dd64a3700f699ac1b404a0726881878ba9a311e33c6",
+          "size": 1618
+        },
+        {
+          "os": "linux",
+          "arch": "aarch64",
+          "url": "https://ara-ai-dev.github.io/ara-site/addons/dl/docker-mcp-1.0.0.tar.gz",
+          "sha256": "e26f537e91cc3a0552763dd64a3700f699ac1b404a0726881878ba9a311e33c6",
+          "size": 1618
+        },
+        {
+          "os": "windows",
+          "arch": "x86_64",
+          "url": "https://ara-ai-dev.github.io/ara-site/addons/dl/docker-mcp-1.0.0.tar.gz",
+          "sha256": "e26f537e91cc3a0552763dd64a3700f699ac1b404a0726881878ba9a311e33c6",
+          "size": 1618
+        },
+        {
+          "os": "macos",
+          "arch": "x86_64",
+          "url": "https://ara-ai-dev.github.io/ara-site/addons/dl/docker-mcp-1.0.0.tar.gz",
+          "sha256": "e26f537e91cc3a0552763dd64a3700f699ac1b404a0726881878ba9a311e33c6",
+          "size": 1618
+        },
+        {
+          "os": "macos",
+          "arch": "aarch64",
+          "url": "https://ara-ai-dev.github.io/ara-site/addons/dl/docker-mcp-1.0.0.tar.gz",
+          "sha256": "e26f537e91cc3a0552763dd64a3700f699ac1b404a0726881878ba9a311e33c6",
+          "size": 1618
+        }
+      ],
+      "section": "developer",
+      "sentence": "Lists, starts and stops Docker containers on your machine.",
+      "sentence_ar": "يسرد حاويات Docker على جهازك ويشغّلها ويوقفها.",
+      "reads": "The Docker daemon on this machine: containers, images, logs.",
+      "reads_ar": "خدمة Docker على هذا الجهاز: الحاويات والصور والسجلات.",
+      "changes": "Starts, stops, restarts and removes containers.",
+      "changes_ar": "يشغّل الحاويات ويوقفها ويعيد تشغيلها ويحذفها.",
+      "needs_ar": "لا يحتاج حسابًا ولا مفتاحًا، لكنه يحتاج Docker مثبتًا وخدمته تعمل.",
+      "tags": [
+        "حاويات",
+        "تشغيل",
+        "خدمات"
+      ],
+      "tags_ar": [
+        "حاويات",
+        "تشغيل",
+        "خدمات"
+      ],
+      "examples": [
+        "ما الحاويات التي تعمل الآن؟",
+        "أوقف حاوية قاعدة البيانات"
+      ],
+      "examples_ar": [
+        "ما الحاويات التي تعمل الآن؟",
+        "أوقف حاوية قاعدة البيانات"
+      ],
+      "limits": [
+        "Without a running Docker daemon it reports that and does nothing else.",
+        "Anything the containers themselves reach on the network is outside its view."
+      ],
+      "limits_ar": [
+        "بلا خدمة Docker تعمل يبلّغ بذلك ولا يفعل غيره.",
+        "ما تصل إليه الحاويات نفسها على الشبكة خارج نطاق رؤيته."
+      ],
+      "needs_account": false,
+      "needs_keys": [],
+      "offline": true,
+      "runner": "uvx",
+      "package": "mcp-server-docker==0.3.0",
+      "args": [
+        "mcp-server-docker==0.3.0"
+      ],
+      "requires": [
+        "uv"
+      ],
+      "name_ar": "Docker",
+      "summary_ar": "يسرد الحاويات ويعرض وصفها ويشغّلها ويوقفها على هذا الجهاز.",
+      "description_ar": "خادم Docker: الحاويات والصور والسجلات وتنفيذ الأوامر على الخدمة المحلية عبر واجهة Docker. تحتاج uv مثبتًا، فهو يوفّر uvx.",
+      "author_ar": "مشروع آرا",
+      "permission_ar": {
+        "read:~": "تقرأ الملفات تحت ~. لا تقرأ أي ملف آخر.",
+        "read:/usr": "تقرأ الملفات تحت /usr. لا تقرأ أي ملف آخر.",
+        "read:/lib": "تقرأ الملفات تحت /lib. لا تقرأ أي ملف آخر.",
+        "read:/lib64": "تقرأ الملفات تحت /lib64. لا تقرأ أي ملف آخر.",
+        "read:/etc": "تقرأ الملفات تحت /etc. لا تقرأ أي ملف آخر.",
+        "read:/proc": "تقرأ الملفات تحت /proc. لا تقرأ أي ملف آخر.",
+        "read:/var/run/docker.sock": "تقرأ الملفات تحت /var/run/docker.sock. لا تقرأ أي ملف آخر.",
+        "write:~/.cache": "تكتب الملفات تحت ~/.cache، ولا شيء غيرها.",
+        "write:~/.local": "تكتب الملفات تحت ~/.local، ولا شيء غيرها.",
+        "write:/tmp": "تكتب الملفات تحت /tmp، ولا شيء غيرها.",
+        "write:/var/run/docker.sock": "تكتب الملفات تحت /var/run/docker.sock، ولا شيء غيرها.",
+        "net:*": "تستخدم الشبكة للاتصال بما تطلبه. نظام الحصر لا يستطيع تحديد المضيف، فهذا البند يفتح الشبكة كلها.",
+        "cmd:uvx": "تشغّل uvx.",
+        "cmd:uv": "تشغّل uv.",
+        "cmd:python3": "تشغّل python3."
+      }
+    },
+    {
+      "id": "fetch",
+      "name": "Fetch",
+      "summary": "Fetch a web page and return it as readable text.",
+      "description": "The reference fetch server: one URL in, its readable content out, with a robots.txt check. Needs uv installed, which provides uvx.",
+      "author": "Ara project",
+      "version": "1.0.0",
+      "homepage": "https://github.com/ara-ai-dev/ara",
+      "license": "MIT",
+      "kind": "tool",
+      "permissions": {
+        "files_read": [
+          "~",
+          "/usr",
+          "/lib",
+          "/lib64",
+          "/etc",
+          "/proc"
+        ],
+        "files_write": [
+          "~/.cache",
+          "~/.local",
+          "/tmp"
+        ],
+        "network": [
+          "*"
+        ],
+        "commands": [
+          "uvx",
+          "uv",
+          "python3"
+        ]
+      },
+      "artifacts": [
+        {
+          "os": "linux",
+          "arch": "x86_64",
+          "url": "https://ara-ai-dev.github.io/ara-site/addons/dl/fetch-1.0.0.tar.gz",
+          "sha256": "db8185fea39c29bc6598a8fad4ceb9d5b45fe465ac9670aa76682df0d2213359",
+          "size": 1545
+        },
+        {
+          "os": "linux",
+          "arch": "aarch64",
+          "url": "https://ara-ai-dev.github.io/ara-site/addons/dl/fetch-1.0.0.tar.gz",
+          "sha256": "db8185fea39c29bc6598a8fad4ceb9d5b45fe465ac9670aa76682df0d2213359",
+          "size": 1545
+        },
+        {
+          "os": "windows",
+          "arch": "x86_64",
+          "url": "https://ara-ai-dev.github.io/ara-site/addons/dl/fetch-1.0.0.tar.gz",
+          "sha256": "db8185fea39c29bc6598a8fad4ceb9d5b45fe465ac9670aa76682df0d2213359",
+          "size": 1545
+        },
+        {
+          "os": "macos",
+          "arch": "x86_64",
+          "url": "https://ara-ai-dev.github.io/ara-site/addons/dl/fetch-1.0.0.tar.gz",
+          "sha256": "db8185fea39c29bc6598a8fad4ceb9d5b45fe465ac9670aa76682df0d2213359",
+          "size": 1545
+        },
+        {
+          "os": "macos",
+          "arch": "aarch64",
+          "url": "https://ara-ai-dev.github.io/ara-site/addons/dl/fetch-1.0.0.tar.gz",
+          "sha256": "db8185fea39c29bc6598a8fad4ceb9d5b45fe465ac9670aa76682df0d2213359",
+          "size": 1545
+        }
+      ],
+      "section": "developer",
+      "sentence": "Fetches a web page and gives you its text.",
+      "sentence_ar": "يجلب صفحة من الويب ويعطيك نصها.",
+      "reads": "Public web pages at a URL you give it.",
+      "reads_ar": "صفحات الويب العامة على الرابط الذي تعطيه.",
+      "changes": "Nothing: it only reads.",
+      "changes_ar": "لا يغيّر شيئًا، يقرأ فقط.",
+      "needs_ar": "لا يحتاج حسابًا ولا مفتاحًا، لكنه يحتاج uv.",
+      "tags": [
+        "ويب",
+        "جلب",
+        "صفحات"
+      ],
+      "tags_ar": [
+        "ويب",
+        "جلب",
+        "صفحات"
+      ],
+      "examples": [
+        "اقرأ لي هذه الصفحة",
+        "انقل محتوى هذا الرابط إلى ملف"
+      ],
+      "examples_ar": [
+        "اقرأ لي هذه الصفحة",
+        "انقل محتوى هذا الرابط إلى ملف"
+      ],
+      "limits": [
+        "Pages that need a sign-in or run entirely in JavaScript come back thin.",
+        "It reads text, not images."
+      ],
+      "limits_ar": [
+        "الصفحات التي تحتاج تسجيل دخول أو تعمل بجافاسكربت كاملة تعود ناقصة.",
+        "يقرأ النص لا الصور."
+      ],
+      "needs_account": false,
+      "needs_keys": [],
+      "offline": false,
+      "runner": "uvx",
+      "package": "mcp-server-fetch==2026.12.18",
+      "args": [
+        "mcp-server-fetch==2026.12.18"
+      ],
+      "requires": [
+        "uv"
+      ],
+      "name_ar": "جلب الصفحات",
+      "summary_ar": "يجلب صفحة من الويب ويعيدها نصًا مقروءًا.",
+      "description_ar": "خادم الجلب المرجعي: رابط واحد يدخل، ومحتواه المقروء يخرج، مع احترام robots.txt. تحتاج uv مثبتًا، فهو يوفّر uvx.",
+      "author_ar": "مشروع آرا",
+      "permission_ar": {
+        "read:~": "تقرأ الملفات تحت ~. لا تقرأ أي ملف آخر.",
+        "read:/usr": "تقرأ الملفات تحت /usr. لا تقرأ أي ملف آخر.",
+        "read:/lib": "تقرأ الملفات تحت /lib. لا تقرأ أي ملف آخر.",
+        "read:/lib64": "تقرأ الملفات تحت /lib64. لا تقرأ أي ملف آخر.",
+        "read:/etc": "تقرأ الملفات تحت /etc. لا تقرأ أي ملف آخر.",
+        "read:/proc": "تقرأ الملفات تحت /proc. لا تقرأ أي ملف آخر.",
+        "write:~/.cache": "تكتب الملفات تحت ~/.cache، ولا شيء غيرها.",
+        "write:~/.local": "تكتب الملفات تحت ~/.local، ولا شيء غيرها.",
+        "write:/tmp": "تكتب الملفات تحت /tmp، ولا شيء غيرها.",
+        "net:*": "تستخدم الشبكة للاتصال بما تطلبه. نظام الحصر لا يستطيع تحديد المضيف، فهذا البند يفتح الشبكة كلها.",
+        "cmd:uvx": "تشغّل uvx.",
+        "cmd:uv": "تشغّل uv.",
+        "cmd:python3": "تشغّل python3."
+      }
+    },
+    {
+      "id": "filesystem",
+      "name": "Filesystem",
+      "summary": "Read, write, search and move files in one folder you choose.",
+      "description": "The reference filesystem server: list, read, write, edit, search, move and delete inside one folder. Needs Node.js 18 or newer with npx on your PATH.",
+      "author": "Ara project",
+      "version": "1.0.0",
+      "homepage": "https://github.com/ara-ai-dev/ara",
+      "license": "MIT",
+      "kind": "tool",
+      "permissions": {
+        "files_read": [
+          "~",
+          "/usr",
+          "/lib",
+          "/lib64",
+          "/etc"
+        ],
+        "files_write": [
+          "~/.npm"
+        ],
+        "network": [
+          "*"
+        ],
+        "commands": [
+          "npx",
+          "node"
+        ]
+      },
+      "artifacts": [
+        {
+          "os": "linux",
+          "arch": "x86_64",
+          "url": "https://ara-ai-dev.github.io/ara-site/addons/dl/filesystem-1.0.0.tar.gz",
+          "sha256": "c07ad6ab6c301e091dee615ca47d5445f45c2a5fb44f55895ba6fabf8532e458",
+          "size": 1545
+        },
+        {
+          "os": "linux",
+          "arch": "aarch64",
+          "url": "https://ara-ai-dev.github.io/ara-site/addons/dl/filesystem-1.0.0.tar.gz",
+          "sha256": "c07ad6ab6c301e091dee615ca47d5445f45c2a5fb44f55895ba6fabf8532e458",
+          "size": 1545
+        },
+        {
+          "os": "windows",
+          "arch": "x86_64",
+          "url": "https://ara-ai-dev.github.io/ara-site/addons/dl/filesystem-1.0.0.tar.gz",
+          "sha256": "c07ad6ab6c301e091dee615ca47d5445f45c2a5fb44f55895ba6fabf8532e458",
+          "size": 1545
+        },
+        {
+          "os": "macos",
+          "arch": "x86_64",
+          "url": "https://ara-ai-dev.github.io/ara-site/addons/dl/filesystem-1.0.0.tar.gz",
+          "sha256": "c07ad6ab6c301e091dee615ca47d5445f45c2a5fb44f55895ba6fabf8532e458",
+          "size": 1545
+        },
+        {
+          "os": "macos",
+          "arch": "aarch64",
+          "url": "https://ara-ai-dev.github.io/ara-site/addons/dl/filesystem-1.0.0.tar.gz",
+          "sha256": "c07ad6ab6c301e091dee615ca47d5445f45c2a5fb44f55895ba6fabf8532e458",
+          "size": 1545
+        }
+      ],
+      "section": "developer",
+      "sentence": "Lets the agent read, write and organise files in one folder you choose.",
+      "sentence_ar": "يتيح للوكيل قراءة الملفات وكتابتها وترتيبها في مجلد واحد تختاره.",
+      "reads": "Files inside the one folder it was given.",
+      "reads_ar": "الملفات داخل المجلد الواحد الذي أُعطي.",
+      "changes": "Creates, edits, moves and deletes files in that folder.",
+      "changes_ar": "ينشئ الملفات ويعدّلها وينقلها ويحذفها في ذلك المجلد.",
+      "needs_ar": "لا يحتاج حسابًا ولا مفتاحًا، لكنه يحتاج Node.js و npx.",
+      "tags": [
+        "ملفات",
+        "قراءة",
+        "كتابة"
+      ],
+      "tags_ar": [
+        "ملفات",
+        "قراءة",
+        "كتابة"
+      ],
+      "examples": [
+        "اقرأ الملفات في مجلد المشروع",
+        "أنشئ ملف README فيه"
+      ],
+      "examples_ar": [
+        "اقرأ الملفات في مجلد المشروع",
+        "أنشئ ملف README فيه"
+      ],
+      "limits": [
+        "One folder only; everything outside it is refused.",
+        "Deleting is permanent, with no recycle bin."
+      ],
+      "limits_ar": [
+        "مجلد واحد فقط، وكل ما خارجه مرفوض.",
+        "الحذف نهائي بلا سلة محذوفات."
+      ],
+      "needs_account": false,
+      "needs_keys": [],
+      "offline": true,
+      "runner": "npx",
+      "package": "@modelcontextprotocol/server-filesystem@2.5.0",
+      "args": [
+        "-y",
+        "@modelcontextprotocol/server-filesystem@2.5.0",
+        "~/ara"
+      ],
+      "requires": [
+        "node"
+      ],
+      "name_ar": "نظام الملفات",
+      "summary_ar": "يقرأ ويكتب ويبحث وينقل الملفات في مجلد واحد تختاره.",
+      "description_ar": "خادم نظام الملفات المرجعي: يسرد ويقرأ ويكتب ويعدّل ويبحث وينقل ويحذف داخل مجلد واحد. تحتاج Node.js 18 أو أحدث و npx في PATH.",
+      "author_ar": "مشروع آرا",
+      "permission_ar": {
+        "read:~": "تقرأ الملفات تحت ~. لا تقرأ أي ملف آخر.",
+        "read:/usr": "تقرأ الملفات تحت /usr. لا تقرأ أي ملف آخر.",
+        "read:/lib": "تقرأ الملفات تحت /lib. لا تقرأ أي ملف آخر.",
+        "read:/lib64": "تقرأ الملفات تحت /lib64. لا تقرأ أي ملف آخر.",
+        "read:/etc": "تقرأ الملفات تحت /etc. لا تقرأ أي ملف آخر.",
+        "write:~/.npm": "تكتب الملفات تحت ~/.npm، ولا شيء غيرها.",
+        "net:*": "تستخدم الشبكة للاتصال بما تطلبه. نظام الحصر لا يستطيع تحديد المضيف، فهذا البند يفتح الشبكة كلها.",
+        "cmd:npx": "تشغّل npx.",
+        "cmd:node": "تشغّل node."
+      }
+    },
+    {
+      "id": "git",
+      "name": "Git",
+      "summary": "Inspect a repository: status, diffs, log, commit and branch, through the official git server.",
+      "description": "The reference git server: status, diff, log, show, add, commit, branch and checkout in one repository. Needs uv installed, which provides uvx.",
+      "author": "Ara project",
+      "version": "1.0.0",
+      "homepage": "https://github.com/ara-ai-dev/ara",
+      "license": "MIT",
+      "kind": "tool",
+      "permissions": {
+        "files_read": [
+          "~",
+          "/usr",
+          "/lib",
+          "/lib64",
+          "/etc",
+          "/proc"
+        ],
+        "files_write": [
+          "~/.cache",
+          "~/.local",
+          "/tmp"
+        ],
+        "network": [
+          "*"
+        ],
+        "commands": [
+          "uvx",
+          "uv",
+          "python3"
+        ]
+      },
+      "artifacts": [
+        {
+          "os": "linux",
+          "arch": "x86_64",
+          "url": "https://ara-ai-dev.github.io/ara-site/addons/dl/git-1.0.0.tar.gz",
+          "sha256": "af7f5175b3c6be4f5984819298268363ef9df904859de71c0df351283883b76b",
+          "size": 1600
+        },
+        {
+          "os": "linux",
+          "arch": "aarch64",
+          "url": "https://ara-ai-dev.github.io/ara-site/addons/dl/git-1.0.0.tar.gz",
+          "sha256": "af7f5175b3c6be4f5984819298268363ef9df904859de71c0df351283883b76b",
+          "size": 1600
+        },
+        {
+          "os": "windows",
+          "arch": "x86_64",
+          "url": "https://ara-ai-dev.github.io/ara-site/addons/dl/git-1.0.0.tar.gz",
+          "sha256": "af7f5175b3c6be4f5984819298268363ef9df904859de71c0df351283883b76b",
+          "size": 1600
+        },
+        {
+          "os": "macos",
+          "arch": "x86_64",
+          "url": "https://ara-ai-dev.github.io/ara-site/addons/dl/git-1.0.0.tar.gz",
+          "sha256": "af7f5175b3c6be4f5984819298268363ef9df904859de71c0df351283883b76b",
+          "size": 1600
+        },
+        {
+          "os": "macos",
+          "arch": "aarch64",
+          "url": "https://ara-ai-dev.github.io/ara-site/addons/dl/git-1.0.0.tar.gz",
+          "sha256": "af7f5175b3c6be4f5984819298268363ef9df904859de71c0df351283883b76b",
+          "size": 1600
+        }
+      ],
+      "section": "developer",
+      "sentence": "Reads a git repository: its history, diffs, branches, and it can commit.",
+      "sentence_ar": "يقرأ مستودع git: تاريخه وفروقه وفروعه، ويستطيع تسجيل التغييرات.",
+      "reads": "The repository it was pointed at.",
+      "reads_ar": "المستودع الذي أُشير إليه.",
+      "changes": "Stages and commits changes, and creates branches.",
+      "changes_ar": "يجهّز التغييرات ويسجّلها، وينشئ فروعًا.",
+      "needs_ar": "لا يحتاج حسابًا ولا مفتاحًا، لكنه يحتاج uv و git.",
+      "tags": [
+        "git",
+        "تاريخ",
+        "فروق"
+      ],
+      "tags_ar": [
+        "git",
+        "تاريخ",
+        "فروق"
+      ],
+      "examples": [
+        "ما آخر التغييرات في هذا المستودع؟",
+        "أرِني الفرق في الملف الفلاني"
+      ],
+      "examples_ar": [
+        "ما آخر التغييرات في هذا المستودع؟",
+        "أرِني الفرق في الملف الفلاني"
+      ],
+      "limits": [
+        "It does not push to a remote; that needs the GitHub add-on.",
+        "It works on one repository path."
+      ],
+      "limits_ar": [
+        "لا يدفع إلى مستودع بعيد، فذلك يحتاج إضافة GitHub.",
+        "يعمل على مسار مستودع واحد."
+      ],
+      "needs_account": false,
+      "needs_keys": [],
+      "offline": true,
+      "runner": "uvx",
+      "package": "mcp-server-git==2026.12.18",
+      "args": [
+        "mcp-server-git==2026.12.18",
+        "--repository",
+        "~"
+      ],
+      "requires": [
+        "uv"
+      ],
+      "name_ar": "Git",
+      "summary_ar": "يفحص مستودعًا: الحالة والفروق والسجل والإيداع والفروع، عبر خادم git الرسمي.",
+      "description_ar": "خادم git المرجعي: الحالة والفروق والسجل والعرض والإضافة والإيداع والفروع في مستودع واحد. تحتاج uv مثبتًا، فهو يوفّر uvx.",
+      "author_ar": "مشروع آرا",
+      "permission_ar": {
+        "read:~": "تقرأ الملفات تحت ~. لا تقرأ أي ملف آخر.",
+        "read:/usr": "تقرأ الملفات تحت /usr. لا تقرأ أي ملف آخر.",
+        "read:/lib": "تقرأ الملفات تحت /lib. لا تقرأ أي ملف آخر.",
+        "read:/lib64": "تقرأ الملفات تحت /lib64. لا تقرأ أي ملف آخر.",
+        "read:/etc": "تقرأ الملفات تحت /etc. لا تقرأ أي ملف آخر.",
+        "read:/proc": "تقرأ الملفات تحت /proc. لا تقرأ أي ملف آخر.",
+        "write:~/.cache": "تكتب الملفات تحت ~/.cache، ولا شيء غيرها.",
+        "write:~/.local": "تكتب الملفات تحت ~/.local، ولا شيء غيرها.",
+        "write:/tmp": "تكتب الملفات تحت /tmp، ولا شيء غيرها.",
+        "net:*": "تستخدم الشبكة للاتصال بما تطلبه. نظام الحصر لا يستطيع تحديد المضيف، فهذا البند يفتح الشبكة كلها.",
+        "cmd:uvx": "تشغّل uvx.",
+        "cmd:uv": "تشغّل uv.",
+        "cmd:python3": "تشغّل python3."
+      }
+    },
+    {
+      "id": "github-mcp",
+      "name": "GitHub",
+      "summary": "Issues, pull requests, code search and file reads through GitHub's own MCP server.",
+      "description": "GitHub's MCP server: repositories, issues, pull requests, code search and file contents, with a personal access token. Needs Node.js 18 or newer with npx on your PATH.",
+      "author": "Ara project",
+      "version": "1.0.0",
+      "homepage": "https://github.com/ara-ai-dev/ara",
+      "license": "MIT",
+      "kind": "tool",
+      "permissions": {
+        "files_read": [
+          "~",
+          "/usr",
+          "/lib",
+          "/lib64",
+          "/etc"
+        ],
+        "files_write": [
+          "~/.npm"
+        ],
+        "network": [
+          "*"
+        ],
+        "commands": [
+          "npx",
+          "node"
+        ]
+      },
+      "artifacts": [
+        {
+          "os": "linux",
+          "arch": "x86_64",
+          "url": "https://ara-ai-dev.github.io/ara-site/addons/dl/github-mcp-1.0.0.tar.gz",
+          "sha256": "198eb5f35e1e88ed395e8850f2a30e0f62788a7f58fada67fd5a5d75506b3c06",
+          "size": 1616
+        },
+        {
+          "os": "linux",
+          "arch": "aarch64",
+          "url": "https://ara-ai-dev.github.io/ara-site/addons/dl/github-mcp-1.0.0.tar.gz",
+          "sha256": "198eb5f35e1e88ed395e8850f2a30e0f62788a7f58fada67fd5a5d75506b3c06",
+          "size": 1616
+        },
+        {
+          "os": "windows",
+          "arch": "x86_64",
+          "url": "https://ara-ai-dev.github.io/ara-site/addons/dl/github-mcp-1.0.0.tar.gz",
+          "sha256": "198eb5f35e1e88ed395e8850f2a30e0f62788a7f58fada67fd5a5d75506b3c06",
+          "size": 1616
+        },
+        {
+          "os": "macos",
+          "arch": "x86_64",
+          "url": "https://ara-ai-dev.github.io/ara-site/addons/dl/github-mcp-1.0.0.tar.gz",
+          "sha256": "198eb5f35e1e88ed395e8850f2a30e0f62788a7f58fada67fd5a5d75506b3c06",
+          "size": 1616
+        },
+        {
+          "os": "macos",
+          "arch": "aarch64",
+          "url": "https://ara-ai-dev.github.io/ara-site/addons/dl/github-mcp-1.0.0.tar.gz",
+          "sha256": "198eb5f35e1e88ed395e8850f2a30e0f62788a7f58fada67fd5a5d75506b3c06",
+          "size": 1616
+        }
+      ],
+      "section": "developer",
+      "sentence": "Reads and updates your GitHub issues, pull requests and code.",
+      "sentence_ar": "يقرأ قضايا GitHub وطلبات الدمج والشيفرة ويحدّثها.",
+      "reads": "Repositories, issues, pull requests and files the token can see.",
+      "reads_ar": "المستودعات والقضايا وطلبات الدمج والملفات التي يراها الرمز.",
+      "changes": "Creates issues, comments, branches and pull requests.",
+      "changes_ar": "ينشئ القضايا والتعليقات والفروع وطلبات الدمج.",
+      "needs_ar": "يحتاج حساب GitHub ورمز وصول شخصيًا تحدد صلاحياته.",
+      "tags": [
+        "GitHub",
+        "قضايا",
+        "طلبات دمج"
+      ],
+      "tags_ar": [
+        "GitHub",
+        "قضايا",
+        "طلبات دمج"
+      ],
+      "examples": [
+        "ما القضايا المفتوحة في هذا المستودع؟",
+        "علّق على طلب الدمج رقم 42"
+      ],
+      "examples_ar": [
+        "ما القضايا المفتوحة في هذا المستودع؟",
+        "علّق على طلب الدمج رقم 42"
+      ],
+      "limits": [
+        "What it can do is exactly what the token allows.",
+        "It does not run CI or merge on its own unless the token allows it."
+      ],
+      "limits_ar": [
+        "ما يستطيعه هو ما يسمح به الرمز بالضبط.",
+        "لا يشغّل التكامل المستمر ولا يدمج من تلقاء نفسه إلا إذا سمح الرمز."
+      ],
+      "needs_account": true,
+      "needs_keys": [
+        "GITHUB_PERSONAL_ACCESS_TOKEN"
+      ],
+      "offline": false,
+      "runner": "npx",
+      "package": "@modelcontextprotocol/server-github@2025.4.8",
+      "args": [
+        "-y",
+        "@modelcontextprotocol/server-github@2025.4.8"
+      ],
+      "env_keys": [
+        "GITHUB_PERSONAL_ACCESS_TOKEN"
+      ],
+      "requires": [
+        "node"
+      ],
+      "name_ar": "GitHub",
+      "summary_ar": "القضايا وطلبات الدمج والبحث في الشيفرة وقراءة الملفات عبر خادم GitHub الرسمي.",
+      "description_ar": "خادم GitHub: المستودعات والقضايا وطلبات الدمج والبحث في الشيفرة ومحتوى الملفات، برمز وصول شخصي. تحتاج Node.js 18 أو أحدث و npx في PATH.",
+      "author_ar": "مشروع آرا",
+      "permission_ar": {
+        "read:~": "تقرأ الملفات تحت ~. لا تقرأ أي ملف آخر.",
+        "read:/usr": "تقرأ الملفات تحت /usr. لا تقرأ أي ملف آخر.",
+        "read:/lib": "تقرأ الملفات تحت /lib. لا تقرأ أي ملف آخر.",
+        "read:/lib64": "تقرأ الملفات تحت /lib64. لا تقرأ أي ملف آخر.",
+        "read:/etc": "تقرأ الملفات تحت /etc. لا تقرأ أي ملف آخر.",
+        "write:~/.npm": "تكتب الملفات تحت ~/.npm، ولا شيء غيرها.",
+        "net:*": "تستخدم الشبكة للاتصال بما تطلبه. نظام الحصر لا يستطيع تحديد المضيف، فهذا البند يفتح الشبكة كلها.",
+        "cmd:npx": "تشغّل npx.",
+        "cmd:node": "تشغّل node."
+      }
+    },
+    {
+      "id": "gmail",
+      "name": "Gmail",
+      "summary": "Reads, searches, sends and organises your Gmail from the conversation.",
+      "description": "The widely used Gmail server: list, search, read, send, draft, label and archive mail. Needs Node.js 18 or newer with npx on your PATH, and a Google OAuth client file you create once in a Google Cloud project; the add-on names the variable that points at it.",
+      "author": "Ara project",
+      "version": "1.0.0",
+      "homepage": "https://github.com/gongrzhe/server-gmail-autoauth-mcp",
+      "license": "MIT",
+      "kind": "tool",
+      "permissions": {
+        "files_read": [
+          "~",
+          "/usr",
+          "/lib",
+          "/lib64",
+          "/etc"
+        ],
+        "files_write": [
+          "~/.npm"
+        ],
+        "network": [
+          "*"
+        ],
+        "commands": [
+          "npx",
+          "node"
+        ]
+      },
+      "artifacts": [
+        {
+          "os": "linux",
+          "arch": "x86_64",
+          "url": "https://ara-ai-dev.github.io/ara-site/addons/dl/gmail-1.0.0.tar.gz",
+          "sha256": "a208d898a6c66defb6f23956f1ebd4a378c3d7c6c65843c1be0a5a4baeee099c",
+          "size": 1805
+        },
+        {
+          "os": "linux",
+          "arch": "aarch64",
+          "url": "https://ara-ai-dev.github.io/ara-site/addons/dl/gmail-1.0.0.tar.gz",
+          "sha256": "a208d898a6c66defb6f23956f1ebd4a378c3d7c6c65843c1be0a5a4baeee099c",
+          "size": 1805
+        },
+        {
+          "os": "windows",
+          "arch": "x86_64",
+          "url": "https://ara-ai-dev.github.io/ara-site/addons/dl/gmail-1.0.0.tar.gz",
+          "sha256": "a208d898a6c66defb6f23956f1ebd4a378c3d7c6c65843c1be0a5a4baeee099c",
+          "size": 1805
+        },
+        {
+          "os": "macos",
+          "arch": "x86_64",
+          "url": "https://ara-ai-dev.github.io/ara-site/addons/dl/gmail-1.0.0.tar.gz",
+          "sha256": "a208d898a6c66defb6f23956f1ebd4a378c3d7c6c65843c1be0a5a4baeee099c",
+          "size": 1805
+        },
+        {
+          "os": "macos",
+          "arch": "aarch64",
+          "url": "https://ara-ai-dev.github.io/ara-site/addons/dl/gmail-1.0.0.tar.gz",
+          "sha256": "a208d898a6c66defb6f23956f1ebd4a378c3d7c6c65843c1be0a5a4baeee099c",
+          "size": 1805
+        }
+      ],
+      "section": "everyday",
+      "sentence": "Reads, searches and sends your Gmail without leaving the conversation.",
+      "sentence_ar": "يقرأ بريدك في Gmail ويبحث فيه ويرسل منه دون أن تخرج من المحادثة.",
+      "reads": "Your Gmail mailbox: messages, threads, labels and attachments.",
+      "reads_ar": "صندوق بريدك في Gmail: الرسائل والمحادثات والعلامات والمرفقات.",
+      "changes": "Can send, draft, label, archive and trash mail.",
+      "changes_ar": "يستطيع الإرسال وإنشاء المسودات ووضع العلامات والأرشفة والنقل إلى المهملات.",
+      "needs_ar": "يحتاج حساب Google وملف عميل OAuth تُنشئه مرة واحدة في مشروع Google Cloud.",
+      "tags": [
+        "بريد",
+        "قراءة",
+        "إرسال"
+      ],
+      "tags_ar": [
+        "بريد",
+        "قراءة",
+        "إرسال"
+      ],
+      "examples": [
+        "اقرأ لي آخر ثلاث رسائل من البنك",
+        "أرسل ردًا قصيرًا أعتذر فيه عن الموعد"
+      ],
+      "examples_ar": [
+        "اقرأ لي آخر ثلاث رسائل من البنك",
+        "أرسل ردًا قصيرًا أعتذر فيه عن الموعد"
+      ],
+      "limits": [
+        "Google shows an unverified app warning until the OAuth client is published.",
+        "Sending is limited by your Google account's own limits."
+      ],
+      "limits_ar": [
+        "تعرض Google تحذيرًا من تطبيق غير موثّق حتى يُنشر عميل OAuth.",
+        "الإرسال مقيّد بحدود حسابك في Google نفسه."
+      ],
+      "needs_account": true,
+      "needs_keys": [
+        "GMAIL_CREDENTIALS_PATH"
+      ],
+      "offline": false,
+      "runner": "npx",
+      "package": "@gongrzhe/server-gmail-autoauth-mcp@1.1.11",
+      "args": [
+        "-y",
+        "@gongrzhe/server-gmail-autoauth-mcp@1.1.11"
+      ],
+      "env_keys": [
+        "GMAIL_CREDENTIALS_PATH"
+      ],
+      "requires": [
+        "node"
+      ],
+      "name_ar": "Gmail",
+      "summary_ar": "يقرأ ويبحث ويرسل ويرتّب بريدك في Gmail من المحادثة.",
+      "description_ar": "خادم Gmail الشائع: يسرد ويبحث ويقرأ ويرسل ويحرّر المسودات ويضع العلامات ويؤرشف البريد. يحتاج Node.js 18 أو أحدث و npx في PATH، ويحتاج ملف عميل OAuth من Google تُنشئه مرة واحدة في مشروع Google Cloud؛ وتسمّي الإضافة المتغيّر الذي يشير إليه.",
+      "author_ar": "مشروع آرا",
+      "permission_ar": {
+        "read:~": "تقرأ الملفات تحت ~. لا تقرأ أي ملف آخر.",
+        "read:/usr": "تقرأ الملفات تحت /usr. لا تقرأ أي ملف آخر.",
+        "read:/lib": "تقرأ الملفات تحت /lib. لا تقرأ أي ملف آخر.",
+        "read:/lib64": "تقرأ الملفات تحت /lib64. لا تقرأ أي ملف آخر.",
+        "read:/etc": "تقرأ الملفات تحت /etc. لا تقرأ أي ملف آخر.",
+        "write:~/.npm": "تكتب الملفات تحت ~/.npm، ولا شيء غيرها.",
+        "net:*": "تستخدم الشبكة للاتصال بما تطلبه. نظام الحصر لا يستطيع تحديد المضيف، فهذا البند يفتح الشبكة كلها.",
+        "cmd:npx": "تشغّل npx.",
+        "cmd:node": "تشغّل node."
+      }
+    },
+    {
+      "id": "google-calendar",
+      "name": "Google Calendar",
+      "summary": "Shows your calendar and creates or moves events.",
+      "description": "The widely used Google Calendar server: list calendars, read events, create, update and delete them, and find free time. Needs Node.js 18 or newer with npx on your PATH, and Google OAuth credentials you create once in a Google Cloud project.",
+      "author": "Ara project",
+      "version": "1.0.0",
+      "homepage": "https://github.com/cocal/google-calendar-mcp",
+      "license": "MIT",
+      "kind": "tool",
+      "permissions": {
+        "files_read": [
+          "~",
+          "/usr",
+          "/lib",
+          "/lib64",
+          "/etc"
+        ],
+        "files_write": [
+          "~/.npm"
+        ],
+        "network": [
+          "*"
+        ],
+        "commands": [
+          "npx",
+          "node"
+        ]
+      },
+      "artifacts": [
+        {
+          "os": "linux",
+          "arch": "x86_64",
+          "url": "https://ara-ai-dev.github.io/ara-site/addons/dl/google-calendar-1.0.0.tar.gz",
+          "sha256": "15911ad09911d97a9f40609227ccc817702883d3ef928e7385a43a01cbe4ecc1",
+          "size": 1696
+        },
+        {
+          "os": "linux",
+          "arch": "aarch64",
+          "url": "https://ara-ai-dev.github.io/ara-site/addons/dl/google-calendar-1.0.0.tar.gz",
+          "sha256": "15911ad09911d97a9f40609227ccc817702883d3ef928e7385a43a01cbe4ecc1",
+          "size": 1696
+        },
+        {
+          "os": "windows",
+          "arch": "x86_64",
+          "url": "https://ara-ai-dev.github.io/ara-site/addons/dl/google-calendar-1.0.0.tar.gz",
+          "sha256": "15911ad09911d97a9f40609227ccc817702883d3ef928e7385a43a01cbe4ecc1",
+          "size": 1696
+        },
+        {
+          "os": "macos",
+          "arch": "x86_64",
+          "url": "https://ara-ai-dev.github.io/ara-site/addons/dl/google-calendar-1.0.0.tar.gz",
+          "sha256": "15911ad09911d97a9f40609227ccc817702883d3ef928e7385a43a01cbe4ecc1",
+          "size": 1696
+        },
+        {
+          "os": "macos",
+          "arch": "aarch64",
+          "url": "https://ara-ai-dev.github.io/ara-site/addons/dl/google-calendar-1.0.0.tar.gz",
+          "sha256": "15911ad09911d97a9f40609227ccc817702883d3ef928e7385a43a01cbe4ecc1",
+          "size": 1696
+        }
+      ],
+      "section": "everyday",
+      "sentence": "Shows what is on your calendar and adds or moves events.",
+      "sentence_ar": "يعرض ما في تقويمك ويضيف المواعيد أو ينقلها.",
+      "reads": "The calendars the credentials can see: events, times and attendees.",
+      "reads_ar": "التقاويم التي تراها بيانات الاعتماد: المواعيد والأوقات والمدعوون.",
+      "changes": "Creates, edits and deletes events.",
+      "changes_ar": "ينشئ المواعيد ويعدّلها ويحذفها.",
+      "needs_ar": "يحتاج حساب Google وبيانات OAuth أو مفتاح حساب خدمة تُنشئه مرة واحدة.",
+      "tags": [
+        "تقويم",
+        "مواعيد",
+        "تذكير"
+      ],
+      "tags_ar": [
+        "تقويم",
+        "مواعيد",
+        "تذكير"
+      ],
+      "examples": [
+        "ماذا عندي غدًا؟",
+        "أضف موعد طبيب الثلاثاء الساعة 5"
+      ],
+      "examples_ar": [
+        "ماذا عندي غدًا؟",
+        "أضف موعد طبيب الثلاثاء الساعة 5"
+      ],
+      "limits": [
+        "It does not send invitations on its own unless the event asks for it.",
+        "Recurring-event edits follow Google's own rules."
+      ],
+      "limits_ar": [
+        "لا يرسل الدعوات من تلقاء نفسه إلا إذا طلب الموعد ذلك.",
+        "تعديل المواعيد المتكررة يتبع قواعد Google نفسها."
+      ],
+      "needs_account": true,
+      "needs_keys": [
+        "GOOGLE_OAUTH_CREDENTIALS",
+        "GOOGLE_SERVICE_ACCOUNT_KEY"
+      ],
+      "offline": false,
+      "runner": "npx",
+      "package": "@cocal/google-calendar-mcp@2.8.1",
+      "args": [
+        "-y",
+        "@cocal/google-calendar-mcp@2.8.1"
+      ],
+      "env_keys": [
+        "GOOGLE_OAUTH_CREDENTIALS",
+        "GOOGLE_SERVICE_ACCOUNT_KEY"
+      ],
+      "requires": [
+        "node"
+      ],
+      "name_ar": "تقويم Google",
+      "summary_ar": "يعرض تقويمك وينشئ المواعيد أو ينقلها.",
+      "description_ar": "خادم تقويم Google الشائع: يسرد التقاويم، ويقرأ المواعيد، وينشئها ويعدّلها ويحذفها، ويجد الأوقات الفارغة. يحتاج Node.js 18 أو أحدث و npx في PATH، وبيانات OAuth من Google تُنشئها مرة واحدة في مشروع Google Cloud.",
+      "author_ar": "مشروع آرا",
+      "permission_ar": {
+        "read:~": "تقرأ الملفات تحت ~. لا تقرأ أي ملف آخر.",
+        "read:/usr": "تقرأ الملفات تحت /usr. لا تقرأ أي ملف آخر.",
+        "read:/lib": "تقرأ الملفات تحت /lib. لا تقرأ أي ملف آخر.",
+        "read:/lib64": "تقرأ الملفات تحت /lib64. لا تقرأ أي ملف آخر.",
+        "read:/etc": "تقرأ الملفات تحت /etc. لا تقرأ أي ملف آخر.",
+        "write:~/.npm": "تكتب الملفات تحت ~/.npm، ولا شيء غيرها.",
+        "net:*": "تستخدم الشبكة للاتصال بما تطلبه. نظام الحصر لا يستطيع تحديد المضيف، فهذا البند يفتح الشبكة كلها.",
+        "cmd:npx": "تشغّل npx.",
+        "cmd:node": "تشغّل node."
+      }
+    },
+    {
+      "id": "google-drive",
+      "name": "Google Drive",
+      "summary": "Search and read files in Google Drive.",
+      "description": "The reference Google Drive server: search Drive and read a file's contents, using a service account credential. Needs Node.js 18 or newer with npx on your PATH.",
+      "author": "Ara project",
+      "version": "1.0.0",
+      "homepage": "https://github.com/ara-ai-dev/ara",
+      "license": "MIT",
+      "kind": "tool",
+      "permissions": {
+        "files_read": [
+          "~",
+          "/usr",
+          "/lib",
+          "/lib64",
+          "/etc"
+        ],
+        "files_write": [
+          "~/.npm"
+        ],
+        "network": [
+          "*"
+        ],
+        "commands": [
+          "npx",
+          "node"
+        ]
+      },
+      "artifacts": [
+        {
+          "os": "linux",
+          "arch": "x86_64",
+          "url": "https://ara-ai-dev.github.io/ara-site/addons/dl/google-drive-1.0.0.tar.gz",
+          "sha256": "9c59e589c0dae8521315ab4311aa087eecba309d48a80484938be1063e348704",
+          "size": 1585
+        },
+        {
+          "os": "linux",
+          "arch": "aarch64",
+          "url": "https://ara-ai-dev.github.io/ara-site/addons/dl/google-drive-1.0.0.tar.gz",
+          "sha256": "9c59e589c0dae8521315ab4311aa087eecba309d48a80484938be1063e348704",
+          "size": 1585
+        },
+        {
+          "os": "windows",
+          "arch": "x86_64",
+          "url": "https://ara-ai-dev.github.io/ara-site/addons/dl/google-drive-1.0.0.tar.gz",
+          "sha256": "9c59e589c0dae8521315ab4311aa087eecba309d48a80484938be1063e348704",
+          "size": 1585
+        },
+        {
+          "os": "macos",
+          "arch": "x86_64",
+          "url": "https://ara-ai-dev.github.io/ara-site/addons/dl/google-drive-1.0.0.tar.gz",
+          "sha256": "9c59e589c0dae8521315ab4311aa087eecba309d48a80484938be1063e348704",
+          "size": 1585
+        },
+        {
+          "os": "macos",
+          "arch": "aarch64",
+          "url": "https://ara-ai-dev.github.io/ara-site/addons/dl/google-drive-1.0.0.tar.gz",
+          "sha256": "9c59e589c0dae8521315ab4311aa087eecba309d48a80484938be1063e348704",
+          "size": 1585
+        }
+      ],
+      "section": "everyday",
+      "sentence": "Finds a file in your Google Drive and reads it out.",
+      "sentence_ar": "يبحث عن ملف في Google Drive ويقرأ محتواه.",
+      "reads": "Files in the Drive account the credential belongs to.",
+      "reads_ar": "الملفات في حساب Drive الذي يخصّه ملف الاعتماد.",
+      "changes": "Nothing: it only reads.",
+      "changes_ar": "لا يغيّر شيئًا، يقرأ فقط.",
+      "needs_ar": "يحتاج حساب Google وملف اعتماد خدمة تُنشئه مرة واحدة.",
+      "tags": [
+        "ملفات",
+        "بحث",
+        "قراءة"
+      ],
+      "tags_ar": [
+        "ملفات",
+        "بحث",
+        "قراءة"
+      ],
+      "examples": [
+        "ابحث في درايف عن ملف اسمه فاتورة نوفمبر",
+        "اقرأ لي أول صفحة من العرض التقديمي"
+      ],
+      "examples_ar": [
+        "ابحث في درايف عن ملف اسمه فاتورة نوفمبر",
+        "اقرأ لي أول صفحة من العرض التقديمي"
+      ],
+      "limits": [
+        "Searches by name and reads contents; it does not edit or upload.",
+        "A service account only sees files shared with it."
+      ],
+      "limits_ar": [
+        "يبحث بالاسم ويقرأ المحتوى، ولا يعدّل ولا يرفع.",
+        "حساب الخدمة لا يرى إلا الملفات التي شوُركت معه."
+      ],
+      "needs_account": true,
+      "needs_keys": [
+        "GOOGLE_APPLICATION_CREDENTIALS"
+      ],
+      "offline": false,
+      "runner": "npx",
+      "package": "@modelcontextprotocol/server-gdrive@2025.1.14",
+      "args": [
+        "-y",
+        "@modelcontextprotocol/server-gdrive@2025.1.14"
+      ],
+      "env_keys": [
+        "GOOGLE_APPLICATION_CREDENTIALS"
+      ],
+      "requires": [
+        "node"
+      ],
+      "name_ar": "Google Drive",
+      "summary_ar": "يبحث عن ملفات Google Drive ويقرأها.",
+      "description_ar": "خادم Google Drive المرجعي: يبحث في Drive ويقرأ محتوى ملف، باستخدام بيانات حساب خدمة. تحتاج Node.js 18 أو أحدث و npx في PATH.",
+      "author_ar": "مشروع آرا",
+      "permission_ar": {
+        "read:~": "تقرأ الملفات تحت ~. لا تقرأ أي ملف آخر.",
+        "read:/usr": "تقرأ الملفات تحت /usr. لا تقرأ أي ملف آخر.",
+        "read:/lib": "تقرأ الملفات تحت /lib. لا تقرأ أي ملف آخر.",
+        "read:/lib64": "تقرأ الملفات تحت /lib64. لا تقرأ أي ملف آخر.",
+        "read:/etc": "تقرأ الملفات تحت /etc. لا تقرأ أي ملف آخر.",
+        "write:~/.npm": "تكتب الملفات تحت ~/.npm، ولا شيء غيرها.",
+        "net:*": "تستخدم الشبكة للاتصال بما تطلبه. نظام الحصر لا يستطيع تحديد المضيف، فهذا البند يفتح الشبكة كلها.",
+        "cmd:npx": "تشغّل npx.",
+        "cmd:node": "تشغّل node."
+      }
+    },
+    {
+      "id": "http-probe",
+      "name": "HTTP probe",
+      "summary": "Send one HTTP request and read the status, headers, redirects and TLS facts.",
+      "description": "Sends an HTTP request with the method, headers and body you choose and returns the status, headers, body, timing, and the TLS version, cipher and certificate issuer. Requires Python 3.8 or newer, reachable as `python3` on your PATH.",
       "author": "Ara project",
       "version": "1.0.1",
       "homepage": "https://github.com/ara-ai-dev/ara",
       "license": "MIT",
+      "kind": "tool",
+      "permissions": {
+        "files_read": [],
+        "files_write": [],
+        "network": [
+          "*"
+        ],
+        "commands": []
+      },
+      "artifacts": [
+        {
+          "os": "linux",
+          "arch": "x86_64",
+          "url": "https://ara-ai-dev.github.io/ara-site/addons/dl/http-probe-1.0.1.tar.gz",
+          "sha256": "00905e543a1f5f80357df14434915e5c470a050c5fa5e24902bafd8856bfdf53",
+          "size": 7031
+        },
+        {
+          "os": "linux",
+          "arch": "aarch64",
+          "url": "https://ara-ai-dev.github.io/ara-site/addons/dl/http-probe-1.0.1.tar.gz",
+          "sha256": "00905e543a1f5f80357df14434915e5c470a050c5fa5e24902bafd8856bfdf53",
+          "size": 7031
+        },
+        {
+          "os": "windows",
+          "arch": "x86_64",
+          "url": "https://ara-ai-dev.github.io/ara-site/addons/dl/http-probe-1.0.1.tar.gz",
+          "sha256": "00905e543a1f5f80357df14434915e5c470a050c5fa5e24902bafd8856bfdf53",
+          "size": 7031
+        },
+        {
+          "os": "macos",
+          "arch": "x86_64",
+          "url": "https://ara-ai-dev.github.io/ara-site/addons/dl/http-probe-1.0.1.tar.gz",
+          "sha256": "00905e543a1f5f80357df14434915e5c470a050c5fa5e24902bafd8856bfdf53",
+          "size": 7031
+        },
+        {
+          "os": "macos",
+          "arch": "aarch64",
+          "url": "https://ara-ai-dev.github.io/ara-site/addons/dl/http-probe-1.0.1.tar.gz",
+          "sha256": "00905e543a1f5f80357df14434915e5c470a050c5fa5e24902bafd8856bfdf53",
+          "size": 7031
+        }
+      ],
+      "section": "developer",
+      "sentence": "Sends one HTTP request and reports the status, headers and redirects.",
+      "sentence_ar": "يرسل طلب HTTP واحدًا ويبلّغ بالحالة والترويسات وسلسلة التحويلات.",
+      "reads": "The response of the URL you give it.",
+      "reads_ar": "استجابة الرابط الذي تعطيه.",
+      "changes": "Nothing: it only reads.",
+      "changes_ar": "لا يغيّر شيئًا، يقرأ فقط.",
+      "needs_ar": "لا يحتاج حسابًا ولا مفتاحًا.",
+      "tags": [
+        "HTTP",
+        "فحص",
+        "خدمات"
+      ],
+      "tags_ar": [
+        "HTTP",
+        "فحص",
+        "خدمات"
+      ],
+      "examples": [
+        "هل هذا الرابط يعمل؟",
+        "ما ترويسات هذا الخادم؟"
+      ],
+      "examples_ar": [
+        "هل هذا الرابط يعمل؟",
+        "ما ترويسات هذا الخادم؟"
+      ],
+      "limits": [
+        "It does not run JavaScript or sign in.",
+        "One request at a time, with a timeout."
+      ],
+      "limits_ar": [
+        "لا يشغّل جافاسكربت ولا يسجّل الدخول.",
+        "طلب واحد في المرة، مع حدّ زمني."
+      ],
+      "needs_account": false,
+      "needs_keys": [],
+      "offline": false,
+      "name_ar": "فحص HTTP",
+      "summary_ar": "يرسل طلب HTTP واحدًا ويعيد الحالة والترويسات وسلسلة التحويلات وبيانات TLS.",
+      "description_ar": "يرسل طلب HTTP بالطريقة والترويسات والجسم الذي تحدده، ويعيد الحالة والترويسات والجسم والزمن، وإصدار TLS والشيفرة وجهة الشهادة. تحتاج Python 3.8 أو أحدث باسم `python3` في PATH.",
+      "author_ar": "مشروع آرا",
+      "permission_ar": {
+        "net:*": "تستخدم الشبكة للاتصال بالمضيف الذي تكتبه."
+      }
+    },
+    {
+      "id": "memory",
+      "name": "Memory",
+      "summary": "A knowledge graph the agent keeps between conversations.",
+      "description": "The reference memory server: entities, relations and observations stored in one JSON file. Needs Node.js 18 or newer with npx on your PATH.",
+      "author": "Ara project",
+      "version": "1.0.0",
+      "homepage": "https://github.com/ara-ai-dev/ara",
+      "license": "MIT",
+      "kind": "tool",
+      "permissions": {
+        "files_read": [
+          "~",
+          "/usr",
+          "/lib",
+          "/lib64",
+          "/etc"
+        ],
+        "files_write": [
+          "~/.npm"
+        ],
+        "network": [
+          "*"
+        ],
+        "commands": [
+          "npx",
+          "node"
+        ]
+      },
+      "artifacts": [
+        {
+          "os": "linux",
+          "arch": "x86_64",
+          "url": "https://ara-ai-dev.github.io/ara-site/addons/dl/memory-1.0.0.tar.gz",
+          "sha256": "4f262f0416b1481feb99a829ac584592760eea1942f7386015973cfe42600bd2",
+          "size": 1582
+        },
+        {
+          "os": "linux",
+          "arch": "aarch64",
+          "url": "https://ara-ai-dev.github.io/ara-site/addons/dl/memory-1.0.0.tar.gz",
+          "sha256": "4f262f0416b1481feb99a829ac584592760eea1942f7386015973cfe42600bd2",
+          "size": 1582
+        },
+        {
+          "os": "windows",
+          "arch": "x86_64",
+          "url": "https://ara-ai-dev.github.io/ara-site/addons/dl/memory-1.0.0.tar.gz",
+          "sha256": "4f262f0416b1481feb99a829ac584592760eea1942f7386015973cfe42600bd2",
+          "size": 1582
+        },
+        {
+          "os": "macos",
+          "arch": "x86_64",
+          "url": "https://ara-ai-dev.github.io/ara-site/addons/dl/memory-1.0.0.tar.gz",
+          "sha256": "4f262f0416b1481feb99a829ac584592760eea1942f7386015973cfe42600bd2",
+          "size": 1582
+        },
+        {
+          "os": "macos",
+          "arch": "aarch64",
+          "url": "https://ara-ai-dev.github.io/ara-site/addons/dl/memory-1.0.0.tar.gz",
+          "sha256": "4f262f0416b1481feb99a829ac584592760eea1942f7386015973cfe42600bd2",
+          "size": 1582
+        }
+      ],
+      "section": "developer",
+      "sentence": "Keeps a graph of notes the agent can write to and read back later.",
+      "sentence_ar": "يحفظ شبكة ملاحظات يكتب فيها الوكيل ويقرأها لاحقًا.",
+      "reads": "The memory file it keeps on this machine.",
+      "reads_ar": "ملف الذاكرة الذي يحفظه على هذا الجهاز.",
+      "changes": "Adds, links and removes notes.",
+      "changes_ar": "يضيف الملاحظات ويربطها ويحذفها.",
+      "needs_ar": "لا يحتاج حسابًا ولا مفتاحًا، لكنه يحتاج Node.js و npx.",
+      "tags": [
+        "ذاكرة",
+        "ملاحظات",
+        "معرفة"
+      ],
+      "tags_ar": [
+        "ذاكرة",
+        "ملاحظات",
+        "معرفة"
+      ],
+      "examples": [
+        "سجّل أن العميل يفضّل البريد",
+        "ماذا تعرف عن مشروع التوسّع؟"
+      ],
+      "examples_ar": [
+        "سجّل أن العميل يفضّل البريد",
+        "ماذا تعرف عن مشروع التوسّع؟"
+      ],
+      "limits": [
+        "It remembers only what was written to it; it does not read your files.",
+        "Notes are plain text in a file, not encrypted."
+      ],
+      "limits_ar": [
+        "لا يتذكّر إلا ما كُتب فيه، ولا يقرأ ملفاتك.",
+        "الملاحظات نص عادي في ملف، غير مشفّرة."
+      ],
+      "needs_account": false,
+      "needs_keys": [],
+      "offline": true,
+      "runner": "npx",
+      "package": "@modelcontextprotocol/server-memory@2.2.4",
+      "args": [
+        "-y",
+        "@modelcontextprotocol/server-memory@2.2.4"
+      ],
+      "requires": [
+        "node"
+      ],
+      "name_ar": "الذاكرة",
+      "summary_ar": "رسم معرفي يحتفظ به الوكيل بين المحادثات.",
+      "description_ar": "خادم الذاكرة المرجعي: كيانات وعلاقات وملاحظات محفوظة في ملف JSON واحد. تحتاج Node.js 18 أو أحدث و npx في PATH.",
+      "author_ar": "مشروع آرا",
+      "permission_ar": {
+        "read:~": "تقرأ الملفات تحت ~. لا تقرأ أي ملف آخر.",
+        "read:/usr": "تقرأ الملفات تحت /usr. لا تقرأ أي ملف آخر.",
+        "read:/lib": "تقرأ الملفات تحت /lib. لا تقرأ أي ملف آخر.",
+        "read:/lib64": "تقرأ الملفات تحت /lib64. لا تقرأ أي ملف آخر.",
+        "read:/etc": "تقرأ الملفات تحت /etc. لا تقرأ أي ملف آخر.",
+        "write:~/.npm": "تكتب الملفات تحت ~/.npm، ولا شيء غيرها.",
+        "net:*": "تستخدم الشبكة للاتصال بما تطلبه. نظام الحصر لا يستطيع تحديد المضيف، فهذا البند يفتح الشبكة كلها.",
+        "cmd:npx": "تشغّل npx.",
+        "cmd:node": "تشغّل node."
+      }
+    },
+    {
+      "id": "notion",
+      "name": "Notion",
+      "summary": "Read and write Notion pages and databases.",
+      "description": "Notion's MCP server: search, read a page, create and update pages, query a database, through the Notion API. Needs Node.js 18 or newer with npx on your PATH.",
+      "author": "Ara project",
+      "version": "1.0.0",
+      "homepage": "https://github.com/ara-ai-dev/ara",
+      "license": "MIT",
+      "kind": "tool",
+      "permissions": {
+        "files_read": [
+          "~",
+          "/usr",
+          "/lib",
+          "/lib64",
+          "/etc"
+        ],
+        "files_write": [
+          "~/.npm"
+        ],
+        "network": [
+          "*"
+        ],
+        "commands": [
+          "npx",
+          "node"
+        ]
+      },
+      "artifacts": [
+        {
+          "os": "linux",
+          "arch": "x86_64",
+          "url": "https://ara-ai-dev.github.io/ara-site/addons/dl/notion-1.0.0.tar.gz",
+          "sha256": "ab5e3bf00ec22f096bc7406d495d50980a3ff41a7abb501b4b34837ed8587ddc",
+          "size": 1577
+        },
+        {
+          "os": "linux",
+          "arch": "aarch64",
+          "url": "https://ara-ai-dev.github.io/ara-site/addons/dl/notion-1.0.0.tar.gz",
+          "sha256": "ab5e3bf00ec22f096bc7406d495d50980a3ff41a7abb501b4b34837ed8587ddc",
+          "size": 1577
+        },
+        {
+          "os": "windows",
+          "arch": "x86_64",
+          "url": "https://ara-ai-dev.github.io/ara-site/addons/dl/notion-1.0.0.tar.gz",
+          "sha256": "ab5e3bf00ec22f096bc7406d495d50980a3ff41a7abb501b4b34837ed8587ddc",
+          "size": 1577
+        },
+        {
+          "os": "macos",
+          "arch": "x86_64",
+          "url": "https://ara-ai-dev.github.io/ara-site/addons/dl/notion-1.0.0.tar.gz",
+          "sha256": "ab5e3bf00ec22f096bc7406d495d50980a3ff41a7abb501b4b34837ed8587ddc",
+          "size": 1577
+        },
+        {
+          "os": "macos",
+          "arch": "aarch64",
+          "url": "https://ara-ai-dev.github.io/ara-site/addons/dl/notion-1.0.0.tar.gz",
+          "sha256": "ab5e3bf00ec22f096bc7406d495d50980a3ff41a7abb501b4b34837ed8587ddc",
+          "size": 1577
+        }
+      ],
+      "section": "everyday",
+      "sentence": "Searches your Notion pages, reads them, and can add a page.",
+      "sentence_ar": "يبحث في صفحات Notion ويقرأها، ويستطيع إضافة صفحة.",
+      "reads": "The pages the integration has been shared with.",
+      "reads_ar": "الصفحات التي شوُرك معها التكامل.",
+      "changes": "Creates pages and appends content.",
+      "changes_ar": "ينشئ الصفحات ويضيف محتوى.",
+      "needs_ar": "يحتاج حساب Notion وتكاملًا داخليًا يعطي رمز وصول، وصفحات مشتركة معه.",
+      "tags": [
+        "ملاحظات",
+        "صفحات",
+        "بحث"
+      ],
+      "tags_ar": [
+        "ملاحظات",
+        "صفحات",
+        "بحث"
+      ],
+      "examples": [
+        "ابحث في Notion عن ملاحظات الاجتماع",
+        "أضف صفحة بعنوان خطة الأسبوع"
+      ],
+      "examples_ar": [
+        "ابحث في Notion عن ملاحظات الاجتماع",
+        "أضف صفحة بعنوان خطة الأسبوع"
+      ],
+      "limits": [
+        "A page is invisible to it until it is shared with the integration.",
+        "Blocks it does not know are read as plain text."
+      ],
+      "limits_ar": [
+        "الصفحة لا تُرى حتى تُشارك مع التكامل.",
+        "الكتل التي لا يعرفها تُقرأ كنص عادي."
+      ],
+      "needs_account": true,
+      "needs_keys": [
+        "NOTION_TOKEN"
+      ],
+      "offline": false,
+      "runner": "npx",
+      "package": "@notionhq/notion-mcp-server@2.7.0",
+      "args": [
+        "-y",
+        "@notionhq/notion-mcp-server@2.7.0"
+      ],
+      "env_keys": [
+        "NOTION_TOKEN"
+      ],
+      "requires": [
+        "node"
+      ],
+      "name_ar": "Notion",
+      "summary_ar": "يقرأ ويكتب صفحات وقواعد Notion.",
+      "description_ar": "خادم Notion: البحث وقراءة صفحة وإنشاء الصفحات وتحديثها والاستعلام عن قاعدة بيانات عبر واجهة Notion. تحتاج Node.js 18 أو أحدث و npx في PATH.",
+      "author_ar": "مشروع آرا",
+      "permission_ar": {
+        "read:~": "تقرأ الملفات تحت ~. لا تقرأ أي ملف آخر.",
+        "read:/usr": "تقرأ الملفات تحت /usr. لا تقرأ أي ملف آخر.",
+        "read:/lib": "تقرأ الملفات تحت /lib. لا تقرأ أي ملف آخر.",
+        "read:/lib64": "تقرأ الملفات تحت /lib64. لا تقرأ أي ملف آخر.",
+        "read:/etc": "تقرأ الملفات تحت /etc. لا تقرأ أي ملف آخر.",
+        "write:~/.npm": "تكتب الملفات تحت ~/.npm، ولا شيء غيرها.",
+        "net:*": "تستخدم الشبكة للاتصال بما تطلبه. نظام الحصر لا يستطيع تحديد المضيف، فهذا البند يفتح الشبكة كلها.",
+        "cmd:npx": "تشغّل npx.",
+        "cmd:node": "تشغّل node."
+      }
+    },
+    {
+      "id": "ocr",
+      "name": "Image text",
+      "summary": "Reads the text inside a photo or a scanned PDF and gives it back as text.",
+      "description": "Reads text out of an image, or out of a scanned PDF, in Arabic and English by default. Uses tesseract for the reading and pdftoppm for PDF pages; when either is missing the answer is one sentence naming what to install, never an empty result pretending the page was blank. Needs Python 3.8 or newer, reachable as `python3` on your PATH.",
+      "author": "Ara project",
+      "version": "1.0.0",
+      "homepage": "https://github.com/ara-ai-dev/ara",
+      "license": "MIT",
+      "kind": "tool",
+      "permissions": {
+        "files_read": [
+          "~"
+        ],
+        "files_write": [
+          "/tmp"
+        ],
+        "network": [],
+        "commands": [
+          "tesseract",
+          "pdftoppm"
+        ]
+      },
+      "artifacts": [
+        {
+          "os": "linux",
+          "arch": "x86_64",
+          "url": "https://ara-ai-dev.github.io/ara-site/addons/dl/ocr-1.0.0.tar.gz",
+          "sha256": "ceb971363c89a2ff800aaaa2c01df7ed04cd82bbc444912a0609fb8187f0dc50",
+          "size": 7134
+        },
+        {
+          "os": "linux",
+          "arch": "aarch64",
+          "url": "https://ara-ai-dev.github.io/ara-site/addons/dl/ocr-1.0.0.tar.gz",
+          "sha256": "ceb971363c89a2ff800aaaa2c01df7ed04cd82bbc444912a0609fb8187f0dc50",
+          "size": 7134
+        },
+        {
+          "os": "windows",
+          "arch": "x86_64",
+          "url": "https://ara-ai-dev.github.io/ara-site/addons/dl/ocr-1.0.0.tar.gz",
+          "sha256": "ceb971363c89a2ff800aaaa2c01df7ed04cd82bbc444912a0609fb8187f0dc50",
+          "size": 7134
+        },
+        {
+          "os": "macos",
+          "arch": "x86_64",
+          "url": "https://ara-ai-dev.github.io/ara-site/addons/dl/ocr-1.0.0.tar.gz",
+          "sha256": "ceb971363c89a2ff800aaaa2c01df7ed04cd82bbc444912a0609fb8187f0dc50",
+          "size": 7134
+        },
+        {
+          "os": "macos",
+          "arch": "aarch64",
+          "url": "https://ara-ai-dev.github.io/ara-site/addons/dl/ocr-1.0.0.tar.gz",
+          "sha256": "ceb971363c89a2ff800aaaa2c01df7ed04cd82bbc444912a0609fb8187f0dc50",
+          "size": 7134
+        }
+      ],
+      "section": "everyday",
+      "sentence": "Reads the text inside a photo or a scanned PDF and gives it back as text.",
+      "sentence_ar": "يقرأ النص داخل صورة أو ملف PDF ممسوح ضوئيًا ويعيده نصًا.",
+      "reads": "The image or PDF file you point it at.",
+      "reads_ar": "الصورة أو ملف PDF الذي تحدده.",
+      "changes": "Nothing: it only reads.",
+      "changes_ar": "لا يغيّر شيئًا، يقرأ فقط.",
+      "needs_ar": "لا يحتاج حسابًا ولا مفتاحًا، لكنه يحتاج برنامج tesseract مثبتًا على الجهاز.",
+      "tags": [
+        "صور",
+        "نص",
+        "مسح"
+      ],
+      "tags_ar": [
+        "صور",
+        "نص",
+        "مسح"
+      ],
+      "examples": [
+        "اقرأ لي الفاتورة في هذه الصورة",
+        "استخرج نص أول صفحتين من هذا الـ PDF"
+      ],
+      "examples_ar": [
+        "اقرأ لي الفاتورة في هذه الصورة",
+        "استخرج نص أول صفحتين من هذا الـ PDF"
+      ],
+      "limits": [
+        "Handwriting and very low-quality photos read poorly.",
+        "Arabic reading depends heavily on image quality: a clean computer-rendered Arabic line can still be misread.",
+        "It needs tesseract installed; without it the answer names what to install."
+      ],
+      "limits_ar": [
+        "الكتابة اليدوية والصور الرديئة تُقرأ قراءة ضعيفة.",
+        "قراءة العربية تعتمد كثيرًا على جودة الصورة، وقد يخطئ المحرّك حتى في سطر عربي واضح مُنتَج على الحاسوب.",
+        "يحتاج tesseract مثبتًا، وبدونه تسمّي الإجابة ما يجب تثبيته."
+      ],
+      "needs_account": false,
+      "needs_keys": [],
+      "offline": true,
+      "name_ar": "نص من صورة",
+      "summary_ar": "تقرأ النص داخل صورة أو ملف PDF ممسوح ضوئيًا وتعيده نصًا.",
+      "description_ar": "تقرأ النص من صورة أو من ملف PDF ممسوح ضوئيًا، بالعربية والإنجليزية افتراضيًا. تستخدم tesseract للقراءة و pdftoppm لصفحات PDF؛ وإن غاب أحدهما جاءت الإجابة جملة واحدة تسمّي ما يجب تثبيته، ولا تعود بنتيجة فارغة توهم أن الصفحة خالية. تحتاج Python 3.8 أو أحدث باسم `python3` في PATH.",
+      "author_ar": "مشروع آرا",
+      "permission_ar": {
+        "read:~": "تقرأ الصورة أو ملف PDF تحت مجلدك الرئيسي (~). لا تقرأ أي ملف آخر.",
+        "write:/tmp": "تكتب صور الصفحات المؤقتة تحت /tmp، ولا شيء غيرها.",
+        "cmd:tesseract": "تشغّل tesseract لقراءة النص.",
+        "cmd:pdftoppm": "تشغّل pdftoppm لتحويل صفحات PDF إلى صور قبل القراءة."
+      }
+    },
+    {
+      "id": "pdf-extract",
+      "name": "PDF text",
+      "summary": "Text out of a PDF, by page range, with no OCR.",
+      "description": "Extracts the text layer of a PDF, all of it or a page range. A scanned page has no text layer and comes back empty: this add-on does no OCR and says so. It uses pdftotext when that is installed and otherwise a small built-in reader, and it tells you which one ran. Requires Python 3.8 or newer, reachable as `python3` on your PATH.",
+      "author": "Ara project",
+      "version": "1.0.0",
+      "homepage": "https://github.com/ara-ai-dev/ara",
+      "license": "MIT",
+      "kind": "tool",
       "permissions": {
         "files_read": [
           "~"
@@ -151,237 +2021,1279 @@
         "files_write": [],
         "network": [],
         "commands": [
-          "git"
+          "pdftotext"
         ]
       },
       "artifacts": [
         {
           "os": "linux",
           "arch": "x86_64",
-          "url": "https://ara-ai-dev.github.io/ara-site/addons/dl/git-read-1.0.1.tar.gz",
-          "sha256": "dad540414bb3a7dd3e6e89ad0622385a00092dca34a244743f0c046fd432b929",
-          "size": 6463
+          "url": "https://ara-ai-dev.github.io/ara-site/addons/dl/pdf-extract-1.0.0.tar.gz",
+          "sha256": "0de17c598b68edee0e7e62fd528182cd42af8a43c12854bc40aa32f8899fe2ae",
+          "size": 7046
         },
         {
           "os": "linux",
           "arch": "aarch64",
-          "url": "https://ara-ai-dev.github.io/ara-site/addons/dl/git-read-1.0.1.tar.gz",
-          "sha256": "dad540414bb3a7dd3e6e89ad0622385a00092dca34a244743f0c046fd432b929",
-          "size": 6463
+          "url": "https://ara-ai-dev.github.io/ara-site/addons/dl/pdf-extract-1.0.0.tar.gz",
+          "sha256": "0de17c598b68edee0e7e62fd528182cd42af8a43c12854bc40aa32f8899fe2ae",
+          "size": 7046
         },
         {
           "os": "windows",
           "arch": "x86_64",
-          "url": "https://ara-ai-dev.github.io/ara-site/addons/dl/git-read-1.0.1.tar.gz",
-          "sha256": "dad540414bb3a7dd3e6e89ad0622385a00092dca34a244743f0c046fd432b929",
-          "size": 6463
+          "url": "https://ara-ai-dev.github.io/ara-site/addons/dl/pdf-extract-1.0.0.tar.gz",
+          "sha256": "0de17c598b68edee0e7e62fd528182cd42af8a43c12854bc40aa32f8899fe2ae",
+          "size": 7046
         },
         {
           "os": "macos",
           "arch": "x86_64",
-          "url": "https://ara-ai-dev.github.io/ara-site/addons/dl/git-read-1.0.1.tar.gz",
-          "sha256": "dad540414bb3a7dd3e6e89ad0622385a00092dca34a244743f0c046fd432b929",
-          "size": 6463
+          "url": "https://ara-ai-dev.github.io/ara-site/addons/dl/pdf-extract-1.0.0.tar.gz",
+          "sha256": "0de17c598b68edee0e7e62fd528182cd42af8a43c12854bc40aa32f8899fe2ae",
+          "size": 7046
         },
         {
           "os": "macos",
           "arch": "aarch64",
-          "url": "https://ara-ai-dev.github.io/ara-site/addons/dl/git-read-1.0.1.tar.gz",
-          "sha256": "dad540414bb3a7dd3e6e89ad0622385a00092dca34a244743f0c046fd432b929",
-          "size": 6463
+          "url": "https://ara-ai-dev.github.io/ara-site/addons/dl/pdf-extract-1.0.0.tar.gz",
+          "sha256": "0de17c598b68edee0e7e62fd528182cd42af8a43c12854bc40aa32f8899fe2ae",
+          "size": 7046
         }
       ],
-      "name_ar": "قراءة مستودع Git",
-      "summary_ar": "يقرأ المستودع: الحالة والسجل والفروق والإيداعات والفروع. للقراءة فقط.",
-      "description_ar": "خمس أدوات تقرأ مستودع Git محليًا ولا تغيّر فيه شيئًا: الحالة، آخر الإيداعات، الفروق في مجلد العمل أو في الفهرس، إيداع واحد، وقائمة الفروع. تطلب قراءة مجلدك الرئيسي حيث مستودعاتك، وتشغيل git. تحتاج Python 3.8 أو أحدث باسم `python3` في PATH، لأن المتجر يشغّلها بهذا الاسم، وعلى ويندوز غالبًا تحتاج إلى إضافته.",
+      "section": "everyday",
+      "sentence": "Pulls the text out of a PDF so it can be read, searched or summarised.",
+      "sentence_ar": "يستخرج النص من ملف PDF لتقرأه أو تبحث فيه أو تلخّصه.",
+      "reads": "The PDF file you point it at.",
+      "reads_ar": "ملف PDF الذي تحدده.",
+      "changes": "Nothing: it only reads.",
+      "changes_ar": "لا يغيّر شيئًا، يقرأ فقط.",
+      "needs_ar": "لا يحتاج حسابًا ولا مفتاحًا.",
+      "tags": [
+        "PDF",
+        "نص",
+        "صفحات"
+      ],
+      "tags_ar": [
+        "PDF",
+        "نص",
+        "صفحات"
+      ],
+      "examples": [
+        "لخّص لي هذا العقد",
+        "استخرج نص الصفحات من 3 إلى 7"
+      ],
+      "examples_ar": [
+        "لخّص لي هذا العقد",
+        "استخرج نص الصفحات من 3 إلى 7"
+      ],
+      "limits": [
+        "No OCR: a scanned page comes back empty and says so.",
+        "It reads the text layer only, so a photo of a document needs the image reader."
+      ],
+      "limits_ar": [
+        "لا يعمل OCR: الصفحة الممسوحة تعود فارغة ويقول ذلك.",
+        "يقرأ طبقة النص فقط، وصورة المستند تحتاج قارئ الصور."
+      ],
+      "needs_account": false,
+      "needs_keys": [],
+      "offline": true,
+      "name_ar": "نص PDF",
+      "summary_ar": "يستخرج نص ملف PDF، مع نطاق صفحات، دون OCR.",
+      "description_ar": "يستخرج طبقة النص من ملف PDF، كاملة أو في نطاق صفحات. الصفحة الممسوحة ضوئيًا لا طبقة نص لها فتعود فارغة: الإضافة لا تعمل OCR وتقول ذلك. تستخدم pdftotext إن كان مثبتًا، وإلا قارئًا صغيرًا داخلها، وتخبرك أيّهما عمل. تحتاج Python 3.8 أو أحدث باسم `python3` في PATH.",
       "author_ar": "مشروع آرا",
       "permission_ar": {
-        "read:~": "تقرأ الملفات تحت مجلدك الرئيسي (~). لا تقرأ أي ملف آخر.",
-        "cmd:git": "تشغّل git لقراءة المستودع، ولا تكتب فيه."
+        "read:~": "تقرأ ملفات PDF تحت مجلدك الرئيسي (~). لا تقرأ أي ملف آخر.",
+        "cmd:pdftotext": "تشغّل pdftotext إن كان مثبتًا لاستخراج النص؛ وبدونه تقرأ الملف بنفسها."
       }
     },
     {
-      "id": "http-probe",
-      "name": "HTTP probe",
-      "summary": "Send one HTTP request and read the status, headers, redirects and TLS facts.",
-      "description": "Sends an HTTP request with the method, headers and body you choose and returns the status, headers, body, timing, and the TLS version, cipher and certificate issuer. It asks for the network because it cannot work without it. Requires Python 3.8 or newer, reachable as `python3` on your PATH: the store starts it by that name, and on Windows that name usually has to be added.",
+      "id": "playwright",
+      "name": "Playwright",
+      "summary": "Drive a real browser: open pages, click, type, read what is on screen.",
+      "description": "The Playwright MCP server: a real Chromium through accessibility snapshots, for pages that need a browser. Needs Node.js 18 or newer with npx on your PATH.",
       "author": "Ara project",
-      "version": "1.0.1",
+      "version": "1.0.0",
       "homepage": "https://github.com/ara-ai-dev/ara",
       "license": "MIT",
-      "permissions": {
-        "files_read": [],
-        "files_write": [],
-        "network": [
-          "*"
-        ],
-        "commands": []
-      },
-      "artifacts": [
-        {
-          "os": "linux",
-          "arch": "x86_64",
-          "url": "https://ara-ai-dev.github.io/ara-site/addons/dl/http-probe-1.0.1.tar.gz",
-          "sha256": "107806db169a51b5e435872a3e835cc5f4c78512c11607acba8103df34822830",
-          "size": 6793
-        },
-        {
-          "os": "linux",
-          "arch": "aarch64",
-          "url": "https://ara-ai-dev.github.io/ara-site/addons/dl/http-probe-1.0.1.tar.gz",
-          "sha256": "107806db169a51b5e435872a3e835cc5f4c78512c11607acba8103df34822830",
-          "size": 6793
-        },
-        {
-          "os": "windows",
-          "arch": "x86_64",
-          "url": "https://ara-ai-dev.github.io/ara-site/addons/dl/http-probe-1.0.1.tar.gz",
-          "sha256": "107806db169a51b5e435872a3e835cc5f4c78512c11607acba8103df34822830",
-          "size": 6793
-        },
-        {
-          "os": "macos",
-          "arch": "x86_64",
-          "url": "https://ara-ai-dev.github.io/ara-site/addons/dl/http-probe-1.0.1.tar.gz",
-          "sha256": "107806db169a51b5e435872a3e835cc5f4c78512c11607acba8103df34822830",
-          "size": 6793
-        },
-        {
-          "os": "macos",
-          "arch": "aarch64",
-          "url": "https://ara-ai-dev.github.io/ara-site/addons/dl/http-probe-1.0.1.tar.gz",
-          "sha256": "107806db169a51b5e435872a3e835cc5f4c78512c11607acba8103df34822830",
-          "size": 6793
-        }
-      ],
-      "name_ar": "فحص HTTP",
-      "summary_ar": "يرسل طلب HTTP واحدًا ويعيد الحالة والترويسات وسلسلة التحويلات وبيانات TLS.",
-      "description_ar": "يرسل طلب HTTP بالطريقة والترويسات والجسم الذي تحدده، ويعيد الحالة والترويسات والجسم والزمن، وإصدار TLS والشيفرة وجهة الشهادة. تطلب الشبكة لأنها لا تعمل بدونها. تحتاج Python 3.8 أو أحدث باسم `python3` في PATH، لأن المتجر يشغّلها بهذا الاسم، وعلى ويندوز غالبًا تحتاج إلى إضافته.",
-      "author_ar": "مشروع آرا",
-      "permission_ar": {
-        "net:*": "تستخدم الشبكة للاتصال بالمضيف الذي تكتبه."
-      }
-    },
-    {
-      "id": "notes",
-      "name": "Notes",
-      "summary": "Append and search markdown notes in one folder.",
-      "description": "Two tools: notes_add writes a line into today's file, notes_search finds text across the notes. It asks for one folder, read and write. Nothing else on the machine is reachable, because Ara confines the process to the folder you grant.",
-      "author": "Ara project",
-      "version": "1.1.1",
-      "homepage": "https://github.com/ara-ai-dev/ara",
-      "license": "MIT",
+      "kind": "tool",
       "permissions": {
         "files_read": [
-          "~/.local/share/ara/notes"
+          "~",
+          "/usr",
+          "/lib",
+          "/lib64",
+          "/etc"
         ],
         "files_write": [
-          "~/.local/share/ara/notes"
+          "~/.npm"
         ],
-        "network": [],
-        "commands": []
+        "network": [
+          "*"
+        ],
+        "commands": [
+          "npx",
+          "node"
+        ]
       },
       "artifacts": [
         {
           "os": "linux",
           "arch": "x86_64",
-          "url": "https://ara-ai-dev.github.io/ara-site/addons/dl/notes-1.1.1.tar.gz",
-          "sha256": "a32180063ce652ef107785b033fd9e88a8066a63a91029299b92276aa733a2ba",
-          "size": 2459
+          "url": "https://ara-ai-dev.github.io/ara-site/addons/dl/playwright-1.0.0.tar.gz",
+          "sha256": "64147159e1f51aaabf79840638feed203478857995271a9bd0999e3a4f2d89c1",
+          "size": 1618
         },
         {
           "os": "linux",
           "arch": "aarch64",
-          "url": "https://ara-ai-dev.github.io/ara-site/addons/dl/notes-1.1.1.tar.gz",
-          "sha256": "a32180063ce652ef107785b033fd9e88a8066a63a91029299b92276aa733a2ba",
-          "size": 2459
-        }
-      ],
-      "name_ar": "ملاحظات",
-      "summary_ar": "يضيف ملاحظات ويبحث فيها داخل مجلد واحد.",
-      "description_ar": "أداتان: notes_add يضيف سطرًا إلى ملف اليوم، وnotes_search يبحث عن نص في الملاحظات. تطلب مجلدًا واحدًا، قراءةً وكتابةً، ولا تصل إلى شيء غيره.",
-      "author_ar": "مشروع آرا",
-      "permission_ar": {
-        "read:~/.local/share/ara/notes": "تقرأ الملاحظات المحفوظة في مجلد ملاحظاتك على هذا الجهاز (~/.local/share/ara/notes). لا تقرأ أي ملف آخر.",
-        "write:~/.local/share/ara/notes": "تضيف ملاحظات جديدة إلى المجلد نفسه (~/.local/share/ara/notes). لا تعدّل أي ملف آخر."
-      }
-    },
-    {
-      "id": "sqlite-read",
-      "name": "SQLite reader",
-      "summary": "List tables, show schema, run one SELECT on a SQLite file. Writes are refused.",
-      "description": "Opens a SQLite file read-only: tables with row counts, the CREATE statement, and one SELECT or WITH statement per call. A write keyword or a second statement is refused before it runs. Requires Python 3.8 or newer, reachable as `python3` on your PATH: the store starts it by that name, and on Windows that name usually has to be added.",
-      "author": "Ara project",
-      "version": "1.0.1",
-      "homepage": "https://github.com/ara-ai-dev/ara",
-      "license": "MIT",
-      "permissions": {
-        "files_read": [
-          "~"
-        ],
-        "files_write": [],
-        "network": [],
-        "commands": []
-      },
-      "artifacts": [
-        {
-          "os": "linux",
-          "arch": "x86_64",
-          "url": "https://ara-ai-dev.github.io/ara-site/addons/dl/sqlite-read-1.0.1.tar.gz",
-          "sha256": "5d22df570c05dda1f9aa728b78fcc79d95a1d6956583476cee280cb7542423d6",
-          "size": 6276
-        },
-        {
-          "os": "linux",
-          "arch": "aarch64",
-          "url": "https://ara-ai-dev.github.io/ara-site/addons/dl/sqlite-read-1.0.1.tar.gz",
-          "sha256": "5d22df570c05dda1f9aa728b78fcc79d95a1d6956583476cee280cb7542423d6",
-          "size": 6276
+          "url": "https://ara-ai-dev.github.io/ara-site/addons/dl/playwright-1.0.0.tar.gz",
+          "sha256": "64147159e1f51aaabf79840638feed203478857995271a9bd0999e3a4f2d89c1",
+          "size": 1618
         },
         {
           "os": "windows",
           "arch": "x86_64",
-          "url": "https://ara-ai-dev.github.io/ara-site/addons/dl/sqlite-read-1.0.1.tar.gz",
-          "sha256": "5d22df570c05dda1f9aa728b78fcc79d95a1d6956583476cee280cb7542423d6",
-          "size": 6276
+          "url": "https://ara-ai-dev.github.io/ara-site/addons/dl/playwright-1.0.0.tar.gz",
+          "sha256": "64147159e1f51aaabf79840638feed203478857995271a9bd0999e3a4f2d89c1",
+          "size": 1618
         },
         {
           "os": "macos",
           "arch": "x86_64",
-          "url": "https://ara-ai-dev.github.io/ara-site/addons/dl/sqlite-read-1.0.1.tar.gz",
-          "sha256": "5d22df570c05dda1f9aa728b78fcc79d95a1d6956583476cee280cb7542423d6",
-          "size": 6276
+          "url": "https://ara-ai-dev.github.io/ara-site/addons/dl/playwright-1.0.0.tar.gz",
+          "sha256": "64147159e1f51aaabf79840638feed203478857995271a9bd0999e3a4f2d89c1",
+          "size": 1618
         },
         {
           "os": "macos",
           "arch": "aarch64",
-          "url": "https://ara-ai-dev.github.io/ara-site/addons/dl/sqlite-read-1.0.1.tar.gz",
-          "sha256": "5d22df570c05dda1f9aa728b78fcc79d95a1d6956583476cee280cb7542423d6",
-          "size": 6276
+          "url": "https://ara-ai-dev.github.io/ara-site/addons/dl/playwright-1.0.0.tar.gz",
+          "sha256": "64147159e1f51aaabf79840638feed203478857995271a9bd0999e3a4f2d89c1",
+          "size": 1618
         }
       ],
-      "name_ar": "قراءة قواعد SQLite",
-      "summary_ar": "يستعرض الجداول والبنية، وينفّذ استعلام قراءة واحدًا على ملف SQLite. الكتابة مرفوضة.",
-      "description_ar": "يفتح ملف SQLite للقراءة فقط: الجداول وعدد صفوفها، وعبارة الإنشاء، واستعلام SELECT أو WITH واحد في كل استدعاء. أي كلمة كتابة أو جملة ثانية تُرفض قبل التنفيذ. تحتاج Python 3.8 أو أحدث باسم `python3` في PATH، لأن المتجر يشغّلها بهذا الاسم، وعلى ويندوز غالبًا تحتاج إلى إضافته.",
+      "section": "developer",
+      "sentence": "Opens pages in a real browser, clicks, types and reads what is on screen.",
+      "sentence_ar": "يفتح الصفحات في متصفح حقيقي، وينقر ويكتب ويقرأ ما على الشاشة.",
+      "reads": "Whatever the browser can open, including pages behind a sign-in.",
+      "reads_ar": "كل ما يستطيع المتصفح فتحه، ومنه الصفحات خلف تسجيل الدخول.",
+      "changes": "Clicks, types, submits forms and downloads files.",
+      "changes_ar": "ينقر ويكتب ويرسل النماذج وينزّل الملفات.",
+      "needs_ar": "لا يحتاج حسابًا ولا مفتاحًا، لكنه يحتاج Node.js و npx وتنزيل المتصفح مرة واحدة.",
+      "tags": [
+        "متصفح",
+        "ويب",
+        "نقر"
+      ],
+      "tags_ar": [
+        "متصفح",
+        "ويب",
+        "نقر"
+      ],
+      "examples": [
+        "افتح صفحة حسابي واقرأ الرصيد",
+        "املأ هذا النموذج وأرسله"
+      ],
+      "examples_ar": [
+        "افتح صفحة حسابي واقرأ الرصيد",
+        "املأ هذا النموذج وأرسله"
+      ],
+      "limits": [
+        "It needs a browser download on first use.",
+        "It drives a visible browser, so it is slower than reading a page directly."
+      ],
+      "limits_ar": [
+        "يحتاج تنزيل متصفح عند أول استخدام.",
+        "يشغّل متصفحًا ظاهرًا، فهو أبطأ من قراءة الصفحة مباشرة."
+      ],
+      "needs_account": false,
+      "needs_keys": [],
+      "offline": false,
+      "runner": "npx",
+      "package": "@playwright/mcp@0.0.88",
+      "args": [
+        "-y",
+        "@playwright/mcp@0.0.88"
+      ],
+      "requires": [
+        "node"
+      ],
+      "name_ar": "Playwright",
+      "summary_ar": "يشغّل متصفحًا حقيقيًا: يفتح الصفحات وينقر ويكتب ويقرأ ما على الشاشة.",
+      "description_ar": "خادم Playwright: متصفح Chromium حقيقي عبر لقطات إمكانية الوصول، للصفحات التي تحتاج متصفحًا. تحتاج Node.js 18 أو أحدث و npx في PATH.",
       "author_ar": "مشروع آرا",
       "permission_ar": {
-        "read:~": "تقرأ ملفات قواعد SQLite تحت مجلدك الرئيسي (~). لا تقرأ أي ملف آخر."
+        "read:~": "تقرأ الملفات تحت ~. لا تقرأ أي ملف آخر.",
+        "read:/usr": "تقرأ الملفات تحت /usr. لا تقرأ أي ملف آخر.",
+        "read:/lib": "تقرأ الملفات تحت /lib. لا تقرأ أي ملف آخر.",
+        "read:/lib64": "تقرأ الملفات تحت /lib64. لا تقرأ أي ملف آخر.",
+        "read:/etc": "تقرأ الملفات تحت /etc. لا تقرأ أي ملف آخر.",
+        "write:~/.npm": "تكتب الملفات تحت ~/.npm، ولا شيء غيرها.",
+        "net:*": "تستخدم الشبكة للاتصال بما تطلبه. نظام الحصر لا يستطيع تحديد المضيف، فهذا البند يفتح الشبكة كلها.",
+        "cmd:npx": "تشغّل npx.",
+        "cmd:node": "تشغّل node."
       }
     },
     {
-      "id": "webread",
-      "name": "Web read",
-      "summary": "Fetch one web page and return its readable text.",
-      "description": "One tool: webread_fetch takes a URL and returns the page title and text. It asks for the network and nothing else. If you refuse the network, it still installs, and the call fails with EACCES from the kernel rather than quietly reaching the internet.",
+      "id": "postgres-mcp",
+      "name": "PostgreSQL",
+      "summary": "Query a PostgreSQL database read-only, with its schema in front of the model.",
+      "description": "The reference PostgreSQL server: one connection string, schema inspection and read-only queries. Needs Node.js 18 or newer with npx on your PATH.",
       "author": "Ara project",
-      "version": "1.1.3",
+      "version": "1.0.0",
       "homepage": "https://github.com/ara-ai-dev/ara",
       "license": "MIT",
+      "kind": "tool",
+      "permissions": {
+        "files_read": [
+          "~",
+          "/usr",
+          "/lib",
+          "/lib64",
+          "/etc"
+        ],
+        "files_write": [
+          "~/.npm"
+        ],
+        "network": [
+          "*"
+        ],
+        "commands": [
+          "npx",
+          "node"
+        ]
+      },
+      "artifacts": [
+        {
+          "os": "linux",
+          "arch": "x86_64",
+          "url": "https://ara-ai-dev.github.io/ara-site/addons/dl/postgres-mcp-1.0.0.tar.gz",
+          "sha256": "f9593849c792b3e546c93156ff981cc57f5a741e94a4ed1e305226ece6a72512",
+          "size": 1659
+        },
+        {
+          "os": "linux",
+          "arch": "aarch64",
+          "url": "https://ara-ai-dev.github.io/ara-site/addons/dl/postgres-mcp-1.0.0.tar.gz",
+          "sha256": "f9593849c792b3e546c93156ff981cc57f5a741e94a4ed1e305226ece6a72512",
+          "size": 1659
+        },
+        {
+          "os": "windows",
+          "arch": "x86_64",
+          "url": "https://ara-ai-dev.github.io/ara-site/addons/dl/postgres-mcp-1.0.0.tar.gz",
+          "sha256": "f9593849c792b3e546c93156ff981cc57f5a741e94a4ed1e305226ece6a72512",
+          "size": 1659
+        },
+        {
+          "os": "macos",
+          "arch": "x86_64",
+          "url": "https://ara-ai-dev.github.io/ara-site/addons/dl/postgres-mcp-1.0.0.tar.gz",
+          "sha256": "f9593849c792b3e546c93156ff981cc57f5a741e94a4ed1e305226ece6a72512",
+          "size": 1659
+        },
+        {
+          "os": "macos",
+          "arch": "aarch64",
+          "url": "https://ara-ai-dev.github.io/ara-site/addons/dl/postgres-mcp-1.0.0.tar.gz",
+          "sha256": "f9593849c792b3e546c93156ff981cc57f5a741e94a4ed1e305226ece6a72512",
+          "size": 1659
+        }
+      ],
+      "section": "developer",
+      "sentence": "Runs read queries against a PostgreSQL database and shows the schema.",
+      "sentence_ar": "ينفّذ استعلامات قراءة على قاعدة PostgreSQL ويعرض بنيتها.",
+      "reads": "The database whose connection string it was given.",
+      "reads_ar": "قاعدة البيانات التي أُعطي نص اتصالها.",
+      "changes": "Reads only by default; writing needs a connection the server is allowed to write with.",
+      "changes_ar": "يقرأ فقط افتراضيًا، والكتابة تحتاج اتصالًا مسموحًا له بالكتابة.",
+      "needs_ar": "لا يحتاج حسابًا، بل نص اتصال قاعدة بيانات تعمل على جهازك أو على شبكتك.",
+      "tags": [
+        "قاعدة بيانات",
+        "استعلام",
+        "PostgreSQL"
+      ],
+      "tags_ar": [
+        "قاعدة بيانات",
+        "استعلام",
+        "PostgreSQL"
+      ],
+      "examples": [
+        "ما جداول قاعدة البيانات؟",
+        "كم صفًا في جدول الطلبات هذا الشهر؟"
+      ],
+      "examples_ar": [
+        "ما جداول قاعدة البيانات؟",
+        "كم صفًا في جدول الطلبات هذا الشهر؟"
+      ],
+      "limits": [
+        "It needs a PostgreSQL server already running; without one it says so.",
+        "Only the database in the connection string is reachable."
+      ],
+      "limits_ar": [
+        "يحتاج خدمة PostgreSQL تعمل، وبدونها يقول ذلك.",
+        "لا تُرى إلا قاعدة البيانات التي في نص الاتصال."
+      ],
+      "needs_account": false,
+      "needs_keys": [
+        "DATABASE_URL"
+      ],
+      "offline": true,
+      "runner": "npx",
+      "package": "@modelcontextprotocol/server-postgres@0.6.2",
+      "args": [
+        "-y",
+        "@modelcontextprotocol/server-postgres@0.6.2",
+        "postgresql://localhost/postgres"
+      ],
+      "requires": [
+        "node"
+      ],
+      "name_ar": "PostgreSQL",
+      "summary_ar": "يستعلم من قاعدة PostgreSQL للقراءة فقط، مع بنيتها أمام النموذج.",
+      "description_ar": "خادم PostgreSQL المرجعي: سلسلة اتصال واحدة، وفحص البنية، واستعلامات قراءة فقط. تحتاج Node.js 18 أو أحدث و npx في PATH.",
+      "author_ar": "مشروع آرا",
+      "permission_ar": {
+        "read:~": "تقرأ الملفات تحت ~. لا تقرأ أي ملف آخر.",
+        "read:/usr": "تقرأ الملفات تحت /usr. لا تقرأ أي ملف آخر.",
+        "read:/lib": "تقرأ الملفات تحت /lib. لا تقرأ أي ملف آخر.",
+        "read:/lib64": "تقرأ الملفات تحت /lib64. لا تقرأ أي ملف آخر.",
+        "read:/etc": "تقرأ الملفات تحت /etc. لا تقرأ أي ملف آخر.",
+        "write:~/.npm": "تكتب الملفات تحت ~/.npm، ولا شيء غيرها.",
+        "net:*": "تستخدم الشبكة للاتصال بما تطلبه. نظام الحصر لا يستطيع تحديد المضيف، فهذا البند يفتح الشبكة كلها.",
+        "cmd:npx": "تشغّل npx.",
+        "cmd:node": "تشغّل node."
+      }
+    },
+    {
+      "id": "sentry",
+      "name": "Sentry",
+      "summary": "Read issues and events from a Sentry organisation.",
+      "description": "Sentry's MCP server: projects, issues, events and stack traces, with a Sentry access token. Needs Node.js 18 or newer with npx on your PATH.",
+      "author": "Ara project",
+      "version": "1.0.0",
+      "homepage": "https://github.com/ara-ai-dev/ara",
+      "license": "MIT",
+      "kind": "tool",
+      "permissions": {
+        "files_read": [
+          "~",
+          "/usr",
+          "/lib",
+          "/lib64",
+          "/etc"
+        ],
+        "files_write": [
+          "~/.npm"
+        ],
+        "network": [
+          "*"
+        ],
+        "commands": [
+          "npx",
+          "node"
+        ]
+      },
+      "artifacts": [
+        {
+          "os": "linux",
+          "arch": "x86_64",
+          "url": "https://ara-ai-dev.github.io/ara-site/addons/dl/sentry-1.0.0.tar.gz",
+          "sha256": "b075299b4a1294ad32f5aaa70c82146f433d6ed0ab5b04a00837069114532dcf",
+          "size": 1571
+        },
+        {
+          "os": "linux",
+          "arch": "aarch64",
+          "url": "https://ara-ai-dev.github.io/ara-site/addons/dl/sentry-1.0.0.tar.gz",
+          "sha256": "b075299b4a1294ad32f5aaa70c82146f433d6ed0ab5b04a00837069114532dcf",
+          "size": 1571
+        },
+        {
+          "os": "windows",
+          "arch": "x86_64",
+          "url": "https://ara-ai-dev.github.io/ara-site/addons/dl/sentry-1.0.0.tar.gz",
+          "sha256": "b075299b4a1294ad32f5aaa70c82146f433d6ed0ab5b04a00837069114532dcf",
+          "size": 1571
+        },
+        {
+          "os": "macos",
+          "arch": "x86_64",
+          "url": "https://ara-ai-dev.github.io/ara-site/addons/dl/sentry-1.0.0.tar.gz",
+          "sha256": "b075299b4a1294ad32f5aaa70c82146f433d6ed0ab5b04a00837069114532dcf",
+          "size": 1571
+        },
+        {
+          "os": "macos",
+          "arch": "aarch64",
+          "url": "https://ara-ai-dev.github.io/ara-site/addons/dl/sentry-1.0.0.tar.gz",
+          "sha256": "b075299b4a1294ad32f5aaa70c82146f433d6ed0ab5b04a00837069114532dcf",
+          "size": 1571
+        }
+      ],
+      "section": "developer",
+      "sentence": "Brings your Sentry errors and issues into the conversation so they can be fixed.",
+      "sentence_ar": "يجلب أخطاء Sentry وقضاياها إلى المحادثة لتُصلح.",
+      "reads": "The Sentry projects the token can see: issues, events, stack traces.",
+      "reads_ar": "مشاريع Sentry التي يراها الرمز: القضايا والأحداث وتتبّع الأخطاء.",
+      "changes": "Can update issue state and add comments.",
+      "changes_ar": "يستطيع تحديث حالة القضية وإضافة تعليقات.",
+      "needs_ar": "يحتاج حساب Sentry ورمز وصول.",
+      "tags": [
+        "أخطاء",
+        "مراقبة",
+        "تطبيق"
+      ],
+      "tags_ar": [
+        "أخطاء",
+        "مراقبة",
+        "تطبيق"
+      ],
+      "examples": [
+        "ما أكثر خطأ تكرر اليوم؟",
+        "اقرأ تفاصيل هذه القضية"
+      ],
+      "examples_ar": [
+        "ما أكثر خطأ تكرر اليوم؟",
+        "اقرأ تفاصيل هذه القضية"
+      ],
+      "limits": [
+        "It reads errors, not your application's logs or metrics.",
+        "Nothing is sent until the app reports to Sentry."
+      ],
+      "limits_ar": [
+        "يقرأ الأخطاء لا سجلات تطبيقك ولا مقاييسه.",
+        "لا يصل شيء قبل أن يبلّغ التطبيق إلى Sentry."
+      ],
+      "needs_account": true,
+      "needs_keys": [
+        "SENTRY_ACCESS_TOKEN"
+      ],
+      "offline": false,
+      "runner": "npx",
+      "package": "@sentry/mcp-server@4.9.0",
+      "args": [
+        "-y",
+        "@sentry/mcp-server@4.9.0"
+      ],
+      "env_keys": [
+        "SENTRY_ACCESS_TOKEN"
+      ],
+      "requires": [
+        "node"
+      ],
+      "name_ar": "Sentry",
+      "summary_ar": "يقرأ القضايا والأحداث من منظومة Sentry.",
+      "description_ar": "خادم Sentry: المشاريع والقضايا والأحداث وآثار التكدس، برمز وصول Sentry. تحتاج Node.js 18 أو أحدث و npx في PATH.",
+      "author_ar": "مشروع آرا",
+      "permission_ar": {
+        "read:~": "تقرأ الملفات تحت ~. لا تقرأ أي ملف آخر.",
+        "read:/usr": "تقرأ الملفات تحت /usr. لا تقرأ أي ملف آخر.",
+        "read:/lib": "تقرأ الملفات تحت /lib. لا تقرأ أي ملف آخر.",
+        "read:/lib64": "تقرأ الملفات تحت /lib64. لا تقرأ أي ملف آخر.",
+        "read:/etc": "تقرأ الملفات تحت /etc. لا تقرأ أي ملف آخر.",
+        "write:~/.npm": "تكتب الملفات تحت ~/.npm، ولا شيء غيرها.",
+        "net:*": "تستخدم الشبكة للاتصال بما تطلبه. نظام الحصر لا يستطيع تحديد المضيف، فهذا البند يفتح الشبكة كلها.",
+        "cmd:npx": "تشغّل npx.",
+        "cmd:node": "تشغّل node."
+      }
+    },
+    {
+      "id": "sequential-thinking",
+      "name": "Sequential thinking",
+      "summary": "Break a problem into numbered steps that can be revised.",
+      "description": "The reference sequential-thinking server: a scratchpad of numbered thoughts that can branch and be revised. Needs Node.js 18 or newer with npx on your PATH.",
+      "author": "Ara project",
+      "version": "1.0.0",
+      "homepage": "https://github.com/ara-ai-dev/ara",
+      "license": "MIT",
+      "kind": "tool",
+      "permissions": {
+        "files_read": [
+          "~",
+          "/usr",
+          "/lib",
+          "/lib64",
+          "/etc"
+        ],
+        "files_write": [
+          "~/.npm"
+        ],
+        "network": [
+          "*"
+        ],
+        "commands": [
+          "npx",
+          "node"
+        ]
+      },
+      "artifacts": [
+        {
+          "os": "linux",
+          "arch": "x86_64",
+          "url": "https://ara-ai-dev.github.io/ara-site/addons/dl/sequential-thinking-1.0.0.tar.gz",
+          "sha256": "d608997373c9b8d3fd347d09290aa77a67537e29a4a7a55eaa59d23153815dce",
+          "size": 1560
+        },
+        {
+          "os": "linux",
+          "arch": "aarch64",
+          "url": "https://ara-ai-dev.github.io/ara-site/addons/dl/sequential-thinking-1.0.0.tar.gz",
+          "sha256": "d608997373c9b8d3fd347d09290aa77a67537e29a4a7a55eaa59d23153815dce",
+          "size": 1560
+        },
+        {
+          "os": "windows",
+          "arch": "x86_64",
+          "url": "https://ara-ai-dev.github.io/ara-site/addons/dl/sequential-thinking-1.0.0.tar.gz",
+          "sha256": "d608997373c9b8d3fd347d09290aa77a67537e29a4a7a55eaa59d23153815dce",
+          "size": 1560
+        },
+        {
+          "os": "macos",
+          "arch": "x86_64",
+          "url": "https://ara-ai-dev.github.io/ara-site/addons/dl/sequential-thinking-1.0.0.tar.gz",
+          "sha256": "d608997373c9b8d3fd347d09290aa77a67537e29a4a7a55eaa59d23153815dce",
+          "size": 1560
+        },
+        {
+          "os": "macos",
+          "arch": "aarch64",
+          "url": "https://ara-ai-dev.github.io/ara-site/addons/dl/sequential-thinking-1.0.0.tar.gz",
+          "sha256": "d608997373c9b8d3fd347d09290aa77a67537e29a4a7a55eaa59d23153815dce",
+          "size": 1560
+        }
+      ],
+      "section": "developer",
+      "sentence": "Gives the agent a scratchpad to work a hard problem in steps and revise them.",
+      "sentence_ar": "يعطي الوكيل مسوّدة يعمل فيها مسألة صعبة خطوة خطوة ويراجعها.",
+      "reads": "Only what the agent writes into it.",
+      "reads_ar": "ما يكتبه الوكيل فيه فقط.",
+      "changes": "Nothing outside its own scratchpad.",
+      "changes_ar": "لا يغيّر شيئًا خارج مسوّدته.",
+      "needs_ar": "لا يحتاج حسابًا ولا مفتاحًا، لكنه يحتاج Node.js و npx.",
+      "tags": [
+        "تفكير",
+        "خطوات",
+        "مراجعة"
+      ],
+      "tags_ar": [
+        "تفكير",
+        "خطوات",
+        "مراجعة"
+      ],
+      "examples": [
+        "فكّر خطوة خطوة في هذه المعادلة",
+        "راجع خطة الترحيل خطوة خطوة"
+      ],
+      "examples_ar": [
+        "فكّر خطوة خطوة في هذه المعادلة",
+        "راجع خطة الترحيل خطوة خطوة"
+      ],
+      "limits": [
+        "It is a working method, not a source of facts.",
+        "It keeps nothing after the conversation ends."
+      ],
+      "limits_ar": [
+        "طريقة عمل لا مصدر حقائق.",
+        "لا يحتفظ بشيء بعد انتهاء المحادثة."
+      ],
+      "needs_account": false,
+      "needs_keys": [],
+      "offline": true,
+      "runner": "npx",
+      "package": "@modelcontextprotocol/server-sequential-thinking@2.2.2",
+      "args": [
+        "-y",
+        "@modelcontextprotocol/server-sequential-thinking@2.2.2"
+      ],
+      "requires": [
+        "node"
+      ],
+      "name_ar": "التفكير المتسلسل",
+      "summary_ar": "يفكك المسألة إلى خطوات مرقّمة يمكن مراجعتها.",
+      "description_ar": "خادم التفكير المتسلسل المرجعي: مسودة أفكار مرقّمة يمكن تفريعها ومراجعتها. تحتاج Node.js 18 أو أحدث و npx في PATH.",
+      "author_ar": "مشروع آرا",
+      "permission_ar": {
+        "read:~": "تقرأ الملفات تحت ~. لا تقرأ أي ملف آخر.",
+        "read:/usr": "تقرأ الملفات تحت /usr. لا تقرأ أي ملف آخر.",
+        "read:/lib": "تقرأ الملفات تحت /lib. لا تقرأ أي ملف آخر.",
+        "read:/lib64": "تقرأ الملفات تحت /lib64. لا تقرأ أي ملف آخر.",
+        "read:/etc": "تقرأ الملفات تحت /etc. لا تقرأ أي ملف آخر.",
+        "write:~/.npm": "تكتب الملفات تحت ~/.npm، ولا شيء غيرها.",
+        "net:*": "تستخدم الشبكة للاتصال بما تطلبه. نظام الحصر لا يستطيع تحديد المضيف، فهذا البند يفتح الشبكة كلها.",
+        "cmd:npx": "تشغّل npx.",
+        "cmd:node": "تشغّل node."
+      }
+    },
+    {
+      "id": "sheets",
+      "name": "Google Sheets",
+      "summary": "Reads and writes the rows of a Google spreadsheet.",
+      "description": "A Google Sheets server: read a range, write rows, append and create sheets. Needs Node.js 18 or newer with npx on your PATH, and Google OAuth client credentials or a service account key you create once.",
+      "author": "Ara project",
+      "version": "1.0.0",
+      "homepage": "https://github.com/mcp-z/mcp-sheets",
+      "license": "MIT",
+      "kind": "tool",
+      "permissions": {
+        "files_read": [
+          "~",
+          "/usr",
+          "/lib",
+          "/lib64",
+          "/etc"
+        ],
+        "files_write": [
+          "~/.npm"
+        ],
+        "network": [
+          "*"
+        ],
+        "commands": [
+          "npx",
+          "node"
+        ]
+      },
+      "artifacts": [
+        {
+          "os": "linux",
+          "arch": "x86_64",
+          "url": "https://ara-ai-dev.github.io/ara-site/addons/dl/sheets-1.0.0.tar.gz",
+          "sha256": "24d40c6eb49b5a9ea7e75da82178901428daa32044222315828a0e5b48a16960",
+          "size": 1553
+        },
+        {
+          "os": "linux",
+          "arch": "aarch64",
+          "url": "https://ara-ai-dev.github.io/ara-site/addons/dl/sheets-1.0.0.tar.gz",
+          "sha256": "24d40c6eb49b5a9ea7e75da82178901428daa32044222315828a0e5b48a16960",
+          "size": 1553
+        },
+        {
+          "os": "windows",
+          "arch": "x86_64",
+          "url": "https://ara-ai-dev.github.io/ara-site/addons/dl/sheets-1.0.0.tar.gz",
+          "sha256": "24d40c6eb49b5a9ea7e75da82178901428daa32044222315828a0e5b48a16960",
+          "size": 1553
+        },
+        {
+          "os": "macos",
+          "arch": "x86_64",
+          "url": "https://ara-ai-dev.github.io/ara-site/addons/dl/sheets-1.0.0.tar.gz",
+          "sha256": "24d40c6eb49b5a9ea7e75da82178901428daa32044222315828a0e5b48a16960",
+          "size": 1553
+        },
+        {
+          "os": "macos",
+          "arch": "aarch64",
+          "url": "https://ara-ai-dev.github.io/ara-site/addons/dl/sheets-1.0.0.tar.gz",
+          "sha256": "24d40c6eb49b5a9ea7e75da82178901428daa32044222315828a0e5b48a16960",
+          "size": 1553
+        }
+      ],
+      "section": "everyday",
+      "sentence": "Reads and writes the rows of a Google spreadsheet.",
+      "sentence_ar": "يقرأ صفوف جدول Google ويكتب فيها.",
+      "reads": "The spreadsheet you point it at, cell by cell.",
+      "reads_ar": "الجدول الذي تحدده، خلية بخلية.",
+      "changes": "Writes and appends rows, and creates sheets.",
+      "changes_ar": "يكتب الصفوف ويضيفها، وينشئ أوراقًا.",
+      "needs_ar": "يحتاج حساب Google وبيانات OAuth أو مفتاح حساب خدمة.",
+      "tags": [
+        "جداول",
+        "صفوف",
+        "أرقام"
+      ],
+      "tags_ar": [
+        "جداول",
+        "صفوف",
+        "أرقام"
+      ],
+      "examples": [
+        "اقرأ لي صفوف الورقة الأولى",
+        "أضف صفًا بمصروف اليوم 120 جنيهًا"
+      ],
+      "examples_ar": [
+        "اقرأ لي صفوف الورقة الأولى",
+        "أضف صفًا بمصروف اليوم 120 جنيهًا"
+      ],
+      "limits": [
+        "It works on one spreadsheet at a time.",
+        "Formulas are written as text; it does not calculate them."
+      ],
+      "limits_ar": [
+        "يعمل على جدول واحد في المرة.",
+        "الصيغ تُكتب كنص، ولا يحسبها."
+      ],
+      "needs_account": true,
+      "needs_keys": [
+        "GOOGLE_CLIENT_ID",
+        "GOOGLE_CLIENT_SECRET",
+        "GOOGLE_SERVICE_ACCOUNT_KEY_FILE"
+      ],
+      "offline": false,
+      "runner": "npx",
+      "package": "@mcp-z/mcp-sheets@2.6.6",
+      "args": [
+        "-y",
+        "@mcp-z/mcp-sheets@2.6.6"
+      ],
+      "env_keys": [
+        "GOOGLE_CLIENT_ID",
+        "GOOGLE_CLIENT_SECRET",
+        "GOOGLE_SERVICE_ACCOUNT_KEY_FILE"
+      ],
+      "requires": [
+        "node"
+      ],
+      "name_ar": "جداول Google",
+      "summary_ar": "يقرأ صفوف جدول Google ويكتب فيها.",
+      "description_ar": "خادم لجداول Google: يقرأ نطاقًا، ويكتب صفوفًا، ويضيف صفوفًا، وينشئ جداول. يحتاج Node.js 18 أو أحدث و npx في PATH، وبيانات عميل OAuth أو مفتاح حساب خدمة تُنشئه مرة واحدة.",
+      "author_ar": "مشروع آرا",
+      "permission_ar": {
+        "read:~": "تقرأ الملفات تحت ~. لا تقرأ أي ملف آخر.",
+        "read:/usr": "تقرأ الملفات تحت /usr. لا تقرأ أي ملف آخر.",
+        "read:/lib": "تقرأ الملفات تحت /lib. لا تقرأ أي ملف آخر.",
+        "read:/lib64": "تقرأ الملفات تحت /lib64. لا تقرأ أي ملف آخر.",
+        "read:/etc": "تقرأ الملفات تحت /etc. لا تقرأ أي ملف آخر.",
+        "write:~/.npm": "تكتب الملفات تحت ~/.npm، ولا شيء غيرها.",
+        "net:*": "تستخدم الشبكة للاتصال بما تطلبه. نظام الحصر لا يستطيع تحديد المضيف، فهذا البند يفتح الشبكة كلها.",
+        "cmd:npx": "تشغّل npx.",
+        "cmd:node": "تشغّل node."
+      }
+    },
+    {
+      "id": "slack",
+      "name": "Slack",
+      "summary": "Read channels and post messages in one Slack workspace.",
+      "description": "The reference Slack server: list channels, read history, post a message, reply in a thread. Needs Node.js 18 or newer with npx on your PATH.",
+      "author": "Ara project",
+      "version": "1.0.0",
+      "homepage": "https://github.com/ara-ai-dev/ara",
+      "license": "MIT",
+      "kind": "tool",
+      "permissions": {
+        "files_read": [
+          "~",
+          "/usr",
+          "/lib",
+          "/lib64",
+          "/etc"
+        ],
+        "files_write": [
+          "~/.npm"
+        ],
+        "network": [
+          "*"
+        ],
+        "commands": [
+          "npx",
+          "node"
+        ]
+      },
+      "artifacts": [
+        {
+          "os": "linux",
+          "arch": "x86_64",
+          "url": "https://ara-ai-dev.github.io/ara-site/addons/dl/slack-1.0.0.tar.gz",
+          "sha256": "1240b3583040756106c1ebf48f6e17067fd5c0b07ce87137b04159297b214efb",
+          "size": 1484
+        },
+        {
+          "os": "linux",
+          "arch": "aarch64",
+          "url": "https://ara-ai-dev.github.io/ara-site/addons/dl/slack-1.0.0.tar.gz",
+          "sha256": "1240b3583040756106c1ebf48f6e17067fd5c0b07ce87137b04159297b214efb",
+          "size": 1484
+        },
+        {
+          "os": "windows",
+          "arch": "x86_64",
+          "url": "https://ara-ai-dev.github.io/ara-site/addons/dl/slack-1.0.0.tar.gz",
+          "sha256": "1240b3583040756106c1ebf48f6e17067fd5c0b07ce87137b04159297b214efb",
+          "size": 1484
+        },
+        {
+          "os": "macos",
+          "arch": "x86_64",
+          "url": "https://ara-ai-dev.github.io/ara-site/addons/dl/slack-1.0.0.tar.gz",
+          "sha256": "1240b3583040756106c1ebf48f6e17067fd5c0b07ce87137b04159297b214efb",
+          "size": 1484
+        },
+        {
+          "os": "macos",
+          "arch": "aarch64",
+          "url": "https://ara-ai-dev.github.io/ara-site/addons/dl/slack-1.0.0.tar.gz",
+          "sha256": "1240b3583040756106c1ebf48f6e17067fd5c0b07ce87137b04159297b214efb",
+          "size": 1484
+        }
+      ],
+      "section": "everyday",
+      "sentence": "Reads channels and sends messages in your Slack workspace.",
+      "sentence_ar": "يقرأ القنوات ويرسل الرسائل في مساحة عملك على Slack.",
+      "reads": "The channels the bot has been added to.",
+      "reads_ar": "القنوات التي أُضيف إليها البوت.",
+      "changes": "Sends messages and replies in threads.",
+      "changes_ar": "يرسل الرسائل ويرد في السلاسل.",
+      "needs_ar": "يحتاج مساحة Slack وتطبيقًا فيها يعطي رمز بوت.",
+      "tags": [
+        "فريق",
+        "قنوات",
+        "رسائل"
+      ],
+      "tags_ar": [
+        "فريق",
+        "قنوات",
+        "رسائل"
+      ],
+      "examples": [
+        "اقرأ آخر رسائل قناة الإصدارات",
+        "أرسل في القناة أن النشر تم"
+      ],
+      "examples_ar": [
+        "اقرأ آخر رسائل قناة الإصدارات",
+        "أرسل في القناة أن النشر تم"
+      ],
+      "limits": [
+        "It sees only channels the bot was invited to.",
+        "It posts as the bot, not as you."
+      ],
+      "limits_ar": [
+        "لا يرى إلا القنوات التي دُعي إليها البوت.",
+        "ينشر باسم البوت لا باسمك."
+      ],
+      "needs_account": true,
+      "needs_keys": [
+        "SLACK_BOT_TOKEN",
+        "SLACK_TEAM_ID"
+      ],
+      "offline": false,
+      "runner": "npx",
+      "package": "@modelcontextprotocol/server-slack@2025.4.25",
+      "args": [
+        "-y",
+        "@modelcontextprotocol/server-slack@2025.4.25"
+      ],
+      "env_keys": [
+        "SLACK_BOT_TOKEN",
+        "SLACK_TEAM_ID"
+      ],
+      "requires": [
+        "node"
+      ],
+      "name_ar": "Slack",
+      "summary_ar": "يقرأ القنوات وينشر الرسائل في مساحة عمل Slack واحدة.",
+      "description_ar": "خادم Slack المرجعي: يسرد القنوات ويقرأ السجل وينشر رسالة ويرد في سلسلة. تحتاج Node.js 18 أو أحدث و npx في PATH.",
+      "author_ar": "مشروع آرا",
+      "permission_ar": {
+        "read:~": "تقرأ الملفات تحت ~. لا تقرأ أي ملف آخر.",
+        "read:/usr": "تقرأ الملفات تحت /usr. لا تقرأ أي ملف آخر.",
+        "read:/lib": "تقرأ الملفات تحت /lib. لا تقرأ أي ملف آخر.",
+        "read:/lib64": "تقرأ الملفات تحت /lib64. لا تقرأ أي ملف آخر.",
+        "read:/etc": "تقرأ الملفات تحت /etc. لا تقرأ أي ملف آخر.",
+        "write:~/.npm": "تكتب الملفات تحت ~/.npm، ولا شيء غيرها.",
+        "net:*": "تستخدم الشبكة للاتصال بما تطلبه. نظام الحصر لا يستطيع تحديد المضيف، فهذا البند يفتح الشبكة كلها.",
+        "cmd:npx": "تشغّل npx.",
+        "cmd:node": "تشغّل node."
+      }
+    },
+    {
+      "id": "sqlite",
+      "name": "SQLite",
+      "summary": "Query and inspect a SQLite database file.",
+      "description": "The reference SQLite server: read, write and describe tables in one database file. Needs uv installed, which provides uvx.",
+      "author": "Ara project",
+      "version": "1.0.0",
+      "homepage": "https://github.com/ara-ai-dev/ara",
+      "license": "MIT",
+      "kind": "tool",
+      "permissions": {
+        "files_read": [
+          "~",
+          "/usr",
+          "/lib",
+          "/lib64",
+          "/etc",
+          "/proc"
+        ],
+        "files_write": [
+          "~/.cache",
+          "~/.local",
+          "/tmp"
+        ],
+        "network": [
+          "*"
+        ],
+        "commands": [
+          "uvx",
+          "uv",
+          "python3"
+        ]
+      },
+      "artifacts": [
+        {
+          "os": "linux",
+          "arch": "x86_64",
+          "url": "https://ara-ai-dev.github.io/ara-site/addons/dl/sqlite-1.0.0.tar.gz",
+          "sha256": "44ef2eb1d5876318cc85b872ef6d7bd6465da4f0e307e38ac088b0e2d49ae2a3",
+          "size": 1517
+        },
+        {
+          "os": "linux",
+          "arch": "aarch64",
+          "url": "https://ara-ai-dev.github.io/ara-site/addons/dl/sqlite-1.0.0.tar.gz",
+          "sha256": "44ef2eb1d5876318cc85b872ef6d7bd6465da4f0e307e38ac088b0e2d49ae2a3",
+          "size": 1517
+        },
+        {
+          "os": "windows",
+          "arch": "x86_64",
+          "url": "https://ara-ai-dev.github.io/ara-site/addons/dl/sqlite-1.0.0.tar.gz",
+          "sha256": "44ef2eb1d5876318cc85b872ef6d7bd6465da4f0e307e38ac088b0e2d49ae2a3",
+          "size": 1517
+        },
+        {
+          "os": "macos",
+          "arch": "x86_64",
+          "url": "https://ara-ai-dev.github.io/ara-site/addons/dl/sqlite-1.0.0.tar.gz",
+          "sha256": "44ef2eb1d5876318cc85b872ef6d7bd6465da4f0e307e38ac088b0e2d49ae2a3",
+          "size": 1517
+        },
+        {
+          "os": "macos",
+          "arch": "aarch64",
+          "url": "https://ara-ai-dev.github.io/ara-site/addons/dl/sqlite-1.0.0.tar.gz",
+          "sha256": "44ef2eb1d5876318cc85b872ef6d7bd6465da4f0e307e38ac088b0e2d49ae2a3",
+          "size": 1517
+        }
+      ],
+      "section": "developer",
+      "sentence": "Opens a SQLite file and answers questions about what is inside it.",
+      "sentence_ar": "يفتح ملف SQLite ويجيب عن أسئلته عن محتواه.",
+      "reads": "The SQLite file you point it at.",
+      "reads_ar": "ملف SQLite الذي تحدده.",
+      "changes": "Can write to the file when asked to.",
+      "changes_ar": "يستطيع الكتابة في الملف عندما يُطلب منه.",
+      "needs_ar": "لا يحتاج حسابًا ولا مفتاحًا، لكنه يحتاج uv.",
+      "tags": [
+        "قاعدة بيانات",
+        "ملف",
+        "استعلام"
+      ],
+      "tags_ar": [
+        "قاعدة بيانات",
+        "ملف",
+        "استعلام"
+      ],
+      "examples": [
+        "ما الجداول في هذا الملف؟",
+        "كم عدد الصفوف في جدول المستخدمين؟"
+      ],
+      "examples_ar": [
+        "ما الجداول في هذا الملف؟",
+        "كم عدد الصفوف في جدول المستخدمين؟"
+      ],
+      "limits": [
+        "One file at a time.",
+        "It does not create a server or connect over the network."
+      ],
+      "limits_ar": [
+        "ملف واحد في المرة.",
+        "لا ينشئ خدمة ولا يتصل عبر الشبكة."
+      ],
+      "needs_account": false,
+      "needs_keys": [],
+      "offline": true,
+      "runner": "uvx",
+      "package": "mcp-server-sqlite==2025.4.25",
+      "args": [
+        "mcp-server-sqlite==2025.4.25",
+        "--db-path",
+        "~/ara.db"
+      ],
+      "requires": [
+        "uv"
+      ],
+      "name_ar": "SQLite",
+      "summary_ar": "يستعلم من ملف قاعدة SQLite ويفحصه.",
+      "description_ar": "خادم SQLite المرجعي: يقرأ ويكتب ويصف الجداول في ملف قاعدة واحد. تحتاج uv مثبتًا، فهو يوفّر uvx.",
+      "author_ar": "مشروع آرا",
+      "permission_ar": {
+        "read:~": "تقرأ الملفات تحت ~. لا تقرأ أي ملف آخر.",
+        "read:/usr": "تقرأ الملفات تحت /usr. لا تقرأ أي ملف آخر.",
+        "read:/lib": "تقرأ الملفات تحت /lib. لا تقرأ أي ملف آخر.",
+        "read:/lib64": "تقرأ الملفات تحت /lib64. لا تقرأ أي ملف آخر.",
+        "read:/etc": "تقرأ الملفات تحت /etc. لا تقرأ أي ملف آخر.",
+        "read:/proc": "تقرأ الملفات تحت /proc. لا تقرأ أي ملف آخر.",
+        "write:~/.cache": "تكتب الملفات تحت ~/.cache، ولا شيء غيرها.",
+        "write:~/.local": "تكتب الملفات تحت ~/.local، ولا شيء غيرها.",
+        "write:/tmp": "تكتب الملفات تحت /tmp، ولا شيء غيرها.",
+        "net:*": "تستخدم الشبكة للاتصال بما تطلبه. نظام الحصر لا يستطيع تحديد المضيف، فهذا البند يفتح الشبكة كلها.",
+        "cmd:uvx": "تشغّل uvx.",
+        "cmd:uv": "تشغّل uv.",
+        "cmd:python3": "تشغّل python3."
+      }
+    },
+    {
+      "id": "ssh-exec",
+      "name": "SSH",
+      "summary": "Run a command on a host that is saved in your ssh config.",
+      "description": "Lists the hosts in your ~/.ssh/config and runs a command on one of them. A host that is not in that file is refused, so the add-on cannot be pointed at a machine you never saved. Batch mode means a host that wants a password fails instead of hanging. Requires Python 3.8 or newer, reachable as `python3` on your PATH.",
+      "author": "Ara project",
+      "version": "1.0.0",
+      "homepage": "https://github.com/ara-ai-dev/ara",
+      "license": "MIT",
+      "kind": "tool",
+      "permissions": {
+        "files_read": [
+          "~/.ssh"
+        ],
+        "files_write": [],
+        "network": [
+          "*"
+        ],
+        "commands": [
+          "ssh"
+        ]
+      },
+      "artifacts": [
+        {
+          "os": "linux",
+          "arch": "x86_64",
+          "url": "https://ara-ai-dev.github.io/ara-site/addons/dl/ssh-exec-1.0.0.tar.gz",
+          "sha256": "90de62f27e738c662f02613153dbe9232ceac70dfbba21725d1aa47bb46bc5e4",
+          "size": 6498
+        },
+        {
+          "os": "linux",
+          "arch": "aarch64",
+          "url": "https://ara-ai-dev.github.io/ara-site/addons/dl/ssh-exec-1.0.0.tar.gz",
+          "sha256": "90de62f27e738c662f02613153dbe9232ceac70dfbba21725d1aa47bb46bc5e4",
+          "size": 6498
+        },
+        {
+          "os": "windows",
+          "arch": "x86_64",
+          "url": "https://ara-ai-dev.github.io/ara-site/addons/dl/ssh-exec-1.0.0.tar.gz",
+          "sha256": "90de62f27e738c662f02613153dbe9232ceac70dfbba21725d1aa47bb46bc5e4",
+          "size": 6498
+        },
+        {
+          "os": "macos",
+          "arch": "x86_64",
+          "url": "https://ara-ai-dev.github.io/ara-site/addons/dl/ssh-exec-1.0.0.tar.gz",
+          "sha256": "90de62f27e738c662f02613153dbe9232ceac70dfbba21725d1aa47bb46bc5e4",
+          "size": 6498
+        },
+        {
+          "os": "macos",
+          "arch": "aarch64",
+          "url": "https://ara-ai-dev.github.io/ara-site/addons/dl/ssh-exec-1.0.0.tar.gz",
+          "sha256": "90de62f27e738c662f02613153dbe9232ceac70dfbba21725d1aa47bb46bc5e4",
+          "size": 6498
+        }
+      ],
+      "section": "developer",
+      "sentence": "Runs a command on a server you have already set up an SSH host for.",
+      "sentence_ar": "ينفّذ أمرًا على خادم أعددت له مضيف SSH من قبل.",
+      "reads": "Your SSH configuration and keys.",
+      "reads_ar": "إعدادات SSH ومفاتيحك.",
+      "changes": "Anything the command changes on the server.",
+      "changes_ar": "كل ما يغيّره الأمر على الخادم.",
+      "needs_ar": "لا يحتاج حسابًا، بل مضيفًا في ~/.ssh/config ومفتاحًا يعمل.",
+      "tags": [
+        "خادم",
+        "أوامر",
+        "اتصال"
+      ],
+      "tags_ar": [
+        "خادم",
+        "أوامر",
+        "اتصال"
+      ],
+      "examples": [
+        "كم مساحة القرص على الخادم؟",
+        "أعد تشغيل خدمة الويب"
+      ],
+      "examples_ar": [
+        "كم مساحة القرص على الخادم؟",
+        "أعد تشغيل خدمة الويب"
+      ],
+      "limits": [
+        "Only hosts already in your SSH config are reachable.",
+        "It runs what it is told; it does not review the command first."
+      ],
+      "limits_ar": [
+        "لا تُرى إلا المضيفات الموجودة في إعدادات SSH.",
+        "ينفّذ ما يُطلب منه دون مراجعة الأمر أولًا."
+      ],
+      "needs_account": false,
+      "needs_keys": [],
+      "offline": false,
+      "name_ar": "SSH",
+      "summary_ar": "ينفّذ أمرًا على مضيف محفوظ في إعداد ssh عندك.",
+      "description_ar": "يسرد المضيفين في ~/.ssh/config وينفّذ أمرًا على أحدهم. المضيف غير المذكور في الملف يُرفض، فلا يمكن توجيه الإضافة إلى جهاز لم تحفظه. الوضع غير التفاعلي يعني أن مضيفًا يطلب كلمة مرور يفشل بدل أن يتعلّق. تحتاج Python 3.8 أو أحدث باسم `python3` في PATH.",
+      "author_ar": "مشروع آرا",
+      "permission_ar": {
+        "read:~/.ssh": "تقرأ إعدادات ssh ومفاتيحك في ~/.ssh، لأن ssh يحتاجها للاتصال. لا تقرأ أي شيء خارجها.",
+        "net:*": "تتصل بالمضيف المحفوظ الذي تختاره.",
+        "cmd:ssh": "تشغّل ssh لتنفيذ الأمر."
+      }
+    },
+    {
+      "id": "telegram",
+      "name": "Telegram",
+      "summary": "Reads and sends your Telegram messages by signing in once.",
+      "description": "A Telegram server over MTProto: list chats, read and send messages, send files and react. Needs Node.js 18 or newer with npx on your PATH, and your own Telegram API id and hash from my.telegram.org, plus a one-time sign-in that saves a session file.",
+      "author": "Ara project",
+      "version": "1.0.0",
+      "homepage": "https://github.com/overpod/mcp-telegram",
+      "license": "MIT",
+      "kind": "tool",
+      "permissions": {
+        "files_read": [
+          "~",
+          "/usr",
+          "/lib",
+          "/lib64",
+          "/etc"
+        ],
+        "files_write": [
+          "~/.npm"
+        ],
+        "network": [
+          "*"
+        ],
+        "commands": [
+          "npx",
+          "node"
+        ]
+      },
+      "artifacts": [
+        {
+          "os": "linux",
+          "arch": "x86_64",
+          "url": "https://ara-ai-dev.github.io/ara-site/addons/dl/telegram-1.0.0.tar.gz",
+          "sha256": "8c78ef2caea84fe0347c7b3903ccc09b4ecc804eddba2254d74b31aaf285c57d",
+          "size": 1620
+        },
+        {
+          "os": "linux",
+          "arch": "aarch64",
+          "url": "https://ara-ai-dev.github.io/ara-site/addons/dl/telegram-1.0.0.tar.gz",
+          "sha256": "8c78ef2caea84fe0347c7b3903ccc09b4ecc804eddba2254d74b31aaf285c57d",
+          "size": 1620
+        },
+        {
+          "os": "windows",
+          "arch": "x86_64",
+          "url": "https://ara-ai-dev.github.io/ara-site/addons/dl/telegram-1.0.0.tar.gz",
+          "sha256": "8c78ef2caea84fe0347c7b3903ccc09b4ecc804eddba2254d74b31aaf285c57d",
+          "size": 1620
+        },
+        {
+          "os": "macos",
+          "arch": "x86_64",
+          "url": "https://ara-ai-dev.github.io/ara-site/addons/dl/telegram-1.0.0.tar.gz",
+          "sha256": "8c78ef2caea84fe0347c7b3903ccc09b4ecc804eddba2254d74b31aaf285c57d",
+          "size": 1620
+        },
+        {
+          "os": "macos",
+          "arch": "aarch64",
+          "url": "https://ara-ai-dev.github.io/ara-site/addons/dl/telegram-1.0.0.tar.gz",
+          "sha256": "8c78ef2caea84fe0347c7b3903ccc09b4ecc804eddba2254d74b31aaf285c57d",
+          "size": 1620
+        }
+      ],
+      "section": "everyday",
+      "sentence": "Reads your Telegram chats and sends messages, files and reactions.",
+      "sentence_ar": "يقرأ محادثاتك في تيليجرام ويرسل الرسائل والملفات والتفاعلات.",
+      "reads": "Your Telegram chats, channels and their messages.",
+      "reads_ar": "محادثاتك وقنواتك في تيليجرام ورسائلها.",
+      "changes": "Sends messages and files, and reacts to messages.",
+      "changes_ar": "يرسل الرسائل والملفات، ويتفاعل مع الرسائل.",
+      "needs_ar": "يحتاج معرّف API ومفتاحه من my.telegram.org، وتسجيل دخول مرة واحدة يحفظ ملف جلسة.",
+      "tags": [
+        "رسائل",
+        "قنوات",
+        "إرسال"
+      ],
+      "tags_ar": [
+        "رسائل",
+        "قنوات",
+        "إرسال"
+      ],
+      "examples": [
+        "اقرأ آخر رسائل قناة الأخبار",
+        "أرسل لسامي الملف الذي نزّلته"
+      ],
+      "examples_ar": [
+        "اقرأ آخر رسائل قناة الأخبار",
+        "أرسل لسامي الملف الذي نزّلته"
+      ],
+      "limits": [
+        "It signs in as your account, so it sees what you see.",
+        "Telegram may ask for the login code again if the session file is removed."
+      ],
+      "limits_ar": [
+        "يدخل بحسابك، فيرى ما تراه.",
+        "قد يطلب تيليجرام رمز الدخول مرة أخرى إن حُذف ملف الجلسة."
+      ],
+      "needs_account": true,
+      "needs_keys": [
+        "TELEGRAM_API_ID",
+        "TELEGRAM_API_HASH",
+        "TELEGRAM_SESSION_PATH"
+      ],
+      "offline": false,
+      "runner": "npx",
+      "package": "@overpod/mcp-telegram@1.49.0",
+      "args": [
+        "-y",
+        "@overpod/mcp-telegram@1.49.0"
+      ],
+      "env_keys": [
+        "TELEGRAM_API_ID",
+        "TELEGRAM_API_HASH",
+        "TELEGRAM_SESSION_PATH"
+      ],
+      "requires": [
+        "node"
+      ],
+      "name_ar": "تيليجرام",
+      "summary_ar": "يقرأ رسائل تيليجرام ويرسلها بعد تسجيل الدخول مرة واحدة.",
+      "description_ar": "خادم تيليجرام عبر MTProto: يسرد المحادثات، ويقرأ الرسائل ويرسلها، ويرسل الملفات، ويتفاعل معها. يحتاج Node.js 18 أو أحدث و npx في PATH، ومعرّف API ومفتاحه من my.telegram.org، وتسجيل دخول مرة واحدة يحفظ ملف جلسة.",
+      "author_ar": "مشروع آرا",
+      "permission_ar": {
+        "read:~": "تقرأ الملفات تحت ~. لا تقرأ أي ملف آخر.",
+        "read:/usr": "تقرأ الملفات تحت /usr. لا تقرأ أي ملف آخر.",
+        "read:/lib": "تقرأ الملفات تحت /lib. لا تقرأ أي ملف آخر.",
+        "read:/lib64": "تقرأ الملفات تحت /lib64. لا تقرأ أي ملف آخر.",
+        "read:/etc": "تقرأ الملفات تحت /etc. لا تقرأ أي ملف آخر.",
+        "write:~/.npm": "تكتب الملفات تحت ~/.npm، ولا شيء غيرها.",
+        "net:*": "تستخدم الشبكة للاتصال بما تطلبه. نظام الحصر لا يستطيع تحديد المضيف، فهذا البند يفتح الشبكة كلها.",
+        "cmd:npx": "تشغّل npx.",
+        "cmd:node": "تشغّل node."
+      }
+    },
+    {
+      "id": "translate",
+      "name": "Translate",
+      "summary": "Translates a piece of text into the language you choose.",
+      "description": "Translates text between languages and says which language it detected. Uses the public MyMemory service, which needs no account and no key and has a daily limit on free volume; when that limit is reached the answer says so instead of returning the input unchanged. Long text is split into sentence-sized pieces and joined back in order. Needs Python 3.8 or newer, reachable as `python3` on your PATH.",
+      "author": "Ara project",
+      "version": "1.0.0",
+      "homepage": "https://github.com/ara-ai-dev/ara",
+      "license": "MIT",
+      "kind": "tool",
       "permissions": {
         "files_read": [],
         "files_write": [],
         "network": [
-          "*"
+          "api.mymemory.translated.net"
         ],
         "commands": []
       },
@@ -389,24 +3301,443 @@
         {
           "os": "linux",
           "arch": "x86_64",
-          "url": "https://ara-ai-dev.github.io/ara-site/addons/dl/webread-1.1.3.tar.gz",
-          "sha256": "3aaf2cd41a119c3c2e2537e8c4e15262b28b9bfcc5a12d57ff36b446fa5adfbb",
-          "size": 2409
+          "url": "https://ara-ai-dev.github.io/ara-site/addons/dl/translate-1.0.0.tar.gz",
+          "sha256": "7d5e196ec8cd9d4bb61a26847a6d5963c4f8cb259c01c0205cf4322795394a25",
+          "size": 6671
         },
         {
           "os": "linux",
           "arch": "aarch64",
-          "url": "https://ara-ai-dev.github.io/ara-site/addons/dl/webread-1.1.3.tar.gz",
-          "sha256": "3aaf2cd41a119c3c2e2537e8c4e15262b28b9bfcc5a12d57ff36b446fa5adfbb",
-          "size": 2409
+          "url": "https://ara-ai-dev.github.io/ara-site/addons/dl/translate-1.0.0.tar.gz",
+          "sha256": "7d5e196ec8cd9d4bb61a26847a6d5963c4f8cb259c01c0205cf4322795394a25",
+          "size": 6671
+        },
+        {
+          "os": "windows",
+          "arch": "x86_64",
+          "url": "https://ara-ai-dev.github.io/ara-site/addons/dl/translate-1.0.0.tar.gz",
+          "sha256": "7d5e196ec8cd9d4bb61a26847a6d5963c4f8cb259c01c0205cf4322795394a25",
+          "size": 6671
+        },
+        {
+          "os": "macos",
+          "arch": "x86_64",
+          "url": "https://ara-ai-dev.github.io/ara-site/addons/dl/translate-1.0.0.tar.gz",
+          "sha256": "7d5e196ec8cd9d4bb61a26847a6d5963c4f8cb259c01c0205cf4322795394a25",
+          "size": 6671
+        },
+        {
+          "os": "macos",
+          "arch": "aarch64",
+          "url": "https://ara-ai-dev.github.io/ara-site/addons/dl/translate-1.0.0.tar.gz",
+          "sha256": "7d5e196ec8cd9d4bb61a26847a6d5963c4f8cb259c01c0205cf4322795394a25",
+          "size": 6671
         }
       ],
-      "name_ar": "قراءة صفحة من الويب",
-      "summary_ar": "يجلب صفحة واحدة من الويب ويعيد نصها.",
-      "description_ar": "أداة واحدة: webread_fetch تأخذ رابطًا وتعيد عنوان الصفحة ونصها المقروء. تطلب الاتصال بالإنترنت ولا شيء غيره.",
+      "section": "everyday",
+      "sentence": "Translates a piece of text into the language you choose.",
+      "sentence_ar": "يترجم نصًا إلى اللغة التي تختارها.",
+      "reads": "Only the text you give it.",
+      "reads_ar": "النص الذي تعطيه له فقط.",
+      "changes": "Nothing: it only reads.",
+      "changes_ar": "لا يغيّر شيئًا، يقرأ فقط.",
+      "needs_ar": "لا يحتاج حسابًا ولا مفتاحًا.",
+      "tags": [
+        "ترجمة",
+        "لغة",
+        "نص"
+      ],
+      "tags_ar": [
+        "ترجمة",
+        "لغة",
+        "نص"
+      ],
+      "examples": [
+        "ترجم لي هذه الرسالة إلى الإنجليزية",
+        "ماذا تعني هذه الجملة بالعربية؟"
+      ],
+      "examples_ar": [
+        "ترجم لي هذه الرسالة إلى الإنجليزية",
+        "ماذا تعني هذه الجملة بالعربية؟"
+      ],
+      "limits": [
+        "The free service has a daily volume limit; when it runs out the answer says so.",
+        "Long text is split by sentence, so a very long document may read less smoothly."
+      ],
+      "limits_ar": [
+        "للخدمة المجانية حدّ يومي، وعند بلوغه تقول الإجابة ذلك.",
+        "النص الطويل يُقسَّم بالجُمل، فقد يقرأ المستند الطويل أقل سلاسة."
+      ],
+      "needs_account": false,
+      "needs_keys": [],
+      "offline": false,
+      "name_ar": "الترجمة",
+      "summary_ar": "تترجم نصًا إلى اللغة التي تختارها.",
+      "description_ar": "تترجم النص بين اللغات وتخبرك باللغة التي تعرّفت عليها. تستخدم خدمة MyMemory العامة التي لا تحتاج حسابًا ولا مفتاحًا، ولها حدّ يومي للحجم المجاني؛ وعند بلوغه تقول الإجابة ذلك بدل أن تعيد النص كما هو. النص الطويل يُقسَّم إلى جمل ثم يُجمع بالترتيب. تحتاج Python 3.8 أو أحدث باسم `python3` في PATH.",
       "author_ar": "مشروع آرا",
       "permission_ar": {
-        "net:*": "تتصل بالإنترنت لجلب الصفحة التي تطلبها. لا تصل إلى ملفاتك، ولا ترسل شيئًا من جهازك."
+        "net:api.mymemory.translated.net": "تستخدم الشبكة للاتصال بخدمة الترجمة، وهو المضيف الوحيد."
+      }
+    },
+    {
+      "id": "weather",
+      "name": "Weather",
+      "summary": "Gives you the forecast for any place you name, up to seven days.",
+      "description": "Gives the daily forecast for a place by name: high and low temperature, chance of rain and a short description of the day, up to seven days. Uses the public Open-Meteo service, which needs no account and no key. Needs Python 3.8 or newer, reachable as `python3` on your PATH.",
+      "author": "Ara project",
+      "version": "1.0.0",
+      "homepage": "https://github.com/ara-ai-dev/ara",
+      "license": "MIT",
+      "kind": "tool",
+      "permissions": {
+        "files_read": [],
+        "files_write": [],
+        "network": [
+          "api.open-meteo.com, geocoding-api.open-meteo.com"
+        ],
+        "commands": []
+      },
+      "artifacts": [
+        {
+          "os": "linux",
+          "arch": "x86_64",
+          "url": "https://ara-ai-dev.github.io/ara-site/addons/dl/weather-1.0.0.tar.gz",
+          "sha256": "a562b314bba7c4f09c54387cae5f1be42b7772378d56cba61907bda6e3686bed",
+          "size": 6826
+        },
+        {
+          "os": "linux",
+          "arch": "aarch64",
+          "url": "https://ara-ai-dev.github.io/ara-site/addons/dl/weather-1.0.0.tar.gz",
+          "sha256": "a562b314bba7c4f09c54387cae5f1be42b7772378d56cba61907bda6e3686bed",
+          "size": 6826
+        },
+        {
+          "os": "windows",
+          "arch": "x86_64",
+          "url": "https://ara-ai-dev.github.io/ara-site/addons/dl/weather-1.0.0.tar.gz",
+          "sha256": "a562b314bba7c4f09c54387cae5f1be42b7772378d56cba61907bda6e3686bed",
+          "size": 6826
+        },
+        {
+          "os": "macos",
+          "arch": "x86_64",
+          "url": "https://ara-ai-dev.github.io/ara-site/addons/dl/weather-1.0.0.tar.gz",
+          "sha256": "a562b314bba7c4f09c54387cae5f1be42b7772378d56cba61907bda6e3686bed",
+          "size": 6826
+        },
+        {
+          "os": "macos",
+          "arch": "aarch64",
+          "url": "https://ara-ai-dev.github.io/ara-site/addons/dl/weather-1.0.0.tar.gz",
+          "sha256": "a562b314bba7c4f09c54387cae5f1be42b7772378d56cba61907bda6e3686bed",
+          "size": 6826
+        }
+      ],
+      "section": "everyday",
+      "sentence": "Gives you the forecast for any place you name, up to seven days.",
+      "sentence_ar": "يعطيك توقّع الطقس لأي مكان تسمّيه، حتى سبعة أيام.",
+      "reads": "Nothing on your machine: it asks a public weather service by place name.",
+      "reads_ar": "لا يقرأ شيئًا على جهازك، بل يسأل خدمة طقس عامة باسم المكان.",
+      "changes": "Nothing: it only reads.",
+      "changes_ar": "لا يغيّر شيئًا، يقرأ فقط.",
+      "needs_ar": "لا يحتاج حسابًا ولا مفتاحًا.",
+      "tags": [
+        "طقس",
+        "حرارة",
+        "مطر"
+      ],
+      "tags_ar": [
+        "طقس",
+        "حرارة",
+        "مطر"
+      ],
+      "examples": [
+        "كيف الطقس في القاهرة بكرة؟",
+        "هل ستمطر في الإسكندرية هذا الأسبوع؟"
+      ],
+      "examples_ar": [
+        "كيف الطقس في القاهرة بكرة؟",
+        "هل ستمطر في الإسكندرية هذا الأسبوع؟"
+      ],
+      "limits": [
+        "Forecasts come from a free public service and stop at seven days.",
+        "It needs the internet; offline it says it cannot reach the service."
+      ],
+      "limits_ar": [
+        "التوقّعات من خدمة عامة مجانية وتقف عند سبعة أيام.",
+        "يحتاج إنترنت، وبدونه يقول إنه لا يستطيع الوصول إلى الخدمة."
+      ],
+      "needs_account": false,
+      "needs_keys": [],
+      "offline": false,
+      "name_ar": "الطقس",
+      "summary_ar": "تعطيك توقّع الطقس لأي مكان تسمّيه، حتى سبعة أيام.",
+      "description_ar": "تعطي توقّع الطقس اليومي لمكان بالاسم: أعلى وأدنى حرارة، واحتمال المطر، ووصف قصير لليوم، حتى سبعة أيام. تستخدم خدمة Open-Meteo العامة التي لا تحتاج حسابًا ولا مفتاحًا. تحتاج Python 3.8 أو أحدث باسم `python3` في PATH.",
+      "author_ar": "مشروع آرا",
+      "permission_ar": {
+        "net:api.open-meteo.com, geocoding-api.open-meteo.com": "تستخدم الشبكة للاتصال بخدمة الطقس وخدمة البحث عن أسماء الأماكن، وهما المضيفان الوحيدان."
+      }
+    },
+    {
+      "id": "whatsapp",
+      "name": "WhatsApp",
+      "summary": "Reads and sends your WhatsApp messages by linking your own account once.",
+      "description": "A WhatsApp server that drives WhatsApp Web: list chats, read messages, send text and files. Needs Node.js 18 or newer with npx on your PATH, and a one-time link of your own WhatsApp account by scanning a QR code in the terminal. It is a community server, not an official WhatsApp product, and it keeps a session folder on your machine.",
+      "author": "Ara project",
+      "version": "1.0.0",
+      "homepage": "https://github.com/mcp-whatsapp-web/mcp-whatsapp-web",
+      "license": "MIT",
+      "kind": "tool",
+      "permissions": {
+        "files_read": [
+          "~",
+          "/usr",
+          "/lib",
+          "/lib64",
+          "/etc"
+        ],
+        "files_write": [
+          "~/.npm"
+        ],
+        "network": [
+          "*"
+        ],
+        "commands": [
+          "npx",
+          "node"
+        ]
+      },
+      "artifacts": [
+        {
+          "os": "linux",
+          "arch": "x86_64",
+          "url": "https://ara-ai-dev.github.io/ara-site/addons/dl/whatsapp-1.0.0.tar.gz",
+          "sha256": "4c995791375b33f673fe1eb72eb955b8283e68042b807def59163a807da42a1a",
+          "size": 1686
+        },
+        {
+          "os": "linux",
+          "arch": "aarch64",
+          "url": "https://ara-ai-dev.github.io/ara-site/addons/dl/whatsapp-1.0.0.tar.gz",
+          "sha256": "4c995791375b33f673fe1eb72eb955b8283e68042b807def59163a807da42a1a",
+          "size": 1686
+        },
+        {
+          "os": "windows",
+          "arch": "x86_64",
+          "url": "https://ara-ai-dev.github.io/ara-site/addons/dl/whatsapp-1.0.0.tar.gz",
+          "sha256": "4c995791375b33f673fe1eb72eb955b8283e68042b807def59163a807da42a1a",
+          "size": 1686
+        },
+        {
+          "os": "macos",
+          "arch": "x86_64",
+          "url": "https://ara-ai-dev.github.io/ara-site/addons/dl/whatsapp-1.0.0.tar.gz",
+          "sha256": "4c995791375b33f673fe1eb72eb955b8283e68042b807def59163a807da42a1a",
+          "size": 1686
+        },
+        {
+          "os": "macos",
+          "arch": "aarch64",
+          "url": "https://ara-ai-dev.github.io/ara-site/addons/dl/whatsapp-1.0.0.tar.gz",
+          "sha256": "4c995791375b33f673fe1eb72eb955b8283e68042b807def59163a807da42a1a",
+          "size": 1686
+        }
+      ],
+      "section": "everyday",
+      "sentence": "Reads your WhatsApp messages and sends new ones after you link your account once.",
+      "sentence_ar": "يقرأ رسائل واتساب ويرسل غيرها بعد أن تربط حسابك مرة واحدة.",
+      "reads": "Your WhatsApp chats and their messages, after linking.",
+      "reads_ar": "محادثات واتساب ورسائلها، بعد الربط.",
+      "changes": "Sends text and files, and marks messages read.",
+      "changes_ar": "يرسل النصوص والملفات، ويعلّم الرسائل كمقروءة.",
+      "needs_ar": "يحتاج حساب واتساب على هاتفك، وربطًا مرة واحدة بمسح رمز QR.",
+      "tags": [
+        "رسائل",
+        "محادثات",
+        "إرسال"
+      ],
+      "tags_ar": [
+        "رسائل",
+        "محادثات",
+        "إرسال"
+      ],
+      "examples": [
+        "اقرأ آخر رسائل أمي",
+        "أرسل لها أنني وصلت"
+      ],
+      "examples_ar": [
+        "اقرأ آخر رسائل أمي",
+        "أرسل لها أنني وصلت"
+      ],
+      "limits": [
+        "It is a community server, not an official WhatsApp product.",
+        "The phone must stay connected; the session folder on your machine is your login."
+      ],
+      "limits_ar": [
+        "الخادم من المجتمع وليس منتجًا رسميًا من واتساب.",
+        "يجب أن يبقى الهاتف متصلًا، ومجلد الجلسة على جهازك هو تسجيل الدخول."
+      ],
+      "needs_account": true,
+      "needs_keys": [
+        "WHATSAPP_SESSION_DIR"
+      ],
+      "offline": false,
+      "runner": "npx",
+      "package": "mcp-whatsapp-web@1.5.3",
+      "args": [
+        "-y",
+        "mcp-whatsapp-web@1.5.3"
+      ],
+      "env_keys": [
+        "WHATSAPP_SESSION_DIR"
+      ],
+      "requires": [
+        "node"
+      ],
+      "name_ar": "واتساب",
+      "summary_ar": "يقرأ رسائل واتساب ويرسلها بعد ربط حسابك مرة واحدة.",
+      "description_ar": "خادم واتساب يعمل عبر WhatsApp Web: يسرد المحادثات، ويقرأ الرسائل، ويرسل النصوص والملفات. يحتاج Node.js 18 أو أحدث و npx في PATH، وربط حساب واتساب مرة واحدة بمسح رمز QR في الطرفية. الخادم من المجتمع وليس منتجًا رسميًا من واتساب، ويحفظ مجلد جلسة على جهازك.",
+      "author_ar": "مشروع آرا",
+      "permission_ar": {
+        "read:~": "تقرأ الملفات تحت ~. لا تقرأ أي ملف آخر.",
+        "read:/usr": "تقرأ الملفات تحت /usr. لا تقرأ أي ملف آخر.",
+        "read:/lib": "تقرأ الملفات تحت /lib. لا تقرأ أي ملف آخر.",
+        "read:/lib64": "تقرأ الملفات تحت /lib64. لا تقرأ أي ملف آخر.",
+        "read:/etc": "تقرأ الملفات تحت /etc. لا تقرأ أي ملف آخر.",
+        "write:~/.npm": "تكتب الملفات تحت ~/.npm، ولا شيء غيرها.",
+        "net:*": "تستخدم الشبكة للاتصال بما تطلبه. نظام الحصر لا يستطيع تحديد المضيف، فهذا البند يفتح الشبكة كلها.",
+        "cmd:npx": "تشغّل npx.",
+        "cmd:node": "تشغّل node."
+      }
+    },
+    {
+      "id": "youtube",
+      "name": "YouTube transcript",
+      "summary": "Brings the transcript of a YouTube video so it can be read or summarised.",
+      "description": "A YouTube transcript server: fetch the subtitles of a video by its link or id, in the languages the video carries. Needs Node.js 18 or newer with npx on your PATH. No account and no key.",
+      "author": "Ara project",
+      "version": "1.0.0",
+      "homepage": "https://github.com/sinco-lab/mcp-youtube-transcript",
+      "license": "MIT",
+      "kind": "tool",
+      "permissions": {
+        "files_read": [
+          "~",
+          "/usr",
+          "/lib",
+          "/lib64",
+          "/etc"
+        ],
+        "files_write": [
+          "~/.npm"
+        ],
+        "network": [
+          "*"
+        ],
+        "commands": [
+          "npx",
+          "node"
+        ]
+      },
+      "artifacts": [
+        {
+          "os": "linux",
+          "arch": "x86_64",
+          "url": "https://ara-ai-dev.github.io/ara-site/addons/dl/youtube-1.0.0.tar.gz",
+          "sha256": "be56a537041509630b4b0ab729c6da08fbc426e3bc0c1d5736e93913dc1d30a8",
+          "size": 1496
+        },
+        {
+          "os": "linux",
+          "arch": "aarch64",
+          "url": "https://ara-ai-dev.github.io/ara-site/addons/dl/youtube-1.0.0.tar.gz",
+          "sha256": "be56a537041509630b4b0ab729c6da08fbc426e3bc0c1d5736e93913dc1d30a8",
+          "size": 1496
+        },
+        {
+          "os": "windows",
+          "arch": "x86_64",
+          "url": "https://ara-ai-dev.github.io/ara-site/addons/dl/youtube-1.0.0.tar.gz",
+          "sha256": "be56a537041509630b4b0ab729c6da08fbc426e3bc0c1d5736e93913dc1d30a8",
+          "size": 1496
+        },
+        {
+          "os": "macos",
+          "arch": "x86_64",
+          "url": "https://ara-ai-dev.github.io/ara-site/addons/dl/youtube-1.0.0.tar.gz",
+          "sha256": "be56a537041509630b4b0ab729c6da08fbc426e3bc0c1d5736e93913dc1d30a8",
+          "size": 1496
+        },
+        {
+          "os": "macos",
+          "arch": "aarch64",
+          "url": "https://ara-ai-dev.github.io/ara-site/addons/dl/youtube-1.0.0.tar.gz",
+          "sha256": "be56a537041509630b4b0ab729c6da08fbc426e3bc0c1d5736e93913dc1d30a8",
+          "size": 1496
+        }
+      ],
+      "section": "everyday",
+      "sentence": "Brings the transcript of a YouTube video so you can read or summarise it.",
+      "sentence_ar": "يجلب نص فيديو من يوتيوب لتقرأه أو تلخّصه.",
+      "reads": "The public subtitles of a video, by link or id.",
+      "reads_ar": "الترجمة المنشورة للفيديو، من رابطه أو معرّفه.",
+      "changes": "Nothing: it only reads.",
+      "changes_ar": "لا يغيّر شيئًا، يقرأ فقط.",
+      "needs_ar": "لا يحتاج حسابًا ولا مفتاحًا.",
+      "tags": [
+        "فيديو",
+        "نص",
+        "تلخيص"
+      ],
+      "tags_ar": [
+        "فيديو",
+        "نص",
+        "تلخيص"
+      ],
+      "examples": [
+        "لخّص لي هذا الفيديو: https://youtu.be/…",
+        "اكتب لي نص الفيديو الأول"
+      ],
+      "examples_ar": [
+        "لخّص لي هذا الفيديو: https://youtu.be/…",
+        "اكتب لي نص الفيديو الأول"
+      ],
+      "limits": [
+        "A video with no subtitles returns nothing to summarise.",
+        "Private and age-restricted videos are not readable."
+      ],
+      "limits_ar": [
+        "الفيديو بلا ترجمة لا يعطي نصًا لتلخّصه.",
+        "الفيديوهات الخاصة والمقيّدة بالعمر لا تُقرأ."
+      ],
+      "needs_account": false,
+      "needs_keys": [],
+      "offline": false,
+      "runner": "npx",
+      "package": "@sinco-lab/mcp-youtube-transcript@0.0.12",
+      "args": [
+        "-y",
+        "@sinco-lab/mcp-youtube-transcript@0.0.12"
+      ],
+      "requires": [
+        "node"
+      ],
+      "name_ar": "نص فيديو يوتيوب",
+      "summary_ar": "يجلب نص فيديو من يوتيوب لتقرأه أو تلخّصه.",
+      "description_ar": "خادم نصوص يوتيوب: يجلب ترجمة الفيديو من رابطه أو معرّفه، باللغات المتاحة في الفيديو. يحتاج Node.js 18 أو أحدث و npx في PATH. لا يحتاج حسابًا ولا مفتاحًا.",
+      "author_ar": "مشروع آرا",
+      "permission_ar": {
+        "read:~": "تقرأ الملفات تحت ~. لا تقرأ أي ملف آخر.",
+        "read:/usr": "تقرأ الملفات تحت /usr. لا تقرأ أي ملف آخر.",
+        "read:/lib": "تقرأ الملفات تحت /lib. لا تقرأ أي ملف آخر.",
+        "read:/lib64": "تقرأ الملفات تحت /lib64. لا تقرأ أي ملف آخر.",
+        "read:/etc": "تقرأ الملفات تحت /etc. لا تقرأ أي ملف آخر.",
+        "write:~/.npm": "تكتب الملفات تحت ~/.npm، ولا شيء غيرها.",
+        "net:*": "تستخدم الشبكة للاتصال بما تطلبه. نظام الحصر لا يستطيع تحديد المضيف، فهذا البند يفتح الشبكة كلها.",
+        "cmd:npx": "تشغّل npx.",
+        "cmd:node": "تشغّل node."
       }
     }
   ]

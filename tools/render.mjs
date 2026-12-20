@@ -96,8 +96,12 @@ function checkRelease() {
     say("dl/install.sh", `VERSION="${pin}" but assets/data.js says ${version}`);
   }
   for (const a of arts) {
-    if (version && a.version !== version) {
-      say("dl/manifest.json", `${a.os} says ${a.version} but assets/data.js says ${version}`);
+    /* A platform may carry its own version: the Android build is versioned by
+       the app, not by the desktop release, and data.js says which version it
+       is in that asset's own `version`. */
+    const declared = (DATA.assets && DATA.assets[a.os] && DATA.assets[a.os].version) || version;
+    if (declared && a.version !== declared) {
+      say("dl/manifest.json", `${a.os} says ${a.version} but assets/data.js says ${declared}`);
     }
   }
 

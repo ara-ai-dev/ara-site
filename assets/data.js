@@ -102,6 +102,21 @@ window.ARA = {
       sha256: "",
       note: ""
     },
+    android: {
+      /* The phone build is its own line: versioned by the app (0.2.2), not by
+         the desktop release, so its name carries its own version. Read off the
+         file that is in dl/. */
+      name: "ara-v0.4.0-android-arm64.apk",
+      version: "0.4.0",     // the file ships with this release; the app itself reports 0.2.2-core
+      arch: "arm64",
+      format: "APK",
+      proven: false,
+      size: 8559483,
+      sha256: "48e85ec206b0145b2fa835efc68e0300aa39a560a3ebc9d2b998c4baac1778f7",
+      sumFile: true,
+      untestedKey: "dl.untestedandroid",
+      note: "dl.androidnote"
+    },
     windows: {
       name: "ara-v0.4.0-windows-x86_64.zip",
       arch: "x86_64",

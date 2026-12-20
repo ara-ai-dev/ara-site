@@ -37,9 +37,13 @@ ROOT = pathlib.Path(__file__).resolve().parent.parent
 # The platform table. A new platform is a row here and a file in dl/, and the
 # guard refuses a manifest that describes fewer platforms than the page offers.
 PLATFORMS = [
-    # (os, arch, packaging, suffix)
-    ("linux", "x86_64", "tar.gz", "linux-x86_64.tar.gz"),
-    ("windows", "x86_64", "zip", "windows-x86_64.zip"),
+    # (os, arch, packaging, suffix, version)
+    # version None means "the release this manifest describes". Android carries
+    # its own: the phone build is its own line, versioned by the app, and a
+    # manifest that called it 0.4.0 would be describing a file that does not exist.
+    ("linux", "x86_64", "tar.gz", "linux-x86_64.tar.gz", None),
+    ("windows", "x86_64", "zip", "windows-x86_64.zip", None),
+    ("android", "arm64", "apk", "android-arm64.apk", None),
 ]
 
 TOP_KEYS = ["schema", "channel", "generated_at", "key_id", "artifacts"]
@@ -87,8 +91,9 @@ def main(argv):
         return 2
 
     artifacts = []
-    for os_name, arch, packaging, suffix in PLATFORMS:
-        name = f"ara-v{version}-{suffix}"
+    for os_name, arch, packaging, suffix, fixed in PLATFORMS:
+        ver = fixed or version
+        name = f"ara-v{ver}-{suffix}"
         f = ROOT / "dl" / name
         if not f.exists():
             print(f"make-manifest.py: dl/{name} is not there", file=sys.stderr)
@@ -108,7 +113,7 @@ def main(argv):
             return 1
         artifacts.append(
             {
-                "version": version,
+                "version": ver,
                 "os": os_name,
                 "arch": arch,
                 "url": BASE + name,

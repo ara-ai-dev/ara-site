@@ -457,7 +457,7 @@
     if (!row) return;
     row.textContent = "";
 
-    var order = ["linux", "macos", "windows"];
+    var order = ["linux", "macos", "windows", "android"];
     var live = D.published === true && !!D.releaseBase;
 
     order.forEach(function (plat) {
@@ -507,7 +507,7 @@
       if (a.proven === false) {
         var tag = document.createElement("span");
         tag.className = "dl-tag";
-        tag.textContent = t("dl.untested");
+        tag.textContent = t(a.untestedKey || "dl.untested");
         el.appendChild(tag);
       }
 

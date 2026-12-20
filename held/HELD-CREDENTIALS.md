@@ -19,7 +19,7 @@ These are not in the live index. Each is built, version-bumped (all 1.0.2), and 
 | sheets | Google service credentials |
 | slack | SLACK_BOT_TOKEN and SLACK_TEAM_ID |
 | whatsapp | a paired WhatsApp session |
-| telegram | TELEGRAM_API_ID, TELEGRAM_API_HASH and a saved session; a bot token does not work with it |
+| telegram-mtproto | TELEGRAM_API_ID, TELEGRAM_API_HASH and a saved session; a bot token does not work with it |
 
 ## How one comes back
 

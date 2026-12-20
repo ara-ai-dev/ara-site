@@ -47,5 +47,13 @@ a warning only: during a release it describes the previous release.
    it prints the version and the commit you cut from.
 3. `tools/render.mjs` in the site repository refuses to publish when the page
    and the files disagree; run it before pushing.
-4. Sign the manifest with the release key, and verify the served bytes - fetch
+4. Run `ara addons list` on the built binary against the live catalogue. This
+   is the only command that proves the client and the catalogue agree, and it is
+   not optional: 0.4.3 shipped with a field named `requires` that the catalogue
+   already used for the runtime dependency list, and every entry failed to
+   parse, so an install had no add-ons at all. 0.4.2 read the same catalogue
+   without complaint, which is what made it a regression rather than a change.
+   A field added to a format someone else writes is checked against what that
+   format already contains, not against what we meant it to contain.
+5. Sign the manifest with the release key, and verify the served bytes - fetch
    each file back from its URL and hash what came back, not what is on disk.

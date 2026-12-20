@@ -23,16 +23,6 @@
       "bytes": 6391781,
       "packaging": "zip",
       "min_from": null
-    },
-    {
-      "version": "0.4.5",
-      "os": "android",
-      "arch": "arm64",
-      "url": "https://ara-ai-dev.github.io/ara-site/dl/ara-v0.4.5-android-arm64.apk",
-      "sha256": "0aaab534ad703ec6969dab3faf219e57e305fb9c8bf13f09b13f9ef6b03d0d5a",
-      "bytes": 10194321,
-      "packaging": "apk",
-      "min_from": null
     }
   ]
 }

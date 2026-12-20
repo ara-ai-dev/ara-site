@@ -102,20 +102,6 @@ window.ARA = {
       sha256: "",
       note: ""
     },
-    android: {
-      /* The phone build is its own line: versioned by the app (0.2.2), not by
-         the desktop release, so its name carries its own version. Read off the
-         file that is in dl/. */
-      name: "ara-v0.4.5-android-arm64.apk",
-      version: "0.4.5",   // the app reports 0.4.5-core; the file ships with the 0.4.5 release
-      arch: "arm64",
-      format: "APK",
-      proven: false,
-      size: 10194321,
-      sha256: "0aaab534ad703ec6969dab3faf219e57e305fb9c8bf13f09b13f9ef6b03d0d5a",
-      sumFile: true,
-      note: "dl.androidnote"
-    },
     windows: {
       name: "ara-v0.4.5-windows-x86_64.zip",
       arch: "x86_64",
@@ -129,25 +115,11 @@ window.ARA = {
   },
 
 
-  /* The full phone build: the second file under the Android button, and NOT an
-     entry in the manifest. The updater builds one legal file name per
-     os/arch/packaging, so android/arm64/apk has exactly one; two entries under
-     that name would make the update target depend on list order. So this file
-     lives here, beside `assets` rather than inside it: everything under
-     `assets` is an update target and must be in the manifest, and this one is
-     a page download with its own published hash. */
-  androidFull: {
-    name: "ara-v0.4.5-android-arm64-full.apk",
-    version: "0.4.5-core",
-    arch: "arm64",
-    format: "APK",
-    proven: false,
-    size: 23903633,
-    sha256: "c25a9ddc5f19dce8c6f1bb61e24ee79c5688615f3184b4b68facb5d34c104e1d",
-    sumFile: true,
-    note: "dl.androidnote"
-  },
-
+  /* No phone build on this page for 0.4.5. The pair that was published closes
+     on launch on the one phone that installed it, so it is off the manifest and
+     off this row: a disabled button reading "not yet" would promise a fix in
+     the same release. The entries come back with 0.4.6, which carries the
+     guards, the atomic writes and the service fix that were missing here. */
   // The way back: exactly one previous release stays on this page, with both
   // its files and their hashes. It moves with each release: when 0.1.8 ships,
   // this becomes 0.1.7. Read every value off the file that is in dl/.

@@ -457,7 +457,10 @@
     if (!row) return;
     row.textContent = "";
 
-    var order = ["linux", "macos", "windows", "android"];
+    /* No android for 0.4.5: that build closes on launch, so it is not on this
+       row at all. A disabled card would read as "coming soon"; the phone build
+       comes back with 0.4.6. */
+    var order = ["linux", "macos", "windows"];
     var live = D.published === true && !!D.releaseBase;
 
     order.forEach(function (plat) {
@@ -514,32 +517,9 @@
       }
 
       var cell = document.createElement("div");
-      cell.className = plat === "android" ? "dl-cell dl-cell-android" : "dl-cell";
+      cell.className = "dl-cell";
       cell.appendChild(el);
 
-      /* the phone build has a second file and a caveat the other platforms do
-         not: the full build, and the sentence that says nothing in it has been
-         run on a phone yet. Both sit under the button, in the reader's
-         language, because a download that claims more than we know is the one
-         thing this release is about not doing. */
-      if (plat === "android" && ready) {
-        var full = D.androidFull || {};
-        var extra = document.createElement("div");
-        extra.className = "dl-extra";
-        if (full.name) {
-          var fl = document.createElement("a");
-          fl.className = "dl-full";
-          fl.href = String(D.releaseBase).replace(/\/?$/, "/") + full.name;
-          fl.setAttribute("download", "");
-          fl.textContent = t("dl.androidfull") + (full.size ? " · " + fmtSize(full.size) : "");
-          extra.appendChild(fl);
-        }
-        var warn = document.createElement("p");
-        warn.className = "dl-warn";
-        warn.textContent = t("dl.androidwarn");
-        extra.appendChild(warn);
-        cell.appendChild(extra);
-      }
       row.appendChild(cell);
     });
 
@@ -548,7 +528,6 @@
     box.textContent = "";
 
     var sums = order.map(function (plat) { return (D.assets || {})[plat] || {}; })
-      .concat([D.androidFull || {}])
       .filter(function (a) { return !!a.sha256 && !!a.name; });
 
     if (sums.length) {

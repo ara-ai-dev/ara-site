@@ -79,8 +79,8 @@
    "applicationCategory": "DeveloperApplication",
    "applicationSubCategory": "AI agent",
    "operatingSystem": "Linux x86_64",
-   "softwareVersion": "0.3.1",
-   "downloadUrl": "https://ara-ai-dev.github.io/ara-site/dl/ara-v0.3.1-linux-x86_64.tar.gz",
+   "softwareVersion": "0.4.0",
+   "downloadUrl": "https://ara-ai-dev.github.io/ara-site/dl/ara-v0.4.0-linux-x86_64.tar.gz",
    "softwareHelp": "https://ara-ai-dev.github.io/ara-site/limits.html",
    "isAccessibleForFree": true,
    "offers": {
@@ -268,11 +268,11 @@ window.ARA_ROUTES = {"en":{"index":"../","limits":"../limits.html"},"ar":{"index
   <section class="sec" id="download">
     <div class="wrap">
       <div class="sec-head"><h2 class="label sc" data-i18n="dl.label">Descargar</h2></div>
-      <p class="dl-state" data-i18n="dl.state">La v0.3.1 ya está disponible. Los archivos para Linux y Windows están listos; el archivo para macOS no se publica todavía.</p>
+      <p class="dl-state" data-i18n="dl.state">La v0.4.0 ya está disponible. Los archivos para Linux y Windows están listos; el archivo para macOS no se publica todavía.</p>
       <p class="dl-what" data-i18n="dl.what">Ara puede ejecutar el modelo en tu equipo y guarda el registro de auditoría localmente. La configuración, las actualizaciones y las herramientas de red pueden usar Internet.</p>
       <p class="dl-what" data-i18n="dl.install">El instalador es solo para Linux x86_64. Comprueba el archivo contra su suma publicada antes de descomprimir nada, instala en <bdi dir="ltr">~/.local</bdi> e imprime la línea de PATH si la necesita. El primer arranque no hace ninguna pregunta técnica: lee la máquina, nombra el único modelo que encaja con su tamaño y los minutos que tardará, y lo instala cuando pulsas el botón.</p>
       <p class="dl-made" data-i18n="dl.made">Esta versión se construyó y verificó en una máquina de desarrollo, no con el conducto de CI, que está bloqueado en la cuenta del proyecto. Lo que se comprobó en su lugar: la suite completa ejecutada en local, el ancho de banda de memoria medido en esta máquina y el techo impreso a partir de él, el binario ejecutado con un modelo denso y con un archivo de mezcla de expertos, y este mismo archivo descargado desde esta página, con su hash comparado, descomprimido y ejecutado de nuevo.</p>
-      <div class="dl-what dl-steps" data-i18n="dl.winsteps"><ol><li>Descarga ara-v0.3.1-windows-x86_64.zip y su .sha256 de esta página.</li><li>Compruébalo: <code>Get-FileHash .\ara-v0.3.1-windows-x86_64.zip -Algorithm SHA256</code>, y compara con el hash publicado.</li><li>Descomprímelo: clic derecho, Extract All, o <code>Expand-Archive .\ara-v0.3.1-windows-x86_64.zip -DestinationPath ara</code></li><li>Abre Terminal o PowerShell en esa carpeta y ejecuta <code>.\ara.exe</code>. La primera ejecución lee la máquina y ofrece el único modelo que encaja, con un botón.</li><li>Windows probablemente dirá "Windows protected your PC" porque el exe no está firmado. More info y luego Run anyway.</li><li>Opcional: añade esa carpeta al PATH para ejecutar ara desde cualquier sitio.</li></ol></div>
+      <div class="dl-what dl-steps" data-i18n="dl.winsteps"><ol><li>Descarga ara-v0.4.0-windows-x86_64.zip y su .sha256 de esta página.</li><li>Compruébalo: <code>Get-FileHash .\ara-v0.4.0-windows-x86_64.zip -Algorithm SHA256</code>, y compara con el hash publicado.</li><li>Descomprímelo: clic derecho, Extract All, o <code>Expand-Archive .\ara-v0.4.0-windows-x86_64.zip -DestinationPath ara</code></li><li>Abre Terminal o PowerShell en esa carpeta y ejecuta <code>.\ara.exe</code>. La primera ejecución lee la máquina y ofrece el único modelo que encaja, con un botón.</li><li>Windows probablemente dirá "Windows protected your PC" porque el exe no está firmado. More info y luego Run anyway.</li><li>Opcional: añade esa carpeta al PATH para ejecutar ara desde cualquier sitio.</li></ol></div>
       <div class="dl-row" data-dl-row></div>
       <div class="dl-hash" data-dl-hash></div>
       <div class="dl-prev" data-dl-prev hidden></div>
@@ -297,12 +297,12 @@ window.ARA_ROUTES = {"en":{"index":"../","limits":"../limits.html"},"ar":{"index
       <div class="cards two">
         <article class="card">
           <div class="upd-head">
-            <h3 data-i18n="up.1.t">0.3.1 - el informe dice lo que probó y lo que nunca probó</h3>
-            <span class="upd-tag" data-i18n="up.1.tag">0.3.1</span>
+            <h3 data-i18n="up.1.t">0.4.0: arranca en tu idioma y la pantalla es nueva</h3>
+            <span class="upd-tag" data-i18n="up.1.tag">0.4.0</span>
           </div>
-          <p data-i18n="up.1.p1">Una ejecución que probó algo ya no imprime "no vulnerable en las condiciones probadas" encima de sus propios hallazgos. La línea de conclusión sigue a los hallazgos: cuántos y la calificación más grave. La frase cuidadosa que se niega a llamar seguro a nada se queda donde corresponde: en una ejecución que no encontró nada.</p>
-          <p data-i18n="up.1.p2">La ayuda del escáner ahora enumera todas sus acciones -la lista del propio banco de trabajo, con hunt y govern- en lugar de dos líneas que ocultaban ocho. Un comando desconocido también imprime la lista y dice qué no entendió.</p>
-          <p data-i18n="up.1.p3">Hay una página que dice qué hace el escáner, qué rechaza y qué no cubre: inyección de plantillas en el servidor, inyección SQL ciega por tiempo, salto de rutas y SSRF sin una marca que pueda plantar. El informe imprime esa misma lista de lo no cubierto en cada ejecución, desde una sola lista.</p>
+          <p data-i18n="up.1.p1">Ara se abre en el idioma de tu dispositivo y toma el primero que puede dibujar entero: árabe, inglés, español, turco, chino o ruso. El selector de Ajustes solo ofrece un idioma terminado, así que ninguna pantalla queda a medio traducir.</p>
+          <p data-i18n="up.1.p2">La primera pantalla tiene una acción clara y dice qué puede hacer esta máquina. En el chat, quien habla tiene su propia columna, así que una conversación larga se lee como una conversación. En una ventana estrecha la barra lateral se vuelve un cajón, la barra dice en qué sección estás y el cuadro de escritura se queda donde está tu pulgar.</p>
+          <p data-i18n="up.1.p3">Conexiones es nuevo: un servicio al que Ara puede llegar y las herramientas que puede usar. Activarlo no entrega nada hasta que marcas una herramienta, y la clave se guarda en un archivo que solo lee tu cuenta y no se vuelve a mostrar.</p>
         </article>
         <article class="card">
           <div class="upd-head">

@@ -79,8 +79,8 @@
    "applicationCategory": "DeveloperApplication",
    "applicationSubCategory": "AI agent",
    "operatingSystem": "Linux x86_64",
-   "softwareVersion": "0.3.1",
-   "downloadUrl": "https://ara-ai-dev.github.io/ara-site/dl/ara-v0.3.1-linux-x86_64.tar.gz",
+   "softwareVersion": "0.4.0",
+   "downloadUrl": "https://ara-ai-dev.github.io/ara-site/dl/ara-v0.4.0-linux-x86_64.tar.gz",
    "softwareHelp": "https://ara-ai-dev.github.io/ara-site/limits.html",
    "isAccessibleForFree": true,
    "offers": {
@@ -268,11 +268,11 @@ window.ARA_ROUTES = {"en":{"index":"./","limits":"limits.html"},"ar":{"index":"a
   <section class="sec" id="download">
     <div class="wrap">
       <div class="sec-head"><h2 class="label sc" data-i18n="dl.label">Download</h2></div>
-      <p class="dl-state" data-i18n="dl.state">v0.3.1 is out. The Linux and Windows files are ready; the macOS file is not published yet.</p>
+      <p class="dl-state" data-i18n="dl.state">v0.4.0 is out. The Linux and Windows files are ready; the macOS file is not published yet.</p>
       <p class="dl-what" data-i18n="dl.what">Ara can run the model on your machine and writes its audit log locally. Setup, update checks and network tools can use the network.</p>
       <p class="dl-what" data-i18n="dl.install">The installer is for Linux x86_64 only. It checks the file against its published checksum before it unpacks anything, installs into <bdi dir="ltr">~/.local</bdi>, and prints the PATH line if it needs one. The first run asks nothing technical: it reads the machine, names the one model that fits with its size and the minutes it will take, and installs it when you press the button.</p>
       <p class="dl-made" data-i18n="dl.made">This release was built and verified on a development machine, not by the CI pipeline, which is blocked on the project's account. What was checked instead: the full test suite run locally, the memory bandwidth measured on this machine and the ceiling printed from it, the binary run against a dense model and a mixture-of-experts file, and this file downloaded back from this page, its hash compared, unpacked and run again.</p>
-      <div class="dl-what dl-steps" data-i18n="dl.winsteps"><ol><li>Download ara-v0.3.1-windows-x86_64.zip and its .sha256 from this page.</li><li>Check it: <code>Get-FileHash .\ara-v0.3.1-windows-x86_64.zip -Algorithm SHA256</code>, and compare with the published hash.</li><li>Unpack it: right-click, Extract All, or <code>Expand-Archive .\ara-v0.3.1-windows-x86_64.zip -DestinationPath ara</code></li><li>Open Terminal or PowerShell in that folder and run <code>.\ara.exe</code>. The first run reads the machine and offers the one model that fits, with one button.</li><li>Windows will probably say "Windows protected your PC" because the exe is not code-signed. More info, then Run anyway.</li><li>Optional: add that folder to PATH to run ara from anywhere.</li></ol></div>
+      <div class="dl-what dl-steps" data-i18n="dl.winsteps"><ol><li>Download ara-v0.4.0-windows-x86_64.zip and its .sha256 from this page.</li><li>Check it: <code>Get-FileHash .\ara-v0.4.0-windows-x86_64.zip -Algorithm SHA256</code>, and compare with the published hash.</li><li>Unpack it: right-click, Extract All, or <code>Expand-Archive .\ara-v0.4.0-windows-x86_64.zip -DestinationPath ara</code></li><li>Open Terminal or PowerShell in that folder and run <code>.\ara.exe</code>. The first run reads the machine and offers the one model that fits, with one button.</li><li>Windows will probably say "Windows protected your PC" because the exe is not code-signed. More info, then Run anyway.</li><li>Optional: add that folder to PATH to run ara from anywhere.</li></ol></div>
       <div class="dl-row" data-dl-row></div>
       <div class="dl-hash" data-dl-hash></div>
       <div class="dl-prev" data-dl-prev hidden></div>
@@ -297,12 +297,12 @@ window.ARA_ROUTES = {"en":{"index":"./","limits":"limits.html"},"ar":{"index":"a
       <div class="cards two">
         <article class="card">
           <div class="upd-head">
-            <h3 data-i18n="up.1.t">0.3.1 - the report says what it proved, and what it never tested</h3>
-            <span class="upd-tag" data-i18n="up.1.tag">0.3.1</span>
+            <h3 data-i18n="up.1.t">0.4.0 - it starts in your language, and the screen is new</h3>
+            <span class="upd-tag" data-i18n="up.1.tag">0.4.0</span>
           </div>
-          <p data-i18n="up.1.p1">A run that proved something no longer prints "not vulnerable under the conditions tested" above its own findings. The claim line follows the findings now: how many, and the most severe rating. The careful sentence that refuses to call anything secure stays where it belongs, on a run that found nothing.</p>
-          <p data-i18n="up.1.p2">The scanner help lists every action it has - the workbench's own list, hunt and govern included - instead of a two-line stub that hid eight of them. An unknown command prints that list too, and says what it did not understand.</p>
-          <p data-i18n="up.1.p3">There is a page now that states what the scanner does, what it refuses, and what it does not cover: server-side template injection, time-based blind SQL injection, path traversal, and SSRF without a marker it can plant. The report prints that same uncovered list on every run, from one list both read.</p>
+          <p data-i18n="up.1.p1">Ara opens in the language your device is set to, and takes the first one it can draw whole: Arabic, English, Spanish, Turkish, Chinese or Russian. The picker in Settings only offers a language that is finished, so no screen is left half translated.</p>
+          <p data-i18n="up.1.p2">The first screen has one clear action and says what this machine can do. In a chat the speaker sits in its own column, so a long conversation reads as a conversation. On a narrow window the sidebar becomes a drawer, the bar names the section you are in, and the writing box stays where your thumb is.</p>
+          <p data-i18n="up.1.p3">Connections is new: a service Ara may reach, and the tools it may use. Turning one on hands over nothing until you tick a tool, and the key is kept in a file only your account can read and is never shown again.</p>
         </article>
         <article class="card">
           <div class="upd-head">

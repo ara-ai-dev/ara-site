@@ -1,0 +1,140 @@
+{
+  "id": "sqlite",
+  "name": "SQLite",
+  "summary": "Query and inspect a SQLite database file.",
+  "description": "Query and inspect a SQLite database file. The pinned server needs the protocol library pinned with it, because the newest one dropped a call it still makes.",
+  "author": "Ara project",
+  "version": "1.0.3",
+  "homepage": "https://github.com/ara-ai-dev/ara",
+  "license": "MIT",
+  "kind": "tool",
+  "permissions": {
+    "files_read": [
+      "~",
+      "/usr",
+      "/lib",
+      "/lib64",
+      "/etc",
+      "/proc"
+    ],
+    "files_write": [
+      "~/.cache",
+      "~/.local",
+      "/tmp",
+      "~/.local/share/ara"
+    ],
+    "network": [
+      "*"
+    ],
+    "commands": [
+      "uvx",
+      "uv",
+      "python3"
+    ]
+  },
+  "artifacts": [
+    {
+      "os": "linux",
+      "arch": "x86_64",
+      "url": "https://ara-ai-dev.github.io/ara-site/addons/dl/sqlite-1.0.2.tar.gz",
+      "sha256": "0de3fcc1b2d479090d11e501ee3b691c92765c4f180d4fb3da7725a8aeb2f802",
+      "size": 1749
+    },
+    {
+      "os": "linux",
+      "arch": "aarch64",
+      "url": "https://ara-ai-dev.github.io/ara-site/addons/dl/sqlite-1.0.2.tar.gz",
+      "sha256": "0de3fcc1b2d479090d11e501ee3b691c92765c4f180d4fb3da7725a8aeb2f802",
+      "size": 1749
+    },
+    {
+      "os": "windows",
+      "arch": "x86_64",
+      "url": "https://ara-ai-dev.github.io/ara-site/addons/dl/sqlite-1.0.2.tar.gz",
+      "sha256": "0de3fcc1b2d479090d11e501ee3b691c92765c4f180d4fb3da7725a8aeb2f802",
+      "size": 1749
+    },
+    {
+      "os": "macos",
+      "arch": "x86_64",
+      "url": "https://ara-ai-dev.github.io/ara-site/addons/dl/sqlite-1.0.2.tar.gz",
+      "sha256": "0de3fcc1b2d479090d11e501ee3b691c92765c4f180d4fb3da7725a8aeb2f802",
+      "size": 1749
+    },
+    {
+      "os": "macos",
+      "arch": "aarch64",
+      "url": "https://ara-ai-dev.github.io/ara-site/addons/dl/sqlite-1.0.2.tar.gz",
+      "sha256": "0de3fcc1b2d479090d11e501ee3b691c92765c4f180d4fb3da7725a8aeb2f802",
+      "size": 1749
+    }
+  ],
+  "section": "developer",
+  "sentence": "Opens a SQLite file and answers questions about what is inside it.",
+  "sentence_ar": "يفتح ملف SQLite ويجيب عن أسئلته عن محتواه.",
+  "reads": "The SQLite file you point it at.",
+  "reads_ar": "ملف SQLite الذي تحدده.",
+  "changes": "Can write to the file when asked to.",
+  "changes_ar": "يستطيع الكتابة في الملف عندما يُطلب منه.",
+  "needs_ar": "لا يحتاج حسابًا ولا مفتاحًا، لكنه يحتاج uv.",
+  "tags": [
+    "قاعدة بيانات",
+    "ملف",
+    "استعلام"
+  ],
+  "tags_ar": [
+    "قاعدة بيانات",
+    "ملف",
+    "استعلام"
+  ],
+  "examples": [
+    "ما الجداول في هذا الملف؟",
+    "كم عدد الصفوف في جدول المستخدمين؟"
+  ],
+  "examples_ar": [
+    "ما الجداول في هذا الملف؟",
+    "كم عدد الصفوف في جدول المستخدمين؟"
+  ],
+  "limits": [
+    "One file at a time.",
+    "It does not create a server or connect over the network."
+  ],
+  "limits_ar": [
+    "ملف واحد في المرة.",
+    "لا ينشئ خدمة ولا يتصل عبر الشبكة."
+  ],
+  "needs_account": false,
+  "needs_keys": [],
+  "offline": true,
+  "runner": "uvx",
+  "package": "mcp-server-sqlite==2025.4.25",
+  "args": [
+    "--python",
+    "3.12",
+    "mcp-server-sqlite==2025.4.25",
+    "--db-path",
+    "~/.local/share/ara/ara.db"
+  ],
+  "requires": [
+    "uv"
+  ],
+  "name_ar": "SQLite",
+  "summary_ar": "يستعلم من ملف قاعدة SQLite ويفحصه.",
+  "description_ar": "تستعلم عن ملف قاعدة بيانات SQLite وتفحصه. يحتاج الخادم تثبيت مكتبة البروتوكول معه، لأن أحدث إصدار منها أسقط نداءً ما زال يستخدمه.",
+  "author_ar": "مشروع آرا",
+  "permission_ar": {
+    "read:~": "تقرأ الملفات في مجلدك الرئيسي (~) لأن الحزمة تُثبَّت هناك، ولا شيء خارجه.",
+    "read:/usr": "تقرأ برامج النظام في /usr، ومنها node.",
+    "read:/lib": "تقرأ مكتبات النظام في /lib.",
+    "read:/lib64": "تقرأ مكتبات النظام في /lib64.",
+    "read:/etc": "تقرأ إعدادات النظام في /etc، مثل المنطقة الزمنية.",
+    "read:/proc": "تقرأ معلومات النظام في /proc.",
+    "write:~/.cache": "تكتب في مجلد uv المؤقت ~/.cache، ولا شيء غيره.",
+    "write:~/.local": "تكتب في ~/.local حيث تُثبَّت حزم بايثون، ولا شيء غيره.",
+    "write:/tmp": "تكتب ملفات مؤقتة في /tmp، ولا شيء غيرها.",
+    "net:*": "تستخدم الشبكة للاتصال بما تطلبه. نظام الحصر لا يستطيع تحديد المضيف، فهذا البند يفتح الشبكة كلها.",
+    "cmd:uvx": "تشغّل uvx لتنزيل الحزمة وتشغيلها.",
+    "cmd:uv": "تشغّل uv لإدارة بيئة الحزمة.",
+    "cmd:python3": "تشغّل python3، ولغة الحزمة بايثون."
+  }
+}

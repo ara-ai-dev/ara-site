@@ -1,0 +1,132 @@
+{
+  "id": "playwright",
+  "name": "Browse websites for me",
+  "summary": "Opens a website in a real browser, clicks and types, and tells you what is on the page.",
+  "description": "A real browser the agent drives: open a page, click, type, fill and submit a form, download a file, and read what is on screen, including pages behind a sign-in you do yourself. Needs Node.js 18 or newer with npx on your PATH, and a browser download on first use.",
+  "author": "Ara project",
+  "version": "1.0.3",
+  "homepage": "https://github.com/ara-ai-dev/ara",
+  "license": "MIT",
+  "kind": "tool",
+  "permissions": {
+    "files_read": [
+      "~",
+      "/usr",
+      "/lib",
+      "/lib64",
+      "/etc",
+      "/opt"
+    ],
+    "files_write": [
+      "~/.npm",
+      "~/.cache/ms-playwright",
+      "~/.cache/ms-playwright-mcp",
+      "/tmp"
+    ],
+    "network": [
+      "*"
+    ],
+    "commands": [
+      "npx",
+      "node"
+    ]
+  },
+  "artifacts": [
+    {
+      "os": "linux",
+      "arch": "x86_64",
+      "url": "https://ara-ai-dev.github.io/ara-site/addons/dl/playwright-1.0.2.tar.gz",
+      "sha256": "82077dbb4bcc0a147e2f7db482a04ecffda8899696339227659451e7caab9cad",
+      "size": 1858
+    },
+    {
+      "os": "linux",
+      "arch": "aarch64",
+      "url": "https://ara-ai-dev.github.io/ara-site/addons/dl/playwright-1.0.2.tar.gz",
+      "sha256": "82077dbb4bcc0a147e2f7db482a04ecffda8899696339227659451e7caab9cad",
+      "size": 1858
+    },
+    {
+      "os": "windows",
+      "arch": "x86_64",
+      "url": "https://ara-ai-dev.github.io/ara-site/addons/dl/playwright-1.0.2.tar.gz",
+      "sha256": "82077dbb4bcc0a147e2f7db482a04ecffda8899696339227659451e7caab9cad",
+      "size": 1858
+    },
+    {
+      "os": "macos",
+      "arch": "x86_64",
+      "url": "https://ara-ai-dev.github.io/ara-site/addons/dl/playwright-1.0.2.tar.gz",
+      "sha256": "82077dbb4bcc0a147e2f7db482a04ecffda8899696339227659451e7caab9cad",
+      "size": 1858
+    },
+    {
+      "os": "macos",
+      "arch": "aarch64",
+      "url": "https://ara-ai-dev.github.io/ara-site/addons/dl/playwright-1.0.2.tar.gz",
+      "sha256": "82077dbb4bcc0a147e2f7db482a04ecffda8899696339227659451e7caab9cad",
+      "size": 1858
+    }
+  ],
+  "section": "everyday",
+  "sentence": "Browses a website for you in a real browser: open a page, click, fill a form, read what is on screen.",
+  "sentence_ar": "تتصفّح موقعًا عنك في متصفح حقيقي: تفتح صفحة وتنقر وتملأ نموذجًا وتقرأ ما على الشاشة.",
+  "reads": "Whatever the browser can open, including pages behind a sign-in.",
+  "reads_ar": "كل ما يستطيع المتصفح فتحه، ومنه الصفحات خلف تسجيل الدخول.",
+  "changes": "Clicks, types, submits forms and downloads files.",
+  "changes_ar": "ينقر ويكتب ويرسل النماذج وينزّل الملفات.",
+  "needs_ar": "لا يحتاج حسابًا ولا مفتاحًا، لكنه يحتاج Node.js و npx وتنزيل المتصفح مرة واحدة.",
+  "tags": [
+    "متصفح",
+    "ويب",
+    "نقر"
+  ],
+  "tags_ar": [
+    "متصفح",
+    "ويب",
+    "نقر"
+  ],
+  "examples": [
+    "افتح موقع شركة الكهرباء واقرأ لي قيمة آخر فاتورة",
+    "املأ نموذج الحجز هذا وأرسله"
+  ],
+  "examples_ar": [
+    "افتح موقع شركة الكهرباء واقرأ لي قيمة آخر فاتورة",
+    "املأ نموذج الحجز هذا وأرسله"
+  ],
+  "limits": [
+    "It needs a browser download on first use.",
+    "It drives a visible browser, so it is slower than reading a page directly."
+  ],
+  "limits_ar": [
+    "يحتاج تنزيل متصفح عند أول استخدام.",
+    "يشغّل متصفحًا ظاهرًا، فهو أبطأ من قراءة الصفحة مباشرة."
+  ],
+  "needs_account": false,
+  "needs_keys": [],
+  "offline": false,
+  "runner": "npx",
+  "package": "@playwright/mcp@0.0.88",
+  "args": [
+    "-y",
+    "@playwright/mcp@0.0.88"
+  ],
+  "requires": [
+    "node"
+  ],
+  "name_ar": "تصفّح المواقع عني",
+  "summary_ar": "تفتح موقعًا في متصفح حقيقي، وتنقر وتكتب، وتخبرك بما في الصفحة.",
+  "description_ar": "متصفح حقيقي يقوده الوكيل: يفتح صفحة، وينقر، ويكتب، ويملأ نموذجًا ويرسله، وينزّل ملفًا، ويقرأ ما على الشاشة، ومنه الصفحات خلف تسجيل دخول تسجّله أنت. يحتاج Node.js 18 أو أحدث و npx في PATH، وتنزيل متصفح عند أول استخدام.",
+  "author_ar": "مشروع آرا",
+  "permission_ar": {
+    "read:~": "تقرأ الملفات في مجلدك الرئيسي (~) لأن الحزمة تُثبَّت هناك، ولا شيء خارجه.",
+    "read:/usr": "تقرأ برامج النظام في /usr، ومنها node.",
+    "read:/lib": "تقرأ مكتبات النظام في /lib.",
+    "read:/lib64": "تقرأ مكتبات النظام في /lib64.",
+    "read:/etc": "تقرأ إعدادات النظام في /etc، مثل المنطقة الزمنية.",
+    "write:~/.npm": "تكتب في مجلد npx المؤقت ~/.npm، ولا شيء غيره.",
+    "net:*": "تستخدم الشبكة للاتصال بما تطلبه. نظام الحصر لا يستطيع تحديد المضيف، فهذا البند يفتح الشبكة كلها.",
+    "cmd:npx": "تشغّل npx لتنزيل الحزمة وتشغيلها.",
+    "cmd:node": "تشغّل node، وهو ما تعمل به الحزمة."
+  }
+}

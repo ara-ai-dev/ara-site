@@ -1,0 +1,110 @@
+{
+  "id": "ocr",
+  "name": "Image text",
+  "summary": "Reads the text inside a picture or a scanned page and gives it back as text.",
+  "description": "For the text that exists only as pixels: a photo of a receipt, a scanned page, a screenshot. It reads it with tesseract in Arabic and English by default. This is the opposite of the PDF reader, which takes the text already written inside a PDF; if a page was scanned, this is the one that can read it. Needs Python 3.8 or newer, reachable as `python3` on your PATH.",
+  "author": "Ara project",
+  "version": "1.0.4",
+  "homepage": "https://github.com/ara-ai-dev/ara",
+  "license": "MIT",
+  "kind": "tool",
+  "permissions": {
+    "files_read": [
+      "~"
+    ],
+    "files_write": [
+      "/tmp"
+    ],
+    "network": [],
+    "commands": [
+      "tesseract",
+      "pdftoppm"
+    ]
+  },
+  "artifacts": [
+    {
+      "os": "linux",
+      "arch": "x86_64",
+      "url": "https://ara-ai-dev.github.io/ara-site/addons/dl/ocr-1.0.3.tar.gz",
+      "sha256": "ec117c3d4dfecf45edbf5df4f933ac3d405e03343c76b9872711a6d5b120682f",
+      "size": 7767
+    },
+    {
+      "os": "linux",
+      "arch": "aarch64",
+      "url": "https://ara-ai-dev.github.io/ara-site/addons/dl/ocr-1.0.3.tar.gz",
+      "sha256": "ec117c3d4dfecf45edbf5df4f933ac3d405e03343c76b9872711a6d5b120682f",
+      "size": 7767
+    },
+    {
+      "os": "windows",
+      "arch": "x86_64",
+      "url": "https://ara-ai-dev.github.io/ara-site/addons/dl/ocr-1.0.3.tar.gz",
+      "sha256": "ec117c3d4dfecf45edbf5df4f933ac3d405e03343c76b9872711a6d5b120682f",
+      "size": 7767
+    },
+    {
+      "os": "macos",
+      "arch": "x86_64",
+      "url": "https://ara-ai-dev.github.io/ara-site/addons/dl/ocr-1.0.3.tar.gz",
+      "sha256": "ec117c3d4dfecf45edbf5df4f933ac3d405e03343c76b9872711a6d5b120682f",
+      "size": 7767
+    },
+    {
+      "os": "macos",
+      "arch": "aarch64",
+      "url": "https://ara-ai-dev.github.io/ara-site/addons/dl/ocr-1.0.3.tar.gz",
+      "sha256": "ec117c3d4dfecf45edbf5df4f933ac3d405e03343c76b9872711a6d5b120682f",
+      "size": 7767
+    }
+  ],
+  "section": "everyday",
+  "sentence": "Reads the text in a picture or a scanned page, where there is no text to copy yet.",
+  "sentence_ar": "تقرأ النص في صورة أو صفحة ممسوحة ضوئيًا، حيث لا يوجد نص يمكن نسخه بعد.",
+  "reads": "The image or PDF file you point it at.",
+  "reads_ar": "الصورة أو ملف PDF الذي تحدده.",
+  "changes": "1.0.4: when it reads nothing, it also says which requested language this machine has no data for, instead of leaving the reader to guess.",
+  "changes_ar": "1.0.4: لو مالقاش نص، بقى يقول كمان أنهي لغة مطلوبة الجهاز مفيهاش بيانات، بدل ما يسيب القارئ يخمّن.",
+  "needs_ar": "لا يحتاج حسابًا ولا مفتاحًا، لكنه يحتاج برنامج tesseract مثبتًا على الجهاز.",
+  "tags": [
+    "صور",
+    "نص",
+    "مسح"
+  ],
+  "tags_ar": [
+    "صور",
+    "نص",
+    "مسح"
+  ],
+  "examples": [
+    "اقرأ لي الفاتورة في هذه الصورة",
+    "استخرج نص أول صفحتين من هذا الـ PDF"
+  ],
+  "examples_ar": [
+    "اقرأ لي الفاتورة في هذه الصورة",
+    "استخرج نص أول صفحتين من هذا الـ PDF"
+  ],
+  "limits": [
+    "Handwriting and very low-quality photos read poorly.",
+    "Arabic reading depends heavily on image quality: a clean computer-rendered Arabic line can still be misread.",
+    "It needs tesseract installed; without it the answer names what to install."
+  ],
+  "limits_ar": [
+    "الكتابة اليدوية والصور الرديئة تُقرأ قراءة ضعيفة.",
+    "قراءة العربية تعتمد كثيرًا على جودة الصورة، وقد يخطئ المحرّك حتى في سطر عربي واضح مُنتَج على الحاسوب.",
+    "يحتاج tesseract مثبتًا، وبدونه تسمّي الإجابة ما يجب تثبيته."
+  ],
+  "needs_account": false,
+  "needs_keys": [],
+  "offline": true,
+  "name_ar": "نص من صورة",
+  "summary_ar": "تقرأ النص داخل صورة أو صفحة ممسوحة ضوئيًا وتعطيه نصًا.",
+  "description_ar": "للنص الموجود صورًا فقط: صورة فاتورة، أو صفحة ممسوحة ضوئيًا، أو لقطة شاشة. تقرأه بـ tesseract بالعربية والإنجليزية افتراضيًا. هذا عكس قارئ PDF الذي يأخذ النص المكتوب أصلًا داخل الملف؛ فإن كانت الصفحة ممسوحة ضوئيًا فهذه هي التي تقرأها. تحتاج Python 3.8 أو أحدث باسم `python3` في PATH.",
+  "author_ar": "مشروع آرا",
+  "permission_ar": {
+    "read:~": "تقرأ الصورة أو ملف PDF تحت مجلدك الرئيسي (~). لا تقرأ أي ملف آخر.",
+    "write:/tmp": "تكتب صور الصفحات المؤقتة تحت /tmp، ولا شيء غيرها.",
+    "cmd:tesseract": "تشغّل tesseract لقراءة النص.",
+    "cmd:pdftoppm": "تشغّل pdftoppm لتحويل صفحات PDF إلى صور قبل القراءة."
+  }
+}

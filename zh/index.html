@@ -292,6 +292,16 @@ window.ARA_ROUTES = {"en":{"index":"../","limits":"../limits.html"},"ar":{"index
       <div class="cards two">
         <article class="card">
           <div class="upd-head">
+            <h3 data-i18n="up.0.t">0.4.8 - 被中断的任务从停下的地方继续</h3>
+            <span class="upd-tag" data-i18n="up.0.tag">0.4.8</span>
+          </div>
+          <p data-i18n="up.0.p1">任务会记录它的每一次调用。再次运行时，已经完成的步骤会直接复用结果，不会重跑第二遍，所以中途被打断的工作不会从头开始。</p>
+          <p data-i18n="up.0.p2">子代理请求许可时，卡片会写明是哪个代理、哪次运行、以及问题是在哪一版指令下提出的；你的回答只覆盖那次运行和那版指令。</p>
+          <p data-i18n="up.0.p3">设置里有一张“公开访问”卡片：自动、你给出的地址，或关闭，并显示状态和当前地址。更新检查在提供任何东西之前，先用本构建自带的密钥验证发行清单的签名。</p>
+          <p data-i18n="up.0.p4">记录是持久的，但不是魔法：Ara 能说某一步已完成，却无法保证这台机器之外的效果只发生了一次。</p>
+        </article>
+        <article class="card">
+          <div class="upd-head">
             <h3 data-i18n="up.1.t">0.4.7——Ara 驱动这台机器上已有的浏览器</h3>
             <span class="upd-tag" data-i18n="up.1.tag">0.4.7</span>
           </div>

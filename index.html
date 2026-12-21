@@ -292,6 +292,16 @@ window.ARA_ROUTES = {"en":{"index":"./","limits":"limits.html"},"ar":{"index":"a
       <div class="cards two">
         <article class="card">
           <div class="upd-head">
+            <h3 data-i18n="up.0.t">0.4.8 - a killed task picks up where it stopped</h3>
+            <span class="upd-tag" data-i18n="up.0.tag">0.4.8</span>
+          </div>
+          <p data-i18n="up.0.p1">A task records every call it makes. Run it again and a step it already completed is reused instead of running a second time, so work that was cut off halfway does not start over.</p>
+          <p data-i18n="up.0.p2">When a sub-agent asks for permission, the card names the agent, its run and the instruction revision the question was asked under, and an answer covers that run on those instructions only.</p>
+          <p data-i18n="up.0.p3">Settings has a Public access card: automatic, a URL you give it, or off, with the state and the live address. The update check verifies the release manifest's signature against the key this build carries before it offers anything.</p>
+          <p data-i18n="up.0.p4">The record is durable, not magic: Ara can say a step completed, and it cannot promise that an effect outside this machine happened exactly once.</p>
+        </article>
+        <article class="card">
+          <div class="upd-head">
             <h3 data-i18n="up.1.t">0.4.7 - Ara drives the browser this machine already has</h3>
             <span class="upd-tag" data-i18n="up.1.tag">0.4.7</span>
           </div>

@@ -72,6 +72,10 @@
       "changes": "Installs and removes apps, taps, types and takes screenshots.",
       "changes_ar": "يثبّت التطبيقات ويحذفها، وينقر ويكتب ويلتقط صورًا للشاشة.",
       "needs_ar": "لا يحتاج حسابًا ولا مفتاحًا، لكنه يحتاج adb وسماح التصحيح على الهاتف.",
+      "needs_program": [
+        "adb",
+        "python3"
+      ],
       "tags": [
         "أندرويد",
         "هاتف",
@@ -285,6 +289,11 @@
       "changes": "Nothing: it only reads.",
       "changes_ar": "لا يغيّر شيئًا، يقرأ فقط.",
       "needs_ar": "لا يحتاج حسابًا ولا مفتاحًا، لكنه يحتاج محرّك تفريغ مثبتًا على الجهاز.",
+      "needs_program": [
+        "whisper|whisper-cli|whisper-cpp|main",
+        "ffmpeg",
+        "python3"
+      ],
       "tags": [
         "صوت",
         "تفريغ",
@@ -405,6 +414,11 @@
       "changes": "Creates, edits, moves and deletes files in that folder.",
       "changes_ar": "ينشئ الملفات ويعدّلها وينقلها ويحذفها في ذلك المجلد.",
       "needs_ar": "لا يحتاج حسابًا ولا مفتاحًا. المجلد يُقرأ من ARA_FILESYSTEM_PATH، والأصل مجلدك الرئيسي.",
+      "needs_program": [
+        "node",
+        "npx",
+        "python3"
+      ],
       "tags": [
         "ملفات",
         "قراءة",
@@ -539,6 +553,11 @@
       "changes": "1.0.3: the entry now says what the package is - its own main.py run by python3 - instead of naming a server it does not start, and it declares the repository setting it needs.",
       "changes_ar": "1.0.3: البند بقى يقول الحقيقة عن الحزمة - main.py بتاعها بيتشغّل بـpython3 - بدل ما يسمّي سيرفر مش بيشغّله، وبيعلن إعداد المستودع اللي محتاجه.",
       "needs_ar": "يحتاج مسار مستودع git في إعداد ARA_GIT_REPO، وإن لم يكن مستودعًا قالت الإضافة ذلك ولم تُنشئ واحدًا.",
+      "needs_program": [
+        "uv",
+        "uvx",
+        "python3"
+      ],
       "tags": [
         "git",
         "تاريخ",
@@ -673,6 +692,10 @@
       "changes": "Creates issues, comments, branches and pull requests.",
       "changes_ar": "ينشئ القضايا والتعليقات والفروع وطلبات الدمج.",
       "needs_ar": "يحتاج حساب GitHub ورمز وصول شخصيًا تحدد صلاحياته.",
+      "needs_program": [
+        "node",
+        "npx"
+      ],
       "tags": [
         "GitHub",
         "قضايا",
@@ -902,6 +925,9 @@
       "changes": "Writes new image files where you ask.",
       "changes_ar": "تكتب ملفات صور جديدة حيث تطلب.",
       "needs_ar": "لا تحتاج حسابًا ولا مفتاحًا، لكنها تحتاج Pillow أو ImageMagick.",
+      "needs_program": [
+        "magick|convert|python3"
+      ],
       "tags": [
         "صور",
         "مقاس",
@@ -1017,6 +1043,10 @@
       "changes": "Creates pages and appends content.",
       "changes_ar": "ينشئ الصفحات ويضيف محتوى.",
       "needs_ar": "يحتاج حساب Notion وتكاملًا داخليًا يعطي رمز وصول، وصفحات مشتركة معه.",
+      "needs_program": [
+        "node",
+        "npx"
+      ],
       "tags": [
         "ملاحظات",
         "صفحات",
@@ -1145,6 +1175,10 @@
       "changes": "1.0.4: when it reads nothing, it also says which requested language this machine has no data for, instead of leaving the reader to guess.",
       "changes_ar": "1.0.4: لو مالقاش نص، بقى يقول كمان أنهي لغة مطلوبة الجهاز مفيهاش بيانات، بدل ما يسيب القارئ يخمّن.",
       "needs_ar": "لا يحتاج حسابًا ولا مفتاحًا، لكنه يحتاج برنامج tesseract مثبتًا على الجهاز.",
+      "needs_program": [
+        "tesseract",
+        "pdftoppm"
+      ],
       "tags": [
         "صور",
         "نص",
@@ -1357,6 +1391,10 @@
       "changes": "Nothing: it only reads.",
       "changes_ar": "لا يغيّر شيئًا، يقرأ فقط.",
       "needs_ar": "لا يحتاج حسابًا ولا مفتاحًا.",
+      "needs_program": [
+        "pdftotext",
+        "python3"
+      ],
       "tags": [
         "PDF",
         "نص",
@@ -1474,6 +1512,10 @@
       "changes": "Clicks, types, submits forms and downloads files.",
       "changes_ar": "ينقر ويكتب ويرسل النماذج وينزّل الملفات.",
       "needs_ar": "لا يحتاج حسابًا ولا مفتاحًا، لكنه يحتاج Node.js و npx وتنزيل المتصفح مرة واحدة.",
+      "needs_program": [
+        "node",
+        "npx"
+      ],
       "tags": [
         "متصفح",
         "ويب",
@@ -1603,6 +1645,10 @@
       "changes": "Reads only by default; writing needs a connection the server is allowed to write with.",
       "changes_ar": "يقرأ فقط افتراضيًا، والكتابة تحتاج اتصالًا مسموحًا له بالكتابة.",
       "needs_ar": "لا يحتاج حسابًا، بل نص اتصال قاعدة بيانات تعمل على جهازك أو على شبكتك.",
+      "needs_program": [
+        "node",
+        "npx"
+      ],
       "tags": [
         "قاعدة بيانات",
         "استعلام",
@@ -1740,6 +1786,11 @@
       "changes": "Can write to the file when asked to.",
       "changes_ar": "يستطيع الكتابة في الملف عندما يُطلب منه.",
       "needs_ar": "لا يحتاج حسابًا ولا مفتاحًا، لكنه يحتاج uv.",
+      "needs_program": [
+        "uv",
+        "uvx",
+        "python3"
+      ],
       "tags": [
         "قاعدة بيانات",
         "ملف",
@@ -1869,6 +1920,10 @@
       "changes": "Anything the command changes on the server.",
       "changes_ar": "كل ما يغيّره الأمر على الخادم.",
       "needs_ar": "لا يحتاج حسابًا، بل مضيفًا في ~/.ssh/config ومفتاحًا يعمل.",
+      "needs_program": [
+        "ssh",
+        "python3"
+      ],
       "tags": [
         "خادم",
         "أوامر",
@@ -2080,6 +2135,10 @@
       "changes": "Whatever the command changes: files, services, anything it can reach.",
       "changes_ar": "كل ما يغيّره الأمر: ملفات وخدمات وكل ما يصله.",
       "needs_ar": "لا تحتاج حسابًا ولا مفتاحًا.",
+      "needs_program": [
+        "sh",
+        "python3"
+      ],
       "tags": [
         "أوامر",
         "صدفة",
@@ -2194,6 +2253,10 @@
       "changes": "Nothing: it only reads.",
       "changes_ar": "لا يغيّر شيئًا، يقرأ فقط.",
       "needs_ar": "لا يحتاج حسابًا ولا مفتاحًا.",
+      "needs_program": [
+        "node",
+        "npx"
+      ],
       "tags": [
         "فيديو",
         "نص",

@@ -100,7 +100,7 @@
     $$("[data-build-identity]").forEach(function (el) { el.hidden = !identity; });
     $$("[data-version-line]").forEach(function (el) { el.textContent = identity; });
 
-    ["linux", "windows"].forEach(function (plat) {
+    ["linux", "windows", "android"].forEach(function (plat) {
       var a = (D.assets || {})[plat] || {};
       $$('[data-asset-name="' + plat + '"]').forEach(function (el) {
         el.textContent = a.name || "";
@@ -457,10 +457,10 @@
     if (!row) return;
     row.textContent = "";
 
-    /* No android for 0.4.5: that build closes on launch, so it is not on this
-       row at all. A disabled card would read as "coming soon"; the phone build
-       comes back with 0.4.6. */
-    var order = ["linux", "macos", "windows"];
+    /* Four files: the desktop pair, a macOS slot that stays empty until a Mac
+       build exists, and the phone build, which says on its own card that it has
+       not been run on a phone. */
+    var order = ["linux", "macos", "windows", "android"];
     var live = D.published === true && !!D.releaseBase;
 
     order.forEach(function (plat) {
@@ -590,7 +590,7 @@
       lead.className = "dl-prev-lead";
       lead.textContent = t("dl.previous").replace("{prev}", prev.version);
       pbox.appendChild(lead);
-      ["linux", "windows"].forEach(function (plat) {
+      ["linux", "windows", "android"].forEach(function (plat) {
         var a = prev.assets[plat];
         if (!a || !a.name) return;
         var line = document.createElement("p");

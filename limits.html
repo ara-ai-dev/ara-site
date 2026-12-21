@@ -189,7 +189,15 @@ window.ARA_ROUTES = {"en":{"index":"./","limits":"limits.html"},"ar":{"index":"a
         <p class="dl-wait" data-asset-wait="windows" data-i18n="dl.wait">This file is not published yet. It goes here, with its checksum, when it is.</p>
         <div class="code small" data-code="win-verify"></div>
         <div class="code small" data-code="win-run"></div>
-        <p class="hint warn" data-i18n="dl.winwarn">Not run on Windows: this zip is cross-compiled on Linux with mingw-w64, and that binary has never been executed, on Windows or under Wine. The icon is inside the exe and the version string is in the binary; that is all this file proves. Earlier builds (0.1.32, 0.1.37, 0.1.40) were run under Wine when they were made, and Wine is not Windows.</p>
+        <p class="hint warn" data-i18n="dl.winwarn">Not run on Windows: this zip is cross-compiled on Linux with mingw-w64, and that binary has never been executed, on Windows or under Wine. The icon is inside the exe and the version string is in the binary; that is all this file proves. Earlier builds were run under Wine when they were made, and Wine is not Windows.</p>
+      </article>
+
+      <article class="card dl-card">
+        <h3 data-i18n="dl.android">Android · arm64</h3>
+        <p class="file"><code class="mono" dir="ltr" data-asset-name="android"></code></p>
+        <span data-asset-slot="android"></span>
+        <p class="dl-wait" data-asset-wait="android" data-i18n="dl.wait">This file is not published yet. It goes here, with its checksum, when it is.</p>
+        <p class="hint warn" data-i18n="dl.androidwarn">Built and signed, and never run on a phone: nothing about it on a real device is verified. arm64 only, 11.3 MB, no model included. The phone interface is its own page, in nine languages, and it is not the desktop app.</p>
       </article>
     </div>
     <p class="note" data-i18n="dl.note">Every release is built from the same source and published as a plain file, not an installer. No build step, no package manager, nothing added to your system.</p>

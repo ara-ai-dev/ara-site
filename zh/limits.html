@@ -189,7 +189,15 @@ window.ARA_ROUTES = {"en":{"index":"../","limits":"../limits.html"},"ar":{"index
         <p class="dl-wait" data-asset-wait="windows" data-i18n="dl.wait">此文件尚未发布。发布后会连同校验和显示在这里。</p>
         <div class="code small" data-code="win-verify"></div>
         <div class="code small" data-code="win-run"></div>
-        <p class="hint warn" data-i18n="dl.winwarn">没有在 Windows 上运行过：这个压缩包是在 Linux 上用 mingw-w64 交叉编译的，那个二进制文件从未被执行过，无论在 Windows 上还是在 Wine 下。图标在 exe 里，版本字符串在二进制文件里，这就是这个文件能证明的全部。更早的构建（0.1.32、0.1.37、0.1.40）在制作时在 Wine 下运行过，而 Wine 不是 Windows。</p>
+        <p class="hint warn" data-i18n="dl.winwarn">没有在 Windows 上运行过：这个压缩包是在 Linux 上用 mingw-w64 交叉编译的，那个二进制文件从未被执行过，无论在 Windows 上还是在 Wine 下。图标在 exe 里，版本字符串在二进制文件里，这就是这个文件能证明的全部。更早的构建在制作时在 Wine 下运行过，而 Wine 不是 Windows。</p>
+      </article>
+
+      <article class="card dl-card">
+        <h3 data-i18n="dl.android">Android · arm64</h3>
+        <p class="file"><code class="mono" dir="ltr" data-asset-name="android"></code></p>
+        <span data-asset-slot="android"></span>
+        <p class="dl-wait" data-asset-wait="android" data-i18n="dl.wait">此文件尚未发布。发布后会连同校验和显示在这里。</p>
+        <p class="hint warn" data-i18n="dl.androidwarn">已构建并签名，但从未在手机上运行过：它在真实设备上的任何表现都未经验证。仅支持 arm64，11.3 MB，不含模型。手机界面是它自己的页面，有九种语言，不是桌面应用。</p>
       </article>
     </div>
     <p class="note" data-i18n="dl.note">每个版本都由同一份源码构建，作为单个文件发布，而不是安装程序。没有构建步骤，没有包管理器，不会向你的系统添加任何东西。</p>

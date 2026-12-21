@@ -111,15 +111,29 @@ window.ARA = {
       sha256: "51834b758c1774a7e617262085ad1acdfb2e4ccaab2ab48d36dc989341db2606",
       sumFile: true,
       note: "dl.winwarn"
+    },
+    android: {
+      /* the phone build is its own version line: it carries a later core than
+         the desktop files beside it, and the release job names it separately.
+         Read every value off the file in dl/ and the manifest entry for it. */
+      name: "ara-v0.4.13-core-android-arm64.apk",
+      version: "0.4.13-core",
+      arch: "arm64",
+      format: "APK",
+      proven: false,       // built and signed here, never run on a phone
+      size: 11877777,
+      sha256: "b560dc8e8d9212ddcc2dcff637880355a0d03285319efd13048440b0cfa73870",
+      sumFile: true,
+      note: "dl.androidwarn",
+      untestedKey: "dl.untestedandroid"
     }
   },
 
 
-  /* No phone build on this page for 0.4.5. The pair that was published closes
-     on launch on the one phone that installed it, so it is off the manifest and
-     off this row: a disabled button reading "not yet" would promise a fix in
-     the same release. The entries come back with 0.4.7, which carries the
-     guards, the atomic writes and the service fix that were missing here. */
+  /* The phone build is back, on its own version line: the 0.4.5 pair was
+     withdrawn because it closed on launch, and this one is the first since
+     then. It is offered with the line that says it has not been run on a
+     phone, because that is true. */
   // The way back: exactly one previous release stays on this page, with both
   // its files and their hashes. It moves with each release: when 0.1.8 ships,
   // this becomes 0.1.7. Read every value off the file that is in dl/.

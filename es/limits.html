@@ -189,7 +189,15 @@ window.ARA_ROUTES = {"en":{"index":"../","limits":"../limits.html"},"ar":{"index
         <p class="dl-wait" data-asset-wait="windows" data-i18n="dl.wait">Este archivo aún no se ha publicado. Aparecerá aquí, con su suma, cuando salga.</p>
         <div class="code small" data-code="win-verify"></div>
         <div class="code small" data-code="win-run"></div>
-        <p class="hint warn" data-i18n="dl.winwarn">No se ha ejecutado en Windows: este zip se compila de forma cruzada en Linux con mingw-w64 y ese binario nunca se ha ejecutado, ni en Windows ni con Wine. El icono está dentro del exe y la cadena de versión está en el binario; eso es todo lo que prueba este archivo. Compilaciones anteriores (0.1.32, 0.1.37, 0.1.40) se ejecutaron con Wine cuando se hicieron, y Wine no es Windows.</p>
+        <p class="hint warn" data-i18n="dl.winwarn">No se ha ejecutado en Windows: este zip se compila de forma cruzada en Linux con mingw-w64 y ese binario nunca se ha ejecutado, ni en Windows ni con Wine. El icono está dentro del exe y la cadena de versión está en el binario; eso es todo lo que prueba este archivo. Compilaciones anteriores se ejecutaron con Wine cuando se hicieron, y Wine no es Windows.</p>
+      </article>
+
+      <article class="card dl-card">
+        <h3 data-i18n="dl.android">Android · arm64</h3>
+        <p class="file"><code class="mono" dir="ltr" data-asset-name="android"></code></p>
+        <span data-asset-slot="android"></span>
+        <p class="dl-wait" data-asset-wait="android" data-i18n="dl.wait">Este archivo aún no se ha publicado. Aparecerá aquí, con su suma, cuando salga.</p>
+        <p class="hint warn" data-i18n="dl.androidwarn">Compilado y firmado, y nunca ejecutado en un teléfono: nada sobre él en un dispositivo real está verificado. Solo arm64, 11,3 MB, sin modelo incluido. La interfaz del teléfono es su propia página, en nueve idiomas, y no es la aplicación de escritorio.</p>
       </article>
     </div>
     <p class="note" data-i18n="dl.note">Cada versión se compila desde el mismo código y se publica como un archivo suelto, no como instalador. Sin paso de compilación, sin gestor de paquetes, nada añadido a tu sistema.</p>

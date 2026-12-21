@@ -18,6 +18,14 @@ root = pathlib.Path(__file__).resolve().parent.parent
 data = (root / "assets/data.js").read_text(encoding="utf-8")
 i18n = (root / "assets/i18n.js").read_text(encoding="utf-8")
 
+# The platform blocks, read once: a platform may name its own version, and its
+# file name carries that version rather than the page's global one.
+assets_block = data[data.index("assets: {"):][len("assets: {"):]
+assets_block = assets_block[: assets_block.index("\n  },")]
+platform_versions = set()
+for _m in re.finditer(r'name:\s*"(ara-v(\d+\.\d+\.\d+)[^"]*)"', assets_block):
+    platform_versions.add(_m.group(2))
+
 problems = []
 
 
@@ -64,14 +72,19 @@ if name:
 # No other version may survive anywhere the page reads from: a stale string in
 # one of the six languages is as wrong as a stale file.
 if version:
-    other = {v for v in re.findall(r"\bv(\d+\.\d+\.\d+)\b", i18n) if v != version}
+    # The release notes name past versions on purpose; a note is history, not a
+    # stale current version. Everything else the page says is scanned.
+    scanned = i18n
+    for m in re.finditer(r'"(up\.\d+\.(?:t|tag))":\s*"((?:[^"\\]|\\.)*)"', i18n):
+        scanned = scanned.replace(m.group(2), "")
+    other = {v for v in re.findall(r"\bv(\d+\.\d+\.\d+)\b", scanned) if v != version}
     if other:
         problems.append(f"i18n.js still names {sorted(other)} while data.js says {version}")
     # A version with no "v" in front is just as stale and just as visible: the
     # release tag on the Updates card is written that way, and it sat at the
     # previous version through a whole cut because this check only looked for
     # "vX.Y.Z".
-    bare = {v for v in re.findall(r"\b(\d+\.\d+\.\d+)\b", i18n) if v != version}
+    bare = {v for v in re.findall(r"\b(\d+\.\d+\.\d+)\b", scanned) if v != version}
     if bare:
         problems.append(f"i18n.js names {sorted(bare)} without a v, while data.js says {version}")
     if i18n.count("v" + version) < 6:
@@ -79,7 +92,7 @@ if version:
     # The page keeps exactly one previous release as the way back, so the
     # previous version's file names are allowed and every other one is stale.
     prev_version = one(r'previous:\s*\{\s*version:\s*"([^"]+)"', "previous version")
-    allowed = {version, prev_version} - {""}
+    allowed = ({version, prev_version} | platform_versions) - {""}
     stale = {n for n in re.findall(r"ara-v(\d+\.\d+\.\d+)-", data) if n not in allowed}
     if stale:
         problems.append(f"data.js still names a file for {sorted(stale)}")
@@ -162,6 +175,14 @@ else:
                 "dl/manifest.json names no key_id, so an installed Ara cannot tell which key signed "
                 "it; .github/check-release-signatures.py is what proves the key_id matches the key"
             )
+        offered = set()
+        plat_version = {}
+        for plat, body in re.findall(r"(\w+):\s*\{(.*?)\n    \}", assets_block, re.S):
+            m3 = re.search(r'name:\s*"([^"]*)"', body)
+            if m3 and m3.group(1):
+                offered.add(plat)
+                mv = re.search(r'version:\s*"([^"]+)"', body)
+                plat_version[plat] = mv.group(1) if mv else version
         seen = set()
         for a in manifest.get("artifacts") or []:
             fields = ["version", "os", "arch", "url", "sha256", "bytes", "packaging", "min_from"]
@@ -169,9 +190,10 @@ else:
                 problems.append(f"dl/manifest.json artifact has keys {list(a.keys())}, expected {fields}")
                 continue
             seen.add(a["os"])
-            if version and a["version"] != version:
+            want = plat_version.get(a["os"], version)
+            if want and a["version"] != want:
                 problems.append(
-                    f"dl/manifest.json describes {a['version']} while data.js says {version}"
+                    f"dl/manifest.json describes {a['version']} while data.js says {want} for {a['os']}"
                 )
             if not a["url"].startswith("https://ara-ai-dev.github.io/ara-site/dl/"):
                 problems.append(f"dl/manifest.json points at {a['url']}, which is not the download host")
@@ -192,13 +214,6 @@ else:
         # the manifest must not describe a platform the page has stopped
         # offering. A fixed list of platforms would do neither: 0.1.21 ships no
         # Windows file, because the machine it was built on has no mingw linker.
-        assets_block = data[data.index("assets: {"):][len("assets: {"):]
-        assets_block = assets_block[: assets_block.index("\n  },")]
-        offered = set()
-        for plat, body in re.findall(r"(\w+):\s*\{(.*?)\n    \}", assets_block, re.S):
-            m3 = re.search(r'name:\s*"([^"]*)"', body)
-            if m3 and m3.group(1):
-                offered.add(plat)
         for want in sorted(offered):
             if want not in seen:
                 problems.append(f"data.js offers a {want} download, dl/manifest.json does not describe it")

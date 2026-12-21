@@ -42,8 +42,11 @@ PLATFORMS = [
     # its own: the phone build is its own line, versioned by the app, and a
     # manifest that called it 0.4.0 would be describing a file that does not exist.
     ("linux", "x86_64", "tar.gz", "linux-x86_64.tar.gz", None),
-    ("windows", "x86_64", "zip", "windows-x86_64.zip", None),
-    ("android", "arm64", "apk", "android-arm64.apk", "0.4.13-core"),
+    # 0.4.8 shipped a linux file only: this machine has no mingw linker, so the
+    # windows row still names the last one that exists. Pinned rather than typed
+    # into the manifest by hand, so its size and hash are still read off the file.
+    ("windows", "x86_64", "zip", "windows-x86_64.zip", "0.4.7"),
+    ("android", "arm64", "apk", "android-arm64.apk", "0.4.14-core"),
 ]
 
 TOP_KEYS = ["schema", "channel", "generated_at", "key_id", "artifacts"]

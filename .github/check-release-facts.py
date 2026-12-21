@@ -77,14 +77,18 @@ if version:
     scanned = i18n
     for m in re.finditer(r'"(up\.\d+\.(?:t|tag))":\s*"((?:[^"\\]|\\.)*)"', i18n):
         scanned = scanned.replace(m.group(2), "")
-    other = {v for v in re.findall(r"\bv(\d+\.\d+\.\d+)\b", scanned) if v != version}
+    named = {version}
+    _prev = re.search(r'previous:\s*\{\s*version:\s*"([^"]+)"', data)
+    if _prev:
+        named.add(_prev.group(1))
+    other = {v for v in re.findall(r"\bv(\d+\.\d+\.\d+)\b", scanned) if v not in named}
     if other:
         problems.append(f"i18n.js still names {sorted(other)} while data.js says {version}")
     # A version with no "v" in front is just as stale and just as visible: the
     # release tag on the Updates card is written that way, and it sat at the
     # previous version through a whole cut because this check only looked for
     # "vX.Y.Z".
-    bare = {v for v in re.findall(r"\b(\d+\.\d+\.\d+)\b", scanned) if v != version}
+    bare = {v for v in re.findall(r"\b(\d+\.\d+\.\d+)\b", scanned) if v not in named}
     if bare:
         problems.append(f"i18n.js names {sorted(bare)} without a v, while data.js says {version}")
     if i18n.count("v" + version) < 6:

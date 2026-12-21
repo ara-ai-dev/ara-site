@@ -263,7 +263,7 @@ window.ARA_ROUTES = {"en":{"index":"../","limits":"../limits.html"},"ar":{"index
     <div class="wrap">
       <div class="sec-head"><h2 class="label sc" data-i18n="dl.label">下载</h2></div>
       <p class="dl-state" data-i18n="dl.state">v0.4.7 已发布。Linux 和 Windows 文件已就绪；macOS 文件尚未发布。</p>
-      <p class="dl-what" data-i18n="dl.what">Ara 可以在本机运行模型，并在本地保存审计日志。设置、更新检查和网络工具可能会使用网络。</p>
+      <p class="dl-what" data-i18n="dl.what">它在你自己的机器上运行，审计日志保存在你的磁盘上。不包含模型。网络用于下载模型或运行时、检查更新、访问你配置的提供方，以及读取你允许的网页。</p>
       <p class="dl-what" data-i18n="dl.install">安装程序仅适用于 Linux x86_64。它在解开任何东西之前先用已发布的校验和核对文件，安装到 <bdi dir="ltr">~/.local</bdi>，需要时打印 PATH 那一行。首次运行不问任何技术问题：它读取机器，说出合适的那个模型及其大小和需要几分钟，你按下按钮它就安装。</p>
       <p class="dl-made" data-i18n="dl.made">本版本在开发机上构建和验证，而不是由 CI 流水线完成，因为流水线卡在项目账号上。替代的检查是：在本地运行完整测试套件，测量这台机器的内存带宽并据此打印上限，用稠密模型和混合专家文件运行可执行文件，以及把本文件从本页下载回来、比对哈希、解包并再次运行。</p>
       <div class="dl-warn" data-i18n="dl.smartscreen">首次运行时 Windows 会警告你：这个构建没有代码签名，所以会出现一个标题为 “Windows protected your PC” 的蓝色框，下面还有一行。先点 More info，再点 Run anyway。如果系统不是英文，同样的警告会以你的语言出现。不想只听我们一面之词的话，运行前先校验文件：<div class="dl-cmd"><code>Get-FileHash .\ara-v0.4.7-windows-x86_64.zip -Algorithm SHA256</code></div> 会打印它的哈希，应当与本页公布的 sha256 一致。<div class="dl-warn-quote" dir="ltr">Windows protected your PC<br>Microsoft Defender SmartScreen prevented an unrecognized app from starting</div></div>
@@ -292,10 +292,21 @@ window.ARA_ROUTES = {"en":{"index":"../","limits":"../limits.html"},"ar":{"index
       <div class="cards two">
         <article class="card">
           <div class="upd-head">
+            <h3 data-i18n="up.1.t">0.4.7——Ara 驱动这台机器上已有的浏览器</h3>
+            <span class="upd-tag" data-i18n="up.1.tag">0.4.7</span>
+          </div>
+          <p data-i18n="up.1.p1">Ara 现在可以在这台电脑上已有的 Chrome 或 Edge 中打开页面、读取、点击、输入、截图，并等待某个内容出现。六个新工具，以及设置里的“浏览器”卡片。</p>
+          <p data-i18n="up.1.p2">它是独立的权限类别，带按站点规则：每个站点在自己的行上被允许、询问或拒绝；在安全模式下，范围之外的一切在建立连接之前就被拒绝。</p>
+          <p data-i18n="up.1.p3">浏览器截取的画面会以真正的图片出现在对话里。</p>
+          <p data-i18n="up.1.p4">仅限桌面端；手机版本没有。这个版本还带上了今天的修正：回忆不再引用正在提问的这段对话，命令没有的词现在是错误而不是配置文件表格，帮助不再列出已移除的命令，商店里的服务会说明它是在 ARA Connect 中关联，而不是声称这台电脑没有对应的构建，被拒绝的密钥也不再给出两句互相矛盾的话。</p>
+        </article>
+
+        <article class="card">
+          <div class="upd-head">
             <h3 data-i18n="up.2.t">0.4.5——页面说的是真的</h3>
             <span class="upd-tag" data-i18n="up.2.tag">0.4.5</span>
           </div>
-          <p data-i18n="up.2.p1">桌面端的界面有英语、阿拉伯语和西班牙语，在设置中选择，选择会保留。手机端为九种语言。</p>
+          <p data-i18n="up.2.p1">桌面端的界面有六种语言：英语、阿拉伯语、西班牙语、土耳其语、中文和俄语，在设置中选择，选择会保留。手机端为九种语言。</p>
           <p data-i18n="up.2.p2">主页上关于提供方的说明现在写明真正会发送出去的内容：Ara 记住的关于你的事、项目文件、为回答这个问题而取自以往对话的片段、已安装技能的清单，以及工具读到的任何内容。你的权限和决策记录留在这台机器上。这是对产品先前说法的一处更正，不是措辞调整。</p>
           <p data-i18n="up.2.p3">技能一行现在显示“开”或“关”，而不是“运行中”，并显示它读取的文件，而不是提供一个只会失败的“检查”按钮。移除技能不再声称停止了某个进程。连接表单显示预设自己的测试路径，所以测试一个正常工作的 Ollama 不再失败。权限只在一个地方说一件事。</p>
           <p data-i18n="up.2.p4">桌面端与手机端来自同一个内核提交：6e1399f。</p>
@@ -317,16 +328,6 @@ window.ARA_ROUTES = {"en":{"index":"../","limits":"../limits.html"},"ar":{"index
           <p data-i18n="up.4.p1">Ara 没有做某件事时，现在会在对话里说出来。被拒绝的工具调用过去只以一句友好的回答收尾；现在拒绝是这一轮里的一行字，你因此知道你要的事被挡住了，而不是以为它已经发生。</p>
           <p data-i18n="up.4.p2">首次运行现在会在那些过去被告知无法运行模型的机器上下载一个模型。</p>
           <p data-i18n="up.4.p3">阿拉伯语界面里不再夹着英文，发布构建也拒绝从没有人检查过的代码树开始。</p>
-        </article>
-        <article class="card">
-          <div class="upd-head">
-            <h3 data-i18n="up.4.t">0.4.2：看得见的拒绝</h3>
-            <span class="upd-tag pending" data-i18n="up.4.tag">0.4.2</span>
-          </div>
-          <p data-i18n="up.4.p1">Ara 没有做某件事时，现在会在对话里说出来。被拒绝的工具调用过去只以一句友好的回答收尾；现在拒绝是这一轮里的一行字，你因此知道你要的事被挡住了，而不是以为它已经发生。</p>
-          <p data-i18n="up.4.p2">首次运行现在会在那些过去被告知无法运行模型的机器上下载一个模型。</p>
-          <p data-i18n="up.4.p3">阿拉伯语界面里不再夹着英文，发布构建也拒绝从没有人检查过的代码树开始。</p>
-          <p data-i18n="up.4.p4">This work is in design. It is not in the download.</p>
         </article>
       </div>
     </div>

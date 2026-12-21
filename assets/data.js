@@ -20,7 +20,7 @@ window.ARA = {
   // Empty until the release job has produced the file. Fill both from that
   // artifact's own `ara version` output and from nothing else.
   // Both read off the published file itself: `tar xzf`, then `./ara version`.
-  commit: "c8bd396a5c4b",
+  commit: "ab77dd965df2",
   versionLine: "ara 0.4.7 (ab77dd965df2)",
 
   // Where the published files live: a plain file host, no account needed.

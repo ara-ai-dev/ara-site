@@ -163,7 +163,7 @@ window.ARA_ROUTES = {"en":{"index":"../","limits":"../limits.html"},"ar":{"index
     <div class="cards">
       <article class="card">
         <h3 data-i18n="data.localh">Bugün indirebileceğiniz derleme</h3>
-        <p data-i18n="data.localp">Ara modeli cihazınızda çalıştırabilir ve denetim kaydını yerel olarak tutar. Kurulum, güncelleme kontrolleri ve ağ araçları ağ bağlantısı kullanabilir.</p>
+        <p data-i18n="data.localp">Makinenizde çalışır ve denetim kaydını diskinizde tutar. İçinde model yok. Ağ; bir modeli veya çalışma ortamını indirmek, güncellemeleri denetlemek, yapılandırdığınız bir sağlayıcıya ulaşmak ve izin verdiğiniz bir sayfayı okumak için kullanılır.</p>
       </article>
     </div>
     <p class="note" data-i18n="data.pagep">Bu sayfanın kendisi: analitik yok, çerez yok, üçüncü tarafa istek yok.</p>
@@ -179,7 +179,7 @@ window.ARA_ROUTES = {"en":{"index":"../","limits":"../limits.html"},"ar":{"index
         <p class="dl-wait" data-asset-wait="linux" data-i18n="dl.wait">Bu dosya henüz yayımlanmadı. Yayımlandığında özetiyle birlikte burada olacak.</p>
         <div class="code small" data-code="linux-verify"></div>
         <div class="code small" data-code="linux-run"></div>
-        <p class="hint" data-i18n="dl.linuxnote">Bir .tar.gz: içinde tek dosya, ara. ELF 64-bit x86-64.</p>
+        <p class="hint" data-i18n="dl.linuxnote">Bir .tar.gz: ara ikilisi ve bir README. ELF 64-bit x86-64.</p>
       </article>
 
       <article class="card dl-card">
@@ -189,7 +189,7 @@ window.ARA_ROUTES = {"en":{"index":"../","limits":"../limits.html"},"ar":{"index
         <p class="dl-wait" data-asset-wait="windows" data-i18n="dl.wait">Bu dosya henüz yayımlanmadı. Yayımlandığında özetiyle birlikte burada olacak.</p>
         <div class="code small" data-code="win-verify"></div>
         <div class="code small" data-code="win-run"></div>
-        <p class="hint warn" data-i18n="dl.winwarn">Gerçek Windows'ta çalıştırıldı: bu sürüm hattının Windows derlemesi, MSVC araç zinciriyle bir GitHub Actions windows-latest çalıştırıcısında iki kez denendi - bir model indirildi, sunucu başlatıldı ve gerçek bir tur 95,2 sn'de, sonra 57,1 sn'de yanıtlandı; denetim zinciri imzalı bir kontrol noktasına karşı doğrulandı. Ancak bu çalıştırmalar 6df3546 ve 9f98e5b ağaçlarında yapıldı, bu zip'teki commit'te değil: indirdiğiniz dosya Linux'ta mingw-w64 ile çapraz derlendi ve tam olarak bu ikili Windows'ta çalıştırılmadı.</p>
+        <p class="hint warn" data-i18n="dl.winwarn">Windows'ta çalıştırılmadı: bu zip, Linux'ta mingw-w64 ile çapraz derleniyor ve o ikili hiç çalıştırılmadı; ne Windows'ta ne de Wine altında. Simge exe'nin içinde, sürüm dizesi ikilinin içinde; bu dosyanın kanıtladığı tek şey bu. Daha eski derlemeler (0.1.32, 0.1.37, 0.1.40) yapıldıkları sırada Wine altında çalıştırıldı, ve Wine Windows değildir.</p>
       </article>
     </div>
     <p class="note" data-i18n="dl.note">Her sürüm aynı kaynaktan derlenir ve kurulum programı değil, düz bir dosya olarak yayımlanır. Derleme adımı yok, paket yöneticisi yok, sisteminize eklenen bir şey yok.</p>

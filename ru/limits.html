@@ -163,7 +163,7 @@ window.ARA_ROUTES = {"en":{"index":"../","limits":"../limits.html"},"ar":{"index
     <div class="cards">
       <article class="card">
         <h3 data-i18n="data.localh">Сборка, которую можно скачать сегодня</h3>
-        <p data-i18n="data.localp">Ara может запускать модель на вашем компьютере и хранит журнал аудита локально. Настройка, проверка обновлений и сетевые инструменты могут использовать сеть.</p>
+        <p data-i18n="data.localp">Работает на вашей машине и хранит журнал аудита на вашем диске. Модель не входит в поставку. Сеть используется, чтобы скачать модель или среду выполнения, проверить обновления, обратиться к настроенному вами провайдеру и прочитать страницу, которую вы разрешили.</p>
       </article>
     </div>
     <p class="note" data-i18n="data.pagep">Сама эта страница: без аналитики, без cookie, без запросов к третьим сторонам.</p>
@@ -179,7 +179,7 @@ window.ARA_ROUTES = {"en":{"index":"../","limits":"../limits.html"},"ar":{"index
         <p class="dl-wait" data-asset-wait="linux" data-i18n="dl.wait">Этот файл ещё не опубликован. Он появится здесь вместе с контрольной суммой, когда выйдет.</p>
         <div class="code small" data-code="linux-verify"></div>
         <div class="code small" data-code="linux-run"></div>
-        <p class="hint" data-i18n="dl.linuxnote">Архив .tar.gz: внутри один файл, ara. ELF 64-бит x86-64.</p>
+        <p class="hint" data-i18n="dl.linuxnote">Архив .tar.gz: двоичный файл ara и README. ELF 64-бит x86-64.</p>
       </article>
 
       <article class="card dl-card">
@@ -189,7 +189,7 @@ window.ARA_ROUTES = {"en":{"index":"../","limits":"../limits.html"},"ar":{"index
         <p class="dl-wait" data-asset-wait="windows" data-i18n="dl.wait">Этот файл ещё не опубликован. Он появится здесь вместе с контрольной суммой, когда выйдет.</p>
         <div class="code small" data-code="win-verify"></div>
         <div class="code small" data-code="win-run"></div>
-        <p class="hint warn" data-i18n="dl.winwarn">Запускалось на настоящей Windows: сборка для Windows этой линии выпуска дважды проверялась на раннере GitHub Actions windows-latest с инструментарием MSVC - модель скачана, сервер запущен, настоящий ход отвечен за 95,2 с и затем за 57,1 с, цепочка аудита сверена с подписанной контрольной точкой. Но эти запуски были на деревьях 6df3546 и 9f98e5b, а не на коммите из этого архива: скачиваемый файл собран кросс-компиляцией на Linux с mingw-w64, и именно этот двоичный файл на Windows не запускался.</p>
+        <p class="hint warn" data-i18n="dl.winwarn">На Windows не запускалось: этот архив кросс-компилируется в Linux с mingw-w64, и этот двоичный файл никогда не исполнялся - ни в Windows, ни под Wine. Значок лежит внутри exe, строка версии - внутри двоичного файла; это всё, что доказывает этот файл. Более ранние сборки (0.1.32, 0.1.37, 0.1.40) запускались под Wine в момент сборки, а Wine - не Windows.</p>
       </article>
     </div>
     <p class="note" data-i18n="dl.note">Каждый релиз собирается из того же кода и публикуется одним файлом, без установщика. Без шага сборки, без пакетного менеджера, ничего не добавляется в систему.</p>

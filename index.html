@@ -263,7 +263,7 @@ window.ARA_ROUTES = {"en":{"index":"./","limits":"limits.html"},"ar":{"index":"a
     <div class="wrap">
       <div class="sec-head"><h2 class="label sc" data-i18n="dl.label">Download</h2></div>
       <p class="dl-state" data-i18n="dl.state">v0.4.7 is out. The Linux and Windows files are ready; the macOS file is not published yet.</p>
-      <p class="dl-what" data-i18n="dl.what">Ara can run the model on your machine and writes its audit log locally. Setup, update checks and network tools can use the network.</p>
+      <p class="dl-what" data-i18n="dl.what">It runs on your machine and keeps the audit log on your disk. No model is included. The network is used to download a model or the runtime, to check for updates, to reach a provider you configure, and to read a page you allow.</p>
       <p class="dl-what" data-i18n="dl.install">The installer is for Linux x86_64 only. It checks the file against its published checksum before it unpacks anything, installs into <bdi dir="ltr">~/.local</bdi>, and prints the PATH line if it needs one. The first run asks nothing technical: it reads the machine, names the one model that fits with its size and the minutes it will take, and installs it when you press the button.</p>
       <p class="dl-made" data-i18n="dl.made">This release was built and verified on a development machine, not by the CI pipeline, which is blocked on the project's account. What was checked instead: the full test suite run locally, the memory bandwidth measured on this machine and the ceiling printed from it, the binary run against a dense model and a mixture-of-experts file, and this file downloaded back from this page, its hash compared, unpacked and run again.</p>
       <div class="dl-warn" data-i18n="dl.smartscreen">The first time you run it, Windows warns you: this build is not code-signed, so it shows a blue box headed "Windows protected your PC", with a second line under it. Click More info, then Run anyway. If your Windows is not in English, the same warning appears in your language. If you would rather not take that on trust, check the file before you run it: <div class="dl-cmd"><code>Get-FileHash .\ara-v0.4.7-windows-x86_64.zip -Algorithm SHA256</code></div> prints its hash, and it should match the sha256 published on this page.<div class="dl-warn-quote" dir="ltr">Windows protected your PC<br>Microsoft Defender SmartScreen prevented an unrecognized app from starting</div></div>
@@ -292,10 +292,21 @@ window.ARA_ROUTES = {"en":{"index":"./","limits":"limits.html"},"ar":{"index":"a
       <div class="cards two">
         <article class="card">
           <div class="upd-head">
+            <h3 data-i18n="up.1.t">0.4.7 - Ara drives the browser this machine already has</h3>
+            <span class="upd-tag" data-i18n="up.1.tag">0.4.7</span>
+          </div>
+          <p data-i18n="up.1.p1">Ara can open a page in the Chrome or Edge that is already on this computer, read it, click, type, take a screenshot, and wait for something to appear. Six new tools, and a Browser card in Settings.</p>
+          <p data-i18n="up.1.p2">It is its own permission class with per-site rules: each site is allowed, asked, or refused on its own line, and in security mode anything outside the scope is refused before a connection is made.</p>
+          <p data-i18n="up.1.p3">A screenshot the browser takes shows up in the conversation as a real image.</p>
+          <p data-i18n="up.1.p4">Desktop only; the phone build does not have it. This release also carries the fixes from today: recall no longer quotes the conversation that is asking, a word a command does not have is an error instead of a profile table, help no longer offers a command that was removed, a service in the store says it is linked in ARA Connect rather than claiming there is no build for this computer, and a refused key no longer produces two sentences that disagree.</p>
+        </article>
+
+        <article class="card">
+          <div class="upd-head">
             <h3 data-i18n="up.2.t">0.4.5 - the page says what is true</h3>
             <span class="upd-tag" data-i18n="up.2.tag">0.4.5</span>
           </div>
-          <p data-i18n="up.2.p1">The interface is in English, Arabic and Spanish on the desktop, chosen from Settings, and the choice sticks. On the phone it is in nine languages.</p>
+          <p data-i18n="up.2.p1">The interface is in six languages on the desktop (English, Arabic, Spanish, Turkish, Chinese and Russian), chosen from Settings, and the choice sticks. On the phone it is in nine languages.</p>
           <p data-i18n="up.2.p2">The provider sentence on Home now names what actually travels: what Ara remembers, the project file, matching excerpts from earlier conversations, the list of installed skills, and whatever a tool reads. Your permissions and your decision record stay on this machine. That is a correction to a claim the product made, not a wording change.</p>
           <p data-i18n="up.2.p3">A skill row says on or off, not running, and shows the files the skill reads instead of offering a Check that could only fail. Removing a skill no longer claims a process was stopped. The connection form shows a preset's own test path, so testing a working Ollama no longer fails. Permissions says one thing in one place.</p>
           <p data-i18n="up.2.p4">The desktop and the phone come from one core commit, 6e1399f.</p>
@@ -317,16 +328,6 @@ window.ARA_ROUTES = {"en":{"index":"./","limits":"limits.html"},"ar":{"index":"a
           <p data-i18n="up.4.p1">When Ara did not do something, it now says so in the conversation. A refused tool call used to end with a friendly answer and nothing else; the refusal is now a line in the turn, so you learn that the thing you asked for was blocked instead of assuming it happened.</p>
           <p data-i18n="up.4.p2">The first run now downloads a model on machines that used to be told they could not run one.</p>
           <p data-i18n="up.4.p3">The Arabic interface no longer carries English inside it, and a release build refuses to start from a tree nobody checked.</p>
-        </article>
-        <article class="card">
-          <div class="upd-head">
-            <h3 data-i18n="up.4.t">0.4.2 - refusals you can see</h3>
-            <span class="upd-tag pending" data-i18n="up.4.tag">0.4.2</span>
-          </div>
-          <p data-i18n="up.4.p1">When Ara did not do something, it now says so in the conversation. A refused tool call used to end with a friendly answer and nothing else; the refusal is now a line in the turn, so you learn that the thing you asked for was blocked instead of assuming it happened.</p>
-          <p data-i18n="up.4.p2">The first run now downloads a model on machines that used to be told they could not run one.</p>
-          <p data-i18n="up.4.p3">The Arabic interface no longer carries English inside it, and a release build refuses to start from a tree nobody checked.</p>
-          <p data-i18n="up.4.p4">This work is in design. It is not in the download.</p>
         </article>
       </div>
     </div>

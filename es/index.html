@@ -263,7 +263,7 @@ window.ARA_ROUTES = {"en":{"index":"../","limits":"../limits.html"},"ar":{"index
     <div class="wrap">
       <div class="sec-head"><h2 class="label sc" data-i18n="dl.label">Descargar</h2></div>
       <p class="dl-state" data-i18n="dl.state">Ya está v0.4.7. Los archivos de Linux y Windows están listos; el archivo de macOS todavía no se publica.</p>
-      <p class="dl-what" data-i18n="dl.what">Ara puede ejecutar el modelo en tu equipo y guarda el registro de auditoría localmente. La configuración, las actualizaciones y las herramientas de red pueden usar Internet.</p>
+      <p class="dl-what" data-i18n="dl.what">Se ejecuta en tu máquina y guarda el registro de auditoría en tu disco. No incluye ningún modelo. La red se usa para descargar un modelo o el entorno de ejecución, para comprobar si hay actualizaciones, para llegar a un proveedor que configures y para leer una página que permitas.</p>
       <p class="dl-what" data-i18n="dl.install">El instalador es solo para Linux x86_64. Comprueba el archivo contra su suma publicada antes de descomprimir nada, instala en <bdi dir="ltr">~/.local</bdi> e imprime la línea de PATH si la necesita. El primer arranque no hace ninguna pregunta técnica: lee la máquina, nombra el único modelo que encaja con su tamaño y los minutos que tardará, y lo instala cuando pulsas el botón.</p>
       <p class="dl-made" data-i18n="dl.made">Esta versión se construyó y verificó en una máquina de desarrollo, no con el conducto de CI, que está bloqueado en la cuenta del proyecto. Lo que se comprobó en su lugar: la suite completa ejecutada en local, el ancho de banda de memoria medido en esta máquina y el techo impreso a partir de él, el binario ejecutado con un modelo denso y con un archivo de mezcla de expertos, y este mismo archivo descargado desde esta página, con su hash comparado, descomprimido y ejecutado de nuevo.</p>
       <div class="dl-warn" data-i18n="dl.smartscreen">La primera vez que lo ejecutes, Windows te avisará: esta compilación no está firmada, así que muestra un recuadro azul titulado "Windows protected your PC", con una segunda línea debajo. Pulsa More info y luego Run anyway. Si tu Windows no está en inglés, el mismo aviso aparece en tu idioma. Si prefieres no fiarte de nuestra palabra, comprueba el archivo antes de ejecutarlo: <div class="dl-cmd"><code>Get-FileHash .\ara-v0.4.7-windows-x86_64.zip -Algorithm SHA256</code></div> imprime su hash, y debe coincidir con el sha256 publicado en esta página.<div class="dl-warn-quote" dir="ltr">Windows protected your PC<br>Microsoft Defender SmartScreen prevented an unrecognized app from starting</div></div>
@@ -292,10 +292,21 @@ window.ARA_ROUTES = {"en":{"index":"../","limits":"../limits.html"},"ar":{"index
       <div class="cards two">
         <article class="card">
           <div class="upd-head">
+            <h3 data-i18n="up.1.t">0.4.7 - Ara maneja el navegador que ya está en este ordenador</h3>
+            <span class="upd-tag" data-i18n="up.1.tag">0.4.7</span>
+          </div>
+          <p data-i18n="up.1.p1">Ara ya puede abrir una página en el Chrome o el Edge que ya está instalado en este ordenador, leerla, hacer clic, escribir, tomar una captura y esperar a que aparezca algo. Seis herramientas nuevas y una tarjeta Navegador en Ajustes.</p>
+          <p data-i18n="up.1.p2">Es su propia clase de permiso, con reglas por sitio: cada sitio queda permitido, se pregunta o se rechaza en su propia línea, y en modo seguridad todo lo que está fuera del alcance se rechaza antes de abrir una conexión.</p>
+          <p data-i18n="up.1.p3">La captura que toma el navegador aparece en la conversación como una imagen de verdad.</p>
+          <p data-i18n="up.1.p4">Solo en el ordenador; la versión del teléfono no la tiene. Esta versión también lleva las correcciones de hoy: la memoria ya no cita la conversación que pregunta, una palabra que un comando no tiene es un error y no una tabla de perfiles, la ayuda ya no ofrece un comando retirado, un servicio de la tienda dice que se enlaza en ARA Connect en vez de afirmar que no hay compilación para este ordenador, y una clave rechazada ya no produce dos frases que se contradicen.</p>
+        </article>
+
+        <article class="card">
+          <div class="upd-head">
             <h3 data-i18n="up.2.t">0.4.5 - la página dice lo que es cierto</h3>
             <span class="upd-tag" data-i18n="up.2.tag">0.4.5</span>
           </div>
-          <p data-i18n="up.2.p1">La interfaz está en inglés, árabe y español en el ordenador, se elige en Ajustes y la elección se mantiene. En el teléfono está en nueve idiomas.</p>
+          <p data-i18n="up.2.p1">La interfaz está en seis idiomas en el ordenador (inglés, árabe, español, turco, chino y ruso), se elige en Ajustes y la elección se mantiene. En el teléfono está en nueve idiomas.</p>
           <p data-i18n="up.2.p2">La frase sobre el proveedor en Inicio ahora nombra lo que de verdad viaja: lo que Ara recuerda de usted, el archivo del proyecto, los fragmentos de conversaciones anteriores que responden a esto, la lista de habilidades instaladas y lo que lea una herramienta. Sus permisos y su registro de decisiones se quedan en esta máquina. Es la corrección de una afirmación que el producto hacía, no un cambio de redacción.</p>
           <p data-i18n="up.2.p3">La fila de una habilidad dice activada o desactivada, no en marcha, y muestra los archivos que lee en lugar de ofrecer un Comprobar que solo podía fallar. Quitar una habilidad ya no afirma que se detuvo un proceso. El formulario de conexión muestra la ruta de prueba del propio ajuste, así que probar un Ollama que funciona ya no falla. Permisos dice una sola cosa en un solo sitio.</p>
           <p data-i18n="up.2.p4">El ordenador y el teléfono salen de un mismo commit del núcleo: 6e1399f.</p>
@@ -317,16 +328,6 @@ window.ARA_ROUTES = {"en":{"index":"../","limits":"../limits.html"},"ar":{"index
           <p data-i18n="up.4.p1">Cuando Ara no hizo algo, ahora lo dice en la conversación. Una llamada a una herramienta rechazada antes terminaba con una respuesta amable y nada más; ahora la negativa es una línea del turno, así que te enteras de que lo que pediste quedó bloqueado en vez de suponer que ocurrió.</p>
           <p data-i18n="up.4.p2">El primer arranque ahora descarga un modelo en máquinas a las que antes se les decía que no podían ejecutar uno.</p>
           <p data-i18n="up.4.p3">La interfaz árabe ya no lleva inglés dentro, y una compilación de versión se niega a empezar desde un árbol que nadie revisó.</p>
-        </article>
-        <article class="card">
-          <div class="upd-head">
-            <h3 data-i18n="up.4.t">0.4.2: las negativas que se ven</h3>
-            <span class="upd-tag pending" data-i18n="up.4.tag">0.4.2</span>
-          </div>
-          <p data-i18n="up.4.p1">Cuando Ara no hizo algo, ahora lo dice en la conversación. Una llamada a una herramienta rechazada antes terminaba con una respuesta amable y nada más; ahora la negativa es una línea del turno, así que te enteras de que lo que pediste quedó bloqueado en vez de suponer que ocurrió.</p>
-          <p data-i18n="up.4.p2">El primer arranque ahora descarga un modelo en máquinas a las que antes se les decía que no podían ejecutar uno.</p>
-          <p data-i18n="up.4.p3">La interfaz árabe ya no lleva inglés dentro, y una compilación de versión se niega a empezar desde un árbol que nadie revisó.</p>
-          <p data-i18n="up.4.p4">This work is in design. It is not in the download.</p>
         </article>
       </div>
     </div>

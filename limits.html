@@ -163,7 +163,7 @@ window.ARA_ROUTES = {"en":{"index":"./","limits":"limits.html"},"ar":{"index":"a
     <div class="cards">
       <article class="card">
         <h3 data-i18n="data.localh">The build you can download today</h3>
-        <p data-i18n="data.localp">Ara can run the model on your machine and writes its audit log locally. Setup, update checks and network tools can use the network.</p>
+        <p data-i18n="data.localp">It runs on your machine and keeps the audit log on your disk. No model is included. The network is used to download a model or the runtime, to check for updates, to reach a provider you configure, and to read a page you allow.</p>
       </article>
     </div>
     <p class="note" data-i18n="data.pagep">This page itself: no analytics, no cookies, no requests to a third party.</p>
@@ -179,7 +179,7 @@ window.ARA_ROUTES = {"en":{"index":"./","limits":"limits.html"},"ar":{"index":"a
         <p class="dl-wait" data-asset-wait="linux" data-i18n="dl.wait">This file is not published yet. It goes here, with its checksum, when it is.</p>
         <div class="code small" data-code="linux-verify"></div>
         <div class="code small" data-code="linux-run"></div>
-        <p class="hint" data-i18n="dl.linuxnote">A .tar.gz: one file inside, ara. ELF 64-bit x86-64.</p>
+        <p class="hint" data-i18n="dl.linuxnote">A .tar.gz: the ara binary and a README. ELF 64-bit x86-64.</p>
       </article>
 
       <article class="card dl-card">
@@ -189,7 +189,7 @@ window.ARA_ROUTES = {"en":{"index":"./","limits":"limits.html"},"ar":{"index":"a
         <p class="dl-wait" data-asset-wait="windows" data-i18n="dl.wait">This file is not published yet. It goes here, with its checksum, when it is.</p>
         <div class="code small" data-code="win-verify"></div>
         <div class="code small" data-code="win-run"></div>
-        <p class="hint warn" data-i18n="dl.winwarn">Run on real Windows: the Windows build of this release line was tested twice on a GitHub Actions windows-latest runner with the MSVC toolchain - a model downloaded, the server started, and a real turn answered in 95.2 s and again in 57.1 s, with the audit chain verified against a signed checkpoint. Those runs were on trees 6df3546 and 9f98e5b, not the commit in this zip: the file you download is cross-compiled on Linux with mingw-w64, and that exact binary has not been run on Windows.</p>
+        <p class="hint warn" data-i18n="dl.winwarn">Not run on Windows: this zip is cross-compiled on Linux with mingw-w64, and that binary has never been executed, on Windows or under Wine. The icon is inside the exe and the version string is in the binary; that is all this file proves. Earlier builds (0.1.32, 0.1.37, 0.1.40) were run under Wine when they were made, and Wine is not Windows.</p>
       </article>
     </div>
     <p class="note" data-i18n="dl.note">Every release is built from the same source and published as a plain file, not an installer. No build step, no package manager, nothing added to your system.</p>

@@ -163,7 +163,7 @@ window.ARA_ROUTES = {"en":{"index":"../","limits":"../limits.html"},"ar":{"index
     <div class="cards">
       <article class="card">
         <h3 data-i18n="data.localh">今天可以下载的构建</h3>
-        <p data-i18n="data.localp">Ara 可以在本机运行模型，并在本地保存审计日志。设置、更新检查和网络工具可能会使用网络。</p>
+        <p data-i18n="data.localp">它在你自己的机器上运行，审计日志保存在你的磁盘上。不包含模型。网络用于下载模型或运行时、检查更新、访问你配置的提供方，以及读取你允许的网页。</p>
       </article>
     </div>
     <p class="note" data-i18n="data.pagep">本页本身：没有分析，没有 Cookie，不向第三方发起任何请求。</p>
@@ -179,7 +179,7 @@ window.ARA_ROUTES = {"en":{"index":"../","limits":"../limits.html"},"ar":{"index
         <p class="dl-wait" data-asset-wait="linux" data-i18n="dl.wait">此文件尚未发布。发布后会连同校验和显示在这里。</p>
         <div class="code small" data-code="linux-verify"></div>
         <div class="code small" data-code="linux-run"></div>
-        <p class="hint" data-i18n="dl.linuxnote">一个 .tar.gz，里面只有一个文件 ara。ELF 64 位 x86-64。</p>
+        <p class="hint" data-i18n="dl.linuxnote">一个 .tar.gz：里面有 ara 二进制文件和一份 README。ELF 64 位 x86-64。</p>
       </article>
 
       <article class="card dl-card">
@@ -189,7 +189,7 @@ window.ARA_ROUTES = {"en":{"index":"../","limits":"../limits.html"},"ar":{"index
         <p class="dl-wait" data-asset-wait="windows" data-i18n="dl.wait">此文件尚未发布。发布后会连同校验和显示在这里。</p>
         <div class="code small" data-code="win-verify"></div>
         <div class="code small" data-code="win-run"></div>
-        <p class="hint warn" data-i18n="dl.winwarn">在真实的 Windows 上运行过：本版本线的 Windows 构建在 GitHub Actions windows-latest 运行器上用 MSVC 工具链测试了两次——下载了模型、启动了服务器、真实回答了一轮对话，分别用时 95.2 秒和 57.1 秒，并对照已签名的检查点验证了审计链。但那两次运行针对的是 6df3546 和 9f98e5b 两个树，不是这个压缩包里的提交：你下载的文件是在 Linux 上用 mingw-w64 交叉编译的，这个具体的二进制文件没有在 Windows 上运行过。</p>
+        <p class="hint warn" data-i18n="dl.winwarn">没有在 Windows 上运行过：这个压缩包是在 Linux 上用 mingw-w64 交叉编译的，那个二进制文件从未被执行过，无论在 Windows 上还是在 Wine 下。图标在 exe 里，版本字符串在二进制文件里，这就是这个文件能证明的全部。更早的构建（0.1.32、0.1.37、0.1.40）在制作时在 Wine 下运行过，而 Wine 不是 Windows。</p>
       </article>
     </div>
     <p class="note" data-i18n="dl.note">每个版本都由同一份源码构建，作为单个文件发布，而不是安装程序。没有构建步骤，没有包管理器，不会向你的系统添加任何东西。</p>

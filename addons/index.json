@@ -1,6 +1,6 @@
 {
   "schema": 1,
-  "updated": "2026-12-21T05:40:19Z",
+  "updated": "2026-12-21T06:12:29Z",
   "revoked": [],
   "addons": [
     {
@@ -461,9 +461,9 @@
       "id": "git",
       "name": "Git",
       "summary": "Inspect a repository: status, diffs, log, commit and branch, through the official git server.",
-      "description": "Inspect a repository: status, diffs, log, commit and branch, through the official git server. It reads the repository named in ARA_GIT_REPO, and says so in one line when that is not a repository.",
+      "description": "Inspect a repository: status, diffs, log, commit and branch. It opens the repository named in the ARA_GIT_REPO setting, and says so in one line when that is not a repository.",
       "author": "Ara project",
-      "version": "1.0.2",
+      "version": "1.0.3",
       "homepage": "https://github.com/ara-ai-dev/ara",
       "license": "MIT",
       "kind": "tool",
@@ -494,37 +494,37 @@
         {
           "os": "linux",
           "arch": "x86_64",
-          "url": "https://ara-ai-dev.github.io/ara-site/addons/dl/git-1.0.2.tar.gz",
-          "sha256": "ff2e9605073ce18401f9edcba4814ab49c3ab1f71c00594dc7d9575d0ec8c354",
-          "size": 2163
+          "url": "https://ara-ai-dev.github.io/ara-site/addons/dl/git-1.0.3.tar.gz",
+          "sha256": "b7f280a04ce77dcc4ae56cf82a83372d3af2a0e6e29630403bc29f3839ed08df",
+          "size": 2287
         },
         {
           "os": "linux",
           "arch": "aarch64",
-          "url": "https://ara-ai-dev.github.io/ara-site/addons/dl/git-1.0.2.tar.gz",
-          "sha256": "ff2e9605073ce18401f9edcba4814ab49c3ab1f71c00594dc7d9575d0ec8c354",
-          "size": 2163
+          "url": "https://ara-ai-dev.github.io/ara-site/addons/dl/git-1.0.3.tar.gz",
+          "sha256": "b7f280a04ce77dcc4ae56cf82a83372d3af2a0e6e29630403bc29f3839ed08df",
+          "size": 2287
         },
         {
           "os": "windows",
           "arch": "x86_64",
-          "url": "https://ara-ai-dev.github.io/ara-site/addons/dl/git-1.0.2.tar.gz",
-          "sha256": "ff2e9605073ce18401f9edcba4814ab49c3ab1f71c00594dc7d9575d0ec8c354",
-          "size": 2163
+          "url": "https://ara-ai-dev.github.io/ara-site/addons/dl/git-1.0.3.tar.gz",
+          "sha256": "b7f280a04ce77dcc4ae56cf82a83372d3af2a0e6e29630403bc29f3839ed08df",
+          "size": 2287
         },
         {
           "os": "macos",
           "arch": "x86_64",
-          "url": "https://ara-ai-dev.github.io/ara-site/addons/dl/git-1.0.2.tar.gz",
-          "sha256": "ff2e9605073ce18401f9edcba4814ab49c3ab1f71c00594dc7d9575d0ec8c354",
-          "size": 2163
+          "url": "https://ara-ai-dev.github.io/ara-site/addons/dl/git-1.0.3.tar.gz",
+          "sha256": "b7f280a04ce77dcc4ae56cf82a83372d3af2a0e6e29630403bc29f3839ed08df",
+          "size": 2287
         },
         {
           "os": "macos",
           "arch": "aarch64",
-          "url": "https://ara-ai-dev.github.io/ara-site/addons/dl/git-1.0.2.tar.gz",
-          "sha256": "ff2e9605073ce18401f9edcba4814ab49c3ab1f71c00594dc7d9575d0ec8c354",
-          "size": 2163
+          "url": "https://ara-ai-dev.github.io/ara-site/addons/dl/git-1.0.3.tar.gz",
+          "sha256": "b7f280a04ce77dcc4ae56cf82a83372d3af2a0e6e29630403bc29f3839ed08df",
+          "size": 2287
         }
       ],
       "section": "developer",
@@ -532,9 +532,9 @@
       "sentence_ar": "يقرأ مستودع git: تاريخه وفروقه وفروعه، ويستطيع تسجيل التغييرات.",
       "reads": "The repository it was pointed at.",
       "reads_ar": "المستودع الذي أُشير إليه.",
-      "changes": "Stages and commits changes, and creates branches.",
-      "changes_ar": "يجهّز التغييرات ويسجّلها، وينشئ فروعًا.",
-      "needs_ar": "يحتاج مسار مستودع git. يُقرأ من ARA_GIT_REPO، وإن لم يكن مستودعًا قالت الإضافة ذلك ولم تُنشئ واحدًا.",
+      "changes": "1.0.3: the entry now says what the package is - its own main.py run by python3 - instead of naming a server it does not start, and it declares the repository setting it needs.",
+      "changes_ar": "1.0.3: البند بقى يقول الحقيقة عن الحزمة - main.py بتاعها بيتشغّل بـpython3 - بدل ما يسمّي سيرفر مش بيشغّله، وبيعلن إعداد المستودع اللي محتاجه.",
+      "needs_ar": "يحتاج مسار مستودع git في إعداد ARA_GIT_REPO، وإن لم يكن مستودعًا قالت الإضافة ذلك ولم تُنشئ واحدًا.",
       "tags": [
         "git",
         "تاريخ",
@@ -564,19 +564,16 @@
       "needs_account": false,
       "needs_keys": [],
       "offline": true,
-      "runner": "uvx",
-      "package": "mcp-server-git==2026.12.18",
+      "runner": "python3",
       "args": [
-        "mcp-server-git==2026.12.18",
-        "--repository",
-        "~"
+        "main.py"
       ],
       "requires": [
-        "uv"
+        "python3"
       ],
       "name_ar": "Git",
       "summary_ar": "يفحص مستودعًا: الحالة والفروق والسجل والإيداع والفروع، عبر خادم git الرسمي.",
-      "description_ar": "تفحص مستودعًا: الحالة والفروق والسجل والإيداع والفروع، عبر خادم git الرسمي. تقرأ المستودع المسمّى في ARA_GIT_REPO، وتقول ذلك في سطر واحد إن لم يكن مستودعًا.",
+      "description_ar": "يفحص مستودعًا: الحالة والفروق والسجل والكوميت والفرع. يفتح المستودع المسمّى في إعداد ARA_GIT_REPO، ويقولها في سطر واحد لو لم يكن مستودعًا.",
       "author_ar": "مشروع آرا",
       "permission_ar": {
         "read:~": "تقرأ الملفات في مجلدك الرئيسي (~) لأن الحزمة تُثبَّت هناك، ولا شيء خارجه.",
@@ -592,7 +589,10 @@
         "cmd:uvx": "تشغّل uvx لتنزيل الحزمة وتشغيلها.",
         "cmd:uv": "تشغّل uv لإدارة بيئة الحزمة.",
         "cmd:python3": "تشغّل python3، ولغة الحزمة بايثون."
-      }
+      },
+      "env_keys": [
+        "ARA_GIT_REPO"
+      ]
     },
     {
       "id": "github-mcp",
@@ -1074,7 +1074,7 @@
       "summary": "Reads the text inside a picture or a scanned page and gives it back as text.",
       "description": "For the text that exists only as pixels: a photo of a receipt, a scanned page, a screenshot. It reads it with tesseract in Arabic and English by default. This is the opposite of the PDF reader, which takes the text already written inside a PDF; if a page was scanned, this is the one that can read it. Needs Python 3.8 or newer, reachable as `python3` on your PATH.",
       "author": "Ara project",
-      "version": "1.0.3",
+      "version": "1.0.4",
       "homepage": "https://github.com/ara-ai-dev/ara",
       "license": "MIT",
       "kind": "tool",
@@ -1095,37 +1095,37 @@
         {
           "os": "linux",
           "arch": "x86_64",
-          "url": "https://ara-ai-dev.github.io/ara-site/addons/dl/ocr-1.0.3.tar.gz",
-          "sha256": "ec117c3d4dfecf45edbf5df4f933ac3d405e03343c76b9872711a6d5b120682f",
-          "size": 7767
+          "url": "https://ara-ai-dev.github.io/ara-site/addons/dl/ocr-1.0.4.tar.gz",
+          "sha256": "cb76ac6f8e37ada614a0fee4849e4d8d67eaefc1d2026eb99044bdd4ca28c528",
+          "size": 7875
         },
         {
           "os": "linux",
           "arch": "aarch64",
-          "url": "https://ara-ai-dev.github.io/ara-site/addons/dl/ocr-1.0.3.tar.gz",
-          "sha256": "ec117c3d4dfecf45edbf5df4f933ac3d405e03343c76b9872711a6d5b120682f",
-          "size": 7767
+          "url": "https://ara-ai-dev.github.io/ara-site/addons/dl/ocr-1.0.4.tar.gz",
+          "sha256": "cb76ac6f8e37ada614a0fee4849e4d8d67eaefc1d2026eb99044bdd4ca28c528",
+          "size": 7875
         },
         {
           "os": "windows",
           "arch": "x86_64",
-          "url": "https://ara-ai-dev.github.io/ara-site/addons/dl/ocr-1.0.3.tar.gz",
-          "sha256": "ec117c3d4dfecf45edbf5df4f933ac3d405e03343c76b9872711a6d5b120682f",
-          "size": 7767
+          "url": "https://ara-ai-dev.github.io/ara-site/addons/dl/ocr-1.0.4.tar.gz",
+          "sha256": "cb76ac6f8e37ada614a0fee4849e4d8d67eaefc1d2026eb99044bdd4ca28c528",
+          "size": 7875
         },
         {
           "os": "macos",
           "arch": "x86_64",
-          "url": "https://ara-ai-dev.github.io/ara-site/addons/dl/ocr-1.0.3.tar.gz",
-          "sha256": "ec117c3d4dfecf45edbf5df4f933ac3d405e03343c76b9872711a6d5b120682f",
-          "size": 7767
+          "url": "https://ara-ai-dev.github.io/ara-site/addons/dl/ocr-1.0.4.tar.gz",
+          "sha256": "cb76ac6f8e37ada614a0fee4849e4d8d67eaefc1d2026eb99044bdd4ca28c528",
+          "size": 7875
         },
         {
           "os": "macos",
           "arch": "aarch64",
-          "url": "https://ara-ai-dev.github.io/ara-site/addons/dl/ocr-1.0.3.tar.gz",
-          "sha256": "ec117c3d4dfecf45edbf5df4f933ac3d405e03343c76b9872711a6d5b120682f",
-          "size": 7767
+          "url": "https://ara-ai-dev.github.io/ara-site/addons/dl/ocr-1.0.4.tar.gz",
+          "sha256": "cb76ac6f8e37ada614a0fee4849e4d8d67eaefc1d2026eb99044bdd4ca28c528",
+          "size": 7875
         }
       ],
       "section": "everyday",
@@ -1133,8 +1133,8 @@
       "sentence_ar": "تقرأ النص في صورة أو صفحة ممسوحة ضوئيًا، حيث لا يوجد نص يمكن نسخه بعد.",
       "reads": "The image or PDF file you point it at.",
       "reads_ar": "الصورة أو ملف PDF الذي تحدده.",
-      "changes": "Nothing: it only reads.",
-      "changes_ar": "لا يغيّر شيئًا، يقرأ فقط.",
+      "changes": "1.0.4: when it reads nothing, it also says which requested language this machine has no data for, instead of leaving the reader to guess.",
+      "changes_ar": "1.0.4: لو مالقاش نص، بقى يقول كمان أنهي لغة مطلوبة الجهاز مفيهاش بيانات، بدل ما يسيب القارئ يخمّن.",
       "needs_ar": "لا يحتاج حسابًا ولا مفتاحًا، لكنه يحتاج برنامج tesseract مثبتًا على الجهاز.",
       "tags": [
         "صور",
@@ -1390,7 +1390,7 @@
       "summary": "Opens a website in a real browser, clicks and types, and tells you what is on the page.",
       "description": "A real browser the agent drives: open a page, click, type, fill and submit a form, download a file, and read what is on screen, including pages behind a sign-in you do yourself. Needs Node.js 18 or newer with npx on your PATH, and a browser download on first use.",
       "author": "Ara project",
-      "version": "1.0.2",
+      "version": "1.0.3",
       "homepage": "https://github.com/ara-ai-dev/ara",
       "license": "MIT",
       "kind": "tool",
@@ -1400,10 +1400,14 @@
           "/usr",
           "/lib",
           "/lib64",
-          "/etc"
+          "/etc",
+          "/opt"
         ],
         "files_write": [
-          "~/.npm"
+          "~/.npm",
+          "~/.cache/ms-playwright",
+          "~/.cache/ms-playwright-mcp",
+          "/tmp"
         ],
         "network": [
           "*"
@@ -1417,37 +1421,37 @@
         {
           "os": "linux",
           "arch": "x86_64",
-          "url": "https://ara-ai-dev.github.io/ara-site/addons/dl/playwright-1.0.2.tar.gz",
-          "sha256": "82077dbb4bcc0a147e2f7db482a04ecffda8899696339227659451e7caab9cad",
-          "size": 1858
+          "url": "https://ara-ai-dev.github.io/ara-site/addons/dl/playwright-1.0.3.tar.gz",
+          "sha256": "88ff46241f28e3b588066a8e844471e37f50ea47a3902ba4af36665b1de660ae",
+          "size": 1886
         },
         {
           "os": "linux",
           "arch": "aarch64",
-          "url": "https://ara-ai-dev.github.io/ara-site/addons/dl/playwright-1.0.2.tar.gz",
-          "sha256": "82077dbb4bcc0a147e2f7db482a04ecffda8899696339227659451e7caab9cad",
-          "size": 1858
+          "url": "https://ara-ai-dev.github.io/ara-site/addons/dl/playwright-1.0.3.tar.gz",
+          "sha256": "88ff46241f28e3b588066a8e844471e37f50ea47a3902ba4af36665b1de660ae",
+          "size": 1886
         },
         {
           "os": "windows",
           "arch": "x86_64",
-          "url": "https://ara-ai-dev.github.io/ara-site/addons/dl/playwright-1.0.2.tar.gz",
-          "sha256": "82077dbb4bcc0a147e2f7db482a04ecffda8899696339227659451e7caab9cad",
-          "size": 1858
+          "url": "https://ara-ai-dev.github.io/ara-site/addons/dl/playwright-1.0.3.tar.gz",
+          "sha256": "88ff46241f28e3b588066a8e844471e37f50ea47a3902ba4af36665b1de660ae",
+          "size": 1886
         },
         {
           "os": "macos",
           "arch": "x86_64",
-          "url": "https://ara-ai-dev.github.io/ara-site/addons/dl/playwright-1.0.2.tar.gz",
-          "sha256": "82077dbb4bcc0a147e2f7db482a04ecffda8899696339227659451e7caab9cad",
-          "size": 1858
+          "url": "https://ara-ai-dev.github.io/ara-site/addons/dl/playwright-1.0.3.tar.gz",
+          "sha256": "88ff46241f28e3b588066a8e844471e37f50ea47a3902ba4af36665b1de660ae",
+          "size": 1886
         },
         {
           "os": "macos",
           "arch": "aarch64",
-          "url": "https://ara-ai-dev.github.io/ara-site/addons/dl/playwright-1.0.2.tar.gz",
-          "sha256": "82077dbb4bcc0a147e2f7db482a04ecffda8899696339227659451e7caab9cad",
-          "size": 1858
+          "url": "https://ara-ai-dev.github.io/ara-site/addons/dl/playwright-1.0.3.tar.gz",
+          "sha256": "88ff46241f28e3b588066a8e844471e37f50ea47a3902ba4af36665b1de660ae",
+          "size": 1886
         }
       ],
       "section": "everyday",
@@ -1649,7 +1653,7 @@
       "summary": "Query and inspect a SQLite database file.",
       "description": "Query and inspect a SQLite database file. The pinned server needs the protocol library pinned with it, because the newest one dropped a call it still makes.",
       "author": "Ara project",
-      "version": "1.0.2",
+      "version": "1.0.3",
       "homepage": "https://github.com/ara-ai-dev/ara",
       "license": "MIT",
       "kind": "tool",
@@ -1665,7 +1669,8 @@
         "files_write": [
           "~/.cache",
           "~/.local",
-          "/tmp"
+          "/tmp",
+          "~/.local/share/ara"
         ],
         "network": [
           "*"
@@ -1680,37 +1685,37 @@
         {
           "os": "linux",
           "arch": "x86_64",
-          "url": "https://ara-ai-dev.github.io/ara-site/addons/dl/sqlite-1.0.2.tar.gz",
-          "sha256": "0de3fcc1b2d479090d11e501ee3b691c92765c4f180d4fb3da7725a8aeb2f802",
-          "size": 1749
+          "url": "https://ara-ai-dev.github.io/ara-site/addons/dl/sqlite-1.0.3.tar.gz",
+          "sha256": "060aae0e1ea8ef1509d22933fd3c4d8420e637ac36f6cc402ca103b86d517212",
+          "size": 1774
         },
         {
           "os": "linux",
           "arch": "aarch64",
-          "url": "https://ara-ai-dev.github.io/ara-site/addons/dl/sqlite-1.0.2.tar.gz",
-          "sha256": "0de3fcc1b2d479090d11e501ee3b691c92765c4f180d4fb3da7725a8aeb2f802",
-          "size": 1749
+          "url": "https://ara-ai-dev.github.io/ara-site/addons/dl/sqlite-1.0.3.tar.gz",
+          "sha256": "060aae0e1ea8ef1509d22933fd3c4d8420e637ac36f6cc402ca103b86d517212",
+          "size": 1774
         },
         {
           "os": "windows",
           "arch": "x86_64",
-          "url": "https://ara-ai-dev.github.io/ara-site/addons/dl/sqlite-1.0.2.tar.gz",
-          "sha256": "0de3fcc1b2d479090d11e501ee3b691c92765c4f180d4fb3da7725a8aeb2f802",
-          "size": 1749
+          "url": "https://ara-ai-dev.github.io/ara-site/addons/dl/sqlite-1.0.3.tar.gz",
+          "sha256": "060aae0e1ea8ef1509d22933fd3c4d8420e637ac36f6cc402ca103b86d517212",
+          "size": 1774
         },
         {
           "os": "macos",
           "arch": "x86_64",
-          "url": "https://ara-ai-dev.github.io/ara-site/addons/dl/sqlite-1.0.2.tar.gz",
-          "sha256": "0de3fcc1b2d479090d11e501ee3b691c92765c4f180d4fb3da7725a8aeb2f802",
-          "size": 1749
+          "url": "https://ara-ai-dev.github.io/ara-site/addons/dl/sqlite-1.0.3.tar.gz",
+          "sha256": "060aae0e1ea8ef1509d22933fd3c4d8420e637ac36f6cc402ca103b86d517212",
+          "size": 1774
         },
         {
           "os": "macos",
           "arch": "aarch64",
-          "url": "https://ara-ai-dev.github.io/ara-site/addons/dl/sqlite-1.0.2.tar.gz",
-          "sha256": "0de3fcc1b2d479090d11e501ee3b691c92765c4f180d4fb3da7725a8aeb2f802",
-          "size": 1749
+          "url": "https://ara-ai-dev.github.io/ara-site/addons/dl/sqlite-1.0.3.tar.gz",
+          "sha256": "060aae0e1ea8ef1509d22933fd3c4d8420e637ac36f6cc402ca103b86d517212",
+          "size": 1774
         }
       ],
       "section": "developer",
@@ -1753,9 +1758,11 @@
       "runner": "uvx",
       "package": "mcp-server-sqlite==2025.4.25",
       "args": [
+        "--python",
+        "3.12",
         "mcp-server-sqlite==2025.4.25",
         "--db-path",
-        "~/ara.db"
+        "~/.local/share/ara/ara.db"
       ],
       "requires": [
         "uv"

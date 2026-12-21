@@ -1,6 +1,6 @@
 {
   "schema": 1,
-  "updated": "2026-12-21T02:25:00Z",
+  "updated": "2026-12-21T05:40:19Z",
   "revoked": [],
   "addons": [
     {
@@ -118,7 +118,7 @@
       "summary": "Check a folder for committed passwords, keys and unsafe command patterns.",
       "description": "Scans a folder for credentials written into source files, private keys, tokens, files of environment values that were committed, downloaded scripts piped into a shell, commands run through a shell, and world-writable files. Each finding names the file, the line, why it matters and how to fix it, and a secret is printed with its middle removed. It is not a full audit and it says so. Needs Python 3.8 or newer, reachable as `python3` on your PATH.",
       "author": "Ara project",
-      "version": "1.0.2",
+      "version": "1.0.3",
       "homepage": "https://github.com/ara-ai-dev/ara",
       "license": "MIT",
       "kind": "tool",
@@ -134,37 +134,37 @@
         {
           "os": "linux",
           "arch": "x86_64",
-          "url": "https://ara-ai-dev.github.io/ara-site/addons/dl/ara-security-1.0.2.tar.gz",
-          "sha256": "76b4e337f07bf0a34bf8d036dbffa1bb1303d221f8bab962f2a2326fd3a688a3",
-          "size": 9041
+          "url": "https://ara-ai-dev.github.io/ara-site/addons/dl/ara-security-1.0.3.tar.gz",
+          "sha256": "bc1ecc856fae8dfdc0bb8d8985655d543c17306df9eb957ad129704a14b7028b",
+          "size": 9272
         },
         {
           "os": "linux",
           "arch": "aarch64",
-          "url": "https://ara-ai-dev.github.io/ara-site/addons/dl/ara-security-1.0.2.tar.gz",
-          "sha256": "76b4e337f07bf0a34bf8d036dbffa1bb1303d221f8bab962f2a2326fd3a688a3",
-          "size": 9041
+          "url": "https://ara-ai-dev.github.io/ara-site/addons/dl/ara-security-1.0.3.tar.gz",
+          "sha256": "bc1ecc856fae8dfdc0bb8d8985655d543c17306df9eb957ad129704a14b7028b",
+          "size": 9272
         },
         {
           "os": "windows",
           "arch": "x86_64",
-          "url": "https://ara-ai-dev.github.io/ara-site/addons/dl/ara-security-1.0.2.tar.gz",
-          "sha256": "76b4e337f07bf0a34bf8d036dbffa1bb1303d221f8bab962f2a2326fd3a688a3",
-          "size": 9041
+          "url": "https://ara-ai-dev.github.io/ara-site/addons/dl/ara-security-1.0.3.tar.gz",
+          "sha256": "bc1ecc856fae8dfdc0bb8d8985655d543c17306df9eb957ad129704a14b7028b",
+          "size": 9272
         },
         {
           "os": "macos",
           "arch": "x86_64",
-          "url": "https://ara-ai-dev.github.io/ara-site/addons/dl/ara-security-1.0.2.tar.gz",
-          "sha256": "76b4e337f07bf0a34bf8d036dbffa1bb1303d221f8bab962f2a2326fd3a688a3",
-          "size": 9041
+          "url": "https://ara-ai-dev.github.io/ara-site/addons/dl/ara-security-1.0.3.tar.gz",
+          "sha256": "bc1ecc856fae8dfdc0bb8d8985655d543c17306df9eb957ad129704a14b7028b",
+          "size": 9272
         },
         {
           "os": "macos",
           "arch": "aarch64",
-          "url": "https://ara-ai-dev.github.io/ara-site/addons/dl/ara-security-1.0.2.tar.gz",
-          "sha256": "76b4e337f07bf0a34bf8d036dbffa1bb1303d221f8bab962f2a2326fd3a688a3",
-          "size": 9041
+          "url": "https://ara-ai-dev.github.io/ara-site/addons/dl/ara-security-1.0.3.tar.gz",
+          "sha256": "bc1ecc856fae8dfdc0bb8d8985655d543c17306df9eb957ad129704a14b7028b",
+          "size": 9272
         }
       ],
       "section": "security",
@@ -1074,7 +1074,7 @@
       "summary": "Reads the text inside a picture or a scanned page and gives it back as text.",
       "description": "For the text that exists only as pixels: a photo of a receipt, a scanned page, a screenshot. It reads it with tesseract in Arabic and English by default. This is the opposite of the PDF reader, which takes the text already written inside a PDF; if a page was scanned, this is the one that can read it. Needs Python 3.8 or newer, reachable as `python3` on your PATH.",
       "author": "Ara project",
-      "version": "1.0.2",
+      "version": "1.0.3",
       "homepage": "https://github.com/ara-ai-dev/ara",
       "license": "MIT",
       "kind": "tool",
@@ -1095,37 +1095,37 @@
         {
           "os": "linux",
           "arch": "x86_64",
-          "url": "https://ara-ai-dev.github.io/ara-site/addons/dl/ocr-1.0.2.tar.gz",
-          "sha256": "02a7ad5b172e8146e107e66421fc727dd5a06db891c1e2ec7545fe43942d05a6",
-          "size": 7267
+          "url": "https://ara-ai-dev.github.io/ara-site/addons/dl/ocr-1.0.3.tar.gz",
+          "sha256": "ec117c3d4dfecf45edbf5df4f933ac3d405e03343c76b9872711a6d5b120682f",
+          "size": 7767
         },
         {
           "os": "linux",
           "arch": "aarch64",
-          "url": "https://ara-ai-dev.github.io/ara-site/addons/dl/ocr-1.0.2.tar.gz",
-          "sha256": "02a7ad5b172e8146e107e66421fc727dd5a06db891c1e2ec7545fe43942d05a6",
-          "size": 7267
+          "url": "https://ara-ai-dev.github.io/ara-site/addons/dl/ocr-1.0.3.tar.gz",
+          "sha256": "ec117c3d4dfecf45edbf5df4f933ac3d405e03343c76b9872711a6d5b120682f",
+          "size": 7767
         },
         {
           "os": "windows",
           "arch": "x86_64",
-          "url": "https://ara-ai-dev.github.io/ara-site/addons/dl/ocr-1.0.2.tar.gz",
-          "sha256": "02a7ad5b172e8146e107e66421fc727dd5a06db891c1e2ec7545fe43942d05a6",
-          "size": 7267
+          "url": "https://ara-ai-dev.github.io/ara-site/addons/dl/ocr-1.0.3.tar.gz",
+          "sha256": "ec117c3d4dfecf45edbf5df4f933ac3d405e03343c76b9872711a6d5b120682f",
+          "size": 7767
         },
         {
           "os": "macos",
           "arch": "x86_64",
-          "url": "https://ara-ai-dev.github.io/ara-site/addons/dl/ocr-1.0.2.tar.gz",
-          "sha256": "02a7ad5b172e8146e107e66421fc727dd5a06db891c1e2ec7545fe43942d05a6",
-          "size": 7267
+          "url": "https://ara-ai-dev.github.io/ara-site/addons/dl/ocr-1.0.3.tar.gz",
+          "sha256": "ec117c3d4dfecf45edbf5df4f933ac3d405e03343c76b9872711a6d5b120682f",
+          "size": 7767
         },
         {
           "os": "macos",
           "arch": "aarch64",
-          "url": "https://ara-ai-dev.github.io/ara-site/addons/dl/ocr-1.0.2.tar.gz",
-          "sha256": "02a7ad5b172e8146e107e66421fc727dd5a06db891c1e2ec7545fe43942d05a6",
-          "size": 7267
+          "url": "https://ara-ai-dev.github.io/ara-site/addons/dl/ocr-1.0.3.tar.gz",
+          "sha256": "ec117c3d4dfecf45edbf5df4f933ac3d405e03343c76b9872711a6d5b120682f",
+          "size": 7767
         }
       ],
       "section": "everyday",

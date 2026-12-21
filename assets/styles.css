@@ -394,6 +394,10 @@ html[dir="rtl"] .dl-steps ol{padding-left:0;padding-right:1.5em}
 .dl-prev{margin-top:30px;border-top:1px solid var(--rule);padding-top:20px}
 .dl-prev-lead{margin:0 0 12px;font-size:var(--fs-4);color:var(--dim);max-width:70ch}
 .dl-prev .dl-sum a{color:inherit;text-decoration:underline;text-underline-offset:2px}
+.dl-prev-file{display:flex;flex-wrap:wrap;align-items:baseline;gap:0 6px;
+  justify-content:flex-start;text-align:left}
+.dl-prev-file a{unicode-bidi:isolate}
+.dl-prev-file .sep{opacity:.6}
 .dl-prev-hash code{font-size:.9em;color:var(--dim)}
 .dl-row{display:grid;gap:12px;grid-template-columns:minmax(0,1fr)}
 @media (min-width:640px){.dl-row{grid-template-columns:repeat(3,minmax(0,1fr))}}

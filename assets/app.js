@@ -594,16 +594,24 @@
         var a = prev.assets[plat];
         if (!a || !a.name) return;
         var line = document.createElement("p");
-        line.className = "dl-sum";
+        /* a file name and a size are data, not prose: the line is laid out
+           left to right with its own gap, so an Arabic page cannot push the
+           size into the name or move the separator to the wrong end */
+        line.className = "dl-sum dl-prev-file";
+        line.dir = "ltr";
         var link = document.createElement("a");
         link.href = String(D.releaseBase).replace(/\/?$/, "/") + a.name;
         link.setAttribute("download", "");
         link.textContent = a.name;
         line.appendChild(link);
         if (a.size) {
+          var sep = document.createElement("span");
+          sep.className = "sep";
+          sep.textContent = "\u00b7";
+          line.appendChild(sep);
           var meta = document.createElement("span");
           meta.className = "dl-meta";
-          meta.textContent = " \u00b7 " + fmtSize(a.size);
+          meta.textContent = fmtSize(a.size);
           line.appendChild(meta);
         }
         pbox.appendChild(line);

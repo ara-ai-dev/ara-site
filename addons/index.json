@@ -1,6 +1,6 @@
 {
   "schema": 1,
-  "updated": "2026-12-20T16:08:46Z",
+  "updated": "2026-12-21T02:25:00Z",
   "revoked": [],
   "addons": [
     {
@@ -118,7 +118,7 @@
       "summary": "Check a folder for committed passwords, keys and unsafe command patterns.",
       "description": "Scans a folder for credentials written into source files, private keys, tokens, files of environment values that were committed, downloaded scripts piped into a shell, commands run through a shell, and world-writable files. Each finding names the file, the line, why it matters and how to fix it, and a secret is printed with its middle removed. It is not a full audit and it says so. Needs Python 3.8 or newer, reachable as `python3` on your PATH.",
       "author": "Ara project",
-      "version": "1.0.1",
+      "version": "1.0.2",
       "homepage": "https://github.com/ara-ai-dev/ara",
       "license": "MIT",
       "kind": "tool",
@@ -134,37 +134,37 @@
         {
           "os": "linux",
           "arch": "x86_64",
-          "url": "https://ara-ai-dev.github.io/ara-site/addons/dl/ara-security-1.0.1.tar.gz",
-          "sha256": "5740a53c6c4f9346c227c68afcc327a78137436113804d5b8aa1c1e3d358706e",
-          "size": 8601
+          "url": "https://ara-ai-dev.github.io/ara-site/addons/dl/ara-security-1.0.2.tar.gz",
+          "sha256": "76b4e337f07bf0a34bf8d036dbffa1bb1303d221f8bab962f2a2326fd3a688a3",
+          "size": 9041
         },
         {
           "os": "linux",
           "arch": "aarch64",
-          "url": "https://ara-ai-dev.github.io/ara-site/addons/dl/ara-security-1.0.1.tar.gz",
-          "sha256": "5740a53c6c4f9346c227c68afcc327a78137436113804d5b8aa1c1e3d358706e",
-          "size": 8601
+          "url": "https://ara-ai-dev.github.io/ara-site/addons/dl/ara-security-1.0.2.tar.gz",
+          "sha256": "76b4e337f07bf0a34bf8d036dbffa1bb1303d221f8bab962f2a2326fd3a688a3",
+          "size": 9041
         },
         {
           "os": "windows",
           "arch": "x86_64",
-          "url": "https://ara-ai-dev.github.io/ara-site/addons/dl/ara-security-1.0.1.tar.gz",
-          "sha256": "5740a53c6c4f9346c227c68afcc327a78137436113804d5b8aa1c1e3d358706e",
-          "size": 8601
+          "url": "https://ara-ai-dev.github.io/ara-site/addons/dl/ara-security-1.0.2.tar.gz",
+          "sha256": "76b4e337f07bf0a34bf8d036dbffa1bb1303d221f8bab962f2a2326fd3a688a3",
+          "size": 9041
         },
         {
           "os": "macos",
           "arch": "x86_64",
-          "url": "https://ara-ai-dev.github.io/ara-site/addons/dl/ara-security-1.0.1.tar.gz",
-          "sha256": "5740a53c6c4f9346c227c68afcc327a78137436113804d5b8aa1c1e3d358706e",
-          "size": 8601
+          "url": "https://ara-ai-dev.github.io/ara-site/addons/dl/ara-security-1.0.2.tar.gz",
+          "sha256": "76b4e337f07bf0a34bf8d036dbffa1bb1303d221f8bab962f2a2326fd3a688a3",
+          "size": 9041
         },
         {
           "os": "macos",
           "arch": "aarch64",
-          "url": "https://ara-ai-dev.github.io/ara-site/addons/dl/ara-security-1.0.1.tar.gz",
-          "sha256": "5740a53c6c4f9346c227c68afcc327a78137436113804d5b8aa1c1e3d358706e",
-          "size": 8601
+          "url": "https://ara-ai-dev.github.io/ara-site/addons/dl/ara-security-1.0.2.tar.gz",
+          "sha256": "76b4e337f07bf0a34bf8d036dbffa1bb1303d221f8bab962f2a2326fd3a688a3",
+          "size": 9041
         }
       ],
       "section": "security",

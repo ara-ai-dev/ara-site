@@ -1,6 +1,6 @@
 {
   "schema": 1,
-  "updated": "2026-12-21T06:12:29Z",
+  "updated": "2026-12-21T12:35:46Z",
   "revoked": [],
   "addons": [
     {
@@ -110,7 +110,8 @@
         "write:~/.cache/ara-adb": "تكتب سجل خدمة adb في ~/.cache/ara-adb، ولا شيء غيره.",
         "net:*": "تستخدم الشبكة للاتصال بخدمة adb على جهازك. نظام الحصر لا يستطيع تحديد المضيف، فهذا البند يفتح الشبكة كلها.",
         "cmd:adb": "تشغّل adb للوصول إلى جهازك."
-      }
+      },
+      "needs": "Needs no account and no key, but it needs adb and USB debugging allowed on the phone."
     },
     {
       "id": "ara-security",
@@ -210,7 +211,8 @@
       "author_ar": "مشروع آرا",
       "permission_ar": {
         "read:~": "تقرأ الملفات تحت مجلدك الرئيسي (~) لتفحصها. لا تقرأ أي ملف آخر."
-      }
+      },
+      "needs": "Needs no account and no key."
     },
     {
       "id": "audio-transcribe",
@@ -324,7 +326,8 @@
         "cmd:whisper-cpp": "تشغّل whisper-cpp، أداة whisper.cpp.",
         "cmd:main": "تشغّل main، وهو اسم أداة whisper.cpp عند بنائها من المصدر.",
         "cmd:ffmpeg": "تشغّل ffmpeg لتحويل الصوت إن لزم."
-      }
+      },
+      "needs": "Needs no account and no key, but it needs a transcription engine installed on this machine."
     },
     {
       "id": "filesystem",
@@ -455,7 +458,8 @@
         "net:*": "تستخدم الشبكة للاتصال بما تطلبه. نظام الحصر لا يستطيع تحديد المضيف، فهذا البند يفتح الشبكة كلها.",
         "cmd:npx": "تشغّل npx لتنزيل الحزمة وتشغيلها.",
         "cmd:node": "تشغّل node، وهو ما تعمل به الحزمة."
-      }
+      },
+      "needs": "Needs no account and no key. The folder is read from ARA_FILESYSTEM_PATH, and the default is your home folder."
     },
     {
       "id": "git",
@@ -592,7 +596,8 @@
       },
       "env_keys": [
         "ARA_GIT_REPO"
-      ]
+      ],
+      "needs": "Needs a git repository path in ARA_GIT_REPO. If it is not a repository the add-on says so and does not create one."
     },
     {
       "id": "github-mcp",
@@ -725,7 +730,8 @@
         "net:*": "تستخدم الشبكة للاتصال بما تطلبه. نظام الحصر لا يستطيع تحديد المضيف، فهذا البند يفتح الشبكة كلها.",
         "cmd:npx": "تشغّل npx لتنزيل الحزمة وتشغيلها.",
         "cmd:node": "تشغّل node، وهو ما تعمل به الحزمة."
-      }
+      },
+      "needs": "Needs a GitHub account and a personal access token whose permissions you choose."
     },
     {
       "id": "http-probe",
@@ -825,7 +831,8 @@
       "author_ar": "مشروع آرا",
       "permission_ar": {
         "net:*": "تستخدم الشبكة للاتصال بالمضيف الذي تكتبه."
-      }
+      },
+      "needs": "Needs no account and no key."
     },
     {
       "id": "images",
@@ -933,7 +940,8 @@
         "write:~": "تكتب الصور تحت مجلدك الرئيسي (~)، ولا شيء خارجها.",
         "cmd:magick": "تشغّل magick من ImageMagick عند الحاجة.",
         "cmd:convert": "تشغّل convert من الإصدارات الأقدم من ImageMagick."
-      }
+      },
+      "needs": "Needs no account and no key, but it needs Pillow or ImageMagick."
     },
     {
       "id": "notion",
@@ -1066,7 +1074,8 @@
         "net:*": "تستخدم الشبكة للاتصال بما تطلبه. نظام الحصر لا يستطيع تحديد المضيف، فهذا البند يفتح الشبكة كلها.",
         "cmd:npx": "تشغّل npx لتنزيل الحزمة وتشغيلها.",
         "cmd:node": "تشغّل node، وهو ما تعمل به الحزمة."
-      }
+      },
+      "needs": "Needs a Notion account, an internal integration that gives a token, and pages shared with it."
     },
     {
       "id": "ocr",
@@ -1176,7 +1185,8 @@
         "write:/tmp": "تكتب صور الصفحات المؤقتة تحت /tmp، ولا شيء غيرها.",
         "cmd:tesseract": "تشغّل tesseract لقراءة النص.",
         "cmd:pdftoppm": "تشغّل pdftoppm لتحويل صفحات PDF إلى صور قبل القراءة."
-      }
+      },
+      "needs": "Needs no account and no key, but it needs tesseract installed on this machine."
     },
     {
       "id": "office",
@@ -1279,7 +1289,8 @@
       "permission_ar": {
         "read:~": "تقرأ ملفات Office تحت مجلدك الرئيسي (~). لا تقرأ أي ملف آخر.",
         "write:~": "تكتب الملفات تحت مجلدك الرئيسي (~)، ولا شيء خارجها."
-      }
+      },
+      "needs": "Needs no account and no key."
     },
     {
       "id": "pdf-extract",
@@ -1382,7 +1393,8 @@
       "permission_ar": {
         "read:~": "تقرأ ملفات PDF تحت مجلدك الرئيسي (~). لا تقرأ أي ملف آخر.",
         "cmd:pdftotext": "تشغّل pdftotext إن كان مثبتًا لاستخراج النص؛ وبدونه تقرأ الملف بنفسها."
-      }
+      },
+      "needs": "Needs no account and no key."
     },
     {
       "id": "playwright",
@@ -1514,7 +1526,8 @@
         "net:*": "تستخدم الشبكة للاتصال بما تطلبه. نظام الحصر لا يستطيع تحديد المضيف، فهذا البند يفتح الشبكة كلها.",
         "cmd:npx": "تشغّل npx لتنزيل الحزمة وتشغيلها.",
         "cmd:node": "تشغّل node، وهو ما تعمل به الحزمة."
-      }
+      },
+      "needs": "Needs no account and no key, but it needs Node.js and npx, and the browser downloaded once."
     },
     {
       "id": "postgres-mcp",
@@ -1645,7 +1658,8 @@
         "net:*": "تستخدم الشبكة للاتصال بما تطلبه. نظام الحصر لا يستطيع تحديد المضيف، فهذا البند يفتح الشبكة كلها.",
         "cmd:npx": "تشغّل npx لتنزيل الحزمة وتشغيلها.",
         "cmd:node": "تشغّل node، وهو ما تعمل به الحزمة."
-      }
+      },
+      "needs": "Needs no account, but a connection string for a database on this machine or on your network."
     },
     {
       "id": "sqlite",
@@ -1785,7 +1799,8 @@
         "cmd:uvx": "تشغّل uvx لتنزيل الحزمة وتشغيلها.",
         "cmd:uv": "تشغّل uv لإدارة بيئة الحزمة.",
         "cmd:python3": "تشغّل python3، ولغة الحزمة بايثون."
-      }
+      },
+      "needs": "Needs no account and no key, but it needs uv."
     },
     {
       "id": "ssh-exec",
@@ -1891,7 +1906,8 @@
         "read:~/.ssh": "تقرأ إعدادات ssh ومفاتيحك في ~/.ssh، لأن ssh يحتاجها للاتصال. لا تقرأ أي شيء خارجها.",
         "net:*": "تتصل بالمضيف المحفوظ الذي تختاره.",
         "cmd:ssh": "تشغّل ssh لتنفيذ الأمر."
-      }
+      },
+      "needs": "Needs no account, but a host in ~/.ssh/config and a key that works."
     },
     {
       "id": "tasks",
@@ -1994,7 +2010,8 @@
       "permission_ar": {
         "read:~/.local/share/ara-tasks": "تقرأ ملف المهام في ~/.local/share/ara-tasks. لا تقرأ أي ملف آخر.",
         "write:~/.local/share/ara-tasks": "تكتب ملف المهام في ~/.local/share/ara-tasks، ولا شيء غيرها."
-      }
+      },
+      "needs": "Needs no account and no key."
     },
     {
       "id": "terminal",
@@ -2100,7 +2117,8 @@
         "read:~": "تقرأ الملفات تحت مجلدك الرئيسي (~). لا تقرأ أي ملف آخر.",
         "write:~": "تكتب الملفات تحت مجلدك الرئيسي (~)، ولا شيء خارجها.",
         "cmd:sh": "تشغّل sh لتنفيذ الأمر."
-      }
+      },
+      "needs": "Needs no account and no key."
     },
     {
       "id": "youtube",
@@ -2228,7 +2246,8 @@
         "net:*": "تستخدم الشبكة للاتصال بما تطلبه. نظام الحصر لا يستطيع تحديد المضيف، فهذا البند يفتح الشبكة كلها.",
         "cmd:npx": "تشغّل npx لتنزيل الحزمة وتشغيلها.",
         "cmd:node": "تشغّل node، وهو ما تعمل به الحزمة."
-      }
+      },
+      "needs": "Needs no account and no key."
     },
     {
       "id": "zip",
@@ -2331,7 +2350,8 @@
       "permission_ar": {
         "read:~": "تقرأ الملفات والأرشيفات تحت مجلدك الرئيسي (~). لا تقرأ أي ملف آخر.",
         "write:~": "تكتب الأرشيفات والمجلدات تحت مجلدك الرئيسي (~)، ولا شيء خارجها."
-      }
+      },
+      "needs": "Needs no account and no key."
     },
     {
       "id": "arabic-tech-writing",
@@ -2438,7 +2458,8 @@
       "name_ar": "الكتابة التقنية بالعربية",
       "summary_ar": "عربية فصحى للمنتجات: ما يُترجم وما يبقى لاتينيًا، وكلمة واحدة لكل مفهوم.",
       "description_ar": "المستوى، وعلامات الترقيم، والاتجاه مع النص اللاتيني، وقواعد واجهة الاستخدام ورسائل الخطأ، ومعجم مصطلحات مع الحالات التي يبقى فيها الإنجليزي، وقائمة تحقق قبل النشر.",
-      "author_ar": "مشروع آرا"
+      "author_ar": "مشروع آرا",
+      "needs": "Needs no account and no key."
     },
     {
       "id": "code-review",
@@ -2550,7 +2571,8 @@
       "name_ar": "مراجعة الشيفرة",
       "summary_ar": "راجع تغييرًا بترتيب ثابت، ورتّب الملاحظات بالخطورة، وأبلغ دون ضجيج.",
       "description_ar": "كيف تقرأ فرقًا، وما تبحث عنه في كل مجال ولغة، والدرجات الأربع ومعنى كل واحدة، وكيف تكتب ملاحظة واحدة تُصلَح. مع أداة لعرض ملخص الفرق.",
-      "author_ar": "مشروع آرا"
+      "author_ar": "مشروع آرا",
+      "needs": "Needs no account and no key."
     },
     {
       "id": "data-analysis",
@@ -2662,7 +2684,8 @@
       "name_ar": "تحليل البيانات",
       "summary_ar": "أجب عن سؤال من جدول: افحصه، وسمّ المزالق، وأبلغ برقم مع مقامه.",
       "description_ar": "إجراء لملفات CSV ونتائج الاستعلامات، والمزالق التي تُفسد المجموع، وكيف تختار رسمًا، وكيف تُبلغ ليتمكن غيرك من التكرار. مع أداة لفحص CSV وأخرى لرسم أعمدة SVG.",
-      "author_ar": "مشروع آرا"
+      "author_ar": "مشروع آرا",
+      "needs": "Needs no account and no key."
     },
     {
       "id": "ollama",
@@ -2777,7 +2800,8 @@
       "permission_ar": {
         "net:127.0.0.1": "تتصل بـ 127.0.0.1 على جهازك وحده، ولا شيء غيره."
       },
-      "min_client": "0.4.7"
+      "min_client": "0.4.7",
+      "needs": "Needs no account and no key, but it needs Ollama running on this machine. It needs Ara 0.4.7 or newer."
     },
     {
       "id": "vuln-report",
@@ -2894,7 +2918,8 @@
       "name_ar": "تقرير ثغرة",
       "summary_ar": "اكتب تقرير ثغرة يقبله المشرف، وسجل تغيير لا يبدو مكتوبًا بآلة.",
       "description_ar": "إجراء وقوالب وأداة فحص لتقارير الثغرات وسجلات تغيير الرقع: الدليل أولًا، وخطوات إعادة إنتاج تعمل، وأثر لا يبالغ، وسجل تغيير بكلماتك بلا ملاحظات إصدار وبلا العبارات التي تُرفض الرقعة بسببها.",
-      "author_ar": "مشروع آرا"
+      "author_ar": "مشروع آرا",
+      "needs": "Needs no account and no key."
     },
     {
       "id": "openai",
@@ -3010,7 +3035,8 @@
       "permission_ar": {
         "net:api.openai.com": "تتصل بـ api.openai.com وحدها."
       },
-      "min_client": "0.4.7"
+      "min_client": "0.4.7",
+      "needs": "Needs an OpenAI account and an API key, and does not work without them. It needs Ara 0.4.7 or newer."
     },
     {
       "id": "openrouter",
@@ -3119,7 +3145,8 @@
       "permission_ar": {
         "net:openrouter.ai": "تتصل بـ openrouter.ai وحدها."
       },
-      "min_client": "0.4.7"
+      "min_client": "0.4.7",
+      "needs": "Needs an OpenRouter account and an API key, and does not work without them. It needs Ara 0.4.7 or newer."
     },
     {
       "id": "anthropic",
@@ -3221,7 +3248,8 @@
       "permission_ar": {
         "net:api.anthropic.com": "تتصل بـ api.anthropic.com وحدها."
       },
-      "min_client": "0.4.7"
+      "min_client": "0.4.7",
+      "needs": "Needs an Anthropic account and an API key, and does not work without them. It needs Ara 0.4.7 or newer."
     },
     {
       "id": "gemini",
@@ -3319,7 +3347,8 @@
       "permission_ar": {
         "net:generativelanguage.googleapis.com": "تتصل بـ generativelanguage.googleapis.com وحدها."
       },
-      "min_client": "0.4.7"
+      "min_client": "0.4.7",
+      "needs": "Needs a Google account and a Gemini API key, and does not work without them. It needs Ara 0.4.7 or newer."
     },
     {
       "id": "github",
@@ -3463,7 +3492,8 @@
       "permission_ar": {
         "net:api.github.com": "تتصل بـ api.github.com وحدها."
       },
-      "min_client": "0.4.7"
+      "min_client": "0.4.7",
+      "needs": "Needs a GitHub account and a personal access token, and does not work without them. It needs Ara 0.4.7 or newer."
     },
     {
       "id": "telegram",
@@ -3599,7 +3629,8 @@
       "permission_ar": {
         "net:api.telegram.org": "تتصل بـ api.telegram.org وحدها."
       },
-      "min_client": "0.4.7"
+      "min_client": "0.4.7",
+      "needs": "Needs a bot in Telegram and its token, and does not work without them. It needs Ara 0.4.7 or newer."
     },
     {
       "id": "tavily",
@@ -3741,7 +3772,8 @@
       "permission_ar": {
         "net:api.tavily.com": "تتصل بـ api.tavily.com وحدها."
       },
-      "min_client": "0.4.7"
+      "min_client": "0.4.7",
+      "needs": "Needs a Tavily account and an API key, and does not work without them. It needs Ara 0.4.7 or newer."
     },
     {
       "id": "huggingface",
@@ -3861,7 +3893,8 @@
       "permission_ar": {
         "net:huggingface.co": "تتصل بـ huggingface.co وحدها."
       },
-      "min_client": "0.4.7"
+      "min_client": "0.4.7",
+      "needs": "Needs a Hugging Face account and an access token, and does not work without them. It needs Ara 0.4.7 or newer."
     },
     {
       "id": "postgres",
@@ -3950,7 +3983,8 @@
       "permission_ar": {
         "net:127.0.0.1": "تتصل بـ 127.0.0.1 وحدها."
       },
-      "min_client": "0.4.7"
+      "min_client": "0.4.7",
+      "needs": "Needs no account, but a connection string for the database when you link it; the check itself does not send the password. It needs Ara 0.4.7 or newer."
     }
   ]
 }

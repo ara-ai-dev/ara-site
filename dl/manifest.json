@@ -23,6 +23,16 @@
       "bytes": 7279987,
       "packaging": "zip",
       "min_from": null
+    },
+    {
+      "version": "0.4.13-core",
+      "os": "android",
+      "arch": "arm64",
+      "url": "https://ara-ai-dev.github.io/ara-site/dl/ara-v0.4.13-core-android-arm64.apk",
+      "sha256": "b560dc8e8d9212ddcc2dcff637880355a0d03285319efd13048440b0cfa73870",
+      "bytes": 11877777,
+      "packaging": "apk",
+      "min_from": null
     }
   ]
 }

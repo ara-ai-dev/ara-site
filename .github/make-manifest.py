@@ -43,7 +43,7 @@ PLATFORMS = [
     # manifest that called it 0.4.0 would be describing a file that does not exist.
     ("linux", "x86_64", "tar.gz", "linux-x86_64.tar.gz", None),
     ("windows", "x86_64", "zip", "windows-x86_64.zip", None),
-    ("android", "arm64", "apk", "android-arm64.apk", None),
+    ("android", "arm64", "apk", "android-arm64.apk", "0.4.13-core"),
 ]
 
 TOP_KEYS = ["schema", "channel", "generated_at", "key_id", "artifacts"]

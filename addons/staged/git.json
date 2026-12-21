@@ -1,0 +1,137 @@
+{
+  "id": "git",
+  "name": "Git",
+  "summary": "Inspect a repository: status, diffs, log, commit and branch, through the official git server.",
+  "description": "Inspect a repository: status, diffs, log, commit and branch. It opens the repository named in the ARA_GIT_REPO setting, and says so in one line when that is not a repository.",
+  "author": "Ara project",
+  "version": "1.0.3",
+  "homepage": "https://github.com/ara-ai-dev/ara",
+  "license": "MIT",
+  "kind": "tool",
+  "permissions": {
+    "files_read": [
+      "~",
+      "/usr",
+      "/lib",
+      "/lib64",
+      "/etc",
+      "/proc"
+    ],
+    "files_write": [
+      "~/.cache",
+      "~/.local",
+      "/tmp"
+    ],
+    "network": [
+      "*"
+    ],
+    "commands": [
+      "uvx",
+      "uv",
+      "python3"
+    ]
+  },
+  "artifacts": [
+    {
+      "os": "linux",
+      "arch": "x86_64",
+      "url": "https://ara-ai-dev.github.io/ara-site/addons/dl/git-1.0.2.tar.gz",
+      "sha256": "ff2e9605073ce18401f9edcba4814ab49c3ab1f71c00594dc7d9575d0ec8c354",
+      "size": 2163
+    },
+    {
+      "os": "linux",
+      "arch": "aarch64",
+      "url": "https://ara-ai-dev.github.io/ara-site/addons/dl/git-1.0.2.tar.gz",
+      "sha256": "ff2e9605073ce18401f9edcba4814ab49c3ab1f71c00594dc7d9575d0ec8c354",
+      "size": 2163
+    },
+    {
+      "os": "windows",
+      "arch": "x86_64",
+      "url": "https://ara-ai-dev.github.io/ara-site/addons/dl/git-1.0.2.tar.gz",
+      "sha256": "ff2e9605073ce18401f9edcba4814ab49c3ab1f71c00594dc7d9575d0ec8c354",
+      "size": 2163
+    },
+    {
+      "os": "macos",
+      "arch": "x86_64",
+      "url": "https://ara-ai-dev.github.io/ara-site/addons/dl/git-1.0.2.tar.gz",
+      "sha256": "ff2e9605073ce18401f9edcba4814ab49c3ab1f71c00594dc7d9575d0ec8c354",
+      "size": 2163
+    },
+    {
+      "os": "macos",
+      "arch": "aarch64",
+      "url": "https://ara-ai-dev.github.io/ara-site/addons/dl/git-1.0.2.tar.gz",
+      "sha256": "ff2e9605073ce18401f9edcba4814ab49c3ab1f71c00594dc7d9575d0ec8c354",
+      "size": 2163
+    }
+  ],
+  "section": "developer",
+  "sentence": "Reads a git repository: its history, diffs, branches, and it can commit.",
+  "sentence_ar": "يقرأ مستودع git: تاريخه وفروقه وفروعه، ويستطيع تسجيل التغييرات.",
+  "reads": "The repository it was pointed at.",
+  "reads_ar": "المستودع الذي أُشير إليه.",
+  "changes": "1.0.3: the entry now says what the package is - its own main.py run by python3 - instead of naming a server it does not start, and it declares the repository setting it needs.",
+  "changes_ar": "1.0.3: البند بقى يقول الحقيقة عن الحزمة - main.py بتاعها بيتشغّل بـpython3 - بدل ما يسمّي سيرفر مش بيشغّله، وبيعلن إعداد المستودع اللي محتاجه.",
+  "needs_ar": "يحتاج مسار مستودع git في إعداد ARA_GIT_REPO، وإن لم يكن مستودعًا قالت الإضافة ذلك ولم تُنشئ واحدًا.",
+  "tags": [
+    "git",
+    "تاريخ",
+    "فروق"
+  ],
+  "tags_ar": [
+    "git",
+    "تاريخ",
+    "فروق"
+  ],
+  "examples": [
+    "ما آخر التغييرات في هذا المستودع؟",
+    "أرِني الفرق في الملف الفلاني"
+  ],
+  "examples_ar": [
+    "ما آخر التغييرات في هذا المستودع؟",
+    "أرِني الفرق في الملف الفلاني"
+  ],
+  "limits": [
+    "It does not push to a remote; that needs the GitHub add-on.",
+    "It works on one repository path."
+  ],
+  "limits_ar": [
+    "لا يدفع إلى مستودع بعيد، فذلك يحتاج إضافة GitHub.",
+    "يعمل على مسار مستودع واحد."
+  ],
+  "needs_account": false,
+  "needs_keys": [],
+  "offline": true,
+  "runner": "python3",
+  "args": [
+    "main.py"
+  ],
+  "requires": [
+    "python3"
+  ],
+  "name_ar": "Git",
+  "summary_ar": "يفحص مستودعًا: الحالة والفروق والسجل والإيداع والفروع، عبر خادم git الرسمي.",
+  "description_ar": "يفحص مستودعًا: الحالة والفروق والسجل والكوميت والفرع. يفتح المستودع المسمّى في إعداد ARA_GIT_REPO، ويقولها في سطر واحد لو لم يكن مستودعًا.",
+  "author_ar": "مشروع آرا",
+  "permission_ar": {
+    "read:~": "تقرأ الملفات في مجلدك الرئيسي (~) لأن الحزمة تُثبَّت هناك، ولا شيء خارجه.",
+    "read:/usr": "تقرأ برامج النظام في /usr، ومنها node.",
+    "read:/lib": "تقرأ مكتبات النظام في /lib.",
+    "read:/lib64": "تقرأ مكتبات النظام في /lib64.",
+    "read:/etc": "تقرأ إعدادات النظام في /etc، مثل المنطقة الزمنية.",
+    "read:/proc": "تقرأ معلومات النظام في /proc.",
+    "write:~/.cache": "تكتب في مجلد uv المؤقت ~/.cache، ولا شيء غيره.",
+    "write:~/.local": "تكتب في ~/.local حيث تُثبَّت حزم بايثون، ولا شيء غيره.",
+    "write:/tmp": "تكتب ملفات مؤقتة في /tmp، ولا شيء غيرها.",
+    "net:*": "تستخدم الشبكة للاتصال بما تطلبه. نظام الحصر لا يستطيع تحديد المضيف، فهذا البند يفتح الشبكة كلها.",
+    "cmd:uvx": "تشغّل uvx لتنزيل الحزمة وتشغيلها.",
+    "cmd:uv": "تشغّل uv لإدارة بيئة الحزمة.",
+    "cmd:python3": "تشغّل python3، ولغة الحزمة بايثون."
+  },
+  "env_keys": [
+    "ARA_GIT_REPO"
+  ]
+}

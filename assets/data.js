@@ -119,13 +119,13 @@ window.ARA = {
       /* the phone build is its own version line: it carries a later core than
          the desktop files beside it, and the release job names it separately.
          Read every value off the file in dl/ and the manifest entry for it. */
-      name: "ara-v0.4.13-core-android-arm64.apk",
-      version: "0.4.13-core",
+      name: "ara-v0.4.14-core-android-arm64.apk",
+      version: "0.4.14-core",
       arch: "arm64",
       format: "APK",
       proven: false,       // built and signed here, never run on a phone
-      size: 11877777,
-      sha256: "b560dc8e8d9212ddcc2dcff637880355a0d03285319efd13048440b0cfa73870",
+      size: 11955601,
+      sha256: "7d931380a86abc50618046e6ee5114c54b28cbbdd44a605ba058df563edb0918",
       sumFile: true,
       note: "dl.androidwarn",
       untestedKey: "dl.untestedandroid"

@@ -16,12 +16,12 @@ window.ARA = {
   // nothing on the page is clickable that goes nowhere.
   published: true,
 
-  version: "0.4.9",     // the software version; Cargo.toml says the same
+  version: "0.5.0",     // the software version; Cargo.toml says the same
   // Empty until the release job has produced the file. Fill both from that
   // artifact's own `ara version` output and from nothing else.
   // Both read off the published file itself: `tar xzf`, then `./ara version`.
-  commit: "262618d896f1",
-  versionLine: "ara 0.4.9 (262618d896f1)",
+  commit: "0df725b0f5a9",
+  versionLine: "ara 0.5.0 (0df725b0f5a9)",
 
   // Where the published files live: a plain file host, no account needed.
   releaseBase: "https://ara-ai-dev.github.io/ara-site/dl/",
@@ -80,12 +80,12 @@ window.ARA = {
   // exact file that is published, never before.
   assets: {
     linux: {
-      name: "ara-v0.4.9-linux-x86_64.tar.gz",
+      name: "ara-v0.5.0-linux-x86_64.tar.gz",
       arch: "x86_64",
       format: "ELF 64-bit x86-64",
       proven: true,        // built and run on this platform
-      size: 8639993,       // bytes, from the published file
-      sha256: "ced92a49c6b63365557593439618be78b6ef630850268de6ce639d24c7a57753",
+      size: 8660035,       // bytes, from the published file
+      sha256: "06a370e1404915d54756f6aeb894b76c4db80acbfdfd7ce520e15e74ea56f802",
       sumFile: true,       // a .sha256 file sits beside it on the host
       note: "dl.linuxnote"
     },
@@ -103,12 +103,12 @@ window.ARA = {
       note: ""
     },
     windows: {
-      name: "ara-v0.4.9-windows-x86_64.zip",
+      name: "ara-v0.5.0-windows-x86_64.zip",
       arch: "x86_64",
       format: "PE32+ console, x86-64",
-      proven: false,
-      size: 8378183,
-      sha256: "907efd057e66d482301973b2e0175f0cf1ad498f158f8f4eb4b6ae6a9c5fcf99",
+      proven: false,       // built here, never run on Windows
+      size: 8399032,
+      sha256: "64f5313df59d041e54478e907b675bb8a8c37f438152b5139a6605815fc66f93",
       sumFile: true,
       note: "dl.winwarn"
     },

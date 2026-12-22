@@ -205,7 +205,9 @@ function fillText(html, lang) {
     if (closeStart < 0) continue;
     const val = text(lang, key);
     if (val == null) { open.lastIndex = closeEnd; continue; }
-    out += html.slice(cursor, bodyStart) + String(val).replaceAll("{ver}", VERSION);
+    const winName = (DATA.assets && DATA.assets.windows && DATA.assets.windows.name) || "";
+    out += html.slice(cursor, bodyStart) +
+      String(val).replaceAll("{ver}", VERSION).replaceAll("{win}", winName);
     cursor = closeStart;
     open.lastIndex = closeEnd;
   }

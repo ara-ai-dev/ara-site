@@ -454,9 +454,11 @@
   function fmtSize(bytes) {
     var n = Number(bytes) || 0;
     if (n <= 0) return "";
-    var mb = n / (1024 * 1024);
+    /* a megabyte is a million bytes here, so the number on the page is the
+       number the file host and every other download page shows */
+    var mb = n / 1e6;
     if (mb >= 1) return (mb >= 100 ? Math.round(mb) : Math.round(mb * 10) / 10) + " MB";
-    return Math.max(1, Math.round(n / 1024)) + " KB";
+    return Math.max(1, Math.round(n / 1e3)) + " KB";
   }
 
   function renderDownloads() {

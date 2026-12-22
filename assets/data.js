@@ -45,25 +45,22 @@ window.ARA = {
      exist and the English ones otherwise, with the note that says so: a capture
      is never translated by cropping or by swapping a label. */
   shots: {
+    /* 0.5.0, shot from the served tarball of that release on this machine:
+       `ara ui`, photographed at 1440. Home is the six things the app can do
+       and the line under them that says where they run; Permissions is the
+       policy, the waiting card and the state of the chain. Both are the
+       English interface, so every other language page shows them with the
+       note that says so (shot.none) until a capture in that language exists.
+       A capture is never translated by cropping or by swapping a label. */
     en: {
-      home: "assets/shot-0.1.41-home-en.png",
-      permissions: "assets/shot-0.1.41-permissions-en.png",
-      addons: "assets/shot-0.1.41-addons-en.png",
-      tools: "assets/shot-0.1.41-tools-en.png",
-      image: "assets/shot-0.1.41-image-en.png"
-    },
-    ar: {
-      home: "assets/shot-0.1.41-home-ar.png",
-      permissions: "assets/shot-0.1.41-permissions-ar.png",
-      addons: "assets/shot-0.1.41-addons-ar.png",
-      tools: "assets/shot-0.1.41-tools-ar.png"
+      home: "assets/shot-0.5.0-home-en.png",
+      permissions: "assets/shot-0.5.0-permissions-en.png"
     }
   },
+  /* No phone capture for 0.5.0: the hero shows the same frame at every width
+     rather than an older build's phone shot. */
   /* the same window at 390, its own file and its own ratio */
-  shotsPhone: {
-    en: "assets/shot-0.1.41-home-phone-en.png",
-    ar: "assets/shot-0.1.41-home-phone-ar.png"
-  },
+  shotsPhone: {},
 
   // Contact. The address is held as two parts and joined in the browser, so the
   // finished "name@domain" string never appears in the served HTML or in this

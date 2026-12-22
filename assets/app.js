@@ -765,8 +765,15 @@
     });
   }
 
+  /* A copy button either names a command it builds from data.js, or - with an
+     empty key - copies the command printed beside it, which is the hero's
+     install line: one string on the page, one place it comes from. */
   $$("[data-copy]").forEach(function (b) {
-    b.addEventListener("click", function () { copy(codeFor(b.getAttribute("data-copy"))); });
+    b.addEventListener("click", function () {
+      var key = b.getAttribute("data-copy");
+      var near = key ? null : (b.parentElement && b.parentElement.querySelector("code"));
+      copy(key ? codeFor(key) : (near ? near.textContent : ""));
+    });
   });
 
   /* the primary button has a job today, before any binary exists: show the
@@ -781,6 +788,29 @@
       setTimeout(function () { demo.classList.remove("live"); }, 1800);
     });
   });
+
+  /* the window answers the pointer: two degrees, on a desktop that has one,
+     and only when the reader has not asked the page to keep still */
+  (function tilt() {
+    if (reduce || !fine) return;
+    var frame = $(".hero-shot .matte");
+    if (!frame) return;
+    var raf = 0;
+    frame.addEventListener("pointermove", function (e) {
+      var r = frame.getBoundingClientRect();
+      if (!r.width || !r.height) return;
+      var x = (e.clientX - r.left) / r.width - .5;
+      var y = (e.clientY - r.top) / r.height - .5;
+      if (raf) return;
+      raf = requestAnimationFrame(function () {
+        raf = 0;
+        frame.style.transform =
+          "perspective(1400px) rotateX(" + (-y * 1.6).toFixed(2) + "deg) rotateY(" +
+          (x * 2).toFixed(2) + "deg) translateY(-2px)";
+      });
+    });
+    frame.addEventListener("pointerleave", function () { frame.style.transform = ""; });
+  })();
 
   heroIn();
   reveals();

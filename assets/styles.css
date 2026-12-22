@@ -1,185 +1,143 @@
-/* Ara site — plain CSS, no build step. Dark is the ground; light is the same
-   page in daylight.
+/* Ara site — plain CSS, no build step.
 
    ============ the look lives here, and only here ============
-   Ground, ink, the accent, rules, radii, type and rhythm are decided in this
-   block. Nothing further down names a colour or a size of its own: every rule
-   reads a token, so the whole page changes from here and nowhere else.
+   The page wears the app's own themes. After dark it is the app's "midnight"
+   ground (#0A0912, lavender accent); in daylight it is the app's "paper"
+   theme (#F7F3EA cream, deep teal accent). Both blocks are copied from the
+   token table the web interface ships (#ara-themes), so the site and the
+   product are the same material rather than two cousins.
 
-   The palette is the app's own numbers, copied from the token block the web
-   interface ships (#ara-themes, the "dark" and "light" themes): the page ground,
-   the raised column, the hairline, the teal and the red are the app's values,
-   so the site and the product are the same material and not two cousins. The
-   token names are roles rather than colours, which is why they still say paper
-   and cream: --paper is the page ground, --paper-2 is anything raised off it,
-   --dark is the terminal window, --cream is the ink inside that window.
-   The radii are the app's too: a 12px card, a 14px window, 8px controls. */
+   The app window inside the page is always the app's dark surface, whatever
+   the page is doing: on paper it is the black rectangle the product actually
+   is, and after dark it sits one step off the ground with an edge around it.
+
+   Nothing below names a colour or a size of its own: every rule reads a
+   token, so the page changes from here and nowhere else. */
+
 :root{
   color-scheme:dark;
 
-  /* the ground, and what is raised off it */
-  --paper:#080B0D;                  /* the page — the app's --bg */
-  --paper-2:#0D1215;                /* cards, code blocks, the command box */
-  --raise:#111A1E;                  /* the menu, the download buttons */
-  --ink:#E9F2F4;
-  --mute:#94A7AE;
-  --dim:#7C9099;
-  --rule:#1B272C;
-  --rule-strong:#2A3B42;
-  --rule-ghost:color-mix(in srgb,var(--rule) 55%,transparent);
+  /* ---- the app's midnight theme: the page after dark ---- */
+  --paper:#0A0912;
+  --paper-2:#100E1C;
+  --raise:#151327;
+  --ink:#ECE9F7;
+  --mute:#ACA6C9;
+  --dim:#8B86AE;
+  --rule:#232038;
+  --rule-strong:#332E50;
+  --accent:#B193FF;
+  --accent-2:#8B6BF0;
+  --accent-ink:#140A2E;
+  --accent-soft:rgba(177,147,255,.10);
+  --accent-line:rgba(177,147,255,.22);
+  --ok:#5FD6A8;
+  --warn:#E8B86A;
+  --danger:#F1847F;
 
-  /* one accent, and it is the product's: the teal on the allow key, the send
-     button and the current place in the rail. The mark under a caption is the
-     same colour, not a second one. */
-  --accent:#2FE3C4;
-  --accent-2:#19B9A0;
-  --accent-ink:#032420;
-  --accent-soft:rgba(47,227,196,.10);
-  --accent-line:rgba(47,227,196,.22);
-  --ok:#37D99A;
-  --warn:#E5B45C;
-  --danger:#EF7D6D;
-  --red:var(--accent);
-
-  /* the terminal window: a column, with the decision strip inside it. On a
-     dark page it cannot be "the dark one" any more, so it separates by surface
-     and edge: the window is the column, the strip inside it is the strip. */
-  --dark:#0D1215;
-  --cream:#E9F2F4;
-  --dark-line:#1B272C;
-  --dark-edge:#2A3B42;              /* the strip's edge */
-  --dark-dot:#2A3B42;
-  --dark-wash:#111A1E;              /* the strip */
-  --dark-bar:#7C9099;
-  --dark-zsh:#7C9099;
-  --dark-you:var(--cream);
-  --dark-a:#94A7AE;
-  --dark-bdi:#E9F2F4;
-  --dark-ok:#37D99A;
-  --dark-ink:#080B0D;
-  --key-bg:#2FE3C4;                 /* the allow key is the app's teal */
-  --key-ink:#032420;
-  --win-edge:#1B272C;               /* the window's edge, drawn as a ring, not a border */
-  --code-ink:#E9F2F4;               /* the command, on the field */
+  /* ---- the window: the app's dark surface, on either page ---- */
+  --win:#080B0D;
+  --win-2:#0D1215;
+  --win-raise:#111A1E;
+  --win-line:#1B272C;
+  --win-edge:#2A3B42;
+  --win-ink:#E9F2F4;
+  --win-mute:#94A7AE;
+  --win-dim:#7C9099;
+  --win-accent:#2FE3C4;
+  --win-accent-ink:#032420;
+  --win-ok:#37D99A;
 
   /* controls */
-  --menu:#111A1E;
-  --ink-hover:#FFFFFF;
-  --edge-soft:#2A3B42;
+  --menu:#151327;
+  --edge-soft:#332E50;
 
-  /* grain: on a dark ground it lifts the surface instead of sinking it, and on
-     a cool near-black it is felt more than seen */
+  /* grain: felt, not seen */
   --grain-blend:screen;
-  --grain-opacity:.08;
+  --grain-opacity:.07;
 
-  /* shadow: on a dark ground the shadow, not the fill, is what lifts a panel;
-     the window carries one soft ring of its own accent */
-  --shadow-demo:0 0 0 1px var(--win-edge),0 24px 60px -30px rgba(0,0,0,.9),0 0 100px -60px rgba(47,227,196,.55);
+  --shadow-win:0 0 0 1px var(--win-line),0 30px 80px -40px rgba(0,0,0,.95),0 0 120px -70px rgba(177,147,255,.45);
   --shadow-menu:0 0 0 1px var(--rule-strong),0 18px 40px -14px rgba(0,0,0,.8);
+  --shadow-paper:0 0 0 1px var(--rule),0 18px 40px -26px rgba(0,0,0,.35);
 
-  /* radius: the app's numbers, so a card here and a card there are the same */
-  --r-xs:3px; --r-sm:6px; --r-md:8px; --r-lg:10px; --r-xl:12px; --r-2xl:14px;
+  /* radius: the app's numbers */
+  --r-xs:3px; --r-sm:6px; --r-md:8px; --r-lg:10px; --r-xl:12px; --r-2xl:16px;
 
-  /* type: one ladder. The sizes a phone changes are re-set as tokens in the
-     media query at the end of this file, not in the rules. */
-  --fs-1:9px;        /* the window's bar */
-  --fs-2:9.5px;      /* the small caps label */
-  --fs-3:11px;
-  --fs-4:12px;       /* the command, the note under it */
-  --fs-5:12.5px;     /* the allow button, the log line */
-  --fs-6:13px;       /* the caption */
-  --fs-7:13.5px;     /* the window's answer lines */
-  --fs-8:14.5px;     /* buttons, the window's question */
-  --fs-9:16px;       /* body */
-  --fs-10:17.5px;    /* the lede */
-  --fs-11:24px;      /* the wordmark */
-  --fs-h1:54px;
-
-  --lh-h1:1.44;
-  --lh-lede:1.95;
+  /* type: one ladder */
+  --fs-1:9px;
+  --fs-2:10px;
+  --fs-3:11.5px;
+  --fs-4:12.5px;
+  --fs-5:13px;
+  --fs-6:13.5px;
+  --fs-7:14.5px;
+  --fs-8:15.5px;
+  --fs-9:16.5px;
+  --fs-10:18px;
+  --fs-11:23px;
+  --fs-h1:clamp(44px,6.2vw,82px);
 
   --sans:"Ara Sans","Ara Sans Ext","Ara Sans Cyr","Ara Sans Cyr Ext",system-ui,
          -apple-system,"Segoe UI",Roboto,"Noto Sans CJK SC","PingFang SC",
          "Hiragino Sans GB","Microsoft YaHei",sans-serif;
-  --serif:"Ara Serif",Georgia,"Times New Roman",serif;
+  --serif:"Ara Serif",Garamond,"EB Garamond",Georgia,"Times New Roman",serif;
   --mono:"Ara Mono",ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;
+  /* the display face: the serif carries Latin; a language it has no glyphs for
+     gets the sans it does have, rather than a fallback nobody chose */
+  --display:var(--serif);
 
   /* layout */
-  --head:76px;
-  --col:740px;
-  --col-wide:1080px;
-  --gutter:24px;
-  --bar-pad:56px;
-  --slot-peek:112px;                 /* how much of the capture shows in the first screen */
-  --shot-ratio:1440 / 760;           /* space reserved before a capture loads; once it loads, app.js gives the frame its own ratio, because a crop ends on a row boundary and every page's last row sits at a different height */
+  --head:66px;
+  --col:720px;
+  --max:1240px;
+  --gutter:clamp(20px,4vw,56px);
+  --shot-ratio:1440 / 760;
 }
 
-/* Light: the same page in daylight, and the visitor's system decides which one
-   they get. Every value here is the paper palette the page shipped with, so
-   light is the alternative and not a second design. Two of them are darker than
-   that palette carried them: the secondary text and the small labels were at
-   6.45 and 3.34 on paper, under the app's floor, and a floor is a floor. */
+/* ---- the app's paper theme: the page in daylight ---- */
 @media (prefers-color-scheme:light){
   :root{
     color-scheme:light;
-    --paper:#F4F7F7;                /* the app's own light theme */
-    --paper-2:#FFFFFF;
-    --raise:#EEF4F4;
-    --ink:#0C1A1D;
-    --mute:#4E646A;
-    --dim:#516B73;
-    --rule:#DDE6E7;
-    --rule-strong:#C2D0D2;
-    --accent:#0D7D6D;
-    --accent-2:#0A6357;
+    --paper:#F7F3EA;
+    --paper-2:#FFFDF8;
+    --raise:#F1EBDF;
+    --ink:#1A1710;
+    --mute:#584F40;
+    --dim:#6B6152;
+    --rule:#E0D8C7;
+    --rule-strong:#C9BEA8;
+    --accent:#0B6B5C;
+    --accent-2:#095A4D;
     --accent-ink:#FFFFFF;
-    --accent-soft:rgba(13,125,109,.08);
-    --accent-line:rgba(13,125,109,.28);
-    --ok:#0F7A56;
-    --warn:#8A5A10;
-    --danger:#A5352A;
-    /* the terminal window stays the dark object in daylight: it is the app's
-       dark theme, and a terminal on paper is not a white terminal */
-    --dark:#0D1215;
-    --cream:#E9F2F4;
-    --dark-line:rgba(233,242,244,.10);
-    --dark-edge:rgba(233,242,244,.12);
-    --dark-dot:rgba(233,242,244,.20);
-    --dark-wash:rgba(233,242,244,.06);
-    --dark-bar:#94A7AE;
-    --dark-zsh:#8B9AA1;
-    --dark-a:#B4C2C7;
-    --dark-bdi:#E9F2F4;
-    --dark-ok:#7FC9B4;
-    --dark-ink:#0C1A1D;
-    --key-bg:#2FE3C4;
-    --key-ink:#032420;
-    --win-edge:transparent;
-    --code-ink:#0C1A1D;
-    --menu:#FFFFFF;
-    --ink-hover:#000000;
-    --edge-soft:#C2D0D2;
+    --accent-soft:rgba(11,107,92,.08);
+    --accent-line:rgba(11,107,92,.28);
+    --ok:#0F6F4F;
+    --warn:#7D5210;
+    --danger:#A33A2C;
+    --menu:#FFFDF8;
+    --edge-soft:#C9BEA8;
     --grain-blend:multiply;
-    --grain-opacity:.32;
-    --shadow-demo:0 0 0 1px rgba(12,26,29,.10),0 2px 4px rgba(12,26,29,.10),0 26px 50px -22px rgba(12,26,29,.30);
-    --shadow-menu:0 18px 40px -14px rgba(12,26,29,.25);
+    --grain-opacity:.30;
+    --shadow-win:0 0 0 1px rgba(26,23,16,.10),0 2px 6px rgba(26,23,16,.08),0 34px 60px -28px rgba(26,23,16,.34);
+    --shadow-menu:0 18px 40px -14px rgba(26,23,16,.25);
+    --shadow-paper:0 0 0 1px var(--rule),0 20px 44px -30px rgba(26,23,16,.30);
   }
 }
 
-/* Latin scripts are set tighter than Arabic: the same leading that gives Arabic
-   its air leaves Latin loose. One place, both directions. */
-html[dir="ltr"]{--lh-h1:1.18;--lh-lede:1.75}
+/* Arabic, Chinese and Russian have no Garamond: they get the sans, at the
+   weight and tracking that language wants, instead of a substitute serif. */
+html[dir="rtl"],html[lang="zh"],html[lang="ru"]{--display:var(--sans)}
 
 [hidden]{display:none !important}
 *,*::before,*::after{box-sizing:border-box}
-html{background:var(--paper);-webkit-text-size-adjust:100%}
+html{background:var(--paper);-webkit-text-size-adjust:100%;scroll-behavior:smooth}
 body{
   margin:0;min-height:100vh;background:var(--paper);color:var(--ink);
-  font-family:var(--sans);font-size:var(--fs-9);font-weight:400;line-height:1.7;
+  font-family:var(--sans);font-size:var(--fs-9);font-weight:400;line-height:1.72;
   -webkit-font-smoothing:antialiased;text-rendering:optimizeLegibility;
-  position:relative;
+  position:relative;overflow-x:hidden;
 }
-/* paper, not a white rectangle: a fixed grain, multiplied into the ground */
+/* paper, not a white rectangle: a fixed grain, blended into the ground */
 body::before{
   content:"";position:fixed;inset:0;pointer-events:none;z-index:0;opacity:var(--grain-opacity);
   mix-blend-mode:var(--grain-blend);
@@ -188,290 +146,365 @@ body::before{
 img{max-width:100%;display:block}
 a{color:inherit}
 p{margin:0}
-h1,h2,h3{margin:0}
+h1,h2,h3,h4{margin:0}
+.mono{font-family:var(--mono);direction:ltr;unicode-bidi:isolate;text-align:left}
 
 /* the small label: the app's own, a sans line above the thing it names */
 .sc{font-family:var(--sans);text-transform:uppercase;letter-spacing:.16em;
-  font-weight:600;font-size:10.5px;color:var(--dim)}
-html[dir="rtl"] .sc{letter-spacing:0;text-transform:none;font-size:11.5px}
+  font-weight:600;font-size:var(--fs-2);color:var(--dim)}
+html[dir="rtl"] .sc{letter-spacing:0;text-transform:none;font-size:12px}
 html[lang="zh"] .sc{letter-spacing:.1em}
 
 .wrap{width:100%;max-width:var(--col);margin-inline:auto;padding-inline:var(--gutter)}
+.wrap-wide{width:100%;max-width:var(--max);margin-inline:auto;padding-inline:var(--gutter)}
 
 /* ---------- header ---------- */
-.site-head{position:relative;z-index:2;border-bottom:1px solid var(--rule)}
-.bar{display:flex;align-items:center;height:var(--head);padding-inline:var(--bar-pad);
-  max-width:none;margin:0}
-.brand{display:flex;align-items:baseline;gap:10px;text-decoration:none}
-.word{font-family:var(--sans);font-weight:700;font-size:22px;line-height:1.1;
-  color:var(--ink);letter-spacing:-.02em}
+.site-head{
+  position:sticky;top:0;z-index:20;
+  background:color-mix(in srgb,var(--paper) 88%,transparent);
+  backdrop-filter:saturate(1.2) blur(10px);
+  border-bottom:1px solid var(--rule);
+}
+.bar{display:flex;align-items:center;gap:clamp(14px,3vw,40px);height:var(--head);
+  padding-inline:var(--gutter);max-width:var(--max);margin-inline:auto}
+.brand{display:flex;align-items:baseline;gap:10px;text-decoration:none;white-space:nowrap}
+.word{font-family:var(--sans);font-weight:700;font-size:var(--fs-11);line-height:1.1;
+  letter-spacing:-.015em}
 .word .dot{color:var(--accent)}
-.brandtag{font-size:11.5px;color:var(--dim);letter-spacing:.01em;white-space:nowrap}
+.brandtag{font-size:var(--fs-3);color:var(--dim);letter-spacing:.01em;white-space:nowrap}
 html[dir="rtl"] .brandtag{letter-spacing:0;font-size:12px}
-.head-tools{margin-inline-start:auto;display:flex;align-items:center;gap:18px}
+.nav{display:flex;align-items:center;gap:clamp(14px,2vw,26px);margin-inline-start:auto}
+.nav a{font-size:var(--fs-7);color:var(--mute);text-decoration:none;position:relative;
+  padding-block:4px;transition:color .2s ease}
+.nav a::after{content:"";position:absolute;inset-inline:0;bottom:0;height:1px;
+  background:var(--accent);transform:scaleX(0);transform-origin:var(--accent-from,left);
+  transition:transform .28s cubic-bezier(.22,.7,.25,1)}
+html[dir="rtl"] .nav a::after{transform-origin:right}
+.nav a:hover{color:var(--ink)}
+.nav a:hover::after{transform:scaleX(1)}
+.head-tools{display:flex;align-items:center;gap:18px}
+.head-tools .lang-menu{margin-inline-start:0}
 
-/* the language: the comp's underlined name, with the other five behind it */
-.lang-menu{position:relative}
+/* ---------- language menu ---------- */
+.lang-menu{position:relative;margin-inline-start:auto}
 .lang-btn{display:inline-flex;align-items:center;gap:7px;background:none;border:0;
-  padding:0 0 2px;cursor:pointer;color:var(--ink);font-family:var(--serif);
-  font-size:15px;line-height:1.4;border-bottom:1px solid var(--ink)}
+  color:var(--mute);font:inherit;font-size:var(--fs-7);cursor:pointer;padding:6px 2px;
+  transition:color .2s ease}
 .lang-btn:hover{color:var(--ink)}
 .lang-btn .chev{width:10px;height:10px;opacity:.7;margin-bottom:2px}
 .lang-list{position:absolute;top:calc(100% + 10px);inset-inline-end:0;z-index:30;margin:0;
-  padding:6px;list-style:none;min-width:190px;background:var(--menu);
-  border:1px solid var(--rule);border-radius:var(--r-sm);box-shadow:var(--shadow-menu)}
+  padding:6px;list-style:none;min-width:150px;background:var(--menu);
+  border:1px solid var(--rule-strong);border-radius:var(--r-lg);box-shadow:var(--shadow-menu)}
 .lang-list[hidden]{display:none}
 .lang-list button{display:block;width:100%;padding:7px 10px;border:0;border-radius:var(--r-xs);
-  background:none;color:var(--mute);font-family:var(--serif);font-size:15px;
-  text-align:start;cursor:pointer}
+  background:none;color:var(--mute);font:inherit;font-size:var(--fs-7);text-align:start;cursor:pointer}
 .lang-list button:hover{background:var(--paper-2);color:var(--ink)}
 .lang-list button[aria-selected="true"]{color:var(--ink);font-weight:600}
 
-/* ---------- the first screen ---------- */
 main{position:relative;z-index:1}
-.hero{
-  min-height:calc(100svh - var(--head) - var(--slot-peek));
-  display:flex;flex-direction:column;justify-content:center;
-  padding-block:0 6px;
+
+/* ---------- the hero ---------- */
+.hero{padding-block:clamp(38px,5vw,76px) clamp(30px,4vw,56px)}
+.hero-grid{width:100%;max-width:var(--max);margin-inline:auto;padding-inline:var(--gutter);
+  display:grid;grid-template-columns:minmax(0,1fr);gap:clamp(28px,4vw,56px);align-items:center}
+.hero-copy{min-width:0}
+@media (min-width:1040px){
+  .hero-grid{grid-template-columns:minmax(0,.92fr) minmax(0,1.08fr);
+    /* the product is wider than the words about it: the window runs past the
+       column toward the edge of the page */
+    padding-inline-end:0}
 }
-.hero .col{max-width:var(--col)}
+.eyebrow{display:flex;align-items:center;gap:9px;flex-wrap:wrap;
+  font-size:var(--fs-4);color:var(--dim);margin-bottom:clamp(16px,2vw,24px)}
+.eyebrow .mono{color:var(--mute)}
+.eyebrow .sep{opacity:.5}
+.eyebrow .live{width:6px;height:6px;border-radius:50%;background:var(--ok);
+  box-shadow:0 0 0 3px color-mix(in srgb,var(--ok) 18%,transparent);flex:0 0 auto}
+
 h1{
-  font-size:var(--fs-h1);font-weight:600;line-height:var(--lh-h1);letter-spacing:0;
-  color:var(--ink);text-wrap:balance;margin-bottom:18px;
+  font-family:var(--display);font-weight:400;font-size:var(--fs-h1);line-height:1.02;
+  letter-spacing:-.02em;text-wrap:balance;margin-bottom:clamp(18px,2.2vw,26px);
 }
-.lede{
-  font-size:var(--fs-10);font-weight:400;line-height:var(--lh-lede);color:var(--mute);
-  margin-bottom:26px;text-wrap:pretty;
-}
-.acts{display:flex;align-items:center;gap:12px;flex-wrap:wrap;margin-bottom:26px}
-.btn{
-  display:inline-flex;align-items:center;justify-content:center;height:49px;padding:0 26px;
-  border-radius:var(--r-sm);font-family:var(--sans);font-weight:600;font-size:var(--fs-8);
-  text-decoration:none;border:1px solid transparent;cursor:pointer;
-  transition:background-color .14s ease,border-color .14s ease,color .14s ease;
-}
+html[dir="rtl"] h1{line-height:1.35;letter-spacing:0;font-weight:600}
+html[lang="zh"] h1,html[lang="ru"] h1{line-height:1.16;letter-spacing:0;font-weight:600}
+html[lang="zh"] h1{letter-spacing:.01em}
+
+.lede{font-size:clamp(16px,1.5vw,19px);line-height:1.72;color:var(--mute);
+  max-width:46ch;margin-bottom:clamp(22px,2.6vw,30px)}
+.acts{display:flex;align-items:center;gap:10px;flex-wrap:wrap;margin-bottom:clamp(22px,2.6vw,28px)}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;
+  height:46px;padding:0 20px;border-radius:var(--r-md);border:1px solid transparent;
+  font:inherit;font-size:var(--fs-8);font-weight:600;text-decoration:none;cursor:pointer;
+  transition:background .2s ease,border-color .2s ease,transform .2s ease,color .2s ease}
+.btn:active{transform:translateY(1px)}
 .btn.p{background:var(--accent);color:var(--accent-ink);border-color:var(--accent)}
 .btn.p:hover{background:var(--accent-2);border-color:var(--accent-2)}
 .btn.g{background:transparent;color:var(--ink);border-color:var(--edge-soft)}
 .btn.g:hover{border-color:var(--ink)}
 
-/* the command: quiet, on paper, no button beside it. The box is 520px because
-   the install line is 67 characters: at --fs-4 it measures 482px, which leaves
-   the string 492px inside the 28px of padding and 10px of air. Narrower and the
-   line breaks at the URL's own hyphen. */
-.cmd{max-width:520px}
-.cmd .lbl{display:block;margin-bottom:8px}
-.cmd .box{
-  /* the same width as the block, so the install line and the manual line below
-     it end on the same edge instead of each hugging its own text */
-  border:1px solid var(--rule);background:var(--paper-2);border-radius:var(--r-sm);
-  padding:12px 14px;display:inline-flex;align-items:center;gap:10px;width:520px;max-width:100%;
-}
-.cmd code{
-  /* the command wraps instead of being cut off: it is the whole point of the
-     page. At 520px the install line holds one line; on a phone it wraps at the
-     URL's own hyphen rather than losing characters. The box grows down;
-     nothing else moves. */
-  font-family:var(--mono);font-size:var(--fs-4);line-height:1.6;color:var(--code-ink);
-  direction:ltr;unicode-bidi:isolate;text-align:left;white-space:normal;
-  overflow-wrap:anywhere;min-width:0;
-}
-.rel{margin-top:9px;font-size:var(--fs-4);line-height:1.65;color:var(--dim);max-width:50ch}
+.cmd{max-width:700px}
+.cmd .box{position:relative;display:flex;align-items:center;gap:10px;
+  background:var(--paper-2);border:1px solid var(--rule);border-radius:var(--r-md);
+  padding:10px 12px;overflow:hidden}
+.cmd code{font-family:var(--mono);font-size:11.5px;color:var(--ink);
+  white-space:nowrap;overflow:hidden;text-overflow:ellipsis;direction:ltr;
+  unicode-bidi:isolate;flex:1 1 auto;min-width:0}
+.cmd .copy{flex:0 0 auto;border:1px solid var(--rule);background:var(--paper);
+  color:var(--mute);border-radius:var(--r-sm);font:inherit;font-size:var(--fs-3);
+  padding:5px 9px;cursor:pointer;transition:color .2s ease,border-color .2s ease;
+  white-space:nowrap}
+.cmd .copy:hover{color:var(--ink);border-color:var(--rule-strong)}
+.cmd .copy.copied{color:var(--accent);border-color:var(--accent-line)}
+.cmd .hint{margin-top:9px;font-size:var(--fs-3);color:var(--dim);line-height:1.7}
+.cmd .hint a{color:var(--mute);text-decoration:underline;text-underline-offset:2px;
+  text-decoration-color:var(--rule-strong)}
+.cmd .hint a:hover{color:var(--ink)}
 
-/* ---------- the only dark object ---------- */
-.demo{
-  margin-top:26px;background:var(--dark);border-radius:var(--r-2xl);overflow:hidden;
-  box-shadow:var(--shadow-demo);
+/* the window: the app itself, and the page's one dark object on paper */
+.shot{margin:0;min-width:0}
+.hero-shot{margin-top:clamp(8px,1.4vw,0px)}
+.matte{
+  padding:10px;background:var(--paper-2);border-radius:var(--r-2xl);
+  box-shadow:var(--shadow-win);position:relative;
+  transition:transform .5s cubic-bezier(.22,.7,.25,1),box-shadow .5s ease;
+  will-change:transform;
 }
-.dbar{display:flex;align-items:center;gap:11px;padding:12px 18px;
-  border-bottom:1px solid var(--dark-line)}
+.matte::after{content:"";position:absolute;inset:10px;border-radius:var(--r-xl);
+  pointer-events:none;box-shadow:inset 0 0 0 1px rgba(255,255,255,.04)}
+.matte img{width:100%;height:auto;aspect-ratio:var(--shot-ratio);border-radius:var(--r-xl);
+  display:block;background:var(--win)}
+.cap{display:flex;align-items:center;gap:10px;margin-top:14px;
+  font-size:var(--fs-4);color:var(--dim);line-height:1.6}
+.cap[hidden]{display:none}
+.cap i{width:5px;height:5px;border-radius:50%;background:var(--accent);display:block;flex:0 0 auto}
+.shot-note{margin-top:14px;font-size:var(--fs-4);color:var(--dim);max-width:70ch}
+.shot[hidden]{display:none}
+
+/* the three things the page promises, under the window */
+.facts{list-style:none;margin:clamp(38px,4.6vw,64px) auto 0;padding-inline:var(--gutter);
+  max-width:var(--max);display:grid;gap:clamp(20px,2.6vw,36px);
+  grid-template-columns:minmax(0,1fr)}
+@media (min-width:720px){.facts{grid-template-columns:repeat(3,minmax(0,1fr))}}
+.facts li{min-width:0;border-top:1px solid var(--rule);padding-top:16px}
+.facts h3{font-size:var(--fs-8);font-weight:600;line-height:1.45;margin-bottom:6px}
+.facts p{color:var(--mute);font-size:var(--fs-7);line-height:1.7}
+
+/* ---------- a section ---------- */
+.sec{border-top:1px solid var(--rule);padding-block:clamp(48px,6.4vw,92px)}
+.sec-head{display:flex;align-items:baseline;gap:16px;margin-bottom:clamp(20px,2.4vw,30px)}
+.sec-head .label{display:block}
+.sec-head .num{margin-inline-start:auto;font-size:var(--fs-3);color:var(--dim);opacity:.75}
+.display{
+  font-family:var(--display);font-weight:400;font-size:clamp(28px,3.5vw,44px);
+  line-height:1.1;letter-spacing:-.015em;text-wrap:balance;
+  margin-bottom:clamp(20px,2.6vw,34px);max-width:24ch;
+}
+html[dir="rtl"] .display{line-height:1.4;letter-spacing:0;font-weight:600}
+html[lang="zh"] .display,html[lang="ru"] .display{line-height:1.24;letter-spacing:0;font-weight:600}
+
+/* the gate: the words, and the terminal answering them */
+.gate{display:grid;grid-template-columns:minmax(0,1fr);gap:clamp(24px,3.4vw,44px);align-items:start}
+.gate-copy{min-width:0}
+@media (min-width:980px){.gate{grid-template-columns:minmax(0,1fr) minmax(0,.86fr)}}
+.gate-copy p{color:var(--mute);font-size:var(--fs-9);line-height:1.78;max-width:52ch}
+.gate-copy p+p{margin-top:14px}
+.gate-copy .display{margin-bottom:clamp(16px,2vw,24px)}
+
+/* the terminal: text, not a video, so it stays sharp and costs nothing */
+.demo{
+  background:var(--win);border-radius:var(--r-xl);overflow:hidden;
+  box-shadow:var(--shadow-win);min-width:0;
+}
+.dbar{display:flex;align-items:center;gap:11px;padding:11px 16px;
+  border-bottom:1px solid var(--win-line)}
 .dbar .dots{display:flex;gap:5px}
-.dbar .dots i{width:6px;height:6px;border-radius:50%;background:var(--dark-dot);display:block}
-.dbar .t{color:var(--dark-bar);font-size:var(--fs-1);letter-spacing:.22em}
+.dbar .dots i{width:6px;height:6px;border-radius:50%;background:var(--win-edge);display:block}
+.dbar .t{color:var(--win-dim);font-size:var(--fs-1);letter-spacing:.22em}
 html[dir="rtl"] .dbar .t{letter-spacing:0;font-size:var(--fs-2)}
 .dbar .r{margin-inline-start:auto;font-family:var(--mono);font-size:var(--fs-2);
-  color:var(--dark-zsh);direction:ltr;unicode-bidi:isolate}
-
-.demo-body{padding:16px 20px 18px;overflow:hidden}
+  color:var(--win-dim);letter-spacing:.08em}
+.demo-body{padding:16px 18px 18px;overflow:hidden;min-height:196px}
 .demo-line{margin:0;display:flex;gap:11px;align-items:baseline}
 .demo-line+.demo-line,.demo-line+.demo-perm,.demo-perm+.demo-line{margin-top:9px}
-.demo-line.you{font-size:var(--fs-8);line-height:1.75;color:var(--dark-you)}
-.demo-line .pr{color:var(--dark-zsh);font-family:var(--mono);font-size:var(--fs-4)}
-.demo-line.ara{font-size:var(--fs-7);line-height:1.8;color:var(--dark-a);
-  padding-inline-start:22px;display:block}
+.demo-line.you{font-size:var(--fs-8);line-height:1.75;color:var(--win-ink)}
+.demo-line .pr{color:var(--win-dim);font-family:var(--mono);font-size:var(--fs-4)}
+.demo-line.ara{font-size:var(--fs-7);line-height:1.8;color:var(--win-mute);
+  padding-inline-start:14px;opacity:0;transition:opacity .3s ease}
+.demo-line.ara.show{opacity:1}
 .demo-line.ara bdi,.demo-line.ara .bdi{font-family:var(--mono);font-size:var(--fs-4);
-  color:var(--dark-bdi)}
+  color:var(--win-ink)}
 .demo-perm{
-  margin-top:16px;padding:11px 14px;border-radius:var(--r-lg);background:var(--dark-wash);
-  display:none;align-items:center;gap:16px;border:1px solid var(--dark-edge);
-  opacity:0;transform:translateY(5px);
-  transition:opacity .22s ease,transform .22s ease;
+  margin-top:13px;padding:12px 13px;border:1px solid var(--win-edge);
+  border-radius:var(--r-md);background:var(--win-raise);
+  display:none;align-items:center;gap:10px;flex-wrap:wrap;
+  opacity:0;transform:translateY(4px);
+  transition:opacity .28s ease,transform .28s ease;
 }
 .demo-perm.show{display:inline-flex;opacity:1;transform:none}
-.demo-perm .q{font-size:var(--fs-7);line-height:1.6;color:var(--cream);font-weight:400}
-.demo-perm .q bdi,.demo-perm .q .bdi{font-family:var(--mono);font-size:var(--fs-4);color:var(--dark-bdi)}
-.demo-key{flex:0 0 auto;font-size:var(--fs-5);font-weight:600;color:var(--key-ink);
-  background:var(--key-bg);border-radius:var(--r-md);padding:6px 16px;
-  transition:background-color .2s,color .2s}
-.demo-perm.approved .demo-key{background:var(--key-bg);color:var(--key-ink)}
-.demo-key.deny{background:transparent;color:var(--dark-a);font-weight:500;
-  border:1px solid var(--dark-edge)}
+.demo-perm .q{font-size:var(--fs-7);line-height:1.6;color:var(--win-ink);font-weight:400;
+  flex:1 1 auto;min-width:0}
+.demo-perm .q bdi,.demo-perm .q .bdi{font-family:var(--mono);font-size:var(--fs-4);color:var(--win-ink)}
+.demo-key{flex:0 0 auto;font-size:var(--fs-5);font-weight:600;color:var(--win-accent-ink);
+  background:var(--win-accent);border-radius:var(--r-sm);padding:5px 12px;opacity:.35;
+  transition:opacity .2s ease}
+.demo-perm.approved .demo-key{background:var(--win-accent);color:var(--win-accent-ink)}
+.demo-key.deny{background:transparent;color:var(--win-mute);font-weight:500;
+  border:1px solid var(--win-edge)}
 .demo-perm.approved .demo-key.deny{opacity:.55}
 .demo-line.ok{margin-top:13px;align-items:center;gap:8px;font-size:var(--fs-5);
-  color:var(--dark-ok);opacity:0;transition:opacity .25s ease}
+  color:var(--win-ok);opacity:0;transition:opacity .3s ease}
 .demo-line.ok.show{opacity:1}
-.demo-line.ok .tick{color:var(--cream);font-size:10px;line-height:1}
+.demo-line.ok .tick{color:var(--win-ink);font-size:10px;line-height:1}
 .typing::after{content:"";display:inline-block;width:.55em;height:1.05em;
-  margin-inline-start:2px;vertical-align:-.18em;background:currentColor;opacity:.55;
-  animation:caret 1.05s steps(1) infinite}
+  vertical-align:-.18em;margin-inline-start:.18em;background:var(--win-mute);
+  animation:caret 1s steps(1) infinite}
 @keyframes caret{50%{opacity:0}}
 
-/* ---------- the caption, and the capture on its matte ---------- */
-.cap{display:flex;align-items:center;gap:11px;margin-top:14px;
-  font-size:var(--fs-6);color:var(--mute)}
-.cap[hidden]{display:none}
-.cap i{width:6px;height:6px;border-radius:50%;background:var(--accent);display:block;flex:0 0 auto}
-
-.shot{margin-top:18px}
-.shot[hidden]{display:none}
-/* the window is the product: it gets the wide column, not the prose column */
-.wrap-wide{width:100%;max-width:var(--col-wide);margin-inline:auto;padding-inline:var(--gutter)}
-.matte{
-  background:var(--paper-2);border:1px solid var(--rule);border-radius:var(--r-2xl);
-  padding:8px;box-shadow:var(--shadow-demo);
-}
-.matte img{width:100%;height:auto;aspect-ratio:var(--shot-ratio);border-radius:var(--r-lg);display:block}
-
-/* ---------- inside the app: the claim, and the screen it is about ----------
-   One column, the same column as the prose above and below it: the claim reads
-   first, the screen that shows it sits under the claim at the full width of the
-   page. No second grid, no second left edge. */
-.features{margin-top:clamp(6px,1.2vw,12px)}
-.feature{padding-top:clamp(28px,3.4vw,40px)}
-.feature+.feature{border-top:1px solid var(--rule);margin-top:clamp(28px,3.4vw,40px)}
-.ftxt .sc{display:block;margin-bottom:10px}
-.ftxt h3{font-size:23px;font-weight:600;line-height:1.45;margin-bottom:12px;text-wrap:balance}
-html[dir="ltr"] .ftxt h3{line-height:1.28}
-.ftxt p{color:var(--mute);font-size:15.5px;line-height:1.9;max-width:62ch}
-.ftxt p+p{margin-top:10px}
-.frame{
-  margin-top:clamp(18px,2.4vw,26px);
-  background:var(--paper-2);border:1px solid var(--rule);border-radius:var(--r-xl);
-  padding:7px;box-shadow:0 26px 54px -36px rgba(0,0,0,.95),0 0 70px -50px var(--accent-line);
-}
+/* a capture that sits under a section's words */
+.shot-wide{margin-top:clamp(30px,3.6vw,48px)}
 .frame img{width:100%;height:auto;display:block;border-radius:var(--r-lg);
-  border:1px solid var(--rule-ghost)}
-/* no phone capture: the wide one, cut to the phone's shape. Cover keeps the
-   whole height of the frame and takes the middle of its width. */
+  box-shadow:var(--shadow-win);background:var(--win)}
 
-/* ---------- the download row: a platform, its architecture, its file ---------- */
-.dl-state{margin:0 0 8px;font-size:var(--fs-5);color:var(--mute)}
-.dl-what{margin:0 0 24px;font-size:var(--fs-4);color:var(--dim);max-width:70ch}
-/* the one thing a Windows user meets before the program does: a warning that
-   is expected, and the hash that makes it not the only thing to go on. */
-.dl-warn{margin:0 0 22px;padding:13px 15px;border:1px solid var(--rule);border-left:2px solid var(--accent-line);
-  border-radius:var(--r-md);font-size:var(--fs-4);line-height:1.85;color:var(--dim);max-width:70ch}
-html[dir="rtl"] .dl-warn{border-left:1px solid var(--rule);border-right:2px solid var(--accent-line)}
-.dl-warn code{font-size:.95em;white-space:normal;overflow-wrap:anywhere;word-break:break-word}
-/* the English dialog, quoted as a dialog: its own left-to-right block, so it is
-   never reordered into the sentence around it. */
-/* a command inside a wrapping sentence gets its own line, so a copy never takes
-   a line break in the middle of it */
-.dl-cmd{display:block;margin:9px 0;padding:8px 11px;border:1px solid var(--rule);border-radius:var(--r-sm);
-  background:rgba(0,0,0,.18);direction:ltr;text-align:left}
-/* one line, never wrapped: a copy that takes a line break in the middle of a
-   command is a command that does not run. Narrow screens scroll the block. */
-.dl-cmd code{display:block;font-size:.95em;white-space:nowrap;overflow-x:auto;overflow-y:hidden}
-html[data-theme="light"] .dl-cmd{background:rgba(0,0,0,.03)}
-.dl-warn-quote{margin:10px 0;padding:9px 12px;border:1px solid var(--rule);border-radius:var(--r-sm);
-  background:rgba(0,0,0,.18);color:var(--dim);font-size:var(--fs-4);line-height:1.6;
-  direction:ltr;text-align:left;max-width:52ch}
-html[data-theme="light"] .dl-warn-quote{background:rgba(0,0,0,.03)}
-.dl-steps ol{margin:0;padding-left:1.5em;display:grid;gap:8px}
-.dl-steps li{padding-left:2px}
-html[dir="rtl"] .dl-steps ol{padding-left:0;padding-right:1.5em}
-.dl-steps code{font-size:.95em;white-space:normal;overflow-wrap:anywhere;word-break:break-word}
-.dl-prev{margin-top:30px;border-top:1px solid var(--rule);padding-top:20px}
-.dl-prev-lead{margin:0 0 12px;font-size:var(--fs-4);color:var(--dim);max-width:70ch}
-.dl-prev .dl-sum a{color:inherit;text-decoration:underline;text-underline-offset:2px}
-.dl-prev-file{display:flex;flex-wrap:wrap;align-items:baseline;gap:0 6px;
-  justify-content:flex-start;text-align:left}
-.dl-prev-file a{unicode-bidi:isolate}
-.dl-prev-file .sep{opacity:.6}
-.dl-prev-hash code{font-size:.9em;color:var(--dim)}
+/* ---------- the six things ---------- */
+.tiles{display:grid;gap:1px;background:var(--rule);border-block:1px solid var(--rule);
+  grid-template-columns:minmax(0,1fr)}
+@media (min-width:640px){.tiles{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media (min-width:1000px){.tiles{grid-template-columns:repeat(3,minmax(0,1fr))}}
+.tile{background:var(--paper);padding:clamp(20px,2.4vw,28px);min-width:0;
+  transition:background .25s ease}
+.tile:hover{background:var(--paper-2)}
+.tile .ico{display:block;color:var(--accent);margin-bottom:14px;transition:transform .3s ease}
+.tile .ico svg{width:22px;height:22px;display:block}
+.tile:hover .ico{transform:translateY(-2px)}
+.tile h3{font-size:var(--fs-8);font-weight:600;line-height:1.45;margin-bottom:8px;
+  text-wrap:balance}
+.tile p{color:var(--mute);font-size:var(--fs-7);line-height:1.72;
+  display:-webkit-box;-webkit-line-clamp:5;-webkit-box-orient:vertical;overflow:hidden}
+
+/* ---------- three lines about scope ---------- */
+.trio{display:grid;gap:clamp(20px,2.6vw,36px);grid-template-columns:minmax(0,1fr)}
+@media (min-width:820px){.trio{grid-template-columns:repeat(3,minmax(0,1fr))}}
+.trio article{min-width:0;border-top:1px solid var(--rule-strong);padding-top:16px}
+.trio h3{font-size:var(--fs-8);font-weight:600;line-height:1.45;margin-bottom:8px;
+  text-wrap:balance}
+.trio p{color:var(--mute);font-size:var(--fs-7);line-height:1.72;
+  display:-webkit-box;-webkit-line-clamp:6;-webkit-box-orient:vertical;overflow:hidden}
+
+/* ---------- download ---------- */
+.dl-state{margin:0 0 22px;font-size:var(--fs-9);color:var(--mute);max-width:60ch}
 .dl-row{display:grid;gap:12px;grid-template-columns:minmax(0,1fr)}
-@media (min-width:640px){.dl-row{grid-template-columns:repeat(3,minmax(0,1fr))}}
-.dl-btn{display:flex;flex-direction:column;gap:5px;padding:15px 16px;text-align:start;
-  font-family:var(--sans);text-decoration:none;color:var(--ink);cursor:pointer;
-  background:var(--raise);border:1px solid var(--rule);border-radius:var(--r-md);
-  transition:border-color .18s ease,background .18s ease}
-a.dl-btn:hover{border-color:var(--ink)}
+@media (min-width:640px){.dl-row{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media (min-width:1080px){.dl-row{grid-template-columns:repeat(4,minmax(0,1fr))}}
+.dl-btn{display:flex;flex-direction:column;gap:5px;padding:15px 16px;text-align:start;height:100%;
+  text-decoration:none;border:1px solid var(--rule);border-radius:var(--r-lg);
+  background:var(--paper-2);color:var(--ink);font:inherit;
+  transition:border-color .2s ease,transform .2s ease,background .2s ease}
+a.dl-btn:hover{border-color:var(--accent-line);transform:translateY(-2px)}
 .dl-btn:focus-visible{outline:2px solid var(--ink);outline-offset:2px}
 .dl-btn[disabled]{cursor:default;background:transparent;border-color:var(--rule);color:var(--mute)}
-.dl-btn[disabled]:hover{border-color:var(--rule)}
+.dl-btn[disabled]:hover{border-color:var(--rule);transform:none}
 .dl-os{font-weight:600;font-size:var(--fs-8);line-height:1.3}
 .dl-meta{font-family:var(--mono);font-size:var(--fs-3);color:var(--dim);
   direction:ltr;unicode-bidi:isolate}
 html[dir="rtl"] .dl-meta{text-align:right}
-.dl-note{font-size:var(--fs-2);color:var(--dim);line-height:1.6}
+.dl-note{font-size:var(--fs-2);color:var(--dim);line-height:1.6;display:-webkit-box;
+  -webkit-line-clamp:4;-webkit-box-orient:vertical;overflow:hidden}
 .dl-cell{display:flex;flex-direction:column;gap:8px;min-width:0}
-/* the phone cell carries a second file and a sentence: it takes the whole row,
-   with the button on one side and the two lines beside it */
-.dl-cell-android{grid-column:1/-1;display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.2fr);
-  gap:12px;align-items:start}
+.dl-cell-android{grid-column:1/-1;display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.2fr)}
 @media (max-width:639px){.dl-cell-android{grid-template-columns:minmax(0,1fr)}}
 .dl-extra{display:flex;flex-direction:column;gap:4px;padding:0 2px}
 .dl-full{font-size:var(--fs-2);color:var(--ink);text-decoration:underline;
-  text-decoration-color:var(--rule);text-underline-offset:2px}
+  text-decoration-color:var(--rule-strong);text-underline-offset:2px}
 .dl-full:hover{text-decoration-color:var(--ink)}
 .dl-warn{font-size:var(--fs-2);color:var(--dim);line-height:1.6;margin:0}
 .dl-tag{font-size:var(--fs-2);color:var(--dim)}
 .dl-hash{margin-top:20px;font-size:var(--fs-4);color:var(--dim)}
 .dl-hash p{margin:0 0 6px}
 .dl-hash code{font-family:var(--mono);font-size:var(--fs-3);color:var(--mute);
-  direction:ltr;unicode-bidi:isolate}
+  direction:ltr;unicode-bidi:isolate;overflow-wrap:anywhere}
 .dl-hash .dl-sum code{color:var(--ink);word-break:break-all}
 .dl-hash .dl-sum a{color:inherit;text-decoration:underline;text-decoration-color:var(--rule);
-  text-underline-offset:3px}
+  text-underline-offset:2px}
 .dl-hash .dl-sum a:hover{text-decoration-color:var(--ink)}
 .dl-hash .sep{opacity:.6;padding-inline:4px}
+.dl-prev{margin-top:26px;border-top:1px solid var(--rule);padding-top:18px}
+.dl-prev-lead{margin:0 0 12px;font-size:var(--fs-4);color:var(--dim);max-width:70ch}
+.dl-prev .dl-sum a{color:inherit;text-decoration:underline;text-underline-offset:2px}
+.dl-prev-file{display:flex;flex-wrap:wrap;align-items:baseline;gap:0 6px;
+  font-family:var(--mono);font-size:var(--fs-3);color:var(--mute)}
+.dl-prev-file a{unicode-bidi:isolate}
+.dl-prev-file .sep{opacity:.6}
+.dl-prev-hash code{font-size:.9em;color:var(--dim);overflow-wrap:anywhere}
 
-/* ---------- below the first screen: the same paper, the same rules ---------- */
-.sec{border-top:1px solid var(--rule);padding-block:clamp(52px,7vw,84px)}
-.sec-head{display:flex;align-items:baseline;gap:16px;margin-bottom:clamp(26px,3vw,38px)}
-.sec-head .label{display:block}
-.cards{display:grid;gap:clamp(22px,3vw,40px);grid-template-columns:minmax(0,1fr)}
-@media (min-width:720px){
-  .cards.three{grid-template-columns:repeat(3,minmax(0,1fr))}
-  .cards.two{grid-template-columns:repeat(2,minmax(0,1fr))}
-}
-.card{min-width:0;border-top:1px solid var(--rule);padding-top:18px}
-.card h3{font-size:17px;font-weight:600;line-height:1.5;margin-bottom:10px}
-.card p{color:var(--mute);font-size:15px;line-height:1.9}
-.card p+p{margin-top:10px}
-
-/* ---------- the first run: three steps, in the order they happen ---------- */
-.steps{list-style:none;margin:clamp(18px,2.4vw,26px) 0 0;padding:0;display:grid;
-  gap:clamp(20px,3vw,34px);grid-template-columns:minmax(0,1fr)}
-@media (min-width:720px){.steps{grid-template-columns:repeat(3,minmax(0,1fr))}}
-.steps li{min-width:0;border-top:1px solid var(--rule);padding-top:16px}
+.dl-notes{display:grid;gap:clamp(28px,3.4vw,48px);margin-top:clamp(32px,4vw,52px);
+  padding-top:clamp(26px,3vw,36px);border-top:1px solid var(--rule);
+  grid-template-columns:minmax(0,1fr)}
+@media (min-width:900px){.dl-notes{grid-template-columns:minmax(0,1.05fr) minmax(0,1fr)}}
+.dl-note-col{min-width:0}
+.dl-note-col .sc{display:block;margin-bottom:16px}
+.steps{list-style:none;margin:0;padding:0;display:grid;gap:18px}
+.steps li{min-width:0;border-top:1px solid var(--rule);padding-top:14px}
 .steps .n{display:block;font-family:var(--mono);font-size:var(--fs-3);color:var(--accent);
-  letter-spacing:.1em;margin-bottom:9px;direction:ltr;unicode-bidi:isolate}
-html[dir="rtl"] .steps .n{text-align:right}
-.steps h3{font-size:17px;font-weight:600;line-height:1.5;margin-bottom:8px}
-.steps p{color:var(--mute);font-size:15px;line-height:1.9}
+  margin-bottom:6px}
+.steps h4{font-size:var(--fs-8);font-weight:600;line-height:1.45;margin-bottom:6px}
+.steps p{color:var(--mute);font-size:var(--fs-7);line-height:1.72}
+.dl-what{margin:0 0 16px;font-size:var(--fs-7);color:var(--dim);max-width:70ch}
+.dl-made{margin:0;padding:12px 14px;border-inline-start:2px solid var(--rule-strong);
+  font-size:var(--fs-3);line-height:1.72;color:var(--dim);max-width:70ch}
+.dl-warn{padding:14px 16px;border:1px solid var(--rule);border-inline-start:2px solid var(--accent-line);
+  border-radius:var(--r-sm);background:var(--paper-2);font-size:var(--fs-5);
+  line-height:1.7;color:var(--mute);margin:0 0 18px}
+.dl-warn code{font-size:.95em;white-space:normal;overflow-wrap:anywhere;word-break:break-word}
+.dl-cmd{display:block;margin:9px 0;padding:8px 11px;border:1px solid var(--rule);
+  border-radius:var(--r-sm);background:var(--paper)}
+.dl-cmd code{display:block;font-size:.95em;white-space:nowrap;overflow-x:auto;
+  overflow-y:hidden;font-family:var(--mono);direction:ltr;unicode-bidi:isolate}
+.dl-warn-quote{margin:10px 0 0;padding:9px 12px;border:1px solid var(--rule);
+  border-radius:var(--r-sm);background:var(--raise);font-size:var(--fs-4);
+  color:var(--dim);line-height:1.6}
+.dl-steps ol{margin:0;padding-inline-start:1.4em;display:grid;gap:8px;
+  font-size:var(--fs-6);color:var(--mute)}
+.dl-steps code{font-size:.95em;white-space:normal;overflow-wrap:anywhere;word-break:break-word}
 
-/* a home-page section that needs a sentence, not only a label */
-.sec-lead{font-size:22px;font-weight:600;line-height:1.5;margin-bottom:14px;text-wrap:balance}
-html[dir="ltr"] .sec-lead{line-height:1.3}
+/* the fold that keeps the Windows truth on the page without shouting it */
+.dl-fold{margin-top:clamp(28px,3.4vw,44px);border-top:1px solid var(--rule);padding-top:16px}
+.dl-fold summary{display:flex;align-items:baseline;gap:12px;cursor:pointer;
+  list-style:none;padding-block:4px}
+.dl-fold summary::-webkit-details-marker{display:none}
+.dl-fold summary::before{content:"+";font-family:var(--mono);font-size:var(--fs-5);
+  color:var(--accent);width:1ch}
+.dl-fold[open] summary::before{content:"–"}
+.dl-fold summary:hover .sc{color:var(--ink)}
+.fold-tag{font-size:var(--fs-2);color:var(--dim);border:1px dashed var(--rule-strong);
+  border-radius:999px;padding:2px 10px;line-height:1.6}
+.dl-fold[open] summary{margin-bottom:18px}
 
-/* the limits row: one line of text, one way in */
+/* ---------- updates ---------- */
+.updates{display:grid;gap:clamp(20px,2.6vw,34px);grid-template-columns:minmax(0,1fr)}
+@media (min-width:820px){.updates{grid-template-columns:repeat(2,minmax(0,1fr))}}
+.updates article{min-width:0;border-top:1px solid var(--rule);padding-top:16px}
+.upd-head{display:flex;align-items:baseline;gap:12px;flex-wrap:wrap;margin-bottom:10px}
+.upd-head h3{margin-bottom:0;font-size:var(--fs-8);font-weight:600;line-height:1.45}
+.upd-tag{font-size:var(--fs-3);color:var(--dim);border:1px solid var(--rule);
+  border-radius:999px;padding:2px 10px;white-space:nowrap;line-height:1.6}
+.upd-tag.pending{border-style:dashed;border-color:var(--rule-strong)}
+.updates p{color:var(--mute);font-size:var(--fs-7);line-height:1.72;
+  display:-webkit-box;-webkit-line-clamp:4;-webkit-box-orient:vertical;overflow:hidden}
+
+/* ---------- questions ---------- */
+.qa{display:grid;gap:clamp(20px,2.6vw,34px);grid-template-columns:minmax(0,1fr)}
+@media (min-width:820px){.qa{grid-template-columns:repeat(2,minmax(0,1fr))}}
+.qa article{min-width:0;border-top:1px solid var(--rule);padding-top:16px}
+.qa h3{font-size:var(--fs-8);font-weight:600;line-height:1.45;margin-bottom:8px}
+.qa p{color:var(--mute);font-size:var(--fs-7);line-height:1.72}
+
+.sec-limits{padding-block:clamp(34px,4vw,52px)}
 .limits-row{display:flex;align-items:center;justify-content:space-between;
-  gap:26px;flex-wrap:wrap}
-.limits-row p{color:var(--mute);font-size:var(--fs-10);line-height:1.75;max-width:46ch}
+  gap:clamp(20px,3vw,40px);flex-wrap:wrap}
+.limits-row p{color:var(--mute);font-size:var(--fs-10);line-height:1.7;max-width:46ch}
 
-/* footer */
-.site-foot{border-top:1px solid var(--rule);padding-block:34px 40px}
+/* ---------- footer ---------- */
+.site-foot{border-top:1px solid var(--rule);padding-block:34px 44px}
 .foot-inner{font-size:var(--fs-4);color:var(--dim)}
 .foot-links{display:flex;flex-wrap:wrap;align-items:baseline;gap:.55em}
 .foot-links .sep{opacity:.6}
@@ -480,62 +513,62 @@ html[dir="ltr"] .sec-lead{line-height:1.3}
 .foot-inner a{text-decoration:none;border-bottom:1px solid transparent}
 .foot-inner a:hover{border-bottom-color:var(--rule)}
 
-/* ---------- the limits page: same paper, longer form ---------- */
+/* ---------- the limits page ---------- */
 .page-head{padding-block:clamp(44px,7vw,84px) clamp(26px,4vw,40px)}
-.page-head h1{font-size:clamp(30px,4.4vw,44px);line-height:1.3;margin-bottom:16px}
-html[dir="ltr"] .page-head h1{line-height:1.15}
-.section{padding-block:clamp(30px,4.4vw,46px);border-top:1px solid var(--rule)}
-.section h2{font-size:22px;font-weight:600;line-height:1.5;margin-bottom:14px}
-html[dir="ltr"] .section h2{line-height:1.3}
+.page-head h1{font-family:var(--display);font-weight:400;font-size:clamp(32px,4.6vw,52px);
+  line-height:1.1;letter-spacing:-.015em;margin-bottom:16px}
+html[dir="rtl"] .page-head h1,html[lang="zh"] .page-head h1,html[lang="ru"] .page-head h1{
+  line-height:1.3;letter-spacing:0;font-weight:600}
+.section{padding-block:clamp(28px,4.2vw,44px);border-top:1px solid var(--rule)}
+.section h2{font-size:var(--fs-11);font-weight:600;line-height:1.45;margin-bottom:14px}
 .section-lede{color:var(--mute);max-width:66ch}
-.note{color:var(--mute);font-size:15px;line-height:1.9;margin-top:18px;max-width:66ch}
+.note{color:var(--mute);font-size:var(--fs-7);line-height:1.8;margin-top:18px;max-width:66ch}
 .sub{margin-top:30px;font-size:var(--fs-9)}
 .tag{display:inline-block;margin:0 0 .7em;padding:3px 9px;border-radius:var(--r-xs);
-  border:1px solid var(--rule);background:var(--paper-2);color:var(--mute);
-  font-family:var(--serif);font-size:11px;text-transform:uppercase;letter-spacing:.14em;
-  font-weight:600;unicode-bidi:isolate}
+  background:var(--accent-soft);color:var(--accent);font-family:var(--mono);
+  font-size:var(--fs-2);letter-spacing:.08em;text-transform:uppercase}
 html[dir="rtl"] .tag{font-family:var(--sans);letter-spacing:0;text-transform:none;font-size:12px}
-.hint{color:var(--mute);font-size:14px;line-height:1.8;margin:14px 0 0}
+.hint{color:var(--mute);font-size:var(--fs-6);line-height:1.8;margin:14px 0 0}
 .hint.warn{color:var(--ink);background:var(--paper-2);border:1px solid var(--rule);
-  border-inline-start:2px solid var(--ink);padding:10px 13px;border-radius:var(--r-xs)}
-
-/* code blocks */
-.code{position:relative;max-width:100%;background:var(--paper-2);
-  border:1px solid var(--rule);border-radius:var(--r-sm);margin:12px 0 0;
-  padding:12px 44px 12px 14px;direction:ltr;text-align:left;overflow-x:auto}
+  border-radius:var(--r-sm);padding:12px 14px}
+.code{position:relative;max-width:100%;background:var(--paper-2);border:1px solid var(--rule);
+  border-radius:var(--r-md);padding:12px 44px 12px 14px;overflow-x:auto}
 .code pre{margin:0;font-family:var(--mono);font-size:var(--fs-4);line-height:1.7;
-  white-space:pre;color:var(--code-ink)}
+  white-space:pre;direction:ltr;unicode-bidi:isolate;text-align:left}
 .code .copy{position:absolute;top:6px;right:6px;width:28px;height:28px;
-  border-radius:var(--r-xs);border:1px solid var(--rule);background:var(--paper);
-  color:var(--dim);cursor:pointer;font-size:12px;line-height:1;display:grid;
-  place-items:center}
+  display:grid;place-items:center;border:1px solid var(--rule);border-radius:var(--r-xs);
+  background:var(--paper);color:var(--mute);font:inherit;font-size:var(--fs-5);cursor:pointer;
+  transition:color .2s ease,border-color .2s ease}
 .code .copy:hover{color:var(--ink);border-color:var(--ink)}
 .code .copy.copied{color:var(--ink);border-color:var(--ink)}
 html[dir="rtl"] .code{padding:12px 14px 12px 44px}
 html[dir="rtl"] .code .copy{right:auto;left:6px}
-
-/* download cards */
 .dl-card{display:flex;flex-direction:column;gap:12px}
 .dl-card h3{margin:0}
-.file{margin:0;color:var(--mute);font-size:14px}
-.mono{font-family:var(--mono);direction:ltr;unicode-bidi:isolate;text-align:left;
-  word-break:break-all}
+.file{margin:0;color:var(--mute);font-size:var(--fs-6)}
 .sha{display:inline-block;background:var(--paper-2);padding:3px 7px;
-  border-radius:var(--r-xs);border:1px solid var(--rule);font-size:12px;max-width:100%}
-.dl-card .btn{align-self:flex-start;margin-top:2px;height:44px;padding:0 20px}
-.dl-wait{color:var(--mute);font-size:14px;line-height:1.8;margin:14px 0 0;max-width:42ch}
+  border-radius:var(--r-xs);font-family:var(--mono);font-size:var(--fs-3);
+  overflow-wrap:anywhere}
+.dl-card .btn{align-self:flex-start;margin-top:2px}
+.dl-wait{color:var(--mute);font-size:var(--fs-6);line-height:1.8;margin:14px 0 0;max-width:42ch}
 .dl-card .code pre{white-space:pre-wrap;overflow-wrap:anywhere}
 .dl-card .code{margin-top:0}
-
-/* limits list */
+.cards{display:grid;gap:clamp(22px,3vw,40px);grid-template-columns:minmax(0,1fr)}
+@media (min-width:720px){
+  .cards.two{grid-template-columns:repeat(2,minmax(0,1fr))}
+  .cards.three{grid-template-columns:repeat(3,minmax(0,1fr))}
+}
+.card{min-width:0;border-top:1px solid var(--rule);padding-top:18px}
+.card h3{font-size:var(--fs-8);font-weight:600;line-height:1.5;margin-bottom:10px}
+.card p{color:var(--mute);font-size:var(--fs-7);line-height:1.8}
+.card p+p{margin-top:10px}
 .limits{list-style:none;padding:0;margin:22px 0 0;display:grid;gap:14px;max-width:74ch}
-.limits li{position:relative;padding-inline-start:26px;color:var(--mute);line-height:1.9}
+.limits li{position:relative;padding-inline-start:26px;color:var(--mute);line-height:1.85}
 .limits li::before{content:"";position:absolute;inset-inline-start:0;top:.95em;
-  width:12px;height:1px;background:var(--rule)}
-
-/* the credit */
+  width:8px;height:1px;background:var(--rule-strong)}
 .who{margin:18px 0 0}
-.who-name{display:block;font-weight:600;font-size:17px;unicode-bidi:isolate;text-align:left}
+.who-name{display:block;font-weight:600;font-size:var(--fs-8);unicode-bidi:isolate;
+  text-align:left}
 html[dir="rtl"] .who-name{text-align:right}
 .contact-line{margin:0;font-size:var(--fs-9)}
 .bidi-ltr{unicode-bidi:isolate}
@@ -546,9 +579,9 @@ p code,li code{font-family:var(--mono);font-size:.88em;background:var(--paper-2)
 
 /* ---------- motion: small, on paper ---------- */
 .rise{opacity:0}
-.is-in .rise{animation:riseIn .62s cubic-bezier(.22,.7,.25,1) both;
+.is-in .rise{animation:riseIn .66s cubic-bezier(.22,.7,.25,1) both;
   animation-delay:var(--d,0ms)}
-@keyframes riseIn{from{opacity:0;transform:translateY(10px)}to{opacity:1;transform:none}}
+@keyframes riseIn{from{opacity:0;transform:translateY(12px)}to{opacity:1;transform:none}}
 
 [data-reveal]{opacity:0;transform:translateY(14px);
   transition:opacity .6s cubic-bezier(.22,.7,.25,1),transform .6s cubic-bezier(.22,.7,.25,1)}
@@ -567,63 +600,43 @@ p code,li code{font-family:var(--mono);font-size:.88em;background:var(--paper-2)
 @media (prefers-reduced-motion:reduce){
   .rise,[data-reveal]{opacity:1;transform:none;animation:none;transition:none}
   .typing::after{animation:none;opacity:0}
-  .demo-perm,.demo-line.ok{transition:none}
+  .demo-perm,.demo-line.ok,.demo-line.ara{transition:none;opacity:1;transform:none}
   html{scroll-behavior:auto}
 }
 
 /* ---------- the phone ---------- */
 @media (max-width:760px){
   :root{
-    --head:60px;--bar-pad:20px;--gutter:20px;--slot-peek:120px;
-    --fs-h1:31px;--fs-10:14.5px;--fs-8:13px;--fs-7:12px;--fs-6:11.5px;
-    --fs-5:11.5px;--fs-4:10.5px;--fs-11:20px;--fs-3:11px;
-    --lh-h1:1.5;
+    --head:58px;--gutter:20px;
+    --fs-h1:clamp(34px,9vw,44px);
   }
-  html[dir="ltr"]{--lh-h1:1.15;--lh-lede:1.7}
-  .lang-btn{font-size:13px}
-  .lang-list button{font-size:14px}
-  .hero{padding-block:28px 4px}
-  .hero .col{padding-inline:var(--gutter)}
-  h1{margin-bottom:14px}
-  .lede{margin-bottom:22px;max-width:none}
-  .acts{margin-bottom:22px;gap:10px}
-  .btn{height:45px;padding:0 16px;flex:1 1 auto}
+  .nav{display:none}
+  .brandtag{display:none}
+  .hero{padding-block:26px 8px}
+  h1{margin-bottom:16px}
+  .lede{margin-bottom:20px;max-width:none;font-size:var(--fs-9)}
+  .acts{margin-bottom:20px;gap:10px}
+  .btn{height:46px;padding:0 16px;flex:1 1 auto}
   .cmd{max-width:none}
-  .cmd code{font-size:var(--fs-4)}
-  .rel{font-size:var(--fs-3);line-height:1.7}
-  .demo{margin-top:22px;border-radius:var(--r-xl)}
+  .cmd code{font-size:var(--fs-3)}
+  .matte{padding:6px;border-radius:var(--r-lg)}
+  .matte img{border-radius:var(--r-md)}
+  .cap{font-size:var(--fs-3)}
+  .demo{border-radius:var(--r-lg)}
   .dbar{padding:10px 13px}
   .demo-body{padding:12px 14px 14px}
   .demo-line.ara{padding-inline-start:14px}
   .demo-perm{padding:11px 12px;gap:10px}
-  .cap{margin-top:12px}
-  .shot{margin-top:16px}
-  .matte{padding:8px;border-radius:var(--r-md)}
-  .sec-head{margin-bottom:24px}
+  .sec{padding-block:clamp(40px,8vw,56px)}
+  .sec-head{margin-bottom:18px}
+  .display{max-width:none}
   .limits-row{gap:16px}
   .limits-row .btn{flex:0 0 auto}
   .foot-inner{font-size:var(--fs-4)}
-  /* at phone width a separator can land at the start of a line, so the gaps
-     do the separating instead */
   .foot-links{gap:.45em .9em}
   .foot-links .sep{display:none}
 }
 @media print{
-  body::before,.site-head,.toast,.demo,.code .copy{display:none}
-  .hero{min-height:0}
+  body::before,.site-head,.toast,.demo{display:none}
+  .hero{padding-block:0}
 }
-
-/* the updates list: one entry per shipped release, and one per piece of work
-   that is not in the download. The tag says which, so a reader never has to
-   infer it from the tense of a sentence. */
-.upd-head{display:flex;align-items:baseline;gap:12px;flex-wrap:wrap;margin-bottom:12px}
-.upd-head h3{margin-bottom:0}
-.upd-tag{font-size:var(--fs-4);color:var(--dim);border:1px solid var(--rule);
-  border-radius:999px;padding:2px 10px;white-space:nowrap;line-height:1.6}
-.upd-tag.pending{border-style:dashed;border-color:var(--rule-strong)}
-
-/* how this release was made: beside the download, not buried in the notes */
-.dl-made{margin:0 0 24px;padding:12px 14px;border-left:2px solid var(--rule-strong);
-  font-size:var(--fs-4);line-height:1.75;color:var(--dim);max-width:70ch}
-
-.dl-prev-hash code{overflow-wrap:anywhere}

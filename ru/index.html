@@ -155,6 +155,11 @@ window.ARA_ROUTES = {"en":{"index":"../","limits":"../limits.html"},"ar":{"index
       <span class="word"><span data-i18n="brand.name">Ara</span><span class="dot" aria-hidden="true">.</span></span>
       <span class="brandtag" data-i18n="brand.tag">Локальный ИИ-ассистент</span>
     </a>
+    <nav class="nav" aria-label="Sections">
+      <a href="#inside" data-i18n="inside.label">Внутри приложения</a>
+      <a href="#download" data-i18n="dl.label">Загрузка</a>
+      <a href="limits.html" data-i18n="nav.limits">Границы и данные</a>
+    </nav>
     <div class="head-tools">
       <div class="lang-menu" data-lang-menu>
         <button class="lang-btn" type="button" data-lang-btn aria-haspopup="listbox" aria-expanded="false" data-i18n-aria="lang.label" aria-label="Язык">
@@ -168,215 +173,210 @@ window.ARA_ROUTES = {"en":{"index":"../","limits":"../limits.html"},"ar":{"index
 </header>
 
 <main id="top">
-  <section class="hero wrap">
-    <h1 class="rise" style="--d:0ms" data-i18n="hero.h1">Локальный ИИ-агент для вашей машины</h1>
-    <p class="lede rise" style="--d:70ms" data-i18n="hero.lede">Окно, терминал и бот в Telegram поверх модели на вашем диске. Он спрашивает перед действием, и каждое решение попадает в запись, которую можно проверить.</p>
-    <div class="acts rise" style="--d:140ms">
-      <button type="button" class="btn p" data-demo-jump data-i18n="hero.see">Посмотреть, как это работает</button>
-      <a class="btn g" href="limits.html" data-i18n="hero.limits">Границы и данные</a>
-    </div>
-    <div class="cmd rise" style="--d:210ms">
-      <span class="lbl sc" data-i18n="cmd.label">Terminal</span>
-      <div class="box"><code data-i18n="cmd.install">curl -fsSL https://ara-ai-dev.github.io/ara-site/dl/install.sh | sh</code></div>
-      <p class="hint"><span data-i18n="cmd.install.note">Это короткий shell-скрипт, и его стоит прочитать до запуска:</span> <a href="../dl/install.sh" data-i18n="cmd.install.read">install.sh</a></p>
-      <p class="hint" data-i18n="rel.line">Или вручную: скачайте текущий файл, распакуйте его в этой папке и запустите.</p>
-      <div class="box"><code data-code="hero"></code></div>
-    </div>
-    <div class="demo rise" style="--d:280ms" data-demo aria-hidden="true">
-      <div class="dbar">
-        <span class="dots"><i></i><i></i><i></i></span>
-        <span class="t sc" data-i18n="demo.name">ara</span>
-        <span class="r">zsh</span>
-      </div>
-      <div class="demo-body">
-        <p class="demo-line you"><span class="pr">›</span><span data-demo-you></span></p>
-        <p class="demo-line ara" data-demo-a1></p>
-        <p class="demo-line ara" data-demo-a2></p>
-        <div class="demo-perm" data-demo-perm><p class="q"><span data-demo-perm-text></span></p><span class="demo-key" data-demo-allow></span><span class="demo-key deny" data-demo-deny></span></div>
-        <p class="demo-line ok"><span class="tick" aria-hidden="true">✓</span><span data-demo-ok></span></p>
-      </div>
-    </div>
-  </section>
 
-  <section class="sec" id="firstrun">
-    <div class="wrap">
-      <div class="sec-head"><span class="label sc" data-i18n="first.label">Первый запуск</span></div>
-      <h2 class="sec-lead" data-i18n="first.h2">Установка, затем одна кнопка.</h2>
-      <p class="note" data-i18n="first.lede">Первый запуск не задаёт технических вопросов. Он читает эту машину, решает и говорит, что решил.</p>
-      <ol class="steps">
-        <li><span class="n" aria-hidden="true">1</span><h3 data-i18n="first.s1.t">Установка</h3><p data-i18n="first.s1.p">Одна команда распаковывает один исполняемый файл. Без прав администратора, без менеджера пакетов, ничего не добавляется в систему.</p></li>
-        <li><span class="n" aria-hidden="true">2</span><h3 data-i18n="first.s2.t">Одна кнопка</h3><p data-i18n="first.s2.p">Ara читает память и свободное место, выбирает единственную подходящую модель и показывает её размер и сколько минут займёт загрузка. Ни имени модели, ни адреса, ни файла настройки.</p></li>
-        <li><span class="n" aria-hidden="true">3</span><h3 data-i18n="first.s3.t">Первый ответ</h3><p data-i18n="first.s3.p">Он загружает среду выполнения и модель, сверяет каждую с опубликованной контрольной суммой, запускает сервер на собственном порту и открывает чат.</p></li>
-      </ol>
-      <p class="note" data-i18n="first.alt">Если здесь уже отвечает среда выполнения (Ollama, LM Studio, vLLM, llama-server), используется она, а вторая не ставится. Машине, которая не вмещает модель, это говорят вместе с двумя числами, а не предлагают загрузку, которая провалится.</p>
+  <section class="hero">
+    <div class="hero-grid">
+      <div class="hero-copy">
+        <p class="eyebrow rise" style="--d:0ms">
+          <span class="live" aria-hidden="true"></span>
+          <span class="mono" data-ver>0.5.0</span>
+          <span class="sep" aria-hidden="true">·</span><span>Linux</span>
+          <span class="sep" aria-hidden="true">·</span><span>Windows</span>
+          <span class="sep" aria-hidden="true">·</span><span>Android</span>
+        </p>
+        <h1 class="rise" style="--d:40ms" data-i18n="hero.h1">Локальный ИИ-агент для вашей машины</h1>
+        <p class="lede rise" style="--d:100ms" data-i18n="hero.lede">Окно, терминал и бот в Telegram поверх модели на вашем диске. Он спрашивает перед действием, и каждое решение попадает в запись, которую можно проверить.</p>
+        <div class="acts rise" style="--d:160ms">
+          <a class="btn p" href="#download" data-i18n="dl.get">Скачать</a>
+          <button class="btn g" type="button" data-demo-jump data-i18n="hero.see">Посмотреть, как это работает</button>
+        </div>
+        <div class="cmd rise" style="--d:220ms">
+          <div class="box">
+            <code data-i18n="cmd.install">curl -fsSL https://ara-ai-dev.github.io/ara-site/dl/install.sh | sh</code>
+            <button class="copy" type="button" data-copy="install" data-i18n-aria="hero.copy" aria-label="Скопировать команду"><span data-copy-label data-i18n="hero.copy">Скопировать команду</span></button>
+          </div>
+          <p class="hint"><span data-i18n="cmd.install.note">Это короткий shell-скрипт, и его стоит прочитать до запуска:</span> <a href="../dl/install.sh" data-i18n="cmd.install.read">install.sh</a></p>
+        </div>
+      </div>
+
+      <figure class="shot hero-shot" data-reveal="0">
+        <div class="matte"><img data-shot="home" alt="Окно Ara: панель экранов, карточка среды выполнения и лента выполнения из журнала аудита." data-i18n-alt="shot.alt" decoding="async"></div>
+        <figcaption class="cap"><i aria-hidden="true"></i><span data-shot-cap data-i18n="shot.cap2">Ara 0.5.0, открытая на этой машине: шесть вещей, которые она умеет, и строка о том, где они выполняются.</span></figcaption>
+      </figure>
     </div>
+
+    <ul class="facts">
+      <li data-reveal="0"><h3 data-i18n="card1.t">Работает на вашей машине</h3><p data-i18n="card1.p">Модель и журнал остаются на вашем диске.</p></li>
+      <li data-reveal="1"><h3 data-i18n="card2.t">Спрашивает перед действием</h3><p data-i18n="card2.p">Каждый вызов инструмента проходит через политику, которую вы видите.</p></li>
+      <li data-reveal="2"><h3 data-i18n="card3.t">Журнал решений инструментов в хеш-цепочке</h3><p data-i18n="card3.p">Каждый шаг несёт хеш предыдущего.</p></li>
+    </ul>
   </section>
 
   <section class="sec" id="inside">
-    <div class="wrap">
-      <div class="sec-head"><span class="label sc" data-i18n="inside.label">Внутри приложения</span></div>
-      <h2 class="sec-lead" data-i18n="inside.h2">Одна панель для всех экранов, состояние машины на виду.</h2>
-      <div class="features">
-        <article class="feature" data-reveal="0">
-          <div class="ftxt">
-            <span class="sc" data-i18n="perm.label">Разрешения</span>
-            <h3 data-i18n="perm.t">Сначала спрашивает, потом записывает ответ</h3>
-            <p data-i18n="perm.p1">Чтение и поиск выполняются. Запись, команды оболочки, сканирование, серверы MCP и расширения сначала спрашивают: в вопросе названы инструмент, файлы и хосты из команды.</p>
-            <p data-i18n="perm.p2">Пятнадцать минут без ответа — это отказ, а не разрешение. Каждый ответ попадает в запись с хеш-цепочкой, которая проверяется при каждой загрузке, поэтому изменённая строка видна.</p>
-          </div>
-          <div class="frame"><img alt="Страница разрешений: действующая политика, состояние цепочки и журнал решений." data-shot="permissions" data-i18n-alt="perm.alt" loading="lazy" decoding="async"></div>
-        </article>
-        <article class="feature" data-reveal="1">
-          <div class="ftxt">
-            <span class="sc" data-i18n="addons.label">Расширения</span>
-            <h3 data-i18n="addons.t">Магазин с подписью и оградой</h3>
-            <p data-i18n="addons.p1">Один подписанный каталог. Ara проверяет подпись, прежде чем что-то из него показать, и каждый пакет объявляет, к чему имеет доступ, ещё до установки.</p>
-            <p data-i18n="addons.p2">Эту границу держит ядро — Landlock в Linux, — поэтому расширение, зашедшее дальше, получает отказ от системы, а не кредит доверия.</p>
-          </div>
-          <div class="frame"><img alt="Страница расширений: подписанный каталог и два пакета с объявленными разрешениями." data-shot="addons" data-i18n-alt="addons.alt" loading="lazy" decoding="async"></div>
-        </article>
-        <article class="feature" data-reveal="2">
-          <div class="ftxt">
-            <span class="sc" data-i18n="tools.label">Инструменты</span>
-            <h3 data-i18n="tools.t">Каждый инструмент и политика его класса</h3>
-            <p data-i18n="tools.p1">Весь список в одном месте: каждый инструмент, который может вызвать Ara, его класс и переключатель, который его отключает. Ничто здесь само по себе не расширяет разрешения.</p>
-          </div>
-          <div class="frame"><img alt="Страница инструментов: каждый инструмент, который может вызвать Ara, его класс и политика этого класса." data-shot="tools" data-i18n-alt="tools.alt" loading="lazy" decoding="async"></div>
-        </article>
+    <div class="wrap-wide">
+      <div class="sec-head">
+        <span class="label sc" data-i18n="perm.label">Разрешения</span>
+        <span class="num mono" aria-hidden="true">01</span>
       </div>
+      <div class="gate">
+        <div class="gate-copy">
+          <h2 class="display" data-i18n="perm.t">Сначала спрашивает, потом записывает ответ</h2>
+          <p data-i18n="perm.p1">Чтение и поиск выполняются. Запись, команды оболочки, сканирование, серверы MCP и расширения сначала спрашивают: в вопросе названы инструмент, файлы и хосты из команды.</p>
+          <p data-i18n="perm.p2">Пятнадцать минут без ответа — это отказ, а не разрешение. Каждый ответ попадает в запись с хеш-цепочкой, которая проверяется при каждой загрузке, поэтому изменённая строка видна.</p>
+        </div>
+        <div class="demo" data-demo aria-hidden="true">
+          <div class="dbar">
+            <span class="dots"><i></i><i></i><i></i></span>
+            <span class="t sc" data-i18n="demo.name">ara</span>
+            <span class="r">zsh</span>
+          </div>
+          <div class="demo-body">
+            <p class="demo-line you"><span class="pr">›</span><span data-demo-you></span></p>
+            <p class="demo-line ara" data-demo-a1></p>
+            <p class="demo-line ara" data-demo-a2></p>
+            <div class="demo-perm" data-demo-perm><p class="q"><span data-demo-perm-text></span></p><span class="demo-key" data-demo-allow></span><span class="demo-key deny" data-demo-deny></span></div>
+            <p class="demo-line ok"><span class="tick" aria-hidden="true">✓</span><span data-demo-ok></span></p>
+          </div>
+        </div>
+      </div>
+      <figure class="shot shot-wide" data-reveal="0">
+        <div class="matte"><img data-shot="permissions" alt="Страница разрешений: действующая политика, состояние цепочки и журнал решений." data-i18n-alt="perm.alt" loading="lazy" decoding="async"></div>
+        <figcaption class="cap"><i aria-hidden="true"></i><span data-i18n="perm.alt">Страница разрешений: действующая политика, состояние цепочки и журнал решений.</span></figcaption>
+      </figure>
+      <p class="shot-note" data-shot-note hidden data-i18n="shot.none">Снимок на этой странице — английский интерфейс. Снимок на этом языке появится, когда он будет.</p>
     </div>
   </section>
 
   <section class="sec" id="caps">
-    <div class="wrap">
-      <div class="sec-head"><span class="label sc" data-i18n="caps.label">Что внутри</span></div>
-      <h2 class="sec-lead" data-i18n="caps.h2">Локальные модели в Ara</h2>
-      <div class="cards three">
-        <article class="card"><h3 data-i18n="cap1.t">Работает на вашей модели</h3><p data-i18n="cap1.p">Ara работает с моделью на вашей машине через Ollama, LM Studio, vLLM или llama-server, либо с любой совместимой с OpenAI точкой входа, если вы предпочитаете удалённую модель. Модель не входит в комплект: первый запуск находит подходящую и сообщает, что он измерил.</p></article>
-        <article class="card"><h3 data-i18n="cap4.t">Терминал, браузер, Telegram</h3><p data-i18n="cap4.p">Один файл: интерфейс в терминале, локальный веб-интерфейс на loopback с токеном и бот Telegram с Mini App. Для Mini App нужен публичный туннель, и Ara настраивает его, только показав вам файл и его контрольную сумму.</p></article>
-        <article class="card"><h3 data-i18n="cap5.t">Арабский и ещё пять</h3><p data-i18n="cap5.p">Интерфейс переведён на арабский с раскладкой справа налево, а также на турецкий, китайский, русский и испанский. Исходный язык — английский.</p></article>
+    <div class="wrap-wide">
+      <div class="sec-head">
+        <span class="label sc" data-i18n="caps.label">Что внутри</span>
+        <span class="num mono" aria-hidden="true">02</span>
+      </div>
+      <h2 class="display" data-i18n="caps.h2">Локальные модели в Ara</h2>
+      <div class="tiles">
+        <article class="tile" data-reveal="0">
+          <span class="ico" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.3"><path d="M4 8.5 12 4l8 4.5v7L12 20l-8-4.5Z"/><path d="M12 12v8M4 8.5 12 12l8-3.5"/></svg></span>
+          <h3 data-i18n="cap1.t">Работает на вашей модели</h3>
+          <p data-i18n="cap1.p">Ara работает с моделью на вашей машине через Ollama, LM Studio, vLLM или llama-server, либо с любой совместимой с OpenAI точкой входа, если вы предпочитаете удалённую модель. Модель не входит в комплект: первый запуск находит подходящую и сообщает, что он измерил.</p>
+        </article>
+        <article class="tile" data-reveal="1">
+          <span class="ico" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.3"><rect x="3" y="4" width="18" height="14" rx="2"/><path d="M7 21h10M8 9l2.5 2L8 13M13 13h3"/></svg></span>
+          <h3 data-i18n="cap4.t">Терминал, браузер, Telegram</h3>
+          <p data-i18n="cap4.p">Один файл: интерфейс в терминале, локальный веб-интерфейс на loopback с токеном и бот Telegram с Mini App. Для Mini App нужен публичный туннель, и Ara настраивает его, только показав вам файл и его контрольную сумму.</p>
+        </article>
+        <article class="tile" data-reveal="2">
+          <span class="ico" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.3"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3c4 4.5 4 13.5 0 18M12 3c-4 4.5-4 13.5 0 18"/></svg></span>
+          <h3 data-i18n="cap5.t">Арабский и ещё пять</h3>
+          <p data-i18n="cap5.p">Интерфейс переведён на арабский с раскладкой справа налево, а также на турецкий, китайский, русский и испанский. Исходный язык — английский.</p>
+        </article>
+        <article class="tile" data-reveal="0">
+          <span class="ico" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.3"><path d="M12 3v6M12 15v6M4.2 7.5l5.2 3M14.6 13.5l5.2 3M4.2 16.5l5.2-3M14.6 10.5l5.2-3"/><circle cx="12" cy="12" r="3"/></svg></span>
+          <h3 data-i18n="perm.t">Сначала спрашивает, потом записывает ответ</h3>
+          <p data-i18n="perm.p2">Пятнадцать минут без ответа — это отказ, а не разрешение. Каждый ответ попадает в запись с хеш-цепочкой, которая проверяется при каждой загрузке, поэтому изменённая строка видна.</p>
+        </article>
+        <article class="tile" data-reveal="1">
+          <span class="ico" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.3"><path d="M12 3 5 6v6c0 4.5 3 7.5 7 9 4-1.5 7-4.5 7-9V6Z"/><path d="M9 12l2 2 4-4"/></svg></span>
+          <h3 data-i18n="addons.t">Магазин с подписью и оградой</h3>
+          <p data-i18n="addons.p1">Один подписанный каталог. Ara проверяет подпись, прежде чем что-то из него показать, и каждый пакет объявляет, к чему имеет доступ, ещё до установки.</p>
+        </article>
+        <article class="tile" data-reveal="2">
+          <span class="ico" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.3"><path d="M4 6h16M4 12h10M4 18h7"/><circle cx="18" cy="16" r="3"/><path d="M18 13v-2"/></svg></span>
+          <h3 data-i18n="tools.t">Каждый инструмент и политика его класса</h3>
+          <p data-i18n="tools.p1">Весь список в одном месте: каждый инструмент, который может вызвать Ara, его класс и переключатель, который его отключает. Ничто здесь само по себе не расширяет разрешения.</p>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <section class="sec" id="security">
+    <div class="wrap-wide">
+      <div class="sec-head">
+        <span class="label sc" data-i18n="sec.label">Безопасность</span>
+        <span class="num mono" aria-hidden="true">03</span>
+      </div>
+      <h2 class="display" data-i18n="sec.h2">Область, которую вы записали, и потолок над ней.</h2>
+      <div class="trio">
+        <article data-reveal="0"><h3 data-i18n="sec.c1.t">Только то, что вы записали</h3><p data-i18n="sec.c1.p">Файл области перечисляет хосты, пути, предел запросов и ссылку на основание работ. Проверка идёт до открытия сокета: цель вне файла отклоняется, отказ пишется в журнал, и ни один флаг файл не расширяет. Что входит в область, решает не модель.</p></article>
+        <article data-reveal="1"><h3 data-i18n="sec.c2.t">Сколько, как быстро, в каких формах</h3><p data-i18n="sec.c2.p">Ограничитель радиуса последствий держит бюджет запросов на прогон и отдельный на каждую цель, выжидает после 429 или 5xx по Retry-After самого сервера и отказывает в формах, которые запирают учётные записи или поднимают защиту: повторные неудачные входы в одну учётную запись и любая отправка, меняющая состояние. Для обоих нужно разрешение, которое человек написал против прочитанной им ревизии области.</p></article>
+        <article data-reveal="2"><h3 data-i18n="sec.c3.t">Запись, замечающая правки в себе</h3><p data-i18n="sec.c3.p">Каждое решение пишется до запуска инструмента, сцепляется с предыдущим и проверяется при каждой загрузке. Прогон, остановленный ограничителем, печатается как остановленный, с причиной, поэтому он никогда не читается как прогон, который проверил и ничего не нашёл.</p></article>
       </div>
     </div>
   </section>
 
   <section class="sec" id="download">
-    <div class="wrap">
-      <div class="sec-head"><h2 class="label sc" data-i18n="dl.label">Загрузка</h2></div>
+    <div class="wrap-wide">
+      <div class="sec-head">
+        <span class="label sc" data-i18n="dl.label">Загрузка</span>
+        <span class="num mono" aria-hidden="true">04</span>
+      </div>
       <p class="dl-state" data-i18n="dl.state">Вышел v0.5.0. Файлы для Linux и Windows готовы, рядом с ними ранняя сборка для Android, файл для macOS пока не опубликован.</p>
-      <p class="dl-what" data-i18n="dl.what">Работает на вашей машине и хранит журнал аудита на вашем диске. Модель не входит в поставку. Сеть используется, чтобы скачать модель или среду выполнения, проверить обновления, обратиться к настроенному вами провайдеру и прочитать страницу, которую вы разрешили.</p>
-      <p class="dl-what" data-i18n="dl.install">Установщик только для Linux x86_64. Он сверяет файл с опубликованной контрольной суммой, прежде чем что-либо распаковать, ставит в <bdi dir="ltr">~/.local</bdi> и печатает строку PATH, если она нужна. Первый запуск не задаёт технических вопросов: он читает машину, называет единственную подходящую модель, её размер и минуты, и ставит её, когда вы нажимаете кнопку.</p>
-      <p class="dl-made" data-i18n="dl.made">Этот выпуск собран и проверен на машине разработчика, а не конвейером CI, который заблокирован на аккаунте проекта. Вместо него проверено: полный набор тестов, прогнанный локально, измеренная на этой машине пропускная способность памяти и потолок, выведенный из неё, запуск двоичного файла на плотной модели и на файле смеси экспертов, и сам этот файл, скачанный с этой страницы, сверенный по хешу, распакованный и запущенный снова.</p>
-      <div class="dl-warn" data-i18n="dl.smartscreen">При первом запуске Windows предупредит: эта сборка не подписана, поэтому появится синее окно с заголовком "Windows protected your PC" и второй строкой под ним. Нажмите More info, затем Run anyway. Если Windows не на английском, то же предупреждение будет на вашем языке. Если не хотите верить на слово, проверьте файл до запуска: <div class="dl-cmd"><code>Get-FileHash .\ara-v0.5.0-windows-x86_64.zip -Algorithm SHA256</code></div> печатает его хеш, и он должен совпасть с sha256, опубликованным на этой странице.<div class="dl-warn-quote" dir="ltr">Windows protected your PC<br>Microsoft Defender SmartScreen prevented an unrecognized app from starting</div></div>
-      <div class="dl-what dl-steps" data-i18n="dl.winsteps"><ol><li>Скачайте ara-v0.5.0-windows-x86_64.zip и файл .sha256 с этой страницы.</li><li>Проверьте: <code>Get-FileHash .\ara-v0.5.0-windows-x86_64.zip -Algorithm SHA256</code> и сравните с опубликованной суммой.</li><li>Распакуйте: правая кнопка, Extract All, или <code>Expand-Archive .\ara-v0.5.0-windows-x86_64.zip -DestinationPath ara</code></li><li>Откройте Terminal или PowerShell в этой папке и запустите <code>.\ara.exe</code>. Первый запуск читает машину и предлагает единственную подходящую модель, одной кнопкой.</li><li>Необязательно: добавьте эту папку в PATH, чтобы запускать ara откуда угодно.</li></ol></div>
       <div class="dl-row" data-dl-row></div>
       <div class="dl-hash" data-dl-hash></div>
       <div class="dl-prev" data-dl-prev hidden></div>
-    </div>
-  </section>
 
-  <section class="sec" id="security">
-    <div class="wrap">
-      <div class="sec-head"><span class="label sc" data-i18n="sec.label">Безопасность</span></div>
-      <h2 class="sec-lead" data-i18n="sec.h2">Область, которую вы записали, и потолок над ней.</h2>
-      <div class="cards three">
-        <article class="card"><h3 data-i18n="sec.c1.t">Только то, что вы записали</h3><p data-i18n="sec.c1.p">Файл области перечисляет хосты, пути, предел запросов и ссылку на основание работ. Проверка идёт до открытия сокета: цель вне файла отклоняется, отказ пишется в журнал, и ни один флаг файл не расширяет. Что входит в область, решает не модель.</p></article>
-        <article class="card"><h3 data-i18n="sec.c2.t">Сколько, как быстро, в каких формах</h3><p data-i18n="sec.c2.p">Ограничитель радиуса последствий держит бюджет запросов на прогон и отдельный на каждую цель, выжидает после 429 или 5xx по Retry-After самого сервера и отказывает в формах, которые запирают учётные записи или поднимают защиту: повторные неудачные входы в одну учётную запись и любая отправка, меняющая состояние. Для обоих нужно разрешение, которое человек написал против прочитанной им ревизии области.</p></article>
-        <article class="card"><h3 data-i18n="sec.c3.t">Запись, замечающая правки в себе</h3><p data-i18n="sec.c3.p">Каждое решение пишется до запуска инструмента, сцепляется с предыдущим и проверяется при каждой загрузке. Прогон, остановленный ограничителем, печатается как остановленный, с причиной, поэтому он никогда не читается как прогон, который проверил и ничего не нашёл.</p></article>
+      <div class="dl-notes">
+        <div class="dl-note-col">
+          <h3 class="sc" data-i18n="first.label">Первый запуск</h3>
+          <ol class="steps">
+            <li><span class="n" aria-hidden="true">1</span><h4 data-i18n="first.s1.t">Установка</h4><p data-i18n="first.s1.p">Одна команда распаковывает один исполняемый файл. Без прав администратора, без менеджера пакетов, ничего не добавляется в систему.</p></li>
+            <li><span class="n" aria-hidden="true">2</span><h4 data-i18n="first.s2.t">Одна кнопка</h4><p data-i18n="first.s2.p">Ara читает память и свободное место, выбирает единственную подходящую модель и показывает её размер и сколько минут займёт загрузка. Ни имени модели, ни адреса, ни файла настройки.</p></li>
+            <li><span class="n" aria-hidden="true">3</span><h4 data-i18n="first.s3.t">Первый ответ</h4><p data-i18n="first.s3.p">Он загружает среду выполнения и модель, сверяет каждую с опубликованной контрольной суммой, запускает сервер на собственном порту и открывает чат.</p></li>
+          </ol>
+        </div>
+        <div class="dl-note-col">
+          <p class="dl-what" data-i18n="dl.what">Работает на вашей машине и хранит журнал аудита на вашем диске. Модель не входит в поставку. Сеть используется, чтобы скачать модель или среду выполнения, проверить обновления, обратиться к настроенному вами провайдеру и прочитать страницу, которую вы разрешили.</p>
+          <p class="dl-what" data-i18n="dl.install">Установщик только для Linux x86_64. Он сверяет файл с опубликованной контрольной суммой, прежде чем что-либо распаковать, ставит в <bdi dir="ltr">~/.local</bdi> и печатает строку PATH, если она нужна. Первый запуск не задаёт технических вопросов: он читает машину, называет единственную подходящую модель, её размер и минуты, и ставит её, когда вы нажимаете кнопку.</p>
+          <p class="dl-made" data-i18n="dl.made">Этот выпуск собран и проверен на машине разработчика, а не конвейером CI, который заблокирован на аккаунте проекта. Вместо него проверено: полный набор тестов, прогнанный локально, измеренная на этой машине пропускная способность памяти и потолок, выведенный из неё, запуск двоичного файла на плотной модели и на файле смеси экспертов, и сам этот файл, скачанный с этой страницы, сверенный по хешу, распакованный и запущенный снова.</p>
+        </div>
       </div>
+
+      <details class="dl-fold">
+        <summary><span class="sc" data-i18n="dl.windows">Windows · x86_64</span><span class="fold-tag" data-i18n="dl.untested">не запускалась в Windows</span></summary>
+        <div class="dl-warn" data-i18n="dl.smartscreen">При первом запуске Windows предупредит: эта сборка не подписана, поэтому появится синее окно с заголовком "Windows protected your PC" и второй строкой под ним. Нажмите More info, затем Run anyway. Если Windows не на английском, то же предупреждение будет на вашем языке. Если не хотите верить на слово, проверьте файл до запуска: <div class="dl-cmd"><code>Get-FileHash .\ara-v0.5.0-windows-x86_64.zip -Algorithm SHA256</code></div> печатает его хеш, и он должен совпасть с sha256, опубликованным на этой странице.<div class="dl-warn-quote" dir="ltr">Windows protected your PC<br>Microsoft Defender SmartScreen prevented an unrecognized app from starting</div></div>
+        <div class="dl-what dl-steps" data-i18n="dl.winsteps"><ol><li>Скачайте ara-v0.5.0-windows-x86_64.zip и файл .sha256 с этой страницы.</li><li>Проверьте: <code>Get-FileHash .\ara-v0.5.0-windows-x86_64.zip -Algorithm SHA256</code> и сравните с опубликованной суммой.</li><li>Распакуйте: правая кнопка, Extract All, или <code>Expand-Archive .\ara-v0.5.0-windows-x86_64.zip -DestinationPath ara</code></li><li>Откройте Terminal или PowerShell в этой папке и запустите <code>.\ara.exe</code>. Первый запуск читает машину и предлагает единственную подходящую модель, одной кнопкой.</li><li>Необязательно: добавьте эту папку в PATH, чтобы запускать ara откуда угодно.</li></ol></div>
+      </details>
     </div>
   </section>
 
   <section class="sec" id="updates">
-    <div class="wrap">
-      <div class="sec-head"><h2 class="label sc" data-i18n="up.label">Обновления</h2></div>
-      <div class="cards two">
-        <article class="card">
-          <div class="upd-head">
-            <h3 data-i18n="up.9.t">0.4.9 - идентификатор запроса и именованный туннель</h3>
-            <span class="upd-tag" data-i18n="up.9.tag">0.4.9</span>
-          </div>
+    <div class="wrap-wide">
+      <div class="sec-head">
+        <span class="label sc" data-i18n="up.label">Обновления</span>
+        <span class="num mono" aria-hidden="true">05</span>
+      </div>
+      <div class="updates">
+        <article data-reveal="0">
+          <div class="upd-head"><span class="upd-tag mono" data-i18n="up.9.tag">0.4.9</span><h3 data-i18n="up.9.t">0.4.9 - идентификатор запроса и именованный туннель</h3></div>
           <p data-i18n="up.9.p1">Каждый запрос страницы несёт идентификатор. Если тот же идентификатор приходит для другой работы, Ara отказывает, говорит, где был использован первый, и ничего не запускает.</p>
-          <p data-i18n="up.9.p2">Публичный доступ теперь может быть именованным туннелем cloudflared, а не только быстрым, и карточка говорит, какой именно. Сборка для Windows снова опубликована в этом выпуске.</p>
         </article>
-        <article class="card">
-          <div class="upd-head">
-            <h3 data-i18n="up.0.t">0.4.8 - прерванная задача продолжает с того места, где остановилась</h3>
-            <span class="upd-tag" data-i18n="up.0.tag">0.4.8</span>
-          </div>
+        <article data-reveal="1">
+          <div class="upd-head"><span class="upd-tag mono" data-i18n="up.0.tag">0.4.8</span><h3 data-i18n="up.0.t">0.4.8 - прерванная задача продолжает с того места, где остановилась</h3></div>
           <p data-i18n="up.0.p1">Задача записывает каждый свой вызов. Запустите её снова: уже выполненный шаг не выполняется второй раз, его результат переиспользуется, и работа, прерванная на середине, не начинается заново.</p>
-          <p data-i18n="up.0.p2">Когда субагент просит разрешение, карточка называет агента, его запуск и ревизию инструкций, под которой задан вопрос, и ответ покрывает только этот запуск на этих инструкциях.</p>
-          <p data-i18n="up.0.p3">В настройках есть карточка публичного доступа: автоматически, заданный вами адрес или выключено, с состоянием и живым адресом. Проверка обновлений сверяет подпись манифеста выпуска с ключом, который несёт эта сборка, прежде чем что-то предложить.</p>
-          <p data-i18n="up.0.p4">Запись надёжна, но это не волшебство: Ara может сказать, что шаг завершён, и не может обещать, что эффект вне этой машины произошёл ровно один раз.</p>
         </article>
-        <article class="card">
-          <div class="upd-head">
-            <h3 data-i18n="up.1.t">0.4.7 — Ara управляет браузером, который уже есть на этой машине</h3>
-            <span class="upd-tag" data-i18n="up.1.tag">0.4.7</span>
-          </div>
+        <article data-reveal="2">
+          <div class="upd-head"><span class="upd-tag mono" data-i18n="up.1.tag">0.4.7</span><h3 data-i18n="up.1.t">0.4.7 — Ara управляет браузером, который уже есть на этой машине</h3></div>
           <p data-i18n="up.1.p1">Ara теперь может открыть страницу в Chrome или Edge, уже установленном на этом компьютере, прочитать её, щёлкнуть, напечатать, сделать снимок экрана и дождаться появления чего-либо. Шесть новых инструментов и карточка «Браузер» в настройках.</p>
-          <p data-i18n="up.1.p2">Это отдельный класс разрешений с правилами для каждого сайта: каждый сайт в своей строке разрешён, спрашивается или запрещён, а в режиме безопасности всё вне области запрещается до установления соединения.</p>
-          <p data-i18n="up.1.p3">Снимок, сделанный браузером, появляется в разговоре настоящим изображением.</p>
-          <p data-i18n="up.1.p4">Только для компьютера; в сборке для телефона этого нет. Выпуск также несёт исправления этого дня: recall больше не цитирует разговор, который задаёт вопрос, слово, которого нет у команды, теперь ошибка, а не таблица профилей, справка больше не предлагает удалённую команду, служба в магазине говорит, что она подключается в ARA Connect, вместо утверждения, что сборки для этого компьютера нет, а отклонённый ключ больше не даёт двух противоречащих предложений.</p>
-        </article>
-
-        <article class="card">
-          <div class="upd-head">
-            <h3 data-i18n="up.2.t">0.4.5 — страница говорит то, что есть</h3>
-            <span class="upd-tag" data-i18n="up.2.tag">0.4.5</span>
-          </div>
-          <p data-i18n="up.2.p1">Интерфейс на компьютере - на шести языках: английский, арабский, испанский, турецкий, китайский и русский; выбирается в настройках, и выбор сохраняется. На телефоне - девять языков.</p>
-          <p data-i18n="up.2.p2">Строка о провайдере на главной теперь называет то, что действительно уходит: что Ara помнит о вас, файл проекта, подходящие фрагменты прошлых разговоров, список установленных навыков и всё, что прочитал инструмент. Ваши разрешения и запись решений остаются на этой машине. Это исправление утверждения, которое продукт делал раньше, а не правка формулировки.</p>
-          <p data-i18n="up.2.p3">Строка навыка говорит «вкл» или «выкл», а не «работает», и показывает файлы, которые навык читает, вместо кнопки проверки, которая могла только отказать. Удаление навыка больше не утверждает, что был остановлен процесс. Форма подключения показывает собственный путь проверки из шаблона, поэтому проверка работающей Ollama больше не падает. Разрешения говорят одно и то же в одном месте.</p>
-          <p data-i18n="up.2.p4">Компьютер и телефон собраны из одного коммита ядра: 6e1399f.</p>
-        </article>
-        <article class="card">
-          <div class="upd-head">
-            <h3 data-i18n="up.3.t">0.4.4 — навыки, которые доходят до модели</h3>
-            <span class="upd-tag" data-i18n="up.3.tag">0.4.4</span>
-          </div>
-          <p data-i18n="up.3.p1">Установка навыка теперь меняет то, что умеет Ara. Она перечисляет ваши навыки - по строке на каждый, когда его применять и где он лежит - читает подходящий, когда он нужен, и работает по нему. Выключите его, и эти указания перестают доходить до модели. До этого навык устанавливался и не использовался.</p>
-          <p data-i18n="up.3.p2">Магазин предлагает только то, что умеет эта версия. Если дополнению нужна более новая Ara, строка остаётся и говорит, какая версия нужна, вместо отказа в конце установки.</p>
-          <p data-i18n="up.3.p3">Карточка разрешений теперь говорит, что означает каждое разрешение, на языке самого интерфейса, включая арабский, а не по-английски под переведённым заголовком.</p>
-        </article>
-        <article class="card">
-          <div class="upd-head">
-            <h3 data-i18n="up.4.t">0.4.2 — отказ, который видно</h3>
-            <span class="upd-tag" data-i18n="up.4.tag">0.4.2</span>
-          </div>
-          <p data-i18n="up.4.p1">Когда Ara чего-то не сделала, она теперь говорит об этом в разговоре. Раньше отклонённый вызов инструмента заканчивался только дружелюбным ответом; теперь отказ — строка в этом же ходе, и вы узнаёте, что запрошенное было заблокировано, а не предполагаете, что оно произошло.</p>
-          <p data-i18n="up.4.p2">Первый запуск теперь скачивает модель на машинах, которым раньше говорили, что модель им не по силам.</p>
-          <p data-i18n="up.4.p3">В арабском интерфейсе больше нет английского внутри, а релизная сборка отказывается начинаться с дерева, которое никто не проверял.</p>
         </article>
       </div>
-    </div>
-    <div class="wrap-wide shot updshot">
-      <div class="frame"><img alt="The Store: search, seven real add-ons, and each one shows its permissions before it installs." data-shot="image" data-i18n-alt="up.1.imgalt" loading="lazy" decoding="async"></div>
-      <p class="cap"><i aria-hidden="true"></i><span data-i18n="up.4.imgcap">The Store: search, seven real add-ons, and each one shows its permissions before it installs.</span></p>
-    </div>
-  </section>
-
-
-  <section class="sec" id="guides">
-    <div class="wrap">
-      <h2 class="sec-lead" data-i18n="guides.title">Руководства</h2>
-      <p class="note"><a href="https://ara-ai-dev.github.io/ara-site/guides/ollama.html" data-i18n="guides.ollama">Запустите Ara с Ollama (на английском)</a> · <a href="https://ara-ai-dev.github.io/ara-site/ar/guides/ollama.html" lang="ar">العربية</a></p>
-      <p class="note"><a href="https://ara-ai-dev.github.io/ara-site/guides/approvals.html" data-i18n="guides.approvals">Разрешения и журнал аудита (на английском)</a> · <a href="https://ara-ai-dev.github.io/ara-site/ar/guides/approvals.html" lang="ar">العربية</a></p>
     </div>
   </section>
 
   <section class="sec" id="faq">
-    <div class="wrap">
-      <div class="sec-head"><span class="label sc" data-i18n="faq.label">Вопросы</span></div>
-      <h2 class="sec-lead" data-i18n="faq.h2">Что спрашивают перед запуском</h2>
-      <div class="cards two">
-        <article class="card"><h3 data-i18n="faq.q2">С какими моделями он работает?</h3><p data-i18n="faq.a2">С моделью, уже работающей на вашей машине (Ollama, LM Studio, vLLM, llama-server), или с любой совместимой с OpenAI точкой входа. Ara не включает модель и не публикует замеров: качество и скорость принадлежат модели, а не Ara.</p></article>
-        <article class="card"><h3 data-i18n="faq.q3">Работает ли он на Windows?</h3><p data-i18n="faq.a3">Опубликован zip для Windows x86_64, собранный из того же исходного кода с mingw-w64. Его значок проверен внутри exe. На настоящей Windows он не запускался; на чьём-либо собственном ПК он пока не запускался. Он не подписан кодом, и установщика нет: распакуйте zip и запустите ara.exe.</p></article>
+    <div class="wrap-wide">
+      <div class="sec-head">
+        <span class="label sc" data-i18n="faq.label">Вопросы</span>
+        <span class="num mono" aria-hidden="true">06</span>
+      </div>
+      <div class="qa">
+        <article data-reveal="0"><h3 data-i18n="faq.q2">С какими моделями он работает?</h3><p data-i18n="faq.a2">С моделью, уже работающей на вашей машине (Ollama, LM Studio, vLLM, llama-server), или с любой совместимой с OpenAI точкой входа. Ara не включает модель и не публикует замеров: качество и скорость принадлежат модели, а не Ara.</p></article>
+        <article data-reveal="1"><h3 data-i18n="faq.q3">Работает ли он на Windows?</h3><p data-i18n="faq.a3">Опубликован zip для Windows x86_64, собранный из того же исходного кода с mingw-w64. Его значок проверен внутри exe. На настоящей Windows он не запускался; на чьём-либо собственном ПК он пока не запускался. Он не подписан кодом, и установщика нет: распакуйте zip и запустите ara.exe.</p></article>
       </div>
     </div>
   </section>
 
-  <section class="sec">
-    <div class="wrap limits-row">
+  <section class="sec sec-limits">
+    <div class="wrap-wide limits-row">
       <p data-i18n="lim.lede">Что Ara доказал, а что нет, куда уходят ваши данные и что это за файлы.</p>
       <a class="btn g" href="limits.html" data-i18n="hero.limits">Границы и данные</a>
     </div>
@@ -384,7 +384,7 @@ window.ARA_ROUTES = {"en":{"index":"../","limits":"../limits.html"},"ar":{"index
 </main>
 
 <footer class="site-foot">
-  <div class="wrap foot-inner">
+  <div class="wrap-wide foot-inner">
     <p class="foot-links"><span data-i18n="brand.name">Ara</span><span class="sep" aria-hidden="true">·</span><span data-i18n="foot.lic">MIT OR Apache-2.0</span><span class="sep" aria-hidden="true">·</span><a data-contact-link data-i18n="foot.contact">Связаться</a><span class="sep" aria-hidden="true">·</span><a href="./#updates" data-i18n="nav.updates">Обновления</a><span class="sep" aria-hidden="true">·</span><a href="limits.html" data-i18n="nav.limits">Границы и данные</a></p>
     <p class="fine foot-credit" data-i18n="foot.credit">إبراهيم زين الصابرين · علاء محمود البدوي</p>
     <p class="fine foot-copy" data-i18n="foot.copy">Авторские права (c) 2026 <bdi>إبراهيم زين الصابرين · علاء محمود البدوي</bdi></p>

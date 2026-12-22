@@ -5,6 +5,26 @@
   "key_id": "850d06628e5c958a",
   "artifacts": [
     {
+      "version": "0.5.0",
+      "os": "linux",
+      "arch": "x86_64",
+      "url": "https://ara-ai-dev.github.io/ara-site/dl/ara-v0.5.0-linux-x86_64.tar.gz",
+      "sha256": "06a370e1404915d54756f6aeb894b76c4db80acbfdfd7ce520e15e74ea56f802",
+      "bytes": 8660035,
+      "packaging": "tar.gz",
+      "min_from": null
+    },
+    {
+      "version": "0.5.0",
+      "os": "windows",
+      "arch": "x86_64",
+      "url": "https://ara-ai-dev.github.io/ara-site/dl/ara-v0.5.0-windows-x86_64.zip",
+      "sha256": "64f5313df59d041e54478e907b675bb8a8c37f438152b5139a6605815fc66f93",
+      "bytes": 8399032,
+      "packaging": "zip",
+      "min_from": null
+    },
+    {
       "version": "0.4.9",
       "os": "linux",
       "arch": "x86_64",

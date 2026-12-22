@@ -15,9 +15,18 @@
    token, so the page changes from here and nowhere else. */
 
 :root{
+  /* ---- every value below is a token from the app's own theme table
+     (#ara-themes in src/web/index.html), read out of the 0.5.0 build.
+     Nothing on this page is a colour the app does not have.
+       --paper   <- bg          --ink      <- ink
+       --paper-2 <- panel       --mute     <- ink-muted
+       --raise   <- panel-2     --dim      <- ink-faint
+       --rule    <- line        --accent   <- accent
+       --rule-strong <- line-strong        --accent-2 <- accent-2
+     The site opens in the app's default theme, midnight, so the page and the
+     window beside it are the same surface. Paper is the app's other light
+     theme, and it is a preference the reader turns on, never the clock. */
   color-scheme:dark;
-
-  /* ---- the app's midnight theme: the page after dark ---- */
   --paper:#0A0912;
   --paper-2:#100E1C;
   --raise:#151327;
@@ -35,24 +44,22 @@
   --warn:#E8B86A;
   --danger:#F1847F;
 
-  /* ---- the window: the app's dark surface, on either page ---- */
-  --win:#080B0D;
-  --win-2:#0D1215;
-  --win-raise:#111A1E;
-  --win-line:#1B272C;
-  --win-edge:#2A3B42;
-  --win-ink:#E9F2F4;
-  --win-mute:#94A7AE;
-  --win-dim:#7C9099;
-  --win-accent:#2FE3C4;
-  --win-accent-ink:#032420;
-  --win-ok:#37D99A;
+  /* the window is the app's own surface, so it takes the same tokens */
+  --win:#0A0912;
+  --win-2:#100E1C;
+  --win-raise:#151327;
+  --win-line:#232038;
+  --win-edge:#332E50;
+  --win-ink:#ECE9F7;
+  --win-mute:#ACA6C9;
+  --win-dim:#8B86AE;
+  --win-accent:#B193FF;
+  --win-accent-ink:#140A2E;
+  --win-ok:#5FD6A8;
 
-  /* controls */
   --menu:#151327;
   --edge-soft:#332E50;
 
-  /* grain: felt, not seen */
   --grain-blend:screen;
   --grain-opacity:.07;
 
@@ -60,10 +67,8 @@
   --shadow-menu:0 0 0 1px var(--rule-strong),0 18px 40px -14px rgba(0,0,0,.8);
   --shadow-paper:0 0 0 1px var(--rule),0 18px 40px -26px rgba(0,0,0,.35);
 
-  /* radius: the app's numbers */
   --r-xs:3px; --r-sm:6px; --r-md:8px; --r-lg:10px; --r-xl:12px; --r-2xl:16px;
 
-  /* type: one ladder */
   --fs-1:9px;
   --fs-2:10px;
   --fs-3:11.5px;
@@ -82,11 +87,8 @@
          "Hiragino Sans GB","Microsoft YaHei",sans-serif;
   --serif:"Ara Serif",Garamond,"EB Garamond",Georgia,"Times New Roman",serif;
   --mono:"Ara Mono",ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;
-  /* the display face: the serif carries Latin; a language it has no glyphs for
-     gets the sans it does have, rather than a fallback nobody chose */
   --display:var(--serif);
 
-  /* layout */
   --head:66px;
   --col:720px;
   --max:1240px;
@@ -94,34 +96,43 @@
   --shot-ratio:1440 / 760;
 }
 
-/* ---- the app's paper theme: the page in daylight ---- */
-@media (prefers-color-scheme:light){
-  :root{
-    color-scheme:light;
-    --paper:#F7F3EA;
-    --paper-2:#FFFDF8;
-    --raise:#F1EBDF;
-    --ink:#1A1710;
-    --mute:#584F40;
-    --dim:#6B6152;
-    --rule:#E0D8C7;
-    --rule-strong:#C9BEA8;
-    --accent:#0B6B5C;
-    --accent-2:#095A4D;
-    --accent-ink:#FFFFFF;
-    --accent-soft:rgba(11,107,92,.08);
-    --accent-line:rgba(11,107,92,.28);
-    --ok:#0F6F4F;
-    --warn:#7D5210;
-    --danger:#A33A2C;
-    --menu:#FFFDF8;
-    --edge-soft:#C9BEA8;
-    --grain-blend:multiply;
-    --grain-opacity:.30;
-    --shadow-win:0 0 0 1px rgba(26,23,16,.10),0 2px 6px rgba(26,23,16,.08),0 34px 60px -28px rgba(26,23,16,.34);
-    --shadow-menu:0 18px 40px -14px rgba(26,23,16,.25);
-    --shadow-paper:0 0 0 1px var(--rule),0 20px 44px -30px rgba(26,23,16,.30);
-  }
+/* ---- the app's paper theme, when the reader asks for it ---- */
+html[data-theme="paper"]{
+  color-scheme:light;
+  --paper:#F7F3EA;
+  --paper-2:#FFFDF8;
+  --raise:#F1EBDF;
+  --ink:#1A1710;
+  --mute:#584F40;
+  --dim:#6B6152;
+  --rule:#E0D8C7;
+  --rule-strong:#C9BEA8;
+  --accent:#0B6B5C;
+  --accent-2:#095A4D;
+  --accent-ink:#FFFFFF;
+  --accent-soft:rgba(11,107,92,.08);
+  --accent-line:rgba(11,107,92,.28);
+  --ok:#0F6F4F;
+  --warn:#7D5210;
+  --danger:#A33A2C;
+  --win:#F7F3EA;
+  --win-2:#FFFDF8;
+  --win-raise:#F1EBDF;
+  --win-line:#E0D8C7;
+  --win-edge:#C9BEA8;
+  --win-ink:#1A1710;
+  --win-mute:#584F40;
+  --win-dim:#6B6152;
+  --win-accent:#0B6B5C;
+  --win-accent-ink:#FFFFFF;
+  --win-ok:#0F6F4F;
+  --menu:#FFFDF8;
+  --edge-soft:#C9BEA8;
+  --grain-blend:multiply;
+  --grain-opacity:.30;
+  --shadow-win:0 0 0 1px rgba(26,23,16,.10),0 2px 6px rgba(26,23,16,.08),0 34px 60px -28px rgba(26,23,16,.34);
+  --shadow-menu:0 18px 40px -14px rgba(26,23,16,.25);
+  --shadow-paper:0 0 0 1px var(--rule),0 20px 44px -30px rgba(26,23,16,.30);
 }
 
 /* Arabic, Chinese and Russian have no Garamond: they get the sans, at the
@@ -184,6 +195,24 @@ html[dir="rtl"] .nav a::after{transform-origin:right}
 .nav a:hover::after{transform:scaleX(1)}
 .head-tools{display:flex;align-items:center;gap:18px}
 .head-tools .lang-menu{margin-inline-start:0}
+
+/* the theme button: the site opens in the app's midnight theme; this turns
+   the app's paper theme on, and remembers it. Nothing follows the clock. */
+.theme-btn{display:inline-grid;place-items:center;width:32px;height:32px;
+  border:1px solid var(--rule);border-radius:var(--r-sm);background:transparent;
+  color:var(--mute);cursor:pointer;transition:color .2s ease,border-color .2s ease}
+.theme-btn:hover{color:var(--ink);border-color:var(--rule-strong)}
+.theme-btn svg{width:15px;height:15px;display:block}
+.theme-btn .i-moon{display:none}
+html[data-theme="paper"] .theme-btn .i-sun{display:none}
+html[data-theme="paper"] .theme-btn .i-moon{display:block}
+/* the terminal in the gate is the app, so it keeps the app's midnight surface
+   even when the page is paper: a black window on cream is the product */
+html[data-theme="paper"] .demo{
+  --win:#0A0912;--win-2:#100E1C;--win-raise:#151327;--win-line:#232038;
+  --win-edge:#332E50;--win-ink:#ECE9F7;--win-mute:#ACA6C9;--win-dim:#8B86AE;
+  --win-accent:#B193FF;--win-accent-ink:#140A2E;--win-ok:#5FD6A8;
+  background:var(--win);}
 
 /* ---------- language menu ---------- */
 .lang-menu{position:relative;margin-inline-start:auto}

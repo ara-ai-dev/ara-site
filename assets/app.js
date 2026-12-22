@@ -789,6 +789,27 @@
     });
   });
 
+  /* ---------- the theme ----------
+     The site opens in the app's default theme, midnight. Paper is the app's
+     other light theme and it is the reader's choice, stored here, never
+     inferred from the clock: someone comparing this page to the app at six in
+     the morning should see the same colours. */
+  (function theme() {
+    var KEY = "ara:site-theme";
+    var root = document.documentElement;
+    var saved = null;
+    try { saved = localStorage.getItem(KEY); } catch (e) {}
+    if (saved === "paper") root.setAttribute("data-theme", "paper");
+    $$("[data-theme-btn]").forEach(function (b) {
+      b.addEventListener("click", function () {
+        var paper = root.getAttribute("data-theme") === "paper";
+        if (paper) root.removeAttribute("data-theme");
+        else root.setAttribute("data-theme", "paper");
+        try { localStorage.setItem(KEY, paper ? "midnight" : "paper"); } catch (e) {}
+      });
+    });
+  })();
+
   /* the window answers the pointer: two degrees, on a desktop that has one,
      and only when the reader has not asked the page to keep still */
   (function tilt() {

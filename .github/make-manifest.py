@@ -46,7 +46,7 @@ PLATFORMS = [
     # windows row still names the last one that exists. Pinned rather than typed
     # into the manifest by hand, so its size and hash are still read off the file.
     ("windows", "x86_64", "zip", "windows-x86_64.zip", "0.4.7"),
-    ("android", "arm64", "apk", "android-arm64.apk", "0.4.14-core"),
+    ("android", "arm64", "apk", "android-arm64.apk", "0.4.15-core"),
 ]
 
 TOP_KEYS = ["schema", "channel", "generated_at", "key_id", "artifacts"]

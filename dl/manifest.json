@@ -45,12 +45,12 @@
       "min_from": null
     },
     {
-      "version": "0.4.14-core",
+      "version": "0.4.15-core",
       "os": "android",
       "arch": "arm64",
-      "url": "https://ara-ai-dev.github.io/ara-site/dl/ara-v0.4.14-core-android-arm64.apk",
-      "sha256": "7d931380a86abc50618046e6ee5114c54b28cbbdd44a605ba058df563edb0918",
-      "bytes": 11955601,
+      "url": "https://ara-ai-dev.github.io/ara-site/dl/ara-v0.4.15-core-android-arm64.apk",
+      "sha256": "b218061c2378aaac96ec56ac7744dac0061c9cbb580c70293899a81948cf5d05",
+      "bytes": 12250513,
       "packaging": "apk",
       "min_from": null
     }

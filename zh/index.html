@@ -81,8 +81,8 @@
    "applicationCategory": "DeveloperApplication",
    "applicationSubCategory": "AI agent",
    "operatingSystem": "Linux x86_64",
-   "softwareVersion": "0.4.8",
-   "downloadUrl": "https://ara-ai-dev.github.io/ara-site/dl/ara-v0.4.8-linux-x86_64.tar.gz",
+   "softwareVersion": "0.4.9",
+   "downloadUrl": "https://ara-ai-dev.github.io/ara-site/dl/ara-v0.4.9-linux-x86_64.tar.gz",
    "softwareHelp": "https://ara-ai-dev.github.io/ara-site/limits.html",
    "isAccessibleForFree": true,
    "offers": {
@@ -262,12 +262,12 @@ window.ARA_ROUTES = {"en":{"index":"../","limits":"../limits.html"},"ar":{"index
   <section class="sec" id="download">
     <div class="wrap">
       <div class="sec-head"><h2 class="label sc" data-i18n="dl.label">下载</h2></div>
-      <p class="dl-state" data-i18n="dl.state">v0.4.8 已发布。Linux 文件已就绪，旁边有一个早期的 Android 构建，Windows 文件仍是 0.4.7，macOS 文件尚未发布。</p>
+      <p class="dl-state" data-i18n="dl.state">v0.4.9 已发布。Linux 和 Windows 文件已就绪，旁边有一个早期的 Android 构建，macOS 文件尚未发布。</p>
       <p class="dl-what" data-i18n="dl.what">它在你自己的机器上运行，审计日志保存在你的磁盘上。不包含模型。网络用于下载模型或运行时、检查更新、访问你配置的提供方，以及读取你允许的网页。</p>
       <p class="dl-what" data-i18n="dl.install">安装程序仅适用于 Linux x86_64。它在解开任何东西之前先用已发布的校验和核对文件，安装到 <bdi dir="ltr">~/.local</bdi>，需要时打印 PATH 那一行。首次运行不问任何技术问题：它读取机器，说出合适的那个模型及其大小和需要几分钟，你按下按钮它就安装。</p>
       <p class="dl-made" data-i18n="dl.made">本版本在开发机上构建和验证，而不是由 CI 流水线完成，因为流水线卡在项目账号上。替代的检查是：在本地运行完整测试套件，测量这台机器的内存带宽并据此打印上限，用稠密模型和混合专家文件运行可执行文件，以及把本文件从本页下载回来、比对哈希、解包并再次运行。</p>
-      <div class="dl-warn" data-i18n="dl.smartscreen">首次运行时 Windows 会警告你：这个构建没有代码签名，所以会出现一个标题为 “Windows protected your PC” 的蓝色框，下面还有一行。先点 More info，再点 Run anyway。如果系统不是英文，同样的警告会以你的语言出现。不想只听我们一面之词的话，运行前先校验文件：<div class="dl-cmd"><code>Get-FileHash .\ara-v0.4.7-windows-x86_64.zip -Algorithm SHA256</code></div> 会打印它的哈希，应当与本页公布的 sha256 一致。<div class="dl-warn-quote" dir="ltr">Windows protected your PC<br>Microsoft Defender SmartScreen prevented an unrecognized app from starting</div></div>
-      <div class="dl-what dl-steps" data-i18n="dl.winsteps"><ol><li>从本页下载 ara-v0.4.7-windows-x86_64.zip 及其 .sha256 文件。</li><li>校验：<code>Get-FileHash .\ara-v0.4.7-windows-x86_64.zip -Algorithm SHA256</code>，与公布的哈希比对。</li><li>解压：右键 Extract All，或 <code>Expand-Archive .\ara-v0.4.7-windows-x86_64.zip -DestinationPath ara</code></li><li>在该文件夹打开 Terminal 或 PowerShell，运行 <code>.\ara.exe</code>。首次运行会读取这台机器，用一个按钮提供合适的那个模型。</li><li>可选：把该文件夹加入 PATH，以便在任何位置运行 ara。</li></ol></div>
+      <div class="dl-warn" data-i18n="dl.smartscreen">首次运行时 Windows 会警告你：这个构建没有代码签名，所以会出现一个标题为 “Windows protected your PC” 的蓝色框，下面还有一行。先点 More info，再点 Run anyway。如果系统不是英文，同样的警告会以你的语言出现。不想只听我们一面之词的话，运行前先校验文件：<div class="dl-cmd"><code>Get-FileHash .\{win} -Algorithm SHA256</code></div> 会打印它的哈希，应当与本页公布的 sha256 一致。<div class="dl-warn-quote" dir="ltr">Windows protected your PC<br>Microsoft Defender SmartScreen prevented an unrecognized app from starting</div></div>
+      <div class="dl-what dl-steps" data-i18n="dl.winsteps"><ol><li>从本页下载 {win} 及其 .sha256 文件。</li><li>校验：<code>Get-FileHash .\{win} -Algorithm SHA256</code>，与公布的哈希比对。</li><li>解压：右键 Extract All，或 <code>Expand-Archive .\{win} -DestinationPath ara</code></li><li>在该文件夹打开 Terminal 或 PowerShell，运行 <code>.\ara.exe</code>。首次运行会读取这台机器，用一个按钮提供合适的那个模型。</li><li>可选：把该文件夹加入 PATH，以便在任何位置运行 ara。</li></ol></div>
       <div class="dl-row" data-dl-row></div>
       <div class="dl-hash" data-dl-hash></div>
       <div class="dl-prev" data-dl-prev hidden></div>
@@ -290,6 +290,14 @@ window.ARA_ROUTES = {"en":{"index":"../","limits":"../limits.html"},"ar":{"index
     <div class="wrap">
       <div class="sec-head"><h2 class="label sc" data-i18n="up.label">更新</h2></div>
       <div class="cards two">
+        <article class="card">
+          <div class="upd-head">
+            <h3 data-i18n="up.9.t">0.4.9 - 请求标识与具名隧道</h3>
+            <span class="upd-tag" data-i18n="up.9.tag">0.4.9</span>
+          </div>
+          <p data-i18n="up.9.p1">页面发出的每个请求都带一个标识。如果同一个标识被用于不同的工作，Ara 会拒绝它，说明第一次用在哪里，并且什么都不执行。</p>
+          <p data-i18n="up.9.p2">公开访问现在既可以是一条快速隧道，也可以是一条具名的 cloudflared 隧道，卡片会说明是哪一种。这个版本重新发布了 Windows 构建。</p>
+        </article>
         <article class="card">
           <div class="upd-head">
             <h3 data-i18n="up.0.t">0.4.8 - 被中断的任务从停下的地方继续</h3>

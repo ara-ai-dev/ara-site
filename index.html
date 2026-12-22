@@ -81,8 +81,8 @@
    "applicationCategory": "DeveloperApplication",
    "applicationSubCategory": "AI agent",
    "operatingSystem": "Linux x86_64",
-   "softwareVersion": "0.4.8",
-   "downloadUrl": "https://ara-ai-dev.github.io/ara-site/dl/ara-v0.4.8-linux-x86_64.tar.gz",
+   "softwareVersion": "0.4.9",
+   "downloadUrl": "https://ara-ai-dev.github.io/ara-site/dl/ara-v0.4.9-linux-x86_64.tar.gz",
    "softwareHelp": "https://ara-ai-dev.github.io/ara-site/limits.html",
    "isAccessibleForFree": true,
    "offers": {
@@ -262,12 +262,12 @@ window.ARA_ROUTES = {"en":{"index":"./","limits":"limits.html"},"ar":{"index":"a
   <section class="sec" id="download">
     <div class="wrap">
       <div class="sec-head"><h2 class="label sc" data-i18n="dl.label">Download</h2></div>
-      <p class="dl-state" data-i18n="dl.state">v0.4.8 is out. The Linux file is ready, an early Android build sits beside it, the Windows file is still 0.4.7, and the macOS file is not published yet.</p>
+      <p class="dl-state" data-i18n="dl.state">v0.4.9 is out. The Linux and Windows files are ready, an early Android build sits beside them, and the macOS file is not published yet.</p>
       <p class="dl-what" data-i18n="dl.what">It runs on your machine and keeps the audit log on your disk. No model is included. The network is used to download a model or the runtime, to check for updates, to reach a provider you configure, and to read a page you allow.</p>
       <p class="dl-what" data-i18n="dl.install">The installer is for Linux x86_64 only. It checks the file against its published checksum before it unpacks anything, installs into <bdi dir="ltr">~/.local</bdi>, and prints the PATH line if it needs one. The first run asks nothing technical: it reads the machine, names the one model that fits with its size and the minutes it will take, and installs it when you press the button.</p>
       <p class="dl-made" data-i18n="dl.made">This release was built and verified on a development machine, not by the CI pipeline, which is blocked on the project's account. What was checked instead: the full test suite run locally, the memory bandwidth measured on this machine and the ceiling printed from it, the binary run against a dense model and a mixture-of-experts file, and this file downloaded back from this page, its hash compared, unpacked and run again.</p>
-      <div class="dl-warn" data-i18n="dl.smartscreen">The first time you run it, Windows warns you: this build is not code-signed, so it shows a blue box headed "Windows protected your PC", with a second line under it. Click More info, then Run anyway. If your Windows is not in English, the same warning appears in your language. If you would rather not take that on trust, check the file before you run it: <div class="dl-cmd"><code>Get-FileHash .\ara-v0.4.7-windows-x86_64.zip -Algorithm SHA256</code></div> prints its hash, and it should match the sha256 published on this page.<div class="dl-warn-quote" dir="ltr">Windows protected your PC<br>Microsoft Defender SmartScreen prevented an unrecognized app from starting</div></div>
-      <div class="dl-what dl-steps" data-i18n="dl.winsteps"><ol><li>Download ara-v0.4.7-windows-x86_64.zip and its .sha256 from this page.</li><li>Check it: <code>Get-FileHash .\ara-v0.4.7-windows-x86_64.zip -Algorithm SHA256</code>, and compare with the published hash.</li><li>Unpack it: right-click, Extract All, or <code>Expand-Archive .\ara-v0.4.7-windows-x86_64.zip -DestinationPath ara</code></li><li>Open Terminal or PowerShell in that folder and run <code>.\ara.exe</code>. The first run reads the machine and offers the one model that fits, with one button.</li><li>Optional: add that folder to PATH to run ara from anywhere.</li></ol></div>
+      <div class="dl-warn" data-i18n="dl.smartscreen">The first time you run it, Windows warns you: this build is not code-signed, so it shows a blue box headed "Windows protected your PC", with a second line under it. Click More info, then Run anyway. If your Windows is not in English, the same warning appears in your language. If you would rather not take that on trust, check the file before you run it: <div class="dl-cmd"><code>Get-FileHash .\{win} -Algorithm SHA256</code></div> prints its hash, and it should match the sha256 published on this page.<div class="dl-warn-quote" dir="ltr">Windows protected your PC<br>Microsoft Defender SmartScreen prevented an unrecognized app from starting</div></div>
+      <div class="dl-what dl-steps" data-i18n="dl.winsteps"><ol><li>Download {win} and its .sha256 from this page.</li><li>Check it: <code>Get-FileHash .\{win} -Algorithm SHA256</code>, and compare with the published hash.</li><li>Unpack it: right-click, Extract All, or <code>Expand-Archive .\{win} -DestinationPath ara</code></li><li>Open Terminal or PowerShell in that folder and run <code>.\ara.exe</code>. The first run reads the machine and offers the one model that fits, with one button.</li><li>Optional: add that folder to PATH to run ara from anywhere.</li></ol></div>
       <div class="dl-row" data-dl-row></div>
       <div class="dl-hash" data-dl-hash></div>
       <div class="dl-prev" data-dl-prev hidden></div>
@@ -290,6 +290,14 @@ window.ARA_ROUTES = {"en":{"index":"./","limits":"limits.html"},"ar":{"index":"a
     <div class="wrap">
       <div class="sec-head"><h2 class="label sc" data-i18n="up.label">Updates</h2></div>
       <div class="cards two">
+        <article class="card">
+          <div class="upd-head">
+            <h3 data-i18n="up.9.t">0.4.9 - a request id, and a named tunnel</h3>
+            <span class="upd-tag" data-i18n="up.9.tag">0.4.9</span>
+          </div>
+          <p data-i18n="up.9.p1">Every request the page sends carries an id. If the same id comes back for different work, Ara refuses it, names where the first one was used, and runs nothing.</p>
+          <p data-i18n="up.9.p2">Public access can be a named cloudflared tunnel as well as a quick one, and the card says which it has. The Windows build is published again for this release.</p>
+        </article>
         <article class="card">
           <div class="upd-head">
             <h3 data-i18n="up.0.t">0.4.8 - a killed task picks up where it stopped</h3>

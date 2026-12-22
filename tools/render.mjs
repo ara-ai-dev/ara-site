@@ -95,13 +95,21 @@ function checkRelease() {
   if (pin && version && pin !== version) {
     say("dl/install.sh", `VERSION="${pin}" but assets/data.js says ${version}`);
   }
+  /* A platform may carry its own version: the Android build is versioned by
+     the app, not by the desktop release, and data.js says which version it is
+     in that asset's own `version`. The manifest also keeps the older artifacts
+     beside the current one, so what has to hold is that the version the page
+     offers for a platform is in the manifest, not that every row is that one. */
+  const byOs = {};
   for (const a of arts) {
-    /* A platform may carry its own version: the Android build is versioned by
-       the app, not by the desktop release, and data.js says which version it
-       is in that asset's own `version`. */
-    const declared = (DATA.assets && DATA.assets[a.os] && DATA.assets[a.os].version) || version;
-    if (declared && a.version !== declared) {
-      say("dl/manifest.json", `${a.os} says ${a.version} but assets/data.js says ${declared}`);
+    (byOs[a.os] = byOs[a.os] || []).push(a.version);
+  }
+  for (const [os, a] of Object.entries(DATA.assets || {})) {
+    if (!a || !a.name) continue;
+    const declared = a.version || version;
+    const have = byOs[os] || [];
+    if (declared && !have.includes(declared)) {
+      say("dl/manifest.json", `no ${os} artifact at ${declared}, the version data.js offers (has ${have.join(", ") || "none"})`);
     }
   }
 
@@ -131,7 +139,11 @@ function checkRelease() {
     if (a.sha256 && sum !== a.sha256) {
       say(`dl/${a.name}`, `sha256 ${sum} on disk, ${a.sha256} in assets/data.js`);
     }
-    const entry = arts.find((x) => x.os === os);
+    // the manifest keeps older artifacts beside the current one, so match the
+    // version this platform is offered at rather than the first row for it
+    const wantVersion = a.version || DATA.version;
+    const entry = arts.find((x) => x.os === os && x.version === wantVersion) ||
+      arts.find((x) => x.os === os);
     if (!entry) { say("dl/manifest.json", `no ${os} artifact while assets/data.js names one`); continue; }
     if (entry.sha256 !== a.sha256) say("dl/manifest.json", `${os} sha256 ${entry.sha256}, assets/data.js ${a.sha256}`);
     if (entry.bytes !== a.size) say("dl/manifest.json", `${os} ${entry.bytes} bytes, assets/data.js ${a.size}`);

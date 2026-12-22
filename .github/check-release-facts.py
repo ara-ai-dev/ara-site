@@ -188,17 +188,18 @@ else:
                 mv = re.search(r'version:\s*"([^"]+)"', body)
                 plat_version[plat] = mv.group(1) if mv else version
         seen = set()
+        named_versions = {}
         for a in manifest.get("artifacts") or []:
             fields = ["version", "os", "arch", "url", "sha256", "bytes", "packaging", "min_from"]
             if list(a.keys()) != fields:
                 problems.append(f"dl/manifest.json artifact has keys {list(a.keys())}, expected {fields}")
                 continue
             seen.add(a["os"])
-            want = plat_version.get(a["os"], version)
-            if want and a["version"] != want:
-                problems.append(
-                    f"dl/manifest.json describes {a['version']} while data.js says {want} for {a['os']}"
-                )
+            # The manifest keeps the older artifacts beside the current one, so
+            # an install from any of them can learn a newer release exists. What
+            # matters is that the version the page offers for a platform is in
+            # the manifest, checked once per platform below.
+            named_versions.setdefault(a["os"], set()).add(a["version"])
             if not a["url"].startswith("https://ara-ai-dev.github.io/ara-site/dl/"):
                 problems.append(f"dl/manifest.json points at {a['url']}, which is not the download host")
             fname = a["url"].rsplit("/", 1)[-1]
@@ -218,6 +219,12 @@ else:
         # the manifest must not describe a platform the page has stopped
         # offering. A fixed list of platforms would do neither: 0.1.21 ships no
         # Windows file, because the machine it was built on has no mingw linker.
+        for plat in sorted(offered):
+            want = plat_version.get(plat, version)
+            if want and want not in named_versions.get(plat, set()):
+                problems.append(
+                    f"dl/manifest.json has no {plat} artifact at {want}, the version data.js offers"
+                )
         for want in sorted(offered):
             if want not in seen:
                 problems.append(f"data.js offers a {want} download, dl/manifest.json does not describe it")

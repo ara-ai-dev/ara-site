@@ -155,11 +155,18 @@
       var val = t(el.getAttribute("data-i18n"));
       if (!val) return;
       if (val.indexOf("<") >= 0) el.innerHTML = val; else el.textContent = val;
-      if (val.indexOf("{ver}") >= 0) {
-        var v = D.version || "—";
-        if (el.childElementCount === 0) el.textContent = el.textContent.replace(/\{ver\}/g, v);
-        else el.innerHTML = el.innerHTML.replace(/\{ver\}/g, v);
-      }
+      /* A sentence may name the version or the Windows file. Both come from
+         data.js, so the words move with the release instead of going stale. */
+      var tokens = {
+        ver: D.version || "—",
+        win: (D.assets && D.assets.windows && D.assets.windows.name) || ""
+      };
+      Object.keys(tokens).forEach(function (k) {
+        if (val.indexOf("{" + k + "}") < 0) return;
+        var re = new RegExp("\\{" + k + "\\}", "g");
+        if (el.childElementCount === 0) el.textContent = el.textContent.replace(re, tokens[k]);
+        else el.innerHTML = el.innerHTML.replace(re, tokens[k]);
+      });
     });
     $$("[data-i18n-aria]").forEach(function (el) {
       el.setAttribute("aria-label", t(el.getAttribute("data-i18n-aria")));

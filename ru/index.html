@@ -81,8 +81,8 @@
    "applicationCategory": "DeveloperApplication",
    "applicationSubCategory": "AI agent",
    "operatingSystem": "Linux x86_64",
-   "softwareVersion": "0.4.8",
-   "downloadUrl": "https://ara-ai-dev.github.io/ara-site/dl/ara-v0.4.8-linux-x86_64.tar.gz",
+   "softwareVersion": "0.4.9",
+   "downloadUrl": "https://ara-ai-dev.github.io/ara-site/dl/ara-v0.4.9-linux-x86_64.tar.gz",
    "softwareHelp": "https://ara-ai-dev.github.io/ara-site/limits.html",
    "isAccessibleForFree": true,
    "offers": {
@@ -262,12 +262,12 @@ window.ARA_ROUTES = {"en":{"index":"../","limits":"../limits.html"},"ar":{"index
   <section class="sec" id="download">
     <div class="wrap">
       <div class="sec-head"><h2 class="label sc" data-i18n="dl.label">Загрузка</h2></div>
-      <p class="dl-state" data-i18n="dl.state">Вышел v0.4.8. Файл для Linux готов, рядом с ним ранняя сборка для Android, файл для Windows пока 0.4.7, а файл для macOS не опубликован.</p>
+      <p class="dl-state" data-i18n="dl.state">Вышел v0.4.9. Файлы для Linux и Windows готовы, рядом с ними ранняя сборка для Android, файл для macOS пока не опубликован.</p>
       <p class="dl-what" data-i18n="dl.what">Работает на вашей машине и хранит журнал аудита на вашем диске. Модель не входит в поставку. Сеть используется, чтобы скачать модель или среду выполнения, проверить обновления, обратиться к настроенному вами провайдеру и прочитать страницу, которую вы разрешили.</p>
       <p class="dl-what" data-i18n="dl.install">Установщик только для Linux x86_64. Он сверяет файл с опубликованной контрольной суммой, прежде чем что-либо распаковать, ставит в <bdi dir="ltr">~/.local</bdi> и печатает строку PATH, если она нужна. Первый запуск не задаёт технических вопросов: он читает машину, называет единственную подходящую модель, её размер и минуты, и ставит её, когда вы нажимаете кнопку.</p>
       <p class="dl-made" data-i18n="dl.made">Этот выпуск собран и проверен на машине разработчика, а не конвейером CI, который заблокирован на аккаунте проекта. Вместо него проверено: полный набор тестов, прогнанный локально, измеренная на этой машине пропускная способность памяти и потолок, выведенный из неё, запуск двоичного файла на плотной модели и на файле смеси экспертов, и сам этот файл, скачанный с этой страницы, сверенный по хешу, распакованный и запущенный снова.</p>
-      <div class="dl-warn" data-i18n="dl.smartscreen">При первом запуске Windows предупредит: эта сборка не подписана, поэтому появится синее окно с заголовком "Windows protected your PC" и второй строкой под ним. Нажмите More info, затем Run anyway. Если Windows не на английском, то же предупреждение будет на вашем языке. Если не хотите верить на слово, проверьте файл до запуска: <div class="dl-cmd"><code>Get-FileHash .\ara-v0.4.7-windows-x86_64.zip -Algorithm SHA256</code></div> печатает его хеш, и он должен совпасть с sha256, опубликованным на этой странице.<div class="dl-warn-quote" dir="ltr">Windows protected your PC<br>Microsoft Defender SmartScreen prevented an unrecognized app from starting</div></div>
-      <div class="dl-what dl-steps" data-i18n="dl.winsteps"><ol><li>Скачайте ara-v0.4.7-windows-x86_64.zip и файл .sha256 с этой страницы.</li><li>Проверьте: <code>Get-FileHash .\ara-v0.4.7-windows-x86_64.zip -Algorithm SHA256</code> и сравните с опубликованной суммой.</li><li>Распакуйте: правая кнопка, Extract All, или <code>Expand-Archive .\ara-v0.4.7-windows-x86_64.zip -DestinationPath ara</code></li><li>Откройте Terminal или PowerShell в этой папке и запустите <code>.\ara.exe</code>. Первый запуск читает машину и предлагает единственную подходящую модель, одной кнопкой.</li><li>Необязательно: добавьте эту папку в PATH, чтобы запускать ara откуда угодно.</li></ol></div>
+      <div class="dl-warn" data-i18n="dl.smartscreen">При первом запуске Windows предупредит: эта сборка не подписана, поэтому появится синее окно с заголовком "Windows protected your PC" и второй строкой под ним. Нажмите More info, затем Run anyway. Если Windows не на английском, то же предупреждение будет на вашем языке. Если не хотите верить на слово, проверьте файл до запуска: <div class="dl-cmd"><code>Get-FileHash .\{win} -Algorithm SHA256</code></div> печатает его хеш, и он должен совпасть с sha256, опубликованным на этой странице.<div class="dl-warn-quote" dir="ltr">Windows protected your PC<br>Microsoft Defender SmartScreen prevented an unrecognized app from starting</div></div>
+      <div class="dl-what dl-steps" data-i18n="dl.winsteps"><ol><li>Скачайте {win} и файл .sha256 с этой страницы.</li><li>Проверьте: <code>Get-FileHash .\{win} -Algorithm SHA256</code> и сравните с опубликованной суммой.</li><li>Распакуйте: правая кнопка, Extract All, или <code>Expand-Archive .\{win} -DestinationPath ara</code></li><li>Откройте Terminal или PowerShell в этой папке и запустите <code>.\ara.exe</code>. Первый запуск читает машину и предлагает единственную подходящую модель, одной кнопкой.</li><li>Необязательно: добавьте эту папку в PATH, чтобы запускать ara откуда угодно.</li></ol></div>
       <div class="dl-row" data-dl-row></div>
       <div class="dl-hash" data-dl-hash></div>
       <div class="dl-prev" data-dl-prev hidden></div>
@@ -290,6 +290,14 @@ window.ARA_ROUTES = {"en":{"index":"../","limits":"../limits.html"},"ar":{"index
     <div class="wrap">
       <div class="sec-head"><h2 class="label sc" data-i18n="up.label">Обновления</h2></div>
       <div class="cards two">
+        <article class="card">
+          <div class="upd-head">
+            <h3 data-i18n="up.9.t">0.4.9 - идентификатор запроса и именованный туннель</h3>
+            <span class="upd-tag" data-i18n="up.9.tag">0.4.9</span>
+          </div>
+          <p data-i18n="up.9.p1">Каждый запрос страницы несёт идентификатор. Если тот же идентификатор приходит для другой работы, Ara отказывает, говорит, где был использован первый, и ничего не запускает.</p>
+          <p data-i18n="up.9.p2">Публичный доступ теперь может быть именованным туннелем cloudflared, а не только быстрым, и карточка говорит, какой именно. Сборка для Windows снова опубликована в этом выпуске.</p>
+        </article>
         <article class="card">
           <div class="upd-head">
             <h3 data-i18n="up.0.t">0.4.8 - прерванная задача продолжает с того места, где остановилась</h3>

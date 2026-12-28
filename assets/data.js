@@ -55,12 +55,25 @@ window.ARA = {
     en: {
       home: "assets/shot-0.5.0-home-en.png",
       permissions: "assets/shot-0.5.0-permissions-en.png"
+    },
+    /* 0.5.1, the current build, in Arabic: the chat screen at 1440 opened
+       right to left, which is how the app opens on a device whose language is
+       Arabic. The permissions frame is not in this pack, so the Arabic page
+       borrows the English one and says so (shot.none) rather than showing a
+       capture in a language it was not taken in. */
+    ar: {
+      home: "assets/shot-0.5.1-chat-ar.png"
     }
   },
   /* No phone capture for 0.5.0: the hero shows the same frame at every width
      rather than an older build's phone shot. */
   /* the same window at 390, its own file and its own ratio */
-  shotsPhone: {},
+  /* The hero at phone width. The Arabic page has its own, shot at 390: the
+     layout at that width is a different layout, and a crop of the 1440 frame
+     would not be the thing a phone shows. */
+  shotsPhone: {
+    ar: "assets/shot-0.5.1-chat-ar-390.png"
+  },
 
   // Contact. The address is held as two parts and joined in the browser, so the
   // finished "name@domain" string never appears in the served HTML or in this

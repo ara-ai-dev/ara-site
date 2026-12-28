@@ -50,32 +50,24 @@ finished exchange and nothing else moves.
 
 ## The captures
 
-`index.html` shows four places in the app, each a real capture of the running
-binary: the window (Home), Permissions, Add-ons and Tools. Home and Tools are
-0.1.37, the release that corrected two sentences; Permissions and Add-ons are
-0.1.32, which is what they were shot from and what they still show. Each is a
-run of that tarball, `ara ui`, photographed at 1440 and cropped on a row
-boundary so no line is half-visible; the phone file is the same window at
-390x844. Nothing is redrawn, mocked or cropped into a shape it was not
-photographed in.
+`index.html` shows the app in the window (Home) and the Permissions page, each a
+real capture of the running binary.
 
-The structured data and the link preview do not use those dated files. They
-point at `assets/shot-home-en.png` and `assets/shot-home-ar.png`, which are
-stable names overwritten on every release with that release's Home frame:
-a search engine keeps what it indexed, so a version in the path it reads is a
-promise we would have to remember, and we did not remember for three releases.
-Nothing machine-readable points at a dated file.
-
-A page shows the captures of its own language where they exist (`en`, `ar`) and
-the English ones otherwise, with the note under the window that says which
-interface is in the picture. The paths live in `assets/data.js`; a language page
-lives one folder down, so `assets/app.js` puts that step in front of the paths it
-reads from there. Alt text lives in the translation table as `shot.alt` and
-`perm.alt` / `addons.alt` / `tools.alt`.
-
-The window sits in the wide column (`--col-wide`), the prose in `--col`: the
-product is wider than the words about it, and the frames inside the page take
-the prose column so no section has a second left edge.
+- English pages: Home and Permissions are 0.5.0, shot from the served tarball of
+  that release, `ara ui`, photographed at 1440 and cropped on a row boundary so
+  no line is half-visible.
+- Arabic pages: the hero is 0.5.1, the current build, showing the chat screen
+  opened right to left - which is how the app opens on a device whose language
+  is Arabic - at 1440, and the same screen at 390 for phone width. The Arabic
+  pack carries no Permissions frame, so the Arabic page borrows the English one
+  and says so (shot.none): a capture is never translated by cropping or by
+  swapping a label.
+- The page offers 0.5.0 because that is the release with artifacts in `dl/`.
+  0.5.1 has no published tarball yet, and a download button that 404s is worse
+  than a version that is one behind. When the 0.5.1 artifacts land, `data.js`,
+  `dl/install.sh`, `dl/manifest.json` and the download line in every language
+  move together and `tools/render.mjs` refuses to write until they agree.
+- Nothing is redrawn, mocked or cropped into a shape it was not photographed in.
 
 ## Release facts
 

@@ -206,8 +206,8 @@ window.ARA_ROUTES = {"en":{"index":"../","limits":"../limits.html"},"ar":{"index
       </div>
 
       <figure class="shot hero-shot" data-reveal="0">
-        <div class="matte"><img src="../assets/shot-0.5.1-models-en.png" data-shot="home" alt="Ara 窗口：侧栏、运行时卡片，以及审计日志里的执行时间线。" data-i18n-alt="shot.alt" decoding="async"></div>
-        <figcaption class="cap"><i aria-hidden="true"></i><span data-shot-cap data-i18n="shot.cap2">Ara，在这台机器上打开的样子：它能做的六件事，以及说明这些事在哪里运行的那一行。</span></figcaption>
+        <div class="matte"><img src="../assets/shot-0.5.1-models-en.png" data-shot="home" alt="Ara 窗口的“模型”页面：本机已安装的模型、它需要的内存和当前可用内存，更大的模型则标为超出当前可用内存。" data-i18n-alt="shot.alt" decoding="async"></div>
+        <figcaption class="cap"><i aria-hidden="true"></i><span data-shot-cap data-i18n="shot.cap2">在一台小机器上的 Ara：它测量了可用内存，说明哪个模型放得下、哪个放不下，并仍然提供下载。</span></figcaption>
       </figure>
     </div>
 
@@ -325,7 +325,7 @@ window.ARA_ROUTES = {"en":{"index":"../","limits":"../limits.html"},"ar":{"index
         <div class="dl-note-col">
           <h3 class="sc" data-i18n="first.label">首次运行</h3>
           <ol class="steps">
-            <li><span class="n" aria-hidden="true">1</span><h4 data-i18n="first.s1.t">安装</h4><p data-i18n="first.s1.p">一条命令解开一个可执行文件。不需要管理员权限，不需要包管理器，不向系统添加任何东西。</p></li>
+            <li><span class="n" aria-hidden="true">1</span><h4 data-i18n="first.s1.t">安装</h4><p data-i18n="first.s1.p">一条命令校验校验和，解压到 ~/.local/opt/ara，建立 ~/.local/bin/ara 链接，并加上桌面启动项和图标。不需要管理员权限，也不需要包管理器。</p></li>
             <li><span class="n" aria-hidden="true">2</span><h4 data-i18n="first.s2.t">一个按钮</h4><p data-i18n="first.s2.p">Ara 读取内存和可用空间，挑出合适的那个模型，并显示它的大小和下载需要几分钟。不问模型名，不问接口地址，不用配置文件。</p></li>
             <li><span class="n" aria-hidden="true">3</span><h4 data-i18n="first.s3.t">第一个回答</h4><p data-i18n="first.s3.p">它下载运行时和模型，逐一核对已发布的校验和，在自有端口上启动服务器，然后打开对话。</p></li>
           </ol>

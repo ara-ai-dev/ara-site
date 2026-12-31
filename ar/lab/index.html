@@ -1,0 +1,293 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#0A0912">
+<link rel="icon" href="data:,">
+<title>مختبر ARA</title>
+<link rel="stylesheet" href="../../assets/fonts.css">
+<style>
+:root{
+  color-scheme:dark;
+  --paper:#0A0912;--paper-2:#100E1C;--raise:#151327;
+  --ink:#ECE9F7;--mute:#ACA6C9;--dim:#8B86AE;
+  --rule:#232038;--rule-strong:#332E50;
+  --accent:#B193FF;--accent-2:#8B6BF0;--accent-ink:#140A2E;--accent-soft:rgba(177,147,255,.10);
+  --ok:#5FD6A8;--warn:#E8B86A;
+  --fs-5:13px;--fs-6:13.5px;--fs-7:14.5px;--fs-8:15.5px;--fs-9:16.5px;--fs-10:18px;
+  --sans:"Ara Sans","Ara Sans Ext","Ara Sans Cyr","Ara Sans Cyr Ext",system-ui,
+         -apple-system,"Segoe UI",Roboto,"Noto Sans CJK SC","PingFang SC",sans-serif;
+  --serif:"Ara Serif",Garamond,"EB Garamond",Georgia,"Times New Roman",serif;
+  --mono:"Ara Mono",ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;
+  --display:var(--serif);
+  --col:880px;
+  --gutter:clamp(20px,4vw,48px);
+}
+/* Arabic, Russian and Chinese have no Garamond: the site gives them the sans,
+   at the weight the script wants, and this page does the same. */
+html[dir="rtl"],html[lang="ru"],html[lang="zh"]{--display:var(--sans)}
+
+*,*::before,*::after{box-sizing:border-box}
+h1,h2,h3,p,figure,figcaption{margin:0}
+html{background:var(--paper);-webkit-text-size-adjust:100%}
+body{
+  margin:0;min-height:100vh;background:var(--paper);color:var(--ink);
+  font-family:var(--sans);font-size:var(--fs-9);line-height:1.72;
+  -webkit-font-smoothing:antialiased;text-rendering:optimizeLegibility;
+}
+
+/* ---- top: the wordmark, and the way back ---- */
+.top{
+  width:min(var(--col),100%);margin:0 auto;padding:clamp(22px,3vw,30px) var(--gutter) 0;
+  display:flex;align-items:baseline;justify-content:space-between;gap:16px;
+}
+.wm{
+  font-family:var(--display);font-weight:400;font-size:21px;letter-spacing:.005em;
+  color:var(--ink);text-decoration:none;line-height:1;
+}
+.wm span{
+  font-family:var(--mono);font-size:11px;letter-spacing:.2em;text-transform:uppercase;
+  color:var(--dim);margin-inline-start:9px;
+}
+html[dir="rtl"] .wm,html[lang="ru"] .wm,html[lang="zh"] .wm{font-weight:600}
+.top a.lang{
+  font-family:var(--mono);font-size:11.5px;letter-spacing:.04em;color:var(--mute);
+  text-decoration:none;padding-bottom:3px;border-bottom:1px solid var(--rule-strong);
+}
+.top a.lang:hover{color:var(--ink);border-bottom-color:var(--ink)}
+
+main{width:min(var(--col),100%);margin:0 auto;padding:0 var(--gutter) clamp(48px,7vw,80px)}
+
+/* ---- opening ---- */
+.intro{padding-block:clamp(30px,5vw,58px) clamp(30px,4.4vw,52px)}
+h1{
+  font-family:var(--display);font-weight:400;font-size:clamp(32px,4.6vw,52px);
+  line-height:1.06;letter-spacing:-.02em;text-wrap:balance;margin:0 0 20px;max-width:20ch;
+}
+html[dir="rtl"] h1{line-height:1.32;letter-spacing:0;font-weight:600;max-width:22ch}
+html[lang="ru"] h1,html[lang="zh"] h1{line-height:1.16;letter-spacing:0;font-weight:600}
+.lede{color:var(--mute);font-size:var(--fs-9);line-height:1.78;margin:0;max-width:56ch}
+
+/* ---- a section: a rule, a label, the work ---- */
+.sec{border-top:1px solid var(--rule);padding-block:clamp(30px,4.4vw,52px)}
+.head{display:flex;align-items:baseline;justify-content:space-between;gap:16px;margin-bottom:clamp(18px,2.4vw,26px)}
+.sc{
+  font-family:var(--sans);text-transform:uppercase;letter-spacing:.16em;
+  font-size:11.5px;font-weight:600;color:var(--dim);
+}
+html[dir="rtl"] .sc{letter-spacing:0;text-transform:none;font-size:13px}
+.num{font-family:var(--mono);font-size:11.5px;color:var(--dim);opacity:.75}
+.desc{color:var(--mute);font-size:var(--fs-8);line-height:1.75;margin:0 0 clamp(18px,2.4vw,24px);max-width:64ch}
+
+/* ---- the drop field: a dashed edge, no card ---- */
+.drop{
+  display:block;border:1px dashed var(--rule-strong);border-radius:4px;
+  padding:clamp(26px,4vw,42px) 24px;text-align:center;cursor:pointer;
+  transition:border-color .18s ease,background .18s ease;
+}
+.drop:hover{border-color:var(--mute)}
+.drop.drag{border-color:var(--accent);background:var(--accent-soft)}
+.drop strong{
+  display:block;font-family:var(--display);font-weight:400;font-size:clamp(19px,2.2vw,25px);
+  line-height:1.2;letter-spacing:-.01em;color:var(--ink);margin-bottom:8px;
+}
+html[dir="rtl"] .drop strong{font-weight:600;letter-spacing:0}
+.drop span{display:block;color:var(--mute);font-size:var(--fs-7)}
+.drop input{display:none}
+
+.actions{display:flex;flex-wrap:wrap;gap:10px;margin-top:clamp(18px,2.4vw,24px)}
+.btn{
+  display:inline-flex;align-items:center;justify-content:center;
+  height:44px;padding:0 20px;border-radius:6px;border:1px solid var(--rule-strong);
+  background:transparent;color:var(--ink);font:inherit;font-size:var(--fs-8);font-weight:600;
+  cursor:pointer;transition:background .18s ease,border-color .18s ease,color .18s ease;
+}
+.btn:hover{border-color:var(--ink)}
+.btn.p,.btn.primary{background:var(--accent);border-color:var(--accent);color:var(--accent-ink)}
+.btn.p:hover,.btn.primary:hover{background:var(--accent-2);border-color:var(--accent-2)}
+.btn:disabled{opacity:.38;cursor:not-allowed}
+.btn:disabled:hover{border-color:var(--rule-strong)}
+.btn.p:disabled:hover{background:var(--accent);border-color:var(--accent)}
+
+.status{
+  font-family:var(--mono);font-size:12.5px;line-height:1.6;color:var(--dim);
+  margin-top:16px;min-height:18px;
+}
+#audio{margin-top:16px;width:100%}
+
+/* ---- recognition: rows on rules, not cards ---- */
+#recognition{border-top:1px solid var(--rule);margin-top:2px}
+#recognition .result{
+  display:flex;align-items:baseline;justify-content:space-between;gap:clamp(16px,3vw,32px);
+  padding-block:15px;border-bottom:1px solid var(--rule);
+}
+#recognition .result b{display:block;font-size:var(--fs-9);font-weight:600;line-height:1.45;color:var(--ink)}
+#recognition .result small{display:block;color:var(--mute);font-size:var(--fs-7);line-height:1.65;margin-top:4px;max-width:60ch}
+#recognition .confidence{
+  font-family:var(--mono);font-size:var(--fs-7);color:var(--accent);white-space:nowrap;
+  font-variant-numeric:tabular-nums;direction:ltr;unicode-bidi:isolate;
+}
+#recognition>p{color:var(--dim);line-height:1.65;max-width:66ch}
+
+.note{
+  border-top:1px solid var(--rule);margin-top:clamp(22px,3vw,30px);padding-top:16px;
+  color:var(--mute);font-size:var(--fs-7);line-height:1.75;max-width:72ch;
+}
+
+/* ---- the measurements: a table of type ---- */
+.meas{display:grid;grid-template-columns:minmax(0,1fr);border-top:1px solid var(--rule)}
+@media (min-width:760px){.meas{grid-template-columns:minmax(0,1fr) minmax(0,1fr);column-gap:clamp(32px,5vw,72px)}}
+.meas .row{
+  display:flex;align-items:baseline;justify-content:space-between;gap:18px;
+  padding-block:12px;border-bottom:1px solid var(--rule);
+}
+.meas .k{color:var(--mute);font-size:var(--fs-7)}
+.meas .v{
+  font-family:var(--mono);font-size:var(--fs-10);font-weight:400;color:var(--ink);
+  font-variant-numeric:tabular-nums;white-space:nowrap;
+  direction:ltr;unicode-bidi:isolate;text-align:end;
+}
+
+/* ---- waveform and spectrum: the objects themselves ---- */
+.plot{border-top:1px solid var(--rule);margin-top:clamp(28px,3.6vw,40px);padding-top:14px}
+.plot .head{margin-bottom:6px}
+.plot canvas{display:block;width:100%;height:200px;border:0;
+  /* the same rule the drawing puts down at every quarter, so an empty plot is
+     graph paper rather than a hole */
+  background:repeating-linear-gradient(to bottom,var(--rule) 0 1px,transparent 1px 25%);
+  border-bottom:1px solid var(--rule);margin-top:6px}
+@media (max-width:640px){.plot canvas{height:150px}}
+@media (max-width:640px){.actions .btn{flex:1 1 auto;padding:0 14px}}
+@media (max-width:420px){#recognition .result{flex-direction:column;gap:6px}}
+
+/* ---- foot ---- */
+.foot{
+  border-top:1px solid var(--rule);margin-top:clamp(36px,5vw,60px);padding-top:18px;
+  display:flex;align-items:baseline;justify-content:space-between;gap:14px;flex-wrap:wrap;
+  font-family:var(--mono);font-size:11.5px;line-height:1.7;color:var(--dim);
+}
+.foot a{color:var(--mute);text-decoration:none;border-bottom:1px solid var(--rule-strong);padding-bottom:2px}
+.foot a:hover{color:var(--ink);border-bottom-color:var(--ink)}
+.labnav{display:flex;gap:16px}
+</style>
+</head>
+<body>
+<header class="top">
+ <a class="wm" href="../">ARA<span>Lab</span></a>
+ <a class="lang" href="../../lab/" lang="en" dir="ltr">English</a>
+</header>
+<main>
+
+<div class="intro">
+ <h1>تحليل الصوت والتعرّف الاستدلالي</h1>
+ <p class="lede">حلّل ملفًا صوتيًا أو سجّل مقطعًا. المعالجة تتم داخل المتصفح، ولا يتم رفع الصوت إلى خادم.</p>
+</div>
+
+<section class="sec">
+ <div class="head"><h2 class="sc">مصدر الصوت</h2><span class="num" aria-hidden="true">01</span></div>
+ <label class="drop" id="drop"><strong>اسحب ملف الصوت هنا</strong><span>أو اضغط لاختيار ملف من جهازك</span><input id="file" type="file" accept="audio/*"></label>
+ <div class="actions"><button class="btn p" id="mic">بدء التسجيل</button><button class="btn" id="stop" disabled>إيقاف التسجيل</button><button class="btn" id="play" disabled>تشغيل الصوت</button></div>
+ <div class="status" id="status" aria-live="polite">في انتظار ملف صوتي أو تسجيل.</div>
+ <audio id="audio" controls style="display:none;width:100%"></audio>
+</section>
+
+<section class="sec">
+ <div class="head"><h2 class="sc">التعرّف على الجهاز</h2><span class="num" aria-hidden="true">02</span></div>
+ <p class="desc">تقدير نوع مصدر الصوت من خصائصه الطيفية والديناميكية. النتيجة ليست تحديدًا مؤكدًا لموديل الجهاز.</p>
+ <div id="recognition"><div class="result"><div><b>لم يتم التحليل بعد</b><small>اختر ملفًا أو سجّل صوتًا للبدء.</small></div></div></div>
+ <div class="note">مهم: لا يمكن للصوت وحده عادةً إثبات أن المصدر هاتف أو تلفزيون أو سماعة بعينها. هذه النسخة تعرض مؤشرات صوتية واحتمالات تقريبية فقط؛ وقد تكون النتيجة «غير محسوم».</div>
+</section>
+
+<section class="sec">
+ <div class="head"><h2 class="sc">القياسات الصوتية</h2><span class="num" aria-hidden="true">03</span></div>
+ <div class="meas">
+  <div class="row"><span class="k">المدة</span><b class="v" id="duration">—</b></div>
+  <div class="row"><span class="k">معدل العينة</span><b class="v" id="rate">—</b></div>
+  <div class="row"><span class="k">القنوات</span><b class="v" id="channels">—</b></div>
+  <div class="row"><span class="k">RMS</span><b class="v" id="rms">—</b></div>
+  <div class="row"><span class="k">قمة الإشارة</span><b class="v" id="peak">—</b></div>
+  <div class="row"><span class="k">مركز التردد</span><b class="v" id="centroid">—</b></div>
+  <div class="row"><span class="k">الطاقة المنخفضة</span><b class="v" id="low">—</b></div>
+  <div class="row"><span class="k">الطاقة العالية</span><b class="v" id="high">—</b></div>
+ </div>
+ <figure class="plot">
+  <figcaption class="head"><span class="sc">الموجة الصوتية</span><span class="num" aria-hidden="true">04</span></figcaption>
+  <canvas id="wave" role="img" aria-label="الموجة الصوتية للمقطع المحلَّل"></canvas>
+ </figure>
+ <figure class="plot">
+  <figcaption class="head"><span class="sc">الطيف</span><span class="num" aria-hidden="true">05</span></figcaption>
+  <canvas id="spectrum" role="img" aria-label="متوسط طيف السعة للمقطع المحلَّل"></canvas>
+ </figure>
+</section>
+
+<footer class="foot">
+ <span>مختبر ARA · تحليل داخل المتصفح · بلا رفع</span>
+ <nav class="labnav"><a href="../">العودة إلى الموقع</a><a href="../../lab/" lang="en" dir="ltr">English</a></nav>
+</footer>
+
+</main>
+<script>
+const $=id=>document.getElementById(id);
+let audioBuffer=null,recorder=null,stream=null,chunks=[];
+const audio=$('audio');
+function setStatus(s){$('status').textContent=s}
+function fmt(n,d=1){return Number.isFinite(n)?n.toFixed(d):'—'}
+function draw(canvas,values,color='#B193FF',bars=false){
+ const c=$(canvas),ctx=c.getContext('2d'),w=c.width=c.clientWidth*devicePixelRatio,h=c.height=c.clientHeight*devicePixelRatio;
+ ctx.clearRect(0,0,w,h);ctx.strokeStyle='#232038';ctx.lineWidth=1;
+ for(let i=1;i<4;i++){ctx.beginPath();ctx.moveTo(0,h*i/4);ctx.lineTo(w,h*i/4);ctx.stroke()}
+ ctx.strokeStyle=color;ctx.fillStyle=color;ctx.lineWidth=1.5;
+ if(bars){let bw=w/values.length;values.forEach((v,i)=>ctx.fillRect(i*bw,h*(1-v),Math.max(1,bw-1),h*v))}
+ else {ctx.beginPath();values.forEach((v,i)=>{let x=i/(values.length-1)*w,y=h/2-v*h*.46;i?ctx.lineTo(x,y):ctx.moveTo(x,y)});ctx.stroke()}
+}
+function analyze(buffer){
+ const data=buffer.getChannelData(0),sr=buffer.sampleRate,n=data.length;
+ let sum=0,peak=0;for(let i=0;i<n;i++){let x=data[i];sum+=x*x;peak=Math.max(peak,Math.abs(x))}
+ const rms=Math.sqrt(sum/n);
+ // Average magnitude spectrum from short, evenly spaced windows.
+ const N=2048, bins=N/2, spec=new Float64Array(bins), windows=Math.min(32,Math.max(1,Math.floor(n/N)));
+ for(let k=0;k<windows;k++){
+  let start=Math.floor(k*(n-N)/Math.max(1,windows-1)), re=new Float64Array(N),im=new Float64Array(N);
+  for(let i=0;i<N;i++){let win=.5-.5*Math.cos(2*Math.PI*i/(N-1));re[i]=(data[start+i]||0)*win}
+  for(let j=0;j<N;j++){let ar=0,ai=0;for(let t=0;t<N;t++){let a=2*Math.PI*j*t/N;ar+=re[t]*Math.cos(a);ai-=re[t]*Math.sin(a)}spec[j]=spec[j]+Math.hypot(ar,ai)/windows}
+ }
+ let total=0,weighted=0,lo=0,mid=0,hi=0,flatLog=0,flatSum=0;
+ for(let i=1;i<bins;i++){let f=i*sr/N,v=spec[i];total+=v;weighted+=f*v;if(f<250)lo+=v;else if(f<4000)mid+=v;else hi+=v;flatLog+=Math.log(v+1e-12);flatSum+=v}
+ const centroid=weighted/(total||1),lowPct=lo/(total||1),highPct=hi/(total||1);
+ const crest=peak/(rms||1e-9),flatness=Math.exp(flatLog/(bins-1))/(flatSum/(bins-1)||1);
+ const clip=Array.from(data).filter(x=>Math.abs(x)>.995).length/n;
+ $('duration').textContent=fmt(buffer.duration,2)+' s';$('rate').textContent=(sr/1000).toFixed(1)+' kHz';$('channels').textContent=buffer.numberOfChannels;$('rms').textContent=fmt(20*Math.log10(rms||1e-9),1)+' dBFS';$('peak').textContent=fmt(20*Math.log10(peak||1e-9),1)+' dBFS';$('centroid').textContent=Math.round(centroid)+' Hz';$('low').textContent=fmt(lowPct*100)+'%';$('high').textContent=fmt(highPct*100)+'%';
+ let wave=[];const step=Math.max(1,Math.floor(n/700));for(let i=0;i<n;i+=step)wave.push(data[i]);draw('wave',wave);
+ const max=Math.max(...spec.slice(1));draw('spectrum',Array.from(spec.slice(1,100)).map(v=>Math.sqrt(v/(max||1))),'rgba(177,147,255,.45)',true);
+ const results=[];
+ // Deliberately conservative heuristic scores: these are acoustic profiles, not device fingerprints.
+ if(centroid>2600&&lowPct<.17&&highPct>.2)results.push({name:'مصدر صغير أو محدود النطاق (مثل هاتف)',score:Math.min(.68,.35+(centroid-2600)/9000+highPct*.25),why:'طاقة منخفضة محدودة ومركز تردد مرتفع نسبيًا.'});
+ if(lowPct>.32&&centroid<1700)results.push({name:'نظام تشغيل صوتي بنطاق جهير أوضح',score:Math.min(.64,.34+lowPct*.35),why:'مكوّنات منخفضة التردد أوضح من بقية الطيف.'});
+ if(flatness>.22&&crest<5)results.push({name:'صوت مضغوط أو معالجة صوتية ملحوظة',score:Math.min(.62,.34+flatness*.3),why:'طيف أكثر انتشارًا وديناميكية أقل نسبيًا.'});
+ if(buffer.numberOfChannels>1)results.push({name:'تسجيل ستيريو',score:.5,why:'وجود قناتين لا يحدد نوع الجهاز؛ قد ينتج عن المصدر أو جهاز التسجيل.'});
+ results.sort((a,b)=>b.score-a.score);
+ const enough=results.length&&Math.max(...results.map(x=>x.score))>=.48;
+ $('recognition').innerHTML='';
+ if(!enough){$('recognition').innerHTML='<div class="result"><div><b>غير محسوم</b><small>الخصائص الحالية لا تقدم دليلًا كافيًا لترجيح فئة جهاز. نحتاج تسجيلًا أوضح أو معلومات إضافية.</small></div><div class="confidence">ثقة منخفضة</div></div>';return}
+ results.slice(0,3).forEach(r=>{let el=document.createElement('div');el.className='result';let left=document.createElement('div'),b=document.createElement('b'),s=document.createElement('small'),right=document.createElement('div');b.textContent=r.name;s.textContent=r.why;left.append(b,s);right.className='confidence';right.textContent='مؤشر '+Math.round(r.score*100)+'%';el.append(left,right);$('recognition').append(el)});
+ let foot=document.createElement('p');foot.style.cssText='font-size:12px;margin-top:12px';foot.textContent='النسب مؤشرات استدلالية داخلية وليست احتمالات مُعايرة أو إثباتًا لهوية الجهاز.';$('recognition').append(foot);
+}
+async function loadFile(file){
+ if(!file)return;if(!file.type.startsWith('audio/')){setStatus('الملف المحدد ليس ملفًا صوتيًا مدعومًا.');return}
+ setStatus('جارٍ قراءة وتحليل الصوت محليًا…');
+ try{const url=URL.createObjectURL(file);audio.src=url;audio.style.display='block';const ab=await file.arrayBuffer();const ac=new AudioContext();audioBuffer=await ac.decodeAudioData(ab);await ac.close();analyze(audioBuffer);$('play').disabled=false;setStatus('اكتمل التحليل: '+file.name)}catch(e){setStatus('تعذّر فتح الملف. جرّب WAV أو MP3 أو M4A.');console.error(e)}
+}
+$('file').addEventListener('change',e=>loadFile(e.target.files[0]));
+$('drop').addEventListener('click',()=> $('file').click());
+$('drop').addEventListener('dragover',e=>{e.preventDefault();$('drop').classList.add('drag')});
+$('drop').addEventListener('dragleave',()=> $('drop').classList.remove('drag'));
+$('drop').addEventListener('drop',e=>{e.preventDefault();$('drop').classList.remove('drag');loadFile(e.dataTransfer.files[0])});
+$('play').onclick=()=>audio.play();
+$('mic').onclick=async()=>{
+ try{stream=await navigator.mediaDevices.getUserMedia({audio:true});chunks=[];recorder=new MediaRecorder(stream);recorder.ondataavailable=e=>{if(e.data.size)chunks.push(e.data)};recorder.onstop=()=>{const blob=new Blob(chunks,{type:recorder.mimeType||'audio/webm'});loadFile(new File([blob],'ara-recording.webm',{type:blob.type}));stream.getTracks().forEach(t=>t.stop());stream=null};recorder.start();$('mic').disabled=true;$('stop').disabled=false;setStatus('التسجيل يعمل… اضغط إيقاف التسجيل عند الانتهاء.')}catch(e){setStatus('تعذّر الوصول إلى الميكروفون. اسمح بالصلاحية واستخدم HTTPS أو localhost.')}
+};
+$('stop').onclick=()=>{if(recorder&&recorder.state!=='inactive')recorder.stop();$('mic').disabled=false;$('stop').disabled=true};
+</script>
+</body>
+</html>

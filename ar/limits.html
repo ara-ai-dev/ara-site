@@ -2,7 +2,7 @@
 <html lang="ar" dir="rtl" data-page="limits" data-lang-lock="ar">
 <head>
 <meta charset="utf-8">
-<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'sha256-0400c99b7b52d4fce0b4aac0c32cff6a52e4f4f012a9a96cf10f8ea058b75131' 'sha256-fcffefba5db25451d51fe4399dc9e5f11dafffa81b42268a71eec8310f4894d9'; style-src 'self' 'unsafe-inline'; img-src 'self' data:; font-src 'self'; connect-src 'self'; object-src 'none'; base-uri 'none'; form-action 'none'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'sha256-JssM3/lQoXBY2RnXwP2xijFvA7ecnk4UV4FlyepFNGA=' 'sha256-/P/vul2yVFHVH+Q5ncnl8R2v/6gbQiaKce7IMQ9IlNk='; style-src 'self' 'unsafe-inline'; img-src 'self' data:; font-src 'self'; connect-src 'self'; object-src 'none'; base-uri 'none'; form-action 'none'">
 <meta name="referrer" content="strict-origin-when-cross-origin">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <script src="../assets/i18n.js"></script>
@@ -119,6 +119,7 @@ window.ARA_ROUTES = {"en":{"index":"../","limits":"../limits.html"},"ar":{"index
 <link rel="icon" href="../assets/icon.svg" type="image/svg+xml">
 <link rel="stylesheet" href="../assets/fonts.css">
 <link rel="stylesheet" href="../assets/styles.css">
+<noscript><style>.rise,[data-reveal]{opacity:1;transform:none;animation:none;transition:none}</style></noscript>
 </head>
 <body>
 
@@ -180,7 +181,8 @@ window.ARA_ROUTES = {"en":{"index":"../","limits":"../limits.html"},"ar":{"index
         <h3 data-i18n="dl.linux">لينكس · x86_64</h3>
         <p class="file"><code class="mono" dir="ltr" data-asset-name="linux"></code></p>
         <span data-asset-slot="linux"></span>
-        <p class="dl-wait" data-asset-wait="linux" data-i18n="dl.wait">لم يُنشر هذا الملف بعد. سيظهر هنا مع بصمته حين يُنشر.</p>
+        <noscript><p class="hint"><a href="../dl/ara-v0.5.0-linux-x86_64.tar.gz">ara-v0.5.0-linux-x86_64.tar.gz</a> · <a href="../dl/ara-v0.5.0-linux-x86_64.tar.gz.sha256">.sha256</a></p></noscript>
+        <p class="dl-wait" hidden data-asset-wait="linux" data-i18n="dl.wait">لم يُنشر هذا الملف بعد. سيظهر هنا مع بصمته حين يُنشر.</p>
         <div class="code small" data-code="linux-verify"></div>
         <div class="code small" data-code="linux-run"></div>
         <p class="hint" data-i18n="dl.linuxnote">أرشيف tar.gz: البرنامج ara وملف README. ELF 64 بت x86-64.</p>
@@ -190,7 +192,8 @@ window.ARA_ROUTES = {"en":{"index":"../","limits":"../limits.html"},"ar":{"index
         <h3 data-i18n="dl.windows">ويندوز · x86_64</h3>
         <p class="file"><code class="mono" dir="ltr" data-asset-name="windows"></code></p>
         <span data-asset-slot="windows"></span>
-        <p class="dl-wait" data-asset-wait="windows" data-i18n="dl.wait">لم يُنشر هذا الملف بعد. سيظهر هنا مع بصمته حين يُنشر.</p>
+        <noscript><p class="hint"><a href="../dl/ara-v0.5.0-windows-x86_64.zip">ara-v0.5.0-windows-x86_64.zip</a> · <a href="../dl/ara-v0.5.0-windows-x86_64.zip.sha256">.sha256</a></p></noscript>
+        <p class="dl-wait" hidden data-asset-wait="windows" data-i18n="dl.wait">لم يُنشر هذا الملف بعد. سيظهر هنا مع بصمته حين يُنشر.</p>
         <div class="code small" data-code="win-verify"></div>
         <div class="code small" data-code="win-run"></div>
         <p class="hint warn" data-i18n="dl.winwarn">لم يُشغَّل على ويندوز: هذا الأرشيف مبني بناءً متقاطعًا على لينكس بـ mingw-w64، ولم يُنفَّذ قط، لا على ويندوز ولا تحت Wine. الأيقونة داخل الملف التنفيذي وسلسلة الإصدار داخل البرنامج، وهذا كل ما يثبته هذا الملف. وبناءات أقدم شُغِّلت تحت Wine حين صُنعت، و Wine ليس ويندوز.</p>
@@ -200,7 +203,8 @@ window.ARA_ROUTES = {"en":{"index":"../","limits":"../limits.html"},"ar":{"index
         <h3 data-i18n="dl.android">أندرويد · arm64</h3>
         <p class="file"><code class="mono" dir="ltr" data-asset-name="android"></code></p>
         <span data-asset-slot="android"></span>
-        <p class="dl-wait" data-asset-wait="android" data-i18n="dl.wait">لم يُنشر هذا الملف بعد. سيظهر هنا مع بصمته حين يُنشر.</p>
+        <noscript><p class="hint"><a href="../dl/ara-v0.4.15-core-android-arm64.apk">ara-v0.4.15-core-android-arm64.apk</a> · <a href="../dl/ara-v0.4.15-core-android-arm64.apk.sha256">.sha256</a></p></noscript>
+        <p class="dl-wait" hidden data-asset-wait="android" data-i18n="dl.wait">لم يُنشر هذا الملف بعد. سيظهر هنا مع بصمته حين يُنشر.</p>
         <p class="hint warn" data-i18n="dl.androidwarn">مبني وموقّع، ولم يُشغَّل على هاتف قط: لا شيء عنه على جهاز حقيقي موثَّق. لمعالجات arm64 فقط، 12 ميغابايت، ولا يتضمن نموذجًا. واجهة الهاتف صفحة خاصة بها بتسع لغات، وليست تطبيق الحاسوب.</p>
       </article>
     </div>
@@ -223,7 +227,7 @@ window.ARA_ROUTES = {"en":{"index":"../","limits":"../limits.html"},"ar":{"index
 
 <footer class="site-foot">
   <div class="wrap foot-inner">
-    <p class="foot-links"><span data-i18n="brand.name">Ara</span><span class="sep" aria-hidden="true">·</span><span data-i18n="foot.lic">مزدوج: <bdi dir="ltr">MIT</bdi> أو <bdi dir="ltr">Apache-2.0</bdi></span><span class="sep" aria-hidden="true">·</span><a data-contact-link data-i18n="foot.contact">تواصل</a><span class="sep" aria-hidden="true">·</span><a href="limits.html" data-i18n="nav.limits">الحدود والبيانات</a></p>
+    <p class="foot-links"><span data-i18n="brand.name">Ara</span><span class="sep" aria-hidden="true">·</span><span data-i18n="foot.lic">مزدوج: <bdi dir="ltr">MIT</bdi> أو <bdi dir="ltr">Apache-2.0</bdi></span><span class="sep" aria-hidden="true">·</span><a data-contact-link data-i18n="foot.contact">تواصل</a><span class="sep" aria-hidden="true">·</span><a href="limits.html" data-i18n="nav.limits">الحدود والبيانات</a><span class="sep" aria-hidden="true">·</span><a href="../guides/ollama.html" data-i18n="nav.ollama">التشغيل مع Ollama</a><span class="sep" aria-hidden="true">·</span><a href="../guides/approvals.html" data-i18n="nav.approvals">الموافقات وسجل التدقيق</a><span class="sep" aria-hidden="true">·</span><a href="lab/" data-i18n="nav.lab">المختبر</a></p>
     <p class="fine foot-credit" data-i18n="foot.credit">إبراهيم زين الصابرين · علاء محمود البدوي</p>
     <p class="fine foot-copy" data-i18n="foot.copy">حقوق النشر (c) 2026 <bdi>إبراهيم زين الصابرين · علاء محمود البدوي</bdi></p>
   </div>

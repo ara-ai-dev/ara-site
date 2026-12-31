@@ -2,7 +2,7 @@
 <html lang="zh" dir="ltr" data-page="limits" data-lang-lock="zh">
 <head>
 <meta charset="utf-8">
-<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'sha256-0400c99b7b52d4fce0b4aac0c32cff6a52e4f4f012a9a96cf10f8ea058b75131' 'sha256-fcffefba5db25451d51fe4399dc9e5f11dafffa81b42268a71eec8310f4894d9'; style-src 'self' 'unsafe-inline'; img-src 'self' data:; font-src 'self'; connect-src 'self'; object-src 'none'; base-uri 'none'; form-action 'none'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'sha256-Nxq0Q+9wIENNiibenG74nb3dchcrZ5VcIJuUM6zMehk=' 'sha256-/P/vul2yVFHVH+Q5ncnl8R2v/6gbQiaKce7IMQ9IlNk='; style-src 'self' 'unsafe-inline'; img-src 'self' data:; font-src 'self'; connect-src 'self'; object-src 'none'; base-uri 'none'; form-action 'none'">
 <meta name="referrer" content="strict-origin-when-cross-origin">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <script src="../assets/i18n.js"></script>
@@ -119,6 +119,7 @@ window.ARA_ROUTES = {"en":{"index":"../","limits":"../limits.html"},"ar":{"index
 <link rel="icon" href="../assets/icon.svg" type="image/svg+xml">
 <link rel="stylesheet" href="../assets/fonts.css">
 <link rel="stylesheet" href="../assets/styles.css">
+<noscript><style>.rise,[data-reveal]{opacity:1;transform:none;animation:none;transition:none}</style></noscript>
 </head>
 <body>
 
@@ -180,7 +181,8 @@ window.ARA_ROUTES = {"en":{"index":"../","limits":"../limits.html"},"ar":{"index
         <h3 data-i18n="dl.linux">Linux · x86_64</h3>
         <p class="file"><code class="mono" dir="ltr" data-asset-name="linux"></code></p>
         <span data-asset-slot="linux"></span>
-        <p class="dl-wait" data-asset-wait="linux" data-i18n="dl.wait">此文件尚未发布。发布后会连同校验和显示在这里。</p>
+        <noscript><p class="hint"><a href="../dl/ara-v0.5.0-linux-x86_64.tar.gz">ara-v0.5.0-linux-x86_64.tar.gz</a> · <a href="../dl/ara-v0.5.0-linux-x86_64.tar.gz.sha256">.sha256</a></p></noscript>
+        <p class="dl-wait" hidden data-asset-wait="linux" data-i18n="dl.wait">此文件尚未发布。发布后会连同校验和显示在这里。</p>
         <div class="code small" data-code="linux-verify"></div>
         <div class="code small" data-code="linux-run"></div>
         <p class="hint" data-i18n="dl.linuxnote">一个 .tar.gz：里面有 ara 二进制文件和一份 README。ELF 64 位 x86-64。</p>
@@ -190,7 +192,8 @@ window.ARA_ROUTES = {"en":{"index":"../","limits":"../limits.html"},"ar":{"index
         <h3 data-i18n="dl.windows">Windows · x86_64</h3>
         <p class="file"><code class="mono" dir="ltr" data-asset-name="windows"></code></p>
         <span data-asset-slot="windows"></span>
-        <p class="dl-wait" data-asset-wait="windows" data-i18n="dl.wait">此文件尚未发布。发布后会连同校验和显示在这里。</p>
+        <noscript><p class="hint"><a href="../dl/ara-v0.5.0-windows-x86_64.zip">ara-v0.5.0-windows-x86_64.zip</a> · <a href="../dl/ara-v0.5.0-windows-x86_64.zip.sha256">.sha256</a></p></noscript>
+        <p class="dl-wait" hidden data-asset-wait="windows" data-i18n="dl.wait">此文件尚未发布。发布后会连同校验和显示在这里。</p>
         <div class="code small" data-code="win-verify"></div>
         <div class="code small" data-code="win-run"></div>
         <p class="hint warn" data-i18n="dl.winwarn">没有在 Windows 上运行过：这个压缩包是在 Linux 上用 mingw-w64 交叉编译的，那个二进制文件从未被执行过，无论在 Windows 上还是在 Wine 下。图标在 exe 里，版本字符串在二进制文件里，这就是这个文件能证明的全部。更早的构建在制作时在 Wine 下运行过，而 Wine 不是 Windows。</p>
@@ -200,7 +203,8 @@ window.ARA_ROUTES = {"en":{"index":"../","limits":"../limits.html"},"ar":{"index
         <h3 data-i18n="dl.android">Android · arm64</h3>
         <p class="file"><code class="mono" dir="ltr" data-asset-name="android"></code></p>
         <span data-asset-slot="android"></span>
-        <p class="dl-wait" data-asset-wait="android" data-i18n="dl.wait">此文件尚未发布。发布后会连同校验和显示在这里。</p>
+        <noscript><p class="hint"><a href="../dl/ara-v0.4.15-core-android-arm64.apk">ara-v0.4.15-core-android-arm64.apk</a> · <a href="../dl/ara-v0.4.15-core-android-arm64.apk.sha256">.sha256</a></p></noscript>
+        <p class="dl-wait" hidden data-asset-wait="android" data-i18n="dl.wait">此文件尚未发布。发布后会连同校验和显示在这里。</p>
         <p class="hint warn" data-i18n="dl.androidwarn">已构建并签名，但从未在手机上运行过：它在真实设备上的任何表现都未经验证。仅支持 arm64，12 MB，不含模型。手机界面是它自己的页面，有九种语言，不是桌面应用。</p>
       </article>
     </div>
@@ -223,7 +227,7 @@ window.ARA_ROUTES = {"en":{"index":"../","limits":"../limits.html"},"ar":{"index
 
 <footer class="site-foot">
   <div class="wrap foot-inner">
-    <p class="foot-links"><span data-i18n="brand.name">Ara</span><span class="sep" aria-hidden="true">·</span><span data-i18n="foot.lic">MIT OR Apache-2.0</span><span class="sep" aria-hidden="true">·</span><a data-contact-link data-i18n="foot.contact">联系</a><span class="sep" aria-hidden="true">·</span><a href="limits.html" data-i18n="nav.limits">边界与数据</a></p>
+    <p class="foot-links"><span data-i18n="brand.name">Ara</span><span class="sep" aria-hidden="true">·</span><span data-i18n="foot.lic">MIT OR Apache-2.0</span><span class="sep" aria-hidden="true">·</span><a data-contact-link data-i18n="foot.contact">联系</a><span class="sep" aria-hidden="true">·</span><a href="limits.html" data-i18n="nav.limits">边界与数据</a><span class="sep" aria-hidden="true">·</span><a href="../guides/ollama.html" data-i18n="nav.ollama">用 Ollama 运行</a><span class="sep" aria-hidden="true">·</span><a href="../guides/approvals.html" data-i18n="nav.approvals">审批与审计日志</a><span class="sep" aria-hidden="true">·</span><a href="../lab/" data-i18n="nav.lab">实验室</a></p>
     <p class="fine foot-credit" data-i18n="foot.credit">إبراهيم زين الصابرين · علاء محمود البدوي</p>
     <p class="fine foot-copy" data-i18n="foot.copy">版权所有 (c) 2026 <bdi>إبراهيم زين الصابرين · علاء محمود البدوي</bdi></p>
   </div>

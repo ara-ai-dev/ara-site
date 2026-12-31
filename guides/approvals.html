@@ -2,7 +2,7 @@
 <html lang="en" dir="ltr">
 <head>
 <meta charset="utf-8">
-<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'sha256-0400c99b7b52d4fce0b4aac0c32cff6a52e4f4f012a9a96cf10f8ea058b75131' 'sha256-fcffefba5db25451d51fe4399dc9e5f11dafffa81b42268a71eec8310f4894d9'; style-src 'self' 'unsafe-inline'; img-src 'self' data:; font-src 'self'; connect-src 'self'; object-src 'none'; base-uri 'none'; form-action 'none'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'sha256-g8ASV4Tz+sif+n9IXAfUAko1oWB+cZ48TvDJe9/3SkE='; style-src 'self' 'unsafe-inline'; img-src 'self' data:; font-src 'self'; connect-src 'self'; object-src 'none'; base-uri 'none'; form-action 'none'">
 <meta name="referrer" content="strict-origin-when-cross-origin">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Review Ara tool approvals and the audit log | Ara</title>
@@ -48,6 +48,7 @@
  }
 }
 </script>
+<noscript><style>.rise,[data-reveal]{opacity:1;transform:none;animation:none;transition:none}</style></noscript>
 </head>
 <body>
 <header class="site-head"><div class="bar"><a class="brand" href="https://ara-ai-dev.github.io/ara-site/"><span class="word">Ara</span></a><nav class="head-tools"><a href="https://ara-ai-dev.github.io/ara-site/ar/guides/approvals.html" lang="ar">العربية</a></nav></div></header>
@@ -56,5 +57,5 @@
 <section class="section"><h2>Review the action before deciding</h2><p>This run used Ara 0.1.32 with the local Ollama profile. Start Ara in a test workspace with your usual approval settings. Do not turn on auto-approval for this walkthrough.</p><pre dir="ltr"><code>./ara ui</code></pre><p>Open the local URL, click <strong>Start</strong> if shown, and send this test prompt:</p><pre dir="ltr"><code>Use the web_fetch tool to read https://example.com/. I am testing the approval prompt.</code></pre><p>In the test, Ara proposed <code>web_fetch</code> for <code>https://example.com/</code>. The card showed the exact URL and said the request would leave the machine. Read the action and target, not just the tool label. If what the model proposes differs from what you asked for, deny it. A different model or session may propose another action or no tool at all.</p><figure><a href="../assets/guides/approval-en.png"><img src="../assets/guides/approval-en.png" width="1250" height="850" alt="Ara asks whether web_fetch may read example.com, with Allow and Deny buttons" loading="lazy"></a><figcaption>The approval card shown by the running app.</figcaption></figure></section><section class="section"><h2>Deny it and check the audit log</h2><p>Click <strong>Deny</strong>. Ara reported that it did not read the URL and nothing changed. In a terminal with the same Ara profile and home directory, inspect recent events and verify the local log:</p><pre dir="ltr"><code>./ara audit --tail 8
 ./ara audit --verify</code></pre><p>This run recorded a <code>tool_decision</code> for <code>web_fetch</code> with <code>deny</code>. The chain check reported “chain intact.” That is a local integrity check, not independent proof or a substitute for OS isolation.</p><figure><a href="../assets/guides/denied-en.png"><img src="../assets/guides/denied-en.png" width="1250" height="850" alt="Ara confirms the website was not read after Deny" loading="lazy"></a><figcaption>The refusal returned by the app after the decision.</figcaption></figure></section>
 </main>
-<footer class="site-foot"><nav class="wrap foot-inner foot-links"><a href="https://ara-ai-dev.github.io/ara-site/">Home</a><span class="sep" aria-hidden="true">·</span><a href="https://ara-ai-dev.github.io/ara-site/guides/ollama.html">Run Ara with Ollama</a></nav></footer>
+<footer class="site-foot"><nav class="wrap foot-inner foot-links"><a href="https://ara-ai-dev.github.io/ara-site/">Home</a><span class="sep" aria-hidden="true">·</span><a href="https://ara-ai-dev.github.io/ara-site/guides/ollama.html">Run Ara with Ollama</a><span class="sep" aria-hidden="true">·</span><a href="../lab/">Lab</a></nav></footer>
 </body></html>

@@ -2,7 +2,7 @@
 <html lang="es" dir="ltr" data-page="index" data-lang-lock="es">
 <head>
 <meta charset="utf-8">
-<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'sha256-0400c99b7b52d4fce0b4aac0c32cff6a52e4f4f012a9a96cf10f8ea058b75131' 'sha256-fcffefba5db25451d51fe4399dc9e5f11dafffa81b42268a71eec8310f4894d9'; style-src 'self' 'unsafe-inline'; img-src 'self' data:; font-src 'self'; connect-src 'self'; object-src 'none'; base-uri 'none'; form-action 'none'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'sha256-lY8rOJxPGN95FoPQD/g5G1izmLHIWFFpl11ebnEKIJs=' 'sha256-/P/vul2yVFHVH+Q5ncnl8R2v/6gbQiaKce7IMQ9IlNk='; style-src 'self' 'unsafe-inline'; img-src 'self' data:; font-src 'self'; connect-src 'self'; object-src 'none'; base-uri 'none'; form-action 'none'">
 <meta name="referrer" content="strict-origin-when-cross-origin">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <script src="../assets/i18n.js"></script>
@@ -146,6 +146,7 @@ window.ARA_ROUTES = {"en":{"index":"../","limits":"../limits.html"},"ar":{"index
 <link rel="icon" href="../assets/icon.svg" type="image/svg+xml">
 <link rel="stylesheet" href="../assets/fonts.css">
 <link rel="stylesheet" href="../assets/styles.css">
+<noscript><style>.rise,[data-reveal]{opacity:1;transform:none;animation:none;transition:none}@media (max-width:760px){.hero-shot{display:none}}[data-shot-note]{display:block!important}</style></noscript>
 </head>
 <body>
 
@@ -158,6 +159,7 @@ window.ARA_ROUTES = {"en":{"index":"../","limits":"../limits.html"},"ar":{"index
     <nav class="nav" aria-label="Sections">
       <a href="#inside" data-i18n="inside.label">Dentro de la aplicación</a>
       <a href="#download" data-i18n="dl.label">Descargar</a>
+      <a href="../lab/" data-i18n="nav.lab">Laboratorio</a>
       <a href="limits.html" data-i18n="nav.limits">Límites y datos</a>
     </nav>
     <div class="head-tools">
@@ -204,7 +206,7 @@ window.ARA_ROUTES = {"en":{"index":"../","limits":"../limits.html"},"ar":{"index
       </div>
 
       <figure class="shot hero-shot" data-reveal="0">
-        <div class="matte"><img data-shot="home" alt="La ventana de Ara: el raíl de superficies, la tarjeta del entorno y la línea de ejecución del registro de auditoría." data-i18n-alt="shot.alt" decoding="async"></div>
+        <div class="matte"><img src="../assets/shot-0.5.1-models-en.png" data-shot="home" alt="La ventana de Ara: el raíl de superficies, la tarjeta del entorno y la línea de ejecución del registro de auditoría." data-i18n-alt="shot.alt" decoding="async"></div>
         <figcaption class="cap"><i aria-hidden="true"></i><span data-shot-cap data-i18n="shot.cap2">Ara 0.5.0, abierto en esta máquina: las seis cosas que puede hacer y la línea que dice dónde se ejecutan.</span></figcaption>
       </figure>
     </div>
@@ -244,7 +246,7 @@ window.ARA_ROUTES = {"en":{"index":"../","limits":"../limits.html"},"ar":{"index
         </div>
       </div>
       <figure class="shot shot-wide" data-reveal="0">
-        <div class="matte"><img data-shot="permissions" alt="La página de permisos: la política vigente, el estado de la cadena y el registro de decisiones." data-i18n-alt="perm.alt" loading="lazy" decoding="async"></div>
+        <div class="matte"><img src="../assets/shot-0.5.0-permissions-en.png" data-shot="permissions" alt="La página de permisos: la política vigente, el estado de la cadena y el registro de decisiones." data-i18n-alt="perm.alt" loading="lazy" decoding="async"></div>
         <figcaption class="cap"><i aria-hidden="true"></i><span data-i18n="perm.alt">La página de permisos: la política vigente, el estado de la cadena y el registro de decisiones.</span></figcaption>
       </figure>
       <p class="shot-note" data-shot-note hidden data-i18n="shot.none">La captura de esta página es de la interfaz en inglés. Habrá una captura en este idioma cuando exista.</p>
@@ -389,7 +391,7 @@ window.ARA_ROUTES = {"en":{"index":"../","limits":"../limits.html"},"ar":{"index
 
 <footer class="site-foot">
   <div class="wrap-wide foot-inner">
-    <p class="foot-links"><span data-i18n="brand.name">Ara</span><span class="sep" aria-hidden="true">·</span><span data-i18n="foot.lic">MIT OR Apache-2.0</span><span class="sep" aria-hidden="true">·</span><a data-contact-link data-i18n="foot.contact">Contacto</a><span class="sep" aria-hidden="true">·</span><a href="./#updates" data-i18n="nav.updates">Actualizaciones</a><span class="sep" aria-hidden="true">·</span><a href="limits.html" data-i18n="nav.limits">Límites y datos</a></p>
+    <p class="foot-links"><span data-i18n="brand.name">Ara</span><span class="sep" aria-hidden="true">·</span><span data-i18n="foot.lic">MIT OR Apache-2.0</span><span class="sep" aria-hidden="true">·</span><a data-contact-link data-i18n="foot.contact">Contacto</a><span class="sep" aria-hidden="true">·</span><a href="./#updates" data-i18n="nav.updates">Actualizaciones</a><span class="sep" aria-hidden="true">·</span><a href="limits.html" data-i18n="nav.limits">Límites y datos</a><span class="sep" aria-hidden="true">·</span><a href="../guides/ollama.html" data-i18n="nav.ollama">Ejecutar con Ollama</a><span class="sep" aria-hidden="true">·</span><a href="../guides/approvals.html" data-i18n="nav.approvals">Aprobaciones y registro de auditoría</a><span class="sep" aria-hidden="true">·</span><a href="../lab/" data-i18n="nav.lab">Laboratorio</a></p>
     <p class="fine foot-credit" data-i18n="foot.credit">إبراهيم زين الصابرين · علاء محمود البدوي</p>
     <p class="fine foot-copy" data-i18n="foot.copy">Copyright (c) 2026 <bdi>إبراهيم زين الصابرين · علاء محمود البدوي</bdi></p>
   </div>

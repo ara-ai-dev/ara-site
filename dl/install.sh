@@ -87,11 +87,35 @@ fi
 say "  checksum ok  $actual"
 
 say "unpacking"
-rm -rf "$OPT_DIR"
-mkdir -p "$OPT_DIR" "$BIN_DIR"
-tar -xzf "$tmp/$name" -C "$OPT_DIR" || die "the archive did not unpack"
-[ -f "$OPT_DIR/ara" ] || die "the archive did not contain the ara binary"
-chmod 755 "$OPT_DIR/ara"
+# Unpack beside the install, never over it. This used to delete the working
+# install first and unpack second, so an archive that failed halfway - a full
+# disk, an interrupted write - left the person with no binary and no previous
+# version, while the page promises the previous release is still there.
+mkdir -p "$BIN_DIR" || die "could not create $BIN_DIR"
+stage="$PREFIX/opt/.ara-stage.$$"
+rm -rf "$stage"
+mkdir -p "$stage" || die "could not make a staging directory under $PREFIX"
+if ! tar -xzf "$tmp/$name" -C "$stage"; then
+  rm -rf "$stage"
+  die "the archive did not unpack. Nothing was changed: the previous release, if any, is still installed."
+fi
+if [ ! -f "$stage/ara" ]; then
+  rm -rf "$stage"
+  die "the archive did not contain the ara binary. Nothing was changed: the previous release, if any, is still installed."
+fi
+chmod 755 "$stage/ara"
+# Swap only once the new tree is complete. The old one is moved aside first and
+# put back if the swap itself fails.
+old="$PREFIX/opt/.ara-old.$$"
+if [ -d "$OPT_DIR" ]; then
+  rm -rf "$old"
+  mv "$OPT_DIR" "$old" || die "could not move the previous release aside; nothing was changed"
+fi
+if ! mv "$stage" "$OPT_DIR"; then
+  [ -d "$old" ] && mv "$old" "$OPT_DIR"
+  die "could not move the new release into place. The previous release is still installed."
+fi
+rm -rf "$old"
 ln -sf "$OPT_DIR/ara" "$BIN_DIR/ara"
 
 # The menu entry and the icons, in the places a desktop reads. A machine with no
@@ -115,7 +139,8 @@ say ""
 say "installed"
 say "  binary  $OPT_DIR/ara"
 say "  on PATH $BIN_DIR/ara"
-say "  version $("$BIN_DIR/ara" --version 2>/dev/null || echo '?')"
+# The version is not read by running the binary: this script tells people it can
+# be read before it is run, so it does not execute what it just downloaded.
 [ -f "$APP_DIR/ara.desktop" ] && say "  menu    $APP_DIR/ara.desktop"
 
 case ":$PATH:" in

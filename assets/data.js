@@ -1,6 +1,10 @@
 /* Release facts for the Ara site.
-   Everything a release changes lives here and nowhere else: the page reads
-   these values at load, so no version, size or hash is typed into the HTML.
+   The page reads these values at load: the file name, the size and the hash
+   on the download cards all come from here. The version is still typed in
+   three other places and every one of them has to move with a release: the
+   JSON-LD downloadUrl in index.html, the English fallback text inside the
+   data-i18n spans (what a reader without JavaScript sees), and the version
+   on limits.html. The archive's own install.sh carries VERSION too.
 
    The build names itself: `ara version` prints the version plus the commit it
    was built from. That exact string is `versionLine` below. It stays EMPTY
@@ -53,7 +57,7 @@ window.ARA = {
        note that says so (shot.none) until a capture in that language exists.
        A capture is never translated by cropping or by swapping a label. */
     en: {
-      home: "assets/shot-0.5.0-home-en.png",
+      home: "assets/shot-0.5.1-models-en.png",
       permissions: "assets/shot-0.5.0-permissions-en.png"
     },
     /* 0.5.1, the current build, in Arabic: the chat screen at 1440 opened
@@ -62,7 +66,7 @@ window.ARA = {
        borrows the English one and says so (shot.none) rather than showing a
        capture in a language it was not taken in. */
     ar: {
-      home: "assets/shot-0.5.1-chat-ar.png"
+      home: "assets/shot-0.5.1-models-ar.png"
     }
   },
   /* No phone capture for 0.5.0: the hero shows the same frame at every width
@@ -71,9 +75,13 @@ window.ARA = {
   /* The hero at phone width. The Arabic page has its own, shot at 390: the
      layout at that width is a different layout, and a crop of the 1440 frame
      would not be the thing a phone shows. */
-  shotsPhone: {
-    ar: "assets/shot-0.5.1-chat-ar-390.png"
-  },
+  /* Empty on purpose. The hero at 390 is the models screen now, and the app's
+     models row does not collapse at that width: the description wraps every two
+     words and the fit pill runs off the right edge. A capture of that would put
+     a broken layout at the top of the page, and the older chat capture is a
+     different screen. Until the row is fixed and shot at 390, the hero hides at
+     phone width and the page reads without it. */
+  shotsPhone: {},
 
   // Contact. The address is held as two parts and joined in the browser, so the
   // finished "name@domain" string never appears in the served HTML or in this
